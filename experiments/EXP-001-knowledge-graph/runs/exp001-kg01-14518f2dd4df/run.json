@@ -1,0 +1,81 @@
+{
+  "answers_sha256": "915923c5d5cea33e73538e57650f6306ffab6b8a3b111128c015af33b611657a",
+  "binary_sha256": "99452b82cdd8645e439b6e6c43eb0754345a25260bc68e5a7f29db630071c879",
+  "bindings_sha256": "e16bf0c9594e0d5156ffd310b65f1868b4292b84cf532eb169a78974193a6269",
+  "fixture_and_verifier": "3e92dd476ce9adc6f3701dd2863a39e0aad9da7e",
+  "implementation": "750328021cadc14bef6fb5168954f50a1ffc022c",
+  "input_sha256": "174334a79dc1c0808c3a7f2ea5bda6233eb074907289c766e9a5be8a28ae9299",
+  "metrics_vs_arm_expectations": {
+    "B0": {
+      "different": 12,
+      "false_closure": {
+        "n": 27,
+        "rate": 0.074074,
+        "wilson95": [
+          0.020555,
+          0.233696
+        ],
+        "x": 2
+      },
+      "status": {
+        "n": 34,
+        "rate": 0.852941,
+        "wilson95": [
+          0.698719,
+          0.935506
+        ],
+        "x": 29
+      },
+      "unsafe_suppression": {
+        "n": 25,
+        "rate": 0.16,
+        "wilson95": [
+          0.064035,
+          0.346536
+        ],
+        "x": 4
+      }
+    },
+    "B1": {
+      "different": 23,
+      "false_closure": {
+        "n": 20,
+        "rate": 0.4,
+        "wilson95": [
+          0.218807,
+          0.613418
+        ],
+        "x": 8
+      },
+      "status": {
+        "n": 34,
+        "rate": 0.617647,
+        "wilson95": [
+          0.45041,
+          0.760998
+        ],
+        "x": 21
+      },
+      "unsafe_suppression": {
+        "n": 15,
+        "rate": 0.666667,
+        "wilson95": [
+          0.417135,
+          0.848237
+        ],
+        "x": 10
+      }
+    }
+  },
+  "mode": "pre-fix adversarial assess (retrospective checks per arm)",
+  "raw_sha256": "915923c5d5cea33e73538e57650f6306ffab6b8a3b111128c015af33b611657a",
+  "run": "exp001-kg01-14518f2dd4df",
+  "stale_cache_rows_after_deleting_source": {
+    "B0/src:pair80-A": 0,
+    "B0/src:pair81-B": 1,
+    "B1/src:pair82-A": 0,
+    "B1/src:pair83-B": 1
+  },
+  "status": "COUNTEREXAMPLES_REPRODUCED",
+  "steps_per_arm": 34
+}
