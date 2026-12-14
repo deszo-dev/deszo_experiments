@@ -1,0 +1,870 @@
+{
+  "first": {
+    "after_rollback": {
+      "answers": [
+        {
+          "access": "public_fixture",
+          "as_of": "2026-12-01T00:00:00Z",
+          "certificate": null,
+          "dispatch": "NONE",
+          "edges": [
+            {
+              "id": "approved",
+              "version": 1
+            }
+          ],
+          "fact_reason": "CLASS",
+          "fallback": true,
+          "gap": null,
+          "id": "04c15f4b68e71fabb8f5ec7543ccf814330bfcb0ee7b11030d337f248d8b443e",
+          "need_search": false,
+          "ontology": "O1",
+          "parts": [],
+          "policy": "0.1.0",
+          "proof": [
+            {
+              "assertion": "232800cc9a6fad5eafc100cb0d171750bfc9d9acd72874e45a7cecf08f2fbdd6",
+              "evidence": "bea73a3fbc352c9ecf0a19c866beb2846339fd73dc046345151e142f7ed33cb3",
+              "object": {
+                "id": "software:proposed",
+                "kind": "entity_ref"
+              },
+              "observation": "815a6dae08e863bc2d5be927d3817e4d9d65a4dacc6d584ce5286806c0379d73",
+              "origin": "src:c82",
+              "polarity": "positive",
+              "quantifier": "exact",
+              "source": "src:c82",
+              "source_version": "f9b131c508195c4020dd79bb9cfbdfba9717715a66c0626a96fffd7facfcf031"
+            }
+          ],
+          "reason": "CLASS",
+          "requirement": "02e07b2ee891598211fd3d26f210c156364088bb5476cc233b0b973cdfb5dd7b",
+          "rules": [
+            {
+              "id": "R2",
+              "version": 1
+            },
+            {
+              "id": "R3",
+              "version": 1
+            }
+          ],
+          "ruleset": "R@2",
+          "snapshot": "K2",
+          "status": "SATISFIED",
+          "subject": "company:C82"
+        },
+        {
+          "access": "public_fixture",
+          "as_of": "2026-12-01T00:00:00Z",
+          "certificate": null,
+          "dispatch": "SEND_A",
+          "edges": [],
+          "fact_reason": "NO_MATCH",
+          "fallback": true,
+          "gap": {
+            "deficit": 0,
+            "kind": "FACT",
+            "missing": [],
+            "predicate": "uses_software@1",
+            "reason": "NO_MATCH",
+            "scope": "production_department",
+            "subject": "company:C1",
+            "target": {
+              "id": "software:1c-erp",
+              "kind": "entity_ref"
+            }
+          },
+          "id": "7bb0fa80a9159525168dedf517b3d4764dad071e77d670bbd6bae797cdece7d0",
+          "need_search": true,
+          "ontology": "O1",
+          "parts": [
+            {
+              "action": "SEND",
+              "attempt": null,
+              "part": "A",
+              "reason": "NO_MATCH"
+            }
+          ],
+          "policy": "0.1.0",
+          "proof": [],
+          "reason": "NO_MATCH",
+          "requirement": "1d176fd019968ef281b355dedeaa87bf0a5c95048df91ade73beebaeabc16327",
+          "rules": [],
+          "ruleset": "R@2",
+          "snapshot": "K2",
+          "status": "MISSING",
+          "subject": "company:C1"
+        },
+        {
+          "access": "public_fixture",
+          "as_of": "2026-12-01T00:00:00Z",
+          "certificate": null,
+          "dispatch": "SEND_A",
+          "edges": [],
+          "fact_reason": "NO_MATCH",
+          "fallback": true,
+          "gap": {
+            "deficit": 0,
+            "kind": "FACT",
+            "missing": [],
+            "predicate": "uses_software@1",
+            "reason": "NO_MATCH",
+            "scope": "production_department",
+            "subject": "company:C86",
+            "target": {
+              "id": "software:1c-erp",
+              "kind": "entity_ref"
+            }
+          },
+          "id": "6ac3eede35ff2b924b4b0c8a6b8061adfdccd6e35fff3a80ac965fe82da96fde",
+          "need_search": true,
+          "ontology": "O1",
+          "parts": [
+            {
+              "action": "SEND",
+              "attempt": null,
+              "part": "A",
+              "reason": "NO_MATCH"
+            }
+          ],
+          "policy": "0.1.0",
+          "proof": [],
+          "reason": "NO_MATCH",
+          "requirement": "28b9447bda87c4db6bf428555020c65a8fd1a855c597ceef81f02acd7ec43bc9",
+          "rules": [],
+          "ruleset": "R@2",
+          "snapshot": "K2",
+          "status": "MISSING",
+          "subject": "company:C86"
+        },
+        {
+          "access": "public_fixture",
+          "as_of": "2026-12-01T00:00:00Z",
+          "certificate": null,
+          "dispatch": "SEND_A",
+          "edges": [],
+          "fact_reason": "NO_MATCH",
+          "fallback": true,
+          "gap": {
+            "deficit": 0,
+            "kind": "FACT",
+            "missing": [],
+            "predicate": "uses_software@1",
+            "reason": "NO_MATCH",
+            "scope": "company",
+            "subject": "company:C1",
+            "target": {
+              "id": "software:1c-erp",
+              "kind": "entity_ref"
+            }
+          },
+          "id": "8147fbc8f4fb5bd636b786194594e0f26d951f429915918d4c35608317d554a0",
+          "need_search": true,
+          "ontology": "O1",
+          "parts": [
+            {
+              "action": "SEND",
+              "attempt": null,
+              "part": "A",
+              "reason": "NO_MATCH"
+            }
+          ],
+          "policy": "0.1.0",
+          "proof": [],
+          "reason": "NO_MATCH",
+          "requirement": "4c61b0e1dbc36cafcb2539a4bb6230f70994833f49f9dec358e8c046a90ff129",
+          "rules": [],
+          "ruleset": "R@2",
+          "snapshot": "K2",
+          "status": "MISSING",
+          "subject": "company:C1"
+        }
+      ],
+      "state": {
+        "arcs_graph": 34,
+        "events_graph": 0,
+        "events_sql": 2,
+        "journal": 2,
+        "projection": "K1"
+      },
+      "trace": {
+        "depth_exceeded": 0,
+        "fallback": 4,
+        "paths": 0,
+        "proof_rows": 1,
+        "roots": 0,
+        "statements": 4
+      }
+    },
+    "lagged": {
+      "answers": [
+        {
+          "access": "public_fixture",
+          "as_of": "2026-12-01T00:00:00Z",
+          "certificate": null,
+          "dispatch": "NONE",
+          "edges": [
+            {
+              "id": "approved",
+              "version": 1
+            }
+          ],
+          "fact_reason": "CLASS",
+          "fallback": true,
+          "gap": null,
+          "id": "04c15f4b68e71fabb8f5ec7543ccf814330bfcb0ee7b11030d337f248d8b443e",
+          "need_search": false,
+          "ontology": "O1",
+          "parts": [],
+          "policy": "0.1.0",
+          "proof": [
+            {
+              "assertion": "232800cc9a6fad5eafc100cb0d171750bfc9d9acd72874e45a7cecf08f2fbdd6",
+              "evidence": "bea73a3fbc352c9ecf0a19c866beb2846339fd73dc046345151e142f7ed33cb3",
+              "object": {
+                "id": "software:proposed",
+                "kind": "entity_ref"
+              },
+              "observation": "815a6dae08e863bc2d5be927d3817e4d9d65a4dacc6d584ce5286806c0379d73",
+              "origin": "src:c82",
+              "polarity": "positive",
+              "quantifier": "exact",
+              "source": "src:c82",
+              "source_version": "f9b131c508195c4020dd79bb9cfbdfba9717715a66c0626a96fffd7facfcf031"
+            }
+          ],
+          "reason": "CLASS",
+          "requirement": "02e07b2ee891598211fd3d26f210c156364088bb5476cc233b0b973cdfb5dd7b",
+          "rules": [
+            {
+              "id": "R2",
+              "version": 1
+            },
+            {
+              "id": "R3",
+              "version": 1
+            }
+          ],
+          "ruleset": "R@2",
+          "snapshot": "K2",
+          "status": "SATISFIED",
+          "subject": "company:C82"
+        },
+        {
+          "access": "public_fixture",
+          "as_of": "2026-12-01T00:00:00Z",
+          "certificate": null,
+          "dispatch": "SEND_A",
+          "edges": [],
+          "fact_reason": "NO_MATCH",
+          "fallback": true,
+          "gap": {
+            "deficit": 0,
+            "kind": "FACT",
+            "missing": [],
+            "predicate": "uses_software@1",
+            "reason": "NO_MATCH",
+            "scope": "production_department",
+            "subject": "company:C1",
+            "target": {
+              "id": "software:1c-erp",
+              "kind": "entity_ref"
+            }
+          },
+          "id": "7bb0fa80a9159525168dedf517b3d4764dad071e77d670bbd6bae797cdece7d0",
+          "need_search": true,
+          "ontology": "O1",
+          "parts": [
+            {
+              "action": "SEND",
+              "attempt": null,
+              "part": "A",
+              "reason": "NO_MATCH"
+            }
+          ],
+          "policy": "0.1.0",
+          "proof": [],
+          "reason": "NO_MATCH",
+          "requirement": "1d176fd019968ef281b355dedeaa87bf0a5c95048df91ade73beebaeabc16327",
+          "rules": [],
+          "ruleset": "R@2",
+          "snapshot": "K2",
+          "status": "MISSING",
+          "subject": "company:C1"
+        },
+        {
+          "access": "public_fixture",
+          "as_of": "2026-12-01T00:00:00Z",
+          "certificate": null,
+          "dispatch": "SEND_A",
+          "edges": [],
+          "fact_reason": "NO_MATCH",
+          "fallback": true,
+          "gap": {
+            "deficit": 0,
+            "kind": "FACT",
+            "missing": [],
+            "predicate": "uses_software@1",
+            "reason": "NO_MATCH",
+            "scope": "production_department",
+            "subject": "company:C86",
+            "target": {
+              "id": "software:1c-erp",
+              "kind": "entity_ref"
+            }
+          },
+          "id": "6ac3eede35ff2b924b4b0c8a6b8061adfdccd6e35fff3a80ac965fe82da96fde",
+          "need_search": true,
+          "ontology": "O1",
+          "parts": [
+            {
+              "action": "SEND",
+              "attempt": null,
+              "part": "A",
+              "reason": "NO_MATCH"
+            }
+          ],
+          "policy": "0.1.0",
+          "proof": [],
+          "reason": "NO_MATCH",
+          "requirement": "28b9447bda87c4db6bf428555020c65a8fd1a855c597ceef81f02acd7ec43bc9",
+          "rules": [],
+          "ruleset": "R@2",
+          "snapshot": "K2",
+          "status": "MISSING",
+          "subject": "company:C86"
+        },
+        {
+          "access": "public_fixture",
+          "as_of": "2026-12-01T00:00:00Z",
+          "certificate": null,
+          "dispatch": "SEND_A",
+          "edges": [],
+          "fact_reason": "NO_MATCH",
+          "fallback": true,
+          "gap": {
+            "deficit": 0,
+            "kind": "FACT",
+            "missing": [],
+            "predicate": "uses_software@1",
+            "reason": "NO_MATCH",
+            "scope": "company",
+            "subject": "company:C1",
+            "target": {
+              "id": "software:1c-erp",
+              "kind": "entity_ref"
+            }
+          },
+          "id": "8147fbc8f4fb5bd636b786194594e0f26d951f429915918d4c35608317d554a0",
+          "need_search": true,
+          "ontology": "O1",
+          "parts": [
+            {
+              "action": "SEND",
+              "attempt": null,
+              "part": "A",
+              "reason": "NO_MATCH"
+            }
+          ],
+          "policy": "0.1.0",
+          "proof": [],
+          "reason": "NO_MATCH",
+          "requirement": "4c61b0e1dbc36cafcb2539a4bb6230f70994833f49f9dec358e8c046a90ff129",
+          "rules": [],
+          "ruleset": "R@2",
+          "snapshot": "K2",
+          "status": "MISSING",
+          "subject": "company:C1"
+        }
+      ],
+      "state": {
+        "arcs_graph": 34,
+        "events_graph": 0,
+        "events_sql": 2,
+        "journal": 2,
+        "projection": "K1"
+      },
+      "trace": {
+        "depth_exceeded": 0,
+        "fallback": 4,
+        "paths": 0,
+        "proof_rows": 1,
+        "roots": 0,
+        "statements": 4
+      }
+    }
+  },
+  "second": {
+    "final": {
+      "projection": {
+        "edges": {
+          "count": 4484,
+          "sha256": "78057efbf9ac20878314ef76889575571f4b813a10da3f5b585c8a7525073da8"
+        },
+        "nodes": {
+          "count": 4196,
+          "sha256": "320da2c7b690d20a11f2fe7edd611aa3fa537a0ce5862f5965b37b4dc20c50e6"
+        }
+      },
+      "records": {
+        "archive": {
+          "count": 3,
+          "sha256": "33e248a2386a7627319e118321b832a3e04b9349de284001c7036bfdb50d1098"
+        },
+        "assertions": {
+          "count": 404,
+          "sha256": "bcc2ec758f2c72dc4277761ec3d76a14bdcb85bcd6be6754b8ed47a5428b0bd6"
+        },
+        "attempts": {
+          "count": 136,
+          "sha256": "f7939bb22c8738f9005f8101b6cbb2aad1c020f9423cf0a3a93cde7bed446dd8"
+        },
+        "certificates": {
+          "count": 3,
+          "sha256": "3e9977f54d9e63f2fef7c0931dda83fa51efc3b5b6b8d3157b9cef373743a203"
+        },
+        "concepts": {
+          "count": 200,
+          "sha256": "5a5f5a5d0f35a66f8058617309bdacb567ed14c891da2a8cce6d26c694206ea7"
+        },
+        "entities": {
+          "count": 174,
+          "sha256": "acfdc95b343ed4af860e6529f926ab5a150dba9dcf577a8bad78560a94403fa5"
+        },
+        "events": {
+          "count": 2,
+          "sha256": "25d8d79e157e66865b4fd79b52a3866a45623c3a3d8efdf721961ce00f3f50ea"
+        },
+        "evidence": {
+          "count": 807,
+          "sha256": "30da583a4d5e7fc151f747c4113cda3e5bfb1b925cabbefe6b8fba2966341a4b"
+        },
+        "observations": {
+          "count": 808,
+          "sha256": "50a7ee092e2318c2cbfeb6a0bdb8c1410673233352d4046d87849d3bd7d930d7"
+        },
+        "predicates": {
+          "count": 11,
+          "sha256": "16ff18be33c4aaa4805f564573575c7653965c40d2bdd9c9de62c0b9863d2059"
+        },
+        "relations": {
+          "count": 35,
+          "sha256": "942591e5dc13e9f7294b59cf123a3287b3727922818d5ecd52f2439d2b6841e1"
+        },
+        "sources": {
+          "count": 806,
+          "sha256": "fd1648e68ec60d278c5a4d2fbc9298efb61a306948ce26d576da0c27f38065dd"
+        },
+        "versions": {
+          "count": 807,
+          "sha256": "1a83d6a14f3983a9e62a5b8b6c35e044dc1d1ddc9993e3c9324fb71420812afb"
+        }
+      },
+      "snapshots": [
+        [
+          "K1",
+          "b070aa9f8641f6711fbdeee24317907276d8d1bcb1dfdb23006fde0635e01b49"
+        ],
+        [
+          "K2",
+          "b070aa9f8641f6711fbdeee24317907276d8d1bcb1dfdb23006fde0635e01b49"
+        ]
+      ]
+    },
+    "recovered": {
+      "answers": [
+        {
+          "access": "public_fixture",
+          "as_of": "2026-12-01T00:00:00Z",
+          "certificate": null,
+          "dispatch": "NONE",
+          "edges": [
+            {
+              "id": "approved",
+              "version": 1
+            }
+          ],
+          "fact_reason": "CLASS",
+          "fallback": false,
+          "gap": null,
+          "id": "fba73e7e4984ca0b73240bb837250c586ddd0a7612139e9f7a55638fa061280c",
+          "need_search": false,
+          "ontology": "O1",
+          "parts": [],
+          "policy": "0.1.0",
+          "proof": [
+            {
+              "assertion": "232800cc9a6fad5eafc100cb0d171750bfc9d9acd72874e45a7cecf08f2fbdd6",
+              "evidence": "bea73a3fbc352c9ecf0a19c866beb2846339fd73dc046345151e142f7ed33cb3",
+              "object": {
+                "id": "software:proposed",
+                "kind": "entity_ref"
+              },
+              "observation": "815a6dae08e863bc2d5be927d3817e4d9d65a4dacc6d584ce5286806c0379d73",
+              "origin": "src:c82",
+              "polarity": "positive",
+              "quantifier": "exact",
+              "source": "src:c82",
+              "source_version": "f9b131c508195c4020dd79bb9cfbdfba9717715a66c0626a96fffd7facfcf031"
+            }
+          ],
+          "reason": "CLASS",
+          "requirement": "02e07b2ee891598211fd3d26f210c156364088bb5476cc233b0b973cdfb5dd7b",
+          "rules": [
+            {
+              "id": "R2",
+              "version": 1
+            },
+            {
+              "id": "R3",
+              "version": 1
+            }
+          ],
+          "ruleset": "R@2",
+          "snapshot": "K2",
+          "status": "SATISFIED",
+          "subject": "company:C82"
+        },
+        {
+          "access": "public_fixture",
+          "as_of": "2026-12-01T00:00:00Z",
+          "certificate": null,
+          "dispatch": "SEND_A",
+          "edges": [],
+          "fact_reason": "NO_MATCH",
+          "fallback": false,
+          "gap": {
+            "deficit": 0,
+            "kind": "FACT",
+            "missing": [],
+            "predicate": "uses_software@1",
+            "reason": "NO_MATCH",
+            "scope": "production_department",
+            "subject": "company:C1",
+            "target": {
+              "id": "software:1c-erp",
+              "kind": "entity_ref"
+            }
+          },
+          "id": "1b6cfe87a8592bfb63baf5022e85ae959a3a7d822089c3043dace3b59338ad66",
+          "need_search": true,
+          "ontology": "O1",
+          "parts": [
+            {
+              "action": "SEND",
+              "attempt": null,
+              "part": "A",
+              "reason": "NO_MATCH"
+            }
+          ],
+          "policy": "0.1.0",
+          "proof": [],
+          "reason": "NO_MATCH",
+          "requirement": "1d176fd019968ef281b355dedeaa87bf0a5c95048df91ade73beebaeabc16327",
+          "rules": [],
+          "ruleset": "R@2",
+          "snapshot": "K2",
+          "status": "MISSING",
+          "subject": "company:C1"
+        },
+        {
+          "access": "public_fixture",
+          "as_of": "2026-12-01T00:00:00Z",
+          "certificate": null,
+          "dispatch": "SEND_A",
+          "edges": [],
+          "fact_reason": "NO_MATCH",
+          "fallback": false,
+          "gap": {
+            "deficit": 0,
+            "kind": "FACT",
+            "missing": [],
+            "predicate": "uses_software@1",
+            "reason": "NO_MATCH",
+            "scope": "production_department",
+            "subject": "company:C86",
+            "target": {
+              "id": "software:1c-erp",
+              "kind": "entity_ref"
+            }
+          },
+          "id": "107979c498201f8b03f86b2f81ed7c08a944922884ad74b61ee7a48459a963fa",
+          "need_search": true,
+          "ontology": "O1",
+          "parts": [
+            {
+              "action": "SEND",
+              "attempt": null,
+              "part": "A",
+              "reason": "NO_MATCH"
+            }
+          ],
+          "policy": "0.1.0",
+          "proof": [],
+          "reason": "NO_MATCH",
+          "requirement": "28b9447bda87c4db6bf428555020c65a8fd1a855c597ceef81f02acd7ec43bc9",
+          "rules": [],
+          "ruleset": "R@2",
+          "snapshot": "K2",
+          "status": "MISSING",
+          "subject": "company:C86"
+        },
+        {
+          "access": "public_fixture",
+          "as_of": "2026-12-01T00:00:00Z",
+          "certificate": null,
+          "dispatch": "SEND_A",
+          "edges": [],
+          "fact_reason": "NO_MATCH",
+          "fallback": false,
+          "gap": {
+            "deficit": 0,
+            "kind": "FACT",
+            "missing": [],
+            "predicate": "uses_software@1",
+            "reason": "NO_MATCH",
+            "scope": "company",
+            "subject": "company:C1",
+            "target": {
+              "id": "software:1c-erp",
+              "kind": "entity_ref"
+            }
+          },
+          "id": "74eaddf247b8454920e20d5aa1d0ceae9c9d98b66176eb212d790c76eee1000f",
+          "need_search": true,
+          "ontology": "O1",
+          "parts": [
+            {
+              "action": "SEND",
+              "attempt": null,
+              "part": "A",
+              "reason": "NO_MATCH"
+            }
+          ],
+          "policy": "0.1.0",
+          "proof": [],
+          "reason": "NO_MATCH",
+          "requirement": "4c61b0e1dbc36cafcb2539a4bb6230f70994833f49f9dec358e8c046a90ff129",
+          "rules": [],
+          "ruleset": "R@2",
+          "snapshot": "K2",
+          "status": "MISSING",
+          "subject": "company:C1"
+        }
+      ],
+      "state": {
+        "arcs_graph": 35,
+        "events_graph": 2,
+        "events_sql": 2,
+        "journal": 2,
+        "projection": "K2"
+      },
+      "trace": {
+        "depth_exceeded": 0,
+        "fallback": 0,
+        "paths": 2,
+        "proof_rows": 1,
+        "roots": 1,
+        "statements": 17
+      }
+    },
+    "reopened": {
+      "answers": [
+        {
+          "access": "public_fixture",
+          "as_of": "2026-12-01T00:00:00Z",
+          "certificate": null,
+          "dispatch": "NONE",
+          "edges": [
+            {
+              "id": "approved",
+              "version": 1
+            }
+          ],
+          "fact_reason": "CLASS",
+          "fallback": true,
+          "gap": null,
+          "id": "04c15f4b68e71fabb8f5ec7543ccf814330bfcb0ee7b11030d337f248d8b443e",
+          "need_search": false,
+          "ontology": "O1",
+          "parts": [],
+          "policy": "0.1.0",
+          "proof": [
+            {
+              "assertion": "232800cc9a6fad5eafc100cb0d171750bfc9d9acd72874e45a7cecf08f2fbdd6",
+              "evidence": "bea73a3fbc352c9ecf0a19c866beb2846339fd73dc046345151e142f7ed33cb3",
+              "object": {
+                "id": "software:proposed",
+                "kind": "entity_ref"
+              },
+              "observation": "815a6dae08e863bc2d5be927d3817e4d9d65a4dacc6d584ce5286806c0379d73",
+              "origin": "src:c82",
+              "polarity": "positive",
+              "quantifier": "exact",
+              "source": "src:c82",
+              "source_version": "f9b131c508195c4020dd79bb9cfbdfba9717715a66c0626a96fffd7facfcf031"
+            }
+          ],
+          "reason": "CLASS",
+          "requirement": "02e07b2ee891598211fd3d26f210c156364088bb5476cc233b0b973cdfb5dd7b",
+          "rules": [
+            {
+              "id": "R2",
+              "version": 1
+            },
+            {
+              "id": "R3",
+              "version": 1
+            }
+          ],
+          "ruleset": "R@2",
+          "snapshot": "K2",
+          "status": "SATISFIED",
+          "subject": "company:C82"
+        },
+        {
+          "access": "public_fixture",
+          "as_of": "2026-12-01T00:00:00Z",
+          "certificate": null,
+          "dispatch": "SEND_A",
+          "edges": [],
+          "fact_reason": "NO_MATCH",
+          "fallback": true,
+          "gap": {
+            "deficit": 0,
+            "kind": "FACT",
+            "missing": [],
+            "predicate": "uses_software@1",
+            "reason": "NO_MATCH",
+            "scope": "production_department",
+            "subject": "company:C1",
+            "target": {
+              "id": "software:1c-erp",
+              "kind": "entity_ref"
+            }
+          },
+          "id": "7bb0fa80a9159525168dedf517b3d4764dad071e77d670bbd6bae797cdece7d0",
+          "need_search": true,
+          "ontology": "O1",
+          "parts": [
+            {
+              "action": "SEND",
+              "attempt": null,
+              "part": "A",
+              "reason": "NO_MATCH"
+            }
+          ],
+          "policy": "0.1.0",
+          "proof": [],
+          "reason": "NO_MATCH",
+          "requirement": "1d176fd019968ef281b355dedeaa87bf0a5c95048df91ade73beebaeabc16327",
+          "rules": [],
+          "ruleset": "R@2",
+          "snapshot": "K2",
+          "status": "MISSING",
+          "subject": "company:C1"
+        },
+        {
+          "access": "public_fixture",
+          "as_of": "2026-12-01T00:00:00Z",
+          "certificate": null,
+          "dispatch": "SEND_A",
+          "edges": [],
+          "fact_reason": "NO_MATCH",
+          "fallback": true,
+          "gap": {
+            "deficit": 0,
+            "kind": "FACT",
+            "missing": [],
+            "predicate": "uses_software@1",
+            "reason": "NO_MATCH",
+            "scope": "production_department",
+            "subject": "company:C86",
+            "target": {
+              "id": "software:1c-erp",
+              "kind": "entity_ref"
+            }
+          },
+          "id": "6ac3eede35ff2b924b4b0c8a6b8061adfdccd6e35fff3a80ac965fe82da96fde",
+          "need_search": true,
+          "ontology": "O1",
+          "parts": [
+            {
+              "action": "SEND",
+              "attempt": null,
+              "part": "A",
+              "reason": "NO_MATCH"
+            }
+          ],
+          "policy": "0.1.0",
+          "proof": [],
+          "reason": "NO_MATCH",
+          "requirement": "28b9447bda87c4db6bf428555020c65a8fd1a855c597ceef81f02acd7ec43bc9",
+          "rules": [],
+          "ruleset": "R@2",
+          "snapshot": "K2",
+          "status": "MISSING",
+          "subject": "company:C86"
+        },
+        {
+          "access": "public_fixture",
+          "as_of": "2026-12-01T00:00:00Z",
+          "certificate": null,
+          "dispatch": "SEND_A",
+          "edges": [],
+          "fact_reason": "NO_MATCH",
+          "fallback": true,
+          "gap": {
+            "deficit": 0,
+            "kind": "FACT",
+            "missing": [],
+            "predicate": "uses_software@1",
+            "reason": "NO_MATCH",
+            "scope": "company",
+            "subject": "company:C1",
+            "target": {
+              "id": "software:1c-erp",
+              "kind": "entity_ref"
+            }
+          },
+          "id": "8147fbc8f4fb5bd636b786194594e0f26d951f429915918d4c35608317d554a0",
+          "need_search": true,
+          "ontology": "O1",
+          "parts": [
+            {
+              "action": "SEND",
+              "attempt": null,
+              "part": "A",
+              "reason": "NO_MATCH"
+            }
+          ],
+          "policy": "0.1.0",
+          "proof": [],
+          "reason": "NO_MATCH",
+          "requirement": "4c61b0e1dbc36cafcb2539a4bb6230f70994833f49f9dec358e8c046a90ff129",
+          "rules": [],
+          "ruleset": "R@2",
+          "snapshot": "K2",
+          "status": "MISSING",
+          "subject": "company:C1"
+        }
+      ],
+      "state": {
+        "arcs_graph": 34,
+        "events_graph": 0,
+        "events_sql": 2,
+        "journal": 2,
+        "projection": "K1"
+      },
+      "trace": {
+        "depth_exceeded": 0,
+        "fallback": 4,
+        "paths": 0,
+        "proof_rows": 1,
+        "roots": 0,
+        "statements": 4
+      }
+    }
+  }
+}
