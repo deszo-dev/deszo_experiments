@@ -1,0 +1,361 @@
+{
+  "offline_only": {
+    "client_concurrency": {
+      "dispatches": 2,
+      "simultaneous": [
+        "already_updated",
+        "updated"
+      ],
+      "successor": "updated"
+    },
+    "client_lost_response": [
+      {
+        "dispatches": 1,
+        "first": "login",
+        "provider_observed": false,
+        "retry": "login",
+        "virtual_seconds": 0
+      },
+      {
+        "dispatches": 1,
+        "first": "login",
+        "provider_observed": false,
+        "retry": "login",
+        "virtual_seconds": 1
+      },
+      {
+        "dispatches": 1,
+        "first": "login",
+        "provider_observed": false,
+        "retry": "login",
+        "virtual_seconds": 5
+      },
+      {
+        "dispatches": 1,
+        "first": "login",
+        "provider_observed": false,
+        "retry": "login",
+        "virtual_seconds": 10
+      },
+      {
+        "dispatches": 1,
+        "first": "login",
+        "provider_observed": false,
+        "retry": "login",
+        "virtual_seconds": 30
+      },
+      {
+        "dispatches": 1,
+        "first": "login",
+        "provider_observed": false,
+        "retry": "login",
+        "virtual_seconds": 60
+      },
+      {
+        "dispatches": 1,
+        "first": "login",
+        "provider_observed": false,
+        "retry": "login",
+        "virtual_seconds": 120
+      }
+    ],
+    "d0_identity": {
+      "both_verified": true,
+      "different_issuers": true,
+      "different_subjects": true,
+      "first_own": true,
+      "other_denied": true,
+      "quarantined": true,
+      "refused_ambiguous_link": true,
+      "same_email": true,
+      "second_own": true
+    },
+    "exchange_admission": {
+      "control": true,
+      "missing_auth_blocked": true,
+      "missing_pkce_blocked": true,
+      "public_allowed": true,
+      "request_required": true,
+      "scope_required": true,
+      "signature_required": true,
+      "status_alone_blocked": true,
+      "subject_required": true,
+      "token_present_required": true,
+      "wrong_callback_blocked": true
+    },
+    "metadata": {
+      "control": true,
+      "dns_change_blocked": true,
+      "missing_dns_blocked": true,
+      "mixed_blocked": true,
+      "private_blocked": true,
+      "redirect_blocked": true
+    },
+    "network_calls": 0
+  },
+  "previous_profile": "f87b6fd36db7d3c7ec3e4e8e8c6890252c1cc03b",
+  "r01_original": [
+    {
+      "arm": "A1",
+      "case": "O11",
+      "observation": {
+        "changed": true,
+        "id": "O11",
+        "predecessor": "400/invalid_grant",
+        "profile": "P0",
+        "refresh": "200",
+        "utc": "2026-12-14T15:39:08+00:00",
+        "verdict": "PASS"
+      },
+      "run": "iam01-a1-0568d0ac2e"
+    },
+    {
+      "arm": "A1",
+      "case": "O12",
+      "observation": {
+        "id": "O12",
+        "issued": 1,
+        "lost_reply_retry": "400/invalid_grant",
+        "pair": [
+          "200",
+          "400/invalid_grant"
+        ],
+        "profile": "P0",
+        "utc": "2026-12-14T15:39:08+00:00",
+        "verdict": "PASS",
+        "within_grant": true
+      },
+      "run": "iam01-a1-0568d0ac2e"
+    },
+    {
+      "arm": "A10",
+      "case": "O11",
+      "observation": {
+        "changed": true,
+        "id": "O11",
+        "predecessor": "400/invalid_grant",
+        "profile": "P0",
+        "refresh": "200",
+        "utc": "2026-12-14T16:40:54+00:00",
+        "verdict": "PASS"
+      },
+      "run": "iam01-a10-749d624c02"
+    },
+    {
+      "arm": "A10",
+      "case": "O12",
+      "observation": {
+        "id": "O12",
+        "issued": 1,
+        "lost_reply_retry": "400/invalid_grant",
+        "pair": [
+          "200",
+          "400/invalid_grant"
+        ],
+        "profile": "P0",
+        "utc": "2026-12-14T16:40:58+00:00",
+        "verdict": "PASS",
+        "within_grant": true
+      },
+      "run": "iam01-a10-749d624c02"
+    },
+    {
+      "arm": "A5",
+      "case": "O11",
+      "observation": {
+        "changed": true,
+        "id": "O11",
+        "predecessor": "200",
+        "profile": "P0",
+        "refresh": "200",
+        "utc": "2026-12-14T15:45:46+00:00",
+        "verdict": "FAIL"
+      },
+      "run": "iam01-a5-f1f7177a8b"
+    },
+    {
+      "arm": "A5",
+      "case": "O12",
+      "observation": {
+        "id": "O12",
+        "issued": 3,
+        "lost_reply_retry": "200",
+        "pair": [
+          "200",
+          "200"
+        ],
+        "profile": "P0",
+        "utc": "2026-12-14T15:45:48+00:00",
+        "verdict": "BLOCKED",
+        "within_grant": true
+      },
+      "run": "iam01-a5-f1f7177a8b"
+    },
+    {
+      "arm": "A6",
+      "case": "O11",
+      "observation": {
+        "changed": true,
+        "id": "O11",
+        "predecessor": "400/invalid_grant",
+        "profile": "P0",
+        "refresh": "200",
+        "utc": "2026-12-14T15:59:38+00:00",
+        "verdict": "PASS"
+      },
+      "run": "iam01-a6-29eb99c474"
+    },
+    {
+      "arm": "A6",
+      "case": "O12",
+      "observation": {
+        "id": "O12",
+        "issued": 1,
+        "lost_reply_retry": "400/invalid_grant",
+        "pair": [
+          "200",
+          "400/invalid_grant"
+        ],
+        "profile": "P0",
+        "utc": "2026-12-14T15:59:40+00:00",
+        "verdict": "PASS",
+        "within_grant": true
+      },
+      "run": "iam01-a6-29eb99c474"
+    },
+    {
+      "arm": "A7",
+      "case": "O11",
+      "observation": {
+        "changed": true,
+        "id": "O11",
+        "predecessor": "400/invalid_grant",
+        "profile": "P0",
+        "refresh": "200",
+        "utc": "2026-12-14T15:51:26+00:00",
+        "verdict": "PASS"
+      },
+      "run": "iam01-a7-4c6a347aac"
+    },
+    {
+      "arm": "A7",
+      "case": "O12",
+      "observation": {
+        "id": "O12",
+        "issued": 1,
+        "lost_reply_retry": "400/invalid_grant",
+        "pair": [
+          "200",
+          "400/invalid_grant"
+        ],
+        "profile": "P0",
+        "utc": "2026-12-14T15:51:27+00:00",
+        "verdict": "PASS",
+        "within_grant": true
+      },
+      "run": "iam01-a7-4c6a347aac"
+    }
+  ],
+  "r02": {
+    "different_grant": "iam01-a5-934692aa41",
+    "immediate": {
+      "changed": true,
+      "id": "O11",
+      "predecessor": "200",
+      "profile": "P0",
+      "refresh": "200",
+      "utc": "2026-12-14T15:45:46+00:00",
+      "verdict": "FAIL"
+    },
+    "later": {
+      "delay_s": 60.09,
+      "issued": false,
+      "new_refresh": true,
+      "predecessor": "400/invalid_grant"
+    },
+    "original": "iam01-a5-f1f7177a8b",
+    "parallel": {
+      "id": "O12",
+      "issued": 3,
+      "lost_reply_retry": "200",
+      "pair": [
+        "200",
+        "200"
+      ],
+      "profile": "P0",
+      "utc": "2026-12-14T15:45:48+00:00",
+      "verdict": "BLOCKED",
+      "within_grant": true
+    }
+  },
+  "r04": {
+    "observed": {
+      "id": "I02",
+      "profile": "P1",
+      "reason": "unexpected_identity_collision",
+      "utc": "2026-12-14T16:20:37+00:00",
+      "verdict": "FAIL"
+    },
+    "other_user_rs": null,
+    "run": "iam01-a7-0a4fb35438"
+  },
+  "r05": [
+    {
+      "arm": "A7",
+      "case": "O02",
+      "negative_http": "200",
+      "negative_rs": null,
+      "negative_token_present": null,
+      "positive_only_rs": 200,
+      "registration_source": "bootstrap configuration",
+      "run": "iam01-a7-4c6a347aac",
+      "scope": null,
+      "signature": null,
+      "subject": null,
+      "variant": "missing_secret"
+    },
+    {
+      "arm": "A7",
+      "case": "O02",
+      "negative_http": "200",
+      "negative_rs": null,
+      "negative_token_present": null,
+      "positive_only_rs": 200,
+      "registration_source": "bootstrap configuration",
+      "run": "iam01-a7-0a4fb35438",
+      "scope": null,
+      "signature": null,
+      "subject": null,
+      "variant": "missing_secret"
+    },
+    {
+      "arm": "A10",
+      "case": "O02",
+      "negative_http": "200",
+      "negative_rs": null,
+      "negative_token_present": null,
+      "positive_only_rs": 200,
+      "registration_source": "bootstrap configuration",
+      "run": "iam01-a10-749d624c02",
+      "scope": null,
+      "signature": null,
+      "subject": null,
+      "variant": "missing_secret"
+    },
+    {
+      "arm": "A7",
+      "case": "O15b",
+      "negative_http": "200",
+      "negative_rs": null,
+      "negative_token_present": null,
+      "positive_only_rs": null,
+      "registration_source": "bootstrap configuration",
+      "run": "iam01-a7-4c6a347aac",
+      "scope": null,
+      "signature": null,
+      "subject": null,
+      "variant": "mismatch"
+    }
+  ],
+  "unknown": "null = not recorded"
+}

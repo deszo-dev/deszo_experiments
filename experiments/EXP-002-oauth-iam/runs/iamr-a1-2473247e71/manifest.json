@@ -1,0 +1,205 @@
+{
+  "run_id": "iamr-a1-2473247e71",
+  "started_utc": "2026-12-14T17:29:11+00:00",
+  "arm": "A1",
+  "stage": "IAM-01R + IAM-02 exploratory",
+  "profile": "0.1.2",
+  "mcp": "2026-07-28",
+  "baseline": "f87b6fd36db7d3c7ec3e4e8e8c6890252c1cc03b",
+  "harness_commit": "a6c2ee6d82356034ca7742be23431db8bcf91ebd",
+  "inputs": {
+    "harness/checks.py": "c439645c151d61bd76b8e106fa77a1d2b914da11f757429f8b5a1712ebfd3f3f",
+    "harness/identity.py": "fa9d79039b699d468caf30a48e5795bdfeb46e10de700b8543b2aefb95d0fd2e",
+    "harness/lab.py": "0dd03d6125b3212e2c706e949edd231d66ea5dba114da6724d0b9890ac5187a8",
+    "harness/providers.py": "0f0d54e64bff892ac7059a4ecd3a0d811eb72718ba0a3c9a7fed436316507e6e",
+    "harness/requirements.txt": "2289bea3491faec15f8b842142d9a9fd55bf1a10ea7154ced508485cc7027be2",
+    "harness/resource.py": "d0bd6384de0a571d8a03c4b745c26656e00bb4b391dad19ed5a95a141620cde2",
+    "harness/run.py": "e4300fa1b335f406e0f6fa30e4bfd385b43dadc8979d48cbfb53037bccf83c1f",
+    "harness/scenarios.py": "73fabfe62cfcc147e53084b321907088e9d911ac8bef33ce939e9386b225049e",
+    "harness/setup_clients.py": "66428491ec2ab16b29cae13948b9290fcc9dadda6305d9a59eb394d31e69aab3",
+    "iam-00/CANDIDATES.json": "347ff8fabb5ff71d729c99790f8cc99c271db5722d32506c0134c2661d7e8f20",
+    "iam-00/CASES.json": "4207dccc527f501a906d738014adb4555b2b099e1da3bc4e8b7b05eeb7d16c4c",
+    "iam-00/D0.json": "45bf45f0a389eedf68403305f4fa0623fbd0a181080254cf2ff6d62425913ee3",
+    "iam-00/MANIFEST.json": "90588b6a25786e9346ce1e6a13aa78e5c4ebee09290bdac927612494036c2f84",
+    "iam-00/PROFILE.md": "3a68b0441235eb0781d9fa789e46d3abf8394f10275be0c0a5ee209b2130accd",
+    "iam-00/SOURCES.json": "4db99d89014068996678e733424961baf58f9344da1e19ea50490bb9f285f7ac",
+    "iam-01/images.json": "40617ed2e7d95f2942224385976e1f3287f64837a2df0b5febcc1cc3533d28db",
+    "iam-01/profile.json": "62a035ceb05a830bb001b6c3e8efb599ae76f3009c455797dc7889acc15ba13d",
+    "iam-01/sources.json": "31e5e9a0df404c6187206dcf1e21a9d13ec8e0596eb425553261ec7fba4d9610",
+    "PROTOCOL.md": "c1202fff5e4db146982629052a684e207d3107f77ba4ae3ef8cfb47be3e0d407",
+    "reports/IAM-00-review.md": "577b0a468cf5e1280a190a7dbf8670bef0cf4799a7fb4379b43a5c5bf4cb1ae9",
+    "iam-01/federation.py": "2e77d04d8db607a6d21b7f000f8ec3bf478338c8f7676140879efa62b1cd85cf",
+    "iam-01/followup.py": "eb327203b78488e1f9ee41d03c31cee5e5647b43a9c30e3e9d2f17dff06e0f22",
+    "iam-01/sessions.py": "2ed41f7208b955fec858277596348cd2769b0990b1cb7ab7f3cee4c9b175237e",
+    "iam-01r/controls.py": "771d3b4c9b6a22d47661e995785096da10ce40c4da694d1362d89e1f1e416da9",
+    "iam-01r/profile.json": "8facd6ed784f911f7133df899359cd5101280bc1f225f202e83827ed8cfc4751",
+    "iam-01r/recheck.py": "fe097a68ce4000003f6d887e131b9058a458bd120629d93ca7ec8264455d9cd9",
+    "iam-02/experiment.py": "10fde75276704770f32a887d4c7cb47a46e7aa3fb9fa596985f956acb758e7c8",
+    "iam-02/probes.py": "7178414d528d488df483305acaa9026d7f98d0af9464d6ba38c137f2ef2e6ad6",
+    "iam-02/stack.py": "2ee0f5a65087f571af7d00efeab31a26b88ed381e2dfe27edfedfc2282099abc",
+    "iam-02/transport.py": "086ec3d72355ef3060c654c1076845f1b9849811f3f26116a1c1ae40c4f4ef06"
+  },
+  "hash": "SHA-256, LF",
+  "fixture_sha256": "47b3ad0554baeba9d9fa9436dfeb60ff7761be7b19a9c7a3e0e03df38eeac888",
+  "host": {
+    "context": "desktop-linux",
+    "engine": "29.9.3",
+    "platform": "linux/amd64",
+    "cpu": 8,
+    "ram": 8221057024,
+    "host": "Windows Docker Desktop WSL2",
+    "host_free": 79966892032,
+    "vhdx_length": 124486942720,
+    "compose": "5.7.0"
+  },
+  "python": "3.11.0",
+  "tools": {
+    "playwright": "1.66.0",
+    "requests": "2.34.2",
+    "PyJWT": "2.15.1",
+    "cryptography": "51.0.1"
+  },
+  "command": "python iam-02/experiment.py A1",
+  "budget": {
+    "cpu": 4,
+    "ram_mib": 4096,
+    "disk_gib": 20
+  },
+  "images": {
+    "up": "quay.io/keycloak/keycloak@sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4",
+    "db": "docker.io/library/postgres@sha256:d680ba94a0b8e53652a59432dd9af9a84cf5029b4c8501f509bcd1e8f4587f6c",
+    "app": "quay.io/keycloak/keycloak@sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4",
+    "gateway": "docker.io/library/caddy@sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424"
+  },
+  "configuration": "iam-02/stack.py and iam-01r/profile.json",
+  "observations": {
+    "experimental": false,
+    "browser": "160.0.8195.19",
+    "kc_admin_api_authorized": true,
+    "confidential_registration": true,
+    "resource_config": "static_a_control",
+    "login_screen": 200,
+    "provisioned": true,
+    "loopback_special": {
+      "registered": "http://127.0.0.1",
+      "actual": "http://127.0.0.1:8766",
+      "exchange": 200,
+      "identity_and_scope": true,
+      "rs": 200
+    },
+    "requested_b_verified_a": true,
+    "upstream_screen": 200,
+    "cimd_local_document": 200,
+    "dcr_http": 403,
+    "linking": {
+      "initial_single": true,
+      "primary_proof": true,
+      "still_single_before_proof": true,
+      "both": true,
+      "secondary_removed": true,
+      "final_request": 400,
+      "last_retained": true,
+      "login_again": true
+    },
+    "lifecycle": {
+      "logout": {
+        "admin": 204,
+        "before": 2,
+        "after": 0,
+        "refresh": "400/invalid_grant",
+        "new_token": false
+      },
+      "consent": {
+        "admin": 204,
+        "before": 1,
+        "after": 1,
+        "refresh": "400/invalid_grant",
+        "new_token": false
+      },
+      "reset": {
+        "admin": 204,
+        "before": 3,
+        "after": 3,
+        "refresh": "200",
+        "new_token": true
+      },
+      "disable": {
+        "admin": 204,
+        "before": 1,
+        "after": 1,
+        "refresh": "400/invalid_grant",
+        "new_token": false
+      }
+    }
+  },
+  "cost": "local Docker, no cloud services or publication",
+  "redaction": "Synthetic users and fresh TLS material per isolated deployment. SHA-256 text LF. No credentials, token values, HTTP bodies or account identifiers retained.",
+  "status": "BLOCKED",
+  "cleanup": "verified",
+  "containers": {
+    "app": {
+      "id": "c076703fa25ad1627a4238087678fa13011e4bab4667daeb8f4947ae91e5932c",
+      "cpu": 3.0,
+      "ram": 3254779904,
+      "image_id": "sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4"
+    },
+    "db": {
+      "id": "f6c71cd5cf88f09cc5b58e4c955891ba18f055f2dd750b976a7270adb7656956",
+      "cpu": 0.75,
+      "ram": 805306368,
+      "image_id": "sha256:d680ba94a0b8e53652a59432dd9af9a84cf5029b4c8501f509bcd1e8f4587f6c"
+    },
+    "up": {
+      "id": "cc30ab7131979a9c1bc75551adf1dbd600a39e3d96ead56476320823c032bb2b",
+      "cpu": 1.35,
+      "ram": 1656750080,
+      "image_id": "sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4"
+    },
+    "gateway": {
+      "id": "135837cc035c8780f5e93fd8c69c5512e2e7262d72952bdb6630e5601745de1f",
+      "cpu": 0.25,
+      "ram": 201326592,
+      "image_id": "sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424"
+    }
+  },
+  "owned": {
+    "container": [
+      "c076703fa25ad1627a4238087678fa13011e4bab4667daeb8f4947ae91e5932c",
+      "f6c71cd5cf88f09cc5b58e4c955891ba18f055f2dd750b976a7270adb7656956",
+      "cc30ab7131979a9c1bc75551adf1dbd600a39e3d96ead56476320823c032bb2b",
+      "135837cc035c8780f5e93fd8c69c5512e2e7262d72952bdb6630e5601745de1f"
+    ],
+    "volume": [
+      "iamr-a1-2473247e71_data"
+    ],
+    "network": [
+      "19c90812627eded18af548b502934be37d3d019ced91443506a17178685e0fb1",
+      "cbaff40666dc21a8e15c26f6311ae903222a14a1030f19dea4fe9cfdc5b7d507"
+    ]
+  },
+  "ready_s": 497.94,
+  "blocker": "checks_source_drift",
+  "ended_utc": "2026-12-14T17:43:09+00:00",
+  "elapsed_s": 853.41,
+  "counts": {
+    "P0": {
+      "PASS": 6,
+      "BLOCKED": 15,
+      "FAIL": 2
+    },
+    "P1": {
+      "PASS": 5,
+      "BLOCKED": 2
+    },
+    "P2": {
+      "PASS": 12,
+      "BLOCKED": 8,
+      "NOT RUN": 2
+    }
+  },
+  "evidence": {
+    "path": "cases.json",
+    "sha256": "d705ed656647f253f2f6c241721eea75c4b91b51d5185e5755f0e347c21aabc4"
+  },
+  "finished_utc": "2026-12-14T17:43:25+00:00"
+}

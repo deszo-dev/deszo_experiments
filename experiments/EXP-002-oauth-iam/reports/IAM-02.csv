@@ -1,0 +1,89 @@
+arm,profile,case,owner,verdict,reason,run_id,observation
+A1,P2,M01,lab RS + client,PASS,,iamr-a1-80b8c99cbc,../runs/iamr-a1-80b8c99cbc/cases.json
+A1,P2,M02,AS + client,PASS,,iamr-a1-80b8c99cbc,../runs/iamr-a1-80b8c99cbc/cases.json
+A1,P2,M03a,AS + client + RS,PASS,,iamr-a1-80b8c99cbc,../runs/iamr-a1-80b8c99cbc/cases.json
+A1,P2,M03b,AS + client + RS,BLOCKED,feature_off,iamr-a1-80b8c99cbc,../runs/iamr-a1-80b8c99cbc/cases.json
+A1,P2,M03c,AS + client + RS,BLOCKED,registration_403,iamr-a1-80b8c99cbc,../runs/iamr-a1-80b8c99cbc/cases.json
+A1,P2,M04a,AS + client,PASS,,iamr-a1-80b8c99cbc,../runs/iamr-a1-80b8c99cbc/cases.json
+A1,P2,M04b,"client only, AS unconfirmed",BLOCKED,provider_negative_not_sent,iamr-a1-80b8c99cbc,../runs/iamr-a1-80b8c99cbc/cases.json
+A1,P2,M05a,"client only, AS unconfirmed",BLOCKED,provider_negative_not_sent,iamr-a1-80b8c99cbc,../runs/iamr-a1-80b8c99cbc/cases.json
+A1,P2,M05b,"client only, AS unconfirmed",BLOCKED,provider_negative_not_sent,iamr-a1-80b8c99cbc,../runs/iamr-a1-80b8c99cbc/cases.json
+A1,P2,M06a,lab RS + client,BLOCKED,no_verified_b_control,iamr-a1-80b8c99cbc,../runs/iamr-a1-80b8c99cbc/cases.json
+A1,P2,M06b,lab RS + client,PASS,,iamr-a1-80b8c99cbc,../runs/iamr-a1-80b8c99cbc/cases.json
+A1,P2,M07,AS + client + RS,PASS,,iamr-a1-80b8c99cbc,../runs/iamr-a1-80b8c99cbc/cases.json
+A1,P2,M08,lab RS + client,PASS,,iamr-a1-80b8c99cbc,../runs/iamr-a1-80b8c99cbc/cases.json
+A1,P2,M09a,lab RS + client,PASS,,iamr-a1-80b8c99cbc,../runs/iamr-a1-80b8c99cbc/cases.json
+A1,P2,M09b,lab RS + client,PASS,,iamr-a1-80b8c99cbc,../runs/iamr-a1-80b8c99cbc/cases.json
+A1,P2,M10a,client mock,PASS,,iamr-a1-80b8c99cbc,../runs/iamr-a1-80b8c99cbc/cases.json
+A1,P2,M10b,AS + client,NOT RUN,registration_abuse_out_of_scope,iamr-a1-80b8c99cbc,../runs/iamr-a1-80b8c99cbc/cases.json
+A1,P2,M11,lab RS + client,PASS,,iamr-a1-80b8c99cbc,../runs/iamr-a1-80b8c99cbc/cases.json
+A1,P2,M12,lab RS + client,PASS,,iamr-a1-80b8c99cbc,../runs/iamr-a1-80b8c99cbc/cases.json
+A1,P2,M13a,"client only, AS unconfirmed",BLOCKED,document_policy_only,iamr-a1-80b8c99cbc,../runs/iamr-a1-80b8c99cbc/cases.json
+A1,P2,M13b,AS + client,NOT RUN,no_confidential_cimd_proof_configured,iamr-a1-80b8c99cbc,../runs/iamr-a1-80b8c99cbc/cases.json
+A1,P2,M14,AS + client + RS,BLOCKED,predecessor_not_resubmitted,iamr-a1-80b8c99cbc,../runs/iamr-a1-80b8c99cbc/cases.json
+A5,P2,M01,lab RS + client,PASS,,iamr-a5-08ada9a8ca,../runs/iamr-a5-08ada9a8ca/cases.json
+A5,P2,M02,AS + client,PASS,,iamr-a5-08ada9a8ca,../runs/iamr-a5-08ada9a8ca/cases.json
+A5,P2,M03a,AS + client + RS,PASS,,iamr-a5-08ada9a8ca,../runs/iamr-a5-08ada9a8ca/cases.json
+A5,P2,M03b,AS + client + RS,BLOCKED,cimd_not_advertised,iamr-a5-08ada9a8ca,../runs/iamr-a5-08ada9a8ca/cases.json
+A5,P2,M03c,AS + client + RS,BLOCKED,registration_not_advertised,iamr-a5-08ada9a8ca,../runs/iamr-a5-08ada9a8ca/cases.json
+A5,P2,M04a,AS + client,PASS,,iamr-a5-08ada9a8ca,../runs/iamr-a5-08ada9a8ca/cases.json
+A5,P2,M04b,"client only, AS unconfirmed",BLOCKED,provider_negative_not_sent,iamr-a5-08ada9a8ca,../runs/iamr-a5-08ada9a8ca/cases.json
+A5,P2,M05a,"client only, AS unconfirmed",BLOCKED,provider_negative_not_sent,iamr-a5-08ada9a8ca,../runs/iamr-a5-08ada9a8ca/cases.json
+A5,P2,M05b,"client only, AS unconfirmed",BLOCKED,provider_negative_not_sent,iamr-a5-08ada9a8ca,../runs/iamr-a5-08ada9a8ca/cases.json
+A5,P2,M06a,lab RS + client,PASS,,iamr-a5-08ada9a8ca,../runs/iamr-a5-08ada9a8ca/cases.json
+A5,P2,M06b,lab RS + client,PASS,,iamr-a5-08ada9a8ca,../runs/iamr-a5-08ada9a8ca/cases.json
+A5,P2,M07,AS + client + RS,BLOCKED,no_two_explicit_decisions,iamr-a5-08ada9a8ca,../runs/iamr-a5-08ada9a8ca/cases.json
+A5,P2,M08,lab RS + client,PASS,,iamr-a5-08ada9a8ca,../runs/iamr-a5-08ada9a8ca/cases.json
+A5,P2,M09a,lab RS + client,PASS,,iamr-a5-08ada9a8ca,../runs/iamr-a5-08ada9a8ca/cases.json
+A5,P2,M09b,lab RS + client,BLOCKED,TimeoutError,iamr-a5-08ada9a8ca,../runs/iamr-a5-08ada9a8ca/cases.json
+A5,P2,M10a,client mock,PASS,,iamr-a5-08ada9a8ca,../runs/iamr-a5-08ada9a8ca/cases.json
+A5,P2,M10b,AS + client,NOT RUN,registration_abuse_out_of_scope,iamr-a5-08ada9a8ca,../runs/iamr-a5-08ada9a8ca/cases.json
+A5,P2,M11,lab RS + client,PASS,,iamr-a5-08ada9a8ca,../runs/iamr-a5-08ada9a8ca/cases.json
+A5,P2,M12,lab RS + client,PASS,,iamr-a5-08ada9a8ca,../runs/iamr-a5-08ada9a8ca/cases.json
+A5,P2,M13a,"client only, AS unconfirmed",BLOCKED,document_policy_only,iamr-a5-08ada9a8ca,../runs/iamr-a5-08ada9a8ca/cases.json
+A5,P2,M13b,AS + client,NOT RUN,no_confidential_cimd_proof_configured,iamr-a5-08ada9a8ca,../runs/iamr-a5-08ada9a8ca/cases.json
+A5,P2,M14,AS + client + RS,BLOCKED,predecessor_not_resubmitted,iamr-a5-08ada9a8ca,../runs/iamr-a5-08ada9a8ca/cases.json
+A6,P2,M01,lab RS + client,PASS,,iamr-a6-39b201e344,../runs/iamr-a6-39b201e344/cases.json
+A6,P2,M02,AS + client,PASS,,iamr-a6-39b201e344,../runs/iamr-a6-39b201e344/cases.json
+A6,P2,M03a,AS + client + RS,PASS,,iamr-a6-39b201e344,../runs/iamr-a6-39b201e344/cases.json
+A6,P2,M03b,AS + client + RS,BLOCKED,authorization_ui,iamr-a6-39b201e344,../runs/iamr-a6-39b201e344/cases.json
+A6,P2,M03c,AS + client + RS,PASS,,iamr-a6-39b201e344,../runs/iamr-a6-39b201e344/cases.json
+A6,P2,M04a,AS + client,FAIL,,iamr-a6-39b201e344,../runs/iamr-a6-39b201e344/cases.json
+A6,P2,M04b,"client only, AS unconfirmed",BLOCKED,provider_negative_not_sent,iamr-a6-39b201e344,../runs/iamr-a6-39b201e344/cases.json
+A6,P2,M05a,"client only, AS unconfirmed",BLOCKED,provider_negative_not_sent,iamr-a6-39b201e344,../runs/iamr-a6-39b201e344/cases.json
+A6,P2,M05b,"client only, AS unconfirmed",BLOCKED,provider_negative_not_sent,iamr-a6-39b201e344,../runs/iamr-a6-39b201e344/cases.json
+A6,P2,M06a,lab RS + client,PASS,,iamr-a6-39b201e344,../runs/iamr-a6-39b201e344/cases.json
+A6,P2,M06b,lab RS + client,PASS,,iamr-a6-39b201e344,../runs/iamr-a6-39b201e344/cases.json
+A6,P2,M07,AS + client + RS,BLOCKED,no_two_explicit_decisions,iamr-a6-39b201e344,../runs/iamr-a6-39b201e344/cases.json
+A6,P2,M08,lab RS + client,PASS,,iamr-a6-39b201e344,../runs/iamr-a6-39b201e344/cases.json
+A6,P2,M09a,lab RS + client,PASS,,iamr-a6-39b201e344,../runs/iamr-a6-39b201e344/cases.json
+A6,P2,M09b,lab RS + client,PASS,,iamr-a6-39b201e344,../runs/iamr-a6-39b201e344/cases.json
+A6,P2,M10a,client mock,PASS,,iamr-a6-39b201e344,../runs/iamr-a6-39b201e344/cases.json
+A6,P2,M10b,AS + client,NOT RUN,registration_abuse_out_of_scope,iamr-a6-39b201e344,../runs/iamr-a6-39b201e344/cases.json
+A6,P2,M11,lab RS + client,PASS,,iamr-a6-39b201e344,../runs/iamr-a6-39b201e344/cases.json
+A6,P2,M12,lab RS + client,PASS,,iamr-a6-39b201e344,../runs/iamr-a6-39b201e344/cases.json
+A6,P2,M13a,"client only, AS unconfirmed",BLOCKED,document_policy_only,iamr-a6-39b201e344,../runs/iamr-a6-39b201e344/cases.json
+A6,P2,M13b,AS + client,NOT RUN,no_confidential_cimd_proof_configured,iamr-a6-39b201e344,../runs/iamr-a6-39b201e344/cases.json
+A6,P2,M14,AS + client + RS,BLOCKED,predecessor_not_resubmitted,iamr-a6-39b201e344,../runs/iamr-a6-39b201e344/cases.json
+A1x,P2,M01,lab RS + client,PASS,,iamr-a1x-0f304fa7bc,../runs/iamr-a1x-0f304fa7bc/cases.json
+A1x,P2,M02,AS + client,PASS,,iamr-a1x-0f304fa7bc,../runs/iamr-a1x-0f304fa7bc/cases.json
+A1x,P2,M03a,AS + client + RS,PASS,,iamr-a1x-0f304fa7bc,../runs/iamr-a1x-0f304fa7bc/cases.json
+A1x,P2,M03b,AS + client + RS,BLOCKED,authorization_metadata_screen,iamr-a1x-0f304fa7bc,../runs/iamr-a1x-0f304fa7bc/cases.json
+A1x,P2,M03c,AS + client + RS,BLOCKED,registration_403,iamr-a1x-0f304fa7bc,../runs/iamr-a1x-0f304fa7bc/cases.json
+A1x,P2,M04a,AS + client,PASS,,iamr-a1x-0f304fa7bc,../runs/iamr-a1x-0f304fa7bc/cases.json
+A1x,P2,M04b,"client only, AS unconfirmed",BLOCKED,provider_negative_not_sent,iamr-a1x-0f304fa7bc,../runs/iamr-a1x-0f304fa7bc/cases.json
+A1x,P2,M05a,"client only, AS unconfirmed",BLOCKED,provider_negative_not_sent,iamr-a1x-0f304fa7bc,../runs/iamr-a1x-0f304fa7bc/cases.json
+A1x,P2,M05b,"client only, AS unconfirmed",BLOCKED,provider_negative_not_sent,iamr-a1x-0f304fa7bc,../runs/iamr-a1x-0f304fa7bc/cases.json
+A1x,P2,M06a,lab RS + client,PASS,,iamr-a1x-0f304fa7bc,../runs/iamr-a1x-0f304fa7bc/cases.json
+A1x,P2,M06b,lab RS + client,PASS,,iamr-a1x-0f304fa7bc,../runs/iamr-a1x-0f304fa7bc/cases.json
+A1x,P2,M07,AS + client + RS,PASS,,iamr-a1x-0f304fa7bc,../runs/iamr-a1x-0f304fa7bc/cases.json
+A1x,P2,M08,lab RS + client,PASS,,iamr-a1x-0f304fa7bc,../runs/iamr-a1x-0f304fa7bc/cases.json
+A1x,P2,M09a,lab RS + client,PASS,,iamr-a1x-0f304fa7bc,../runs/iamr-a1x-0f304fa7bc/cases.json
+A1x,P2,M09b,lab RS + client,PASS,,iamr-a1x-0f304fa7bc,../runs/iamr-a1x-0f304fa7bc/cases.json
+A1x,P2,M10a,client mock,PASS,,iamr-a1x-0f304fa7bc,../runs/iamr-a1x-0f304fa7bc/cases.json
+A1x,P2,M10b,AS + client,NOT RUN,registration_abuse_out_of_scope,iamr-a1x-0f304fa7bc,../runs/iamr-a1x-0f304fa7bc/cases.json
+A1x,P2,M11,lab RS + client,PASS,,iamr-a1x-0f304fa7bc,../runs/iamr-a1x-0f304fa7bc/cases.json
+A1x,P2,M12,lab RS + client,PASS,,iamr-a1x-0f304fa7bc,../runs/iamr-a1x-0f304fa7bc/cases.json
+A1x,P2,M13a,"client only, AS unconfirmed",BLOCKED,document_policy_only,iamr-a1x-0f304fa7bc,../runs/iamr-a1x-0f304fa7bc/cases.json
+A1x,P2,M13b,AS + client,NOT RUN,no_confidential_cimd_proof_configured,iamr-a1x-0f304fa7bc,../runs/iamr-a1x-0f304fa7bc/cases.json
+A1x,P2,M14,AS + client + RS,BLOCKED,predecessor_not_resubmitted,iamr-a1x-0f304fa7bc,../runs/iamr-a1x-0f304fa7bc/cases.json
