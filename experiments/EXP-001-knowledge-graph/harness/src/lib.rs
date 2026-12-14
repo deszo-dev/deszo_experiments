@@ -1,4 +1,5 @@
 pub mod assess;
+pub mod bench;
 pub mod model;
 pub mod probes;
 pub mod proof;

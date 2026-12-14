@@ -178,7 +178,8 @@ class Embedded {
 
     static Object execute(GraphDatabaseService db, Request request, CyclicBarrier barrier) throws Exception {
         var rows = new ArrayList<Object>();
-        try (var tx = db.beginTx()) {
+        long deadline = Long.parseLong(System.getenv().getOrDefault("KG_TX_MS", "0"));
+        try (var tx = deadline > 0 ? db.beginTx(deadline, TimeUnit.MILLISECONDS) : db.beginTx()) {
             if (barrier != null) barrier.await(20, TimeUnit.SECONDS);
             if (request.cancel() > 0) {
                 try (var r = tx.execute("MATCH (s:Snapshot) RETURN s.code")) {

@@ -5,8 +5,8 @@ use kg_core::model::{Edge, Observation, Paths, Slice, roots};
 use postgres::{Client, GenericClient, NoTls, Transaction};
 
 const SCHEMA: &str = include_str!("../../adapters/postgres/schema.sql");
-const PATHS: &str = include_str!("../../adapters/postgres/paths.sql");
-const READ: &str = include_str!("../../adapters/postgres/observations.sql");
+pub(crate) const PATHS: &str = include_str!("../../adapters/postgres/paths.sql");
+pub(crate) const READ: &str = include_str!("../../adapters/postgres/observations.sql");
 pub fn connect() -> Result<Client> {
     ensure!(
         std::env::var("KG_EPHEMERAL").as_deref() == Ok("D0"),
@@ -98,6 +98,15 @@ pub fn roundtrip(db: &mut Client, tables: &J) -> Result<J> {
 }
 
 pub fn read(db: &mut impl GenericClient, q: &J, policy: &J, semantic: bool) -> Result<Slice> {
+    read_paths(db, q, policy, semantic, PATHS)
+}
+pub(crate) fn read_paths(
+    db: &mut impl GenericClient,
+    q: &J,
+    policy: &J,
+    semantic: bool,
+    paths_sql: &str,
+) -> Result<Slice> {
     let id = string(&q["subject_id"]);
     let acl = string(&q["access"]);
     ensure!(q["access"] == policy["access_scope"], "unauthorized scope");
@@ -147,7 +156,7 @@ pub fn read(db: &mut impl GenericClient, q: &J, policy: &J, semantic: bool) -> R
     let roots = roots(&rows, q, policy, semantic);
     let until = q["historical"][1].as_str();
     if !roots.is_empty() {
-        for r in db.query(PATHS, &[&acl, &k, &limit, &roots, &when, &until])? {
+        for r in db.query(paths_sql, &[&acl, &k, &limit, &roots, &when, &until])? {
             let (family, src, dst): (String, String, Option<String>) =
                 (r.get(0), r.get(1), r.get(2));
             ensure!(

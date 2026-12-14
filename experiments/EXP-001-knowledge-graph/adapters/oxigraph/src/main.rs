@@ -84,6 +84,9 @@ fn main() -> Result<()> {
         std::env::var("KG_EPHEMERAL").as_deref() == Ok("D0"),
         "requires isolated D0 runner"
     );
+    if std::env::args().nth(1).as_deref() == Some("bench") {
+        return benchmark();
+    }
     let args = std::env::args().collect::<Vec<_>>();
     ensure!(args.len() == 3);
     let (phase, suite) = (args[1].as_str(), args[2].as_str());
@@ -132,4 +135,35 @@ fn main() -> Result<()> {
     store.flush()?;
     serde_json::to_writer(stdout().lock(), &out)?;
     Ok(())
+}
+
+fn benchmark() -> Result<()> {
+    use kg_core::bench::{emit, load, measure, resources};
+    let start = std::time::Instant::now();
+    let store = Store::open("db")?;
+    let init = start.elapsed().as_micros();
+    match std::env::args().nth(2).as_deref() {
+        Some("load") => {
+            ensure!(store.is_empty()?);
+            load(|batch, k| {
+                let mut tx = store.start_transaction()?;
+                rdf::write(&mut tx, &batch.tables, None)?;
+                rdf::seal(&mut tx, k.into(), &batch.policy)?;
+                tx.commit()?;
+                store.flush()?;
+                Ok(J::Null)
+            })?;
+            let usage = resources();
+            let records = rdf::digests(&rdf::export(&store)?);
+            emit(
+                json!({"event":"loaded","init_us":init,"records":records,"quads":store.len()?,"usage":usage}),
+            )
+        }
+        Some("read") => {
+            let spec: J = serde_json::from_reader(stdin().lock())?;
+            measure(&spec, |qs| query::assess_batch(&store, qs, &spec["policy"]))?;
+            emit(json!({"event":"plans","plans":query::plans(&store,&spec["queries"][0])?}))
+        }
+        _ => bail!("KG05 phase"),
+    }
 }

@@ -173,13 +173,17 @@ impl Projection {
                     n["acl"],
                     n["verb"],
                     n["edition"],
-                    n["growth"]
+                    n["growth"],
+                    n["pos"],
+                    n["kind"],
+                    n["subject"],
+                    n["effective"]
                 ]));
             }
         }
         for (kind, src, dst) in LINKS {
             for r in self.edges.get(kind).into_iter().flatten() {
-                want_edges.push(json!([kind, src, r["src"], dst, r["dst"], r["code"]]));
+                want_edges.push(json!([kind, src, r["src"], dst, r["dst"], r["props"]]));
             }
         }
         let check = |mut found: Vec<J>, mut want: Vec<J>, name: &str| -> Result<J> {
@@ -219,7 +223,8 @@ mod tests {
 
     #[test]
     fn equal_counts_do_not_hide_a_rewired_edge() {
-        let docs = json!({"relations":[{"id":"r","src":"a","dst":"b"}]});
+        let docs = json!({"relations":[{"id":"r","src":"a","dst":"b","at":1,"version":1,
+             "state":"approved","kind":"subclass_of","access":"public_fixture","scope":"D0"}]});
         let graph = Projection::new(&docs, false);
         let nodes = vec![json!([
             "Relation",
@@ -228,11 +233,28 @@ mod tests {
             null,
             null,
             null,
+            null,
+            1,
+            null,
+            null,
             null
         ])];
-        let correct = json!(["Arc", "Term", "a", "Term", "b", "r"]);
-        let reversed = json!(["Arc", "Term", "b", "Term", "a", "r"]);
-        assert!(graph.check(nodes.clone(), vec![correct]).is_ok());
+        let props = arc(&docs["relations"][0]);
+        let correct = json!(["Arc", "Term", "a", "Term", "b", props]);
+        let reversed = json!(["Arc", "Term", "b", "Term", "a", props]);
+        assert!(graph.check(nodes.clone(), vec![correct.clone()]).is_ok());
+        for (key, value) in props.as_object().unwrap() {
+            let mut changed = correct.clone();
+            changed[5][key] = match value {
+                J::Bool(b) => json!(!b),
+                J::Number(n) => json!(n.as_i64().unwrap() + 1),
+                _ => json!("other"),
+            };
+            assert!(graph.check(nodes.clone(), vec![changed]).is_err(), "{key}");
+        }
+        let mut changed = nodes.clone();
+        changed[0][7] = json!(2);
+        assert!(graph.check(changed, vec![correct]).is_err());
         assert!(graph.check(nodes, vec![reversed]).is_err());
     }
 

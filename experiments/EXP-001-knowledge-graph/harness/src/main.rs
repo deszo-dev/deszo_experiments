@@ -37,6 +37,9 @@ fn run_query(db: &mut Client, q: &J, p: &J, semantic: bool) -> Result<J> {
 
 fn main() -> Result<()> {
     let mode = std::env::args().nth(1).unwrap_or_default();
+    if mode == "bench" {
+        return property::bench::run();
+    }
     if mode == "property" {
         let result = property::run(serde_json::from_reader(stdin().lock())?)?;
         serde_json::to_writer(stdout().lock(), &result)?;

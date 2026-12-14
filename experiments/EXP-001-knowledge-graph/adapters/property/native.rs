@@ -76,6 +76,13 @@ pub(super) fn run(db: &mut dyn Engine, policy: &J, qs: &[J], k: i64, explain: bo
     )
 }
 
+pub(super) fn plans(db: &mut dyn Engine, q: &J, p: &J) -> Result<J> {
+    let mut trace = Trace::default();
+    db.targeted(q, p, &mut trace, true)?;
+    ensure!(!trace.plans["proof"].is_null() && !trace.plans["paths"].is_null());
+    Ok(trace.plans)
+}
+
 // Engines enumerate and filter whole paths, including a one-edge lookahead.
 // Rust selects the shortest, lexicographically first witness in each family.
 fn paths(found: Vec<J>, limit: u64, trace: &mut Trace) -> Result<Paths> {

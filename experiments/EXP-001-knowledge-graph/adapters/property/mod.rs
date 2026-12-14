@@ -1,5 +1,6 @@
 //! KG-03 property graph adapters. Single-writer, offline D0 correctness run.
 mod age;
+pub(crate) mod bench;
 mod native;
 mod neo;
 mod operations;
@@ -76,9 +77,9 @@ fn inspect(db: &mut dyn Engine, k: i64, p: &J) -> Result<(J, J)> {
     );
     let tables = db.documents()?;
     let projection = Projection::new(&tables, false);
-    let nodes=db.cypher("MATCH (n) WHERE n.bucket IS NOT NULL RETURN [labels(n)[0],n.code,n.bucket,n.acl,n.verb,n.edition,n.growth]")?;
+    let nodes=db.cypher("MATCH (n) WHERE n.bucket IS NOT NULL RETURN [labels(n)[0],n.code,n.bucket,n.acl,n.verb,n.edition,n.growth,n.pos,n.kind,n.subject,n.effective]")?;
     let edges = db.cypher(
-        "MATCH (a)-[r]->(b) RETURN [type(r),labels(a)[0],a.code,labels(b)[0],b.code,r.code]",
+        "MATCH (a)-[r]->(b) RETURN [type(r),labels(a)[0],a.code,labels(b)[0],b.code,properties(r)]",
     )?;
     let stats = json!({"projection":projection.check(nodes,edges)?,"records":projection::rows(&tables)?,"snapshots":seals});
     Ok((tables, stats))
