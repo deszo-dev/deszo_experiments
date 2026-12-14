@@ -120,6 +120,14 @@ class CandidateChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "conflict guard"):
             self.validate()
 
+    def test_r4_conflict_must_block_both_arms(self):
+        for case in ("E57", "E58", "E63"):
+            with self.subTest(case=case), patch.dict(self.row(case), b0="MISS"):
+                with self.assertRaisesRegex(ValueError, "B0"):
+                    self.validate()
+            with self.subTest(case=case), patch.dict(self.row(case), proof="POSITIVE+NEGATIVE"):
+                self.reject_after_rehash(f"proof {case}")
+
     def test_month_cannot_be_collapsed_to_its_first_day(self):
         self.policy["time_vectors"]["E04"]["to"] = "2026-09-02T00:00:00Z"
         with self.assertRaisesRegex(ValueError, "calendar interval E04"):

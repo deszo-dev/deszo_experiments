@@ -1,10 +1,10 @@
 {
   "experiment": "EXP-001",
   "phase": "KG-00",
-  "revision": "0.1.0-rc.2",
+  "revision": "0.1.0",
   "protocol_revision": "0.1.0",
-  "status": "EXTERNAL_REVIEW_PENDING",
-  "oracle_text_sha256": "f5c44de29da6562a907940c0337b6057949cc13895f2c45cb1a15ebc08d1c54b",
+  "status": "FROZEN",
+  "oracle_text_sha256": "01ec24e5d08d013b3ae195682731150ecff4443c3ee4bad990ef3310cf80ad65",
   "seed": 1729,
   "environment": {
     "platform": "linux/amd64",
@@ -41,6 +41,7 @@
     "D2_optional": 100000000,
     "D3_min_per_group": {"repeat": 20, "extend": 20, "stricter": 20, "overlap": 20, "disjoint_or_freshness": 20}
   },
+  "KG06_unknown_version_fractions": [0, 0.25, 0.5, 0.75, 1],
   "trials": {
     "warmup_excluded": 30, "measured_per_trial_min": 100, "trial_count_min": 3,
     "concurrency": [1, 4, 8], "common_concurrency": 1,

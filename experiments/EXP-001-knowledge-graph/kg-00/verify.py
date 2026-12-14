@@ -23,7 +23,7 @@ INPUTS = (
     "kg-00/versions.json",
 )
 SUMS = "kg-00/SHA256SUMS"
-REVISION = "0.1.0-rc.2"
+REVISION = "0.1.0"
 FIELDS = "case_id step input status need_search dispatch reason b0 proof gap check".split()
 
 # Independent regression constraints for the specification. Never used by a matcher.
@@ -56,7 +56,7 @@ B0_MISSES = "T02 T03 T19 T23 T26/K2 T49/depth E21 E23 E35 E36".split()
 # An unlisted assessment is a missing fact with no accepted proof.
 OBLIGATIONS = {
     ("SATISFIED", "C1_USE@K1", "-"): "T01 T33 T33/replay",
-    ("SATISFIED", "POSITIVE", "-"): "T34 E01 E03 E07 E09 E10 E11 E12 E37 E38 E39 E52 E54",
+    ("SATISFIED", "POSITIVE", "-"): "T34 E01 E03 E07 E09 E10 E11 E12 E37 E38 E39 E52 E54 E61",
     ("SATISFIED", "POSITIVE+MEMBERSHIP", "-"): "T02 T23 T26/K2 E23 E36",
     ("SATISFIED", "POSITIVE+MEMBERSHIP+SUBCLASS", "-"): "T03 T19",
     ("SATISFIED", "HISTORICAL", "-"): "T08",
@@ -66,9 +66,11 @@ OBLIGATIONS = {
     ("SATISFIED", "POSITIVE+TWO_ORIGINS", "-"): "E16",
     ("SATISFIED", "POSITIVE+R4", "-"): "E21",
     ("SATISFIED", "POSITIVE+CERTIFICATE", "-"): "E32",
+    ("CONFLICT", "POSITIVE+R4+NEGATIVE", "RESOLUTION"): "E57 E63",
+    ("CONFLICT", "POSITIVE+R4+NONE+MEMBERSHIP", "RESOLUTION"): "E58",
     ("CONFLICT", "POSITIVE+NEGATIVE", "RESOLUTION"): "T09",
     ("CONFLICT", "POSITIVE+NONE+MEMBERSHIP", "RESOLUTION"): "E33 E34",
-    ("EXPLICIT_NEGATIVE", "NEGATIVE", "-"): "T10",
+    ("EXPLICIT_NEGATIVE", "NEGATIVE", "-"): "T10 E59 E60 E62 E64",
     ("EXPLICIT_NEGATIVE", "CERTIFICATE", "-"): "T46",
     ("EXPLICIT_NEGATIVE", "NONE+MEMBERSHIP", "-"): "E35",
     ("EXPLICIT_NEGATIVE", "NONE", "-"): "E40",
@@ -176,7 +178,7 @@ def validate_time_vectors(rows, policy):
 def validate_oracle(rows, policy, plan, protocol):
     ids = re.findall(r"^\| (T[0-9]{2}) \|", protocol, re.M)
     require(ids == [f"T{i:02}" for i in range(1, 61)], "protocol case list changed")
-    required = {i: STEPS.get(i, "K1").split() for i in ids + [f"E{i:02}" for i in range(1, 57)]}
+    required = {i: STEPS.get(i, "K1").split() for i in ids + [f"E{i:02}" for i in range(1, 65)]}
     seen = {case: [] for case in required}
     for row in rows:
         require(list(row) == FIELDS and all(s and s.strip() for s in row.values()), "invalid TSV fields")
@@ -224,8 +226,7 @@ def validate(rows, policy, plan, pins):
     protocol = content("PROTOCOL.md").decode()
     require("**Revision:** " + plan["protocol_revision"] + " " in protocol, "protocol revision")
     require(
-        plan["revision"] == policy["revision"] == REVISION
-        and plan["status"] == "EXTERNAL_REVIEW_PENDING",
+        plan["revision"] == policy["revision"] == REVISION and plan["status"] == "FROZEN",
         "candidate revision/status",
     )
     validate_oracle(rows, policy, plan, protocol)
@@ -241,7 +242,12 @@ def validate(rows, policy, plan, pins):
     )
     require(
         policy["conflict_guard"]
-        == {"all_arms": True, "membership": "approved_only", "before_closure": True},
+        == {
+            "all_arms": True,
+            "membership": "approved_only",
+            "before_closure": True,
+            "derived_positive": ["R4"],
+        },
         "conflict guard",
     )
     search = policy["search"]
@@ -334,7 +340,7 @@ def main():
     validate(rows, policy, plan, pins)
     ops = sum(r["status"] == "INVARIANT" for r in rows)
     print("Manifest SHA-256", fingerprint)
-    print(f"OK: T01-T60 + E01-E56, {len(rows) - ops} assessments, {ops} invariants")
+    print(f"OK: T01-T60 + E01-E64, {len(rows) - ops} assessments, {ops} invariants")
     print(f"{plan['status']} / benchmark NOT RUN")
 
 

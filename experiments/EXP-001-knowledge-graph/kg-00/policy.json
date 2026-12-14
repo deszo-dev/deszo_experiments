@@ -1,6 +1,6 @@
 {
   "id": "P1",
-  "revision": "0.1.0-rc.2",
+  "revision": "0.1.0",
   "schema": "exp-001/0.2",
   "assertion_namespace": "exp-001/assertion/v2",
   "ontology": "O1",
@@ -41,7 +41,7 @@
     "exists": {"target": "concept_ref", "polarity": ["positive"]},
     "none": {"target": "concept_ref", "polarity": ["negative"]}
   },
-  "conflict_guard": {"all_arms": true, "membership": "approved_only", "before_closure": true},
+  "conflict_guard": {"all_arms": true, "membership": "approved_only", "before_closure": true, "derived_positive": ["R4"]},
   "evidence": {
     "admissible": ["direct_verified"],
     "min_independent_origins": 1,
