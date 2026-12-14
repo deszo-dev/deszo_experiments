@@ -1,0 +1,79 @@
+{
+  "answer": {
+    "access": "public_fixture",
+    "as_of": "2026-12-01T00:00:00Z",
+    "certificate": null,
+    "dispatch": "SEND_A",
+    "edges": [],
+    "fact_reason": "NO_MATCH",
+    "fallback": false,
+    "gap": {
+      "deficit": 0,
+      "kind": "FACT",
+      "missing": [],
+      "predicate": "uses_software@1",
+      "reason": "NO_MATCH",
+      "scope": "production_department",
+      "subject": "company:C1",
+      "target": {
+        "id": "software:1c-erp",
+        "kind": "entity_ref"
+      }
+    },
+    "id": "01f5c0a4d8a42c46d22a3845ce950472262e7b175d3c1d87689ca2c34d67b91a",
+    "need_search": true,
+    "ontology": "O1",
+    "parts": [
+      {
+        "action": "SEND",
+        "attempt": null,
+        "part": "A",
+        "reason": "NO_MATCH"
+      }
+    ],
+    "policy": "0.1.0",
+    "proof": [],
+    "reason": "NO_MATCH",
+    "requirement": "c4fd17c8b96da0825bb904f8f452df449913904774441e3b5bd383d267783c54",
+    "rules": [],
+    "ruleset": "R@2",
+    "snapshot": "K1",
+    "status": "MISSING",
+    "subject": "company:C1"
+  },
+  "query": {
+    "access": "public_fixture",
+    "as_of": "2026-12-01T00:00:00Z",
+    "budget": 10,
+    "catalog": null,
+    "channel": "web",
+    "coverage": "exists",
+    "historical": [
+      "2022-06-01T00:00:00Z",
+      "2022-06-04T00:00:00Z"
+    ],
+    "id": "c4fd17c8b96da0825bb904f8f452df449913904774441e3b5bd383d267783c54",
+    "language": "ru",
+    "minimum": 1,
+    "parts": [
+      "A"
+    ],
+    "predicate_id": "uses_software",
+    "predicate_version": 1,
+    "projection": null,
+    "query": "использует 1С ERP",
+    "required": [],
+    "scope": "production_department",
+    "snapshot": 1,
+    "subject_id": "company:C1",
+    "target": {
+      "id": "software:1c-erp",
+      "kind": "entity_ref"
+    },
+    "threshold": 1,
+    "timeout_ms": null,
+    "versions": {
+      "A": "v1"
+    }
+  }
+}

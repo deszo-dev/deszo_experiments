@@ -6,7 +6,7 @@
 
 | ID | Эксперимент | Статус |
 |---|---|---|
-| EXP-001 | [Knowledge Graph for Company Facts](experiments/EXP-001-knowledge-graph/README.md) — формализация и переиспользование фактов, сравнение SQL, property graph и RDF | [KG-00](experiments/EXP-001-knowledge-graph/reports/KG-00.md) закрыт. [KG-01 · PostgreSQL B0/B1](experiments/EXP-001-knowledge-graph/reports/KG-01.md#независимое-ревью-kg-01) исправлен после ревью. D0 и 68 дополнительных решений проверены локально, ожидается повторное ревью |
+| EXP-001 | [Knowledge Graph for Company Facts](experiments/EXP-001-knowledge-graph/README.md) — формализация и переиспользование фактов, сравнение SQL, property graph и RDF | [KG-00](experiments/EXP-001-knowledge-graph/reports/KG-00.md) закрыт. [KG-01 · PostgreSQL B0/B1](experiments/EXP-001-knowledge-graph/reports/KG-01.md#независимое-ревью-kg-01) прошёл ревью R01–R08. [KG-02 · Oxigraph B4](experiments/EXP-001-knowledge-graph/reports/KG-02.md) совпал с B1 в 167 из 167 ответов авторского прогона. Ожидается независимый запуск |
 
 ## Предлагаемая организация
 

@@ -1,0 +1,124 @@
+{
+  "ARCHIVE_JOIN": {
+    "archive": "archive@1",
+    "assessment": "0b0087a415f0c7a59e5f07cf998594e35e3e05d847cca82dc515fa84c45a1797",
+    "candidates": [
+      "company:C1"
+    ],
+    "proof": [
+      {
+        "assertion": "2b345cad5ee6aa666d4bf74724d2fcb70179cc73ee5452d5f9dc66d47010863c",
+        "evidence": "dd12d83c905adb45af0022d749c4885612811232ec499bb90a826eeba55594e3",
+        "object": {
+          "id": "software:1c-erp",
+          "kind": "entity_ref"
+        },
+        "observation": "898d6565427e075d4137c7714efe31588481fe0c6fa74504dd97add0f1314421",
+        "origin": "src:c1",
+        "polarity": "positive",
+        "quantifier": "exact",
+        "source": "src:c1",
+        "source_version": "c8d550c38a1f06268aaa6e29cb94d2d38cb0e3768b4c5e9811023f7675fa8aa8"
+      }
+    ],
+    "snapshot": "K1"
+  },
+  "ATOMIC_REPLAY": {
+    "after": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "before": 0
+  },
+  "CONCURRENT_REPLAY": {
+    "after_check": [
+      1,
+      2,
+      1,
+      1,
+      1
+    ],
+    "after_race": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "DISTINCT_KEYS": [
+    4,
+    4,
+    4,
+    4,
+    4
+  ],
+  "ERASED": {
+    "audited": true,
+    "cached": 0,
+    "proofs": 0,
+    "reopened": "MISSING"
+  },
+  "IDEMPOTENT": {
+    "collision_rejected": true,
+    "delta": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "imports": 100
+  },
+  "NEW_EVIDENCE": [
+    1,
+    2,
+    2,
+    2,
+    2
+  ],
+  "NEW_RESEARCH": {
+    "manifests": [
+      "4f4726d5f45d8bf609a7a21f15bb0611050bda42692217ee59dd06df07d5681a",
+      "ef49359efd502acbb031a2ee1a7bf66341ef2612e74d4a32f9d352556f4e861f"
+    ],
+    "shared_result": "0b0087a415f0c7a59e5f07cf998594e35e3e05d847cca82dc515fa84c45a1797"
+  },
+  "NEW_VERSION": [
+    1,
+    2,
+    2,
+    2,
+    1
+  ],
+  "PATH_ONLY": {
+    "direct": false,
+    "path": [
+      "c5b09db1856d67b469b7c96bfb49493c94c0a7ab9e98c4220e5ec5a1a5647c66",
+      "bd340f476cb6e34efd37c68d4f124a9f00afac9b0ef6460fe16bf7f9386250c3"
+    ]
+  },
+  "REJECT_RULE": {
+    "rejected": [
+      "cycle",
+      "unbounded"
+    ]
+  },
+  "REVOKED": {
+    "acl_equivalence_checks": 6,
+    "denied": [
+      "proof",
+      "cache",
+      "counts",
+      "write",
+      "audit"
+    ]
+  },
+  "VERSIONED": {
+    "new": "MISSING",
+    "old": "0b0087a415f0c7a59e5f07cf998594e35e3e05d847cca82dc515fa84c45a1797"
+  }
+}
