@@ -1,0 +1,368 @@
+{
+  "direct": [
+    {
+      "Plan": {
+        "Async Capable": false,
+        "Node Type": "Sort",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 2332,
+        "Plans": [
+          {
+            "Async Capable": false,
+            "Inner Unique": false,
+            "Join Filter": "(x.assertion = a.id)",
+            "Join Type": "Anti",
+            "Node Type": "Nested Loop",
+            "Parallel Aware": false,
+            "Parent Relationship": "Outer",
+            "Plan Rows": 1,
+            "Plan Width": 2332,
+            "Plans": [
+              {
+                "Async Capable": false,
+                "Inner Unique": true,
+                "Join Type": "Inner",
+                "Node Type": "Nested Loop",
+                "Parallel Aware": false,
+                "Parent Relationship": "Outer",
+                "Plan Rows": 1,
+                "Plan Width": 2300,
+                "Plans": [
+                  {
+                    "Async Capable": false,
+                    "Inner Unique": true,
+                    "Join Type": "Inner",
+                    "Node Type": "Nested Loop",
+                    "Parallel Aware": false,
+                    "Parent Relationship": "Outer",
+                    "Plan Rows": 1,
+                    "Plan Width": 2151,
+                    "Plans": [
+                      {
+                        "Async Capable": false,
+                        "Inner Unique": true,
+                        "Join Type": "Inner",
+                        "Node Type": "Nested Loop",
+                        "Parallel Aware": false,
+                        "Parent Relationship": "Outer",
+                        "Plan Rows": 1,
+                        "Plan Width": 1548,
+                        "Plans": [
+                          {
+                            "Async Capable": false,
+                            "Inner Unique": false,
+                            "Join Type": "Inner",
+                            "Node Type": "Nested Loop",
+                            "Parallel Aware": false,
+                            "Parent Relationship": "Outer",
+                            "Plan Rows": 1,
+                            "Plan Width": 1246,
+                            "Plans": [
+                              {
+                                "Alias": "a",
+                                "Async Capable": false,
+                                "Filter": "(((doc #>> '{body,access_scope}'::text[]) = 'public_fixture'::text) AND (((doc ->> 'at'::text))::integer <= 1))",
+                                "Index Cond": "(subject = 'company:C1'::text)",
+                                "Index Name": "by_subject",
+                                "Node Type": "Index Scan",
+                                "Parallel Aware": false,
+                                "Parent Relationship": "Outer",
+                                "Plan Rows": 1,
+                                "Plan Width": 649,
+                                "Relation Name": "assertions",
+                                "Scan Direction": "Forward",
+                                "Startup Cost": 0.15,
+                                "Total Cost": 8.18
+                              },
+                              {
+                                "Alias": "o",
+                                "Async Capable": false,
+                                "Filter": "(((doc ->> 'at'::text))::integer <= 1)",
+                                "Node Type": "Bitmap Heap Scan",
+                                "Parallel Aware": false,
+                                "Parent Relationship": "Inner",
+                                "Plan Rows": 1,
+                                "Plan Width": 662,
+                                "Plans": [
+                                  {
+                                    "Async Capable": false,
+                                    "Index Cond": "(assertion = a.id)",
+                                    "Index Name": "by_check",
+                                    "Node Type": "Bitmap Index Scan",
+                                    "Parallel Aware": false,
+                                    "Parent Relationship": "Outer",
+                                    "Plan Rows": 2,
+                                    "Plan Width": 0,
+                                    "Startup Cost": 0.0,
+                                    "Total Cost": 4.29
+                                  }
+                                ],
+                                "Recheck Cond": "(a.id = assertion)",
+                                "Relation Name": "observations",
+                                "Startup Cost": 4.29,
+                                "Total Cost": 11.39
+                              }
+                            ],
+                            "Startup Cost": 4.44,
+                            "Total Cost": 19.58
+                          },
+                          {
+                            "Alias": "e",
+                            "Async Capable": false,
+                            "Index Cond": "(id = o.evidence_id)",
+                            "Index Name": "evidence_pkey",
+                            "Node Type": "Index Scan",
+                            "Parallel Aware": false,
+                            "Parent Relationship": "Inner",
+                            "Plan Rows": 1,
+                            "Plan Width": 432,
+                            "Relation Name": "evidence",
+                            "Scan Direction": "Forward",
+                            "Startup Cost": 0.28,
+                            "Total Cost": 1.23
+                          }
+                        ],
+                        "Startup Cost": 4.71,
+                        "Total Cost": 20.81
+                      },
+                      {
+                        "Alias": "v",
+                        "Async Capable": false,
+                        "Index Cond": "(id = e.version_id)",
+                        "Index Name": "versions_pkey",
+                        "Node Type": "Index Scan",
+                        "Parallel Aware": false,
+                        "Parent Relationship": "Inner",
+                        "Plan Rows": 1,
+                        "Plan Width": 733,
+                        "Relation Name": "versions",
+                        "Scan Direction": "Forward",
+                        "Startup Cost": 0.28,
+                        "Total Cost": 0.74
+                      }
+                    ],
+                    "Startup Cost": 4.99,
+                    "Total Cost": 21.56
+                  },
+                  {
+                    "Alias": "s",
+                    "Async Capable": false,
+                    "Filter": "((doc ->> 'access'::text) = 'public_fixture'::text)",
+                    "Index Cond": "(id = v.source)",
+                    "Index Name": "sources_pkey",
+                    "Node Type": "Index Scan",
+                    "Parallel Aware": false,
+                    "Parent Relationship": "Inner",
+                    "Plan Rows": 1,
+                    "Plan Width": 179,
+                    "Relation Name": "sources",
+                    "Scan Direction": "Forward",
+                    "Startup Cost": 0.28,
+                    "Total Cost": 0.45
+                  }
+                ],
+                "Startup Cost": 5.26,
+                "Total Cost": 22.07
+              },
+              {
+                "Alias": "x",
+                "Async Capable": false,
+                "Filter": "(((doc ->> 'access'::text) = 'public_fixture'::text) AND (((doc ->> 'at'::text))::integer <= 1) AND (((doc ->> 'kind'::text) = 'retracted'::text) OR (((doc ->> 'effective'::text))::timestamp with time zone < '2026-12-01 00:00:01+00'::timestamp with time zone)))",
+                "Node Type": "Seq Scan",
+                "Parallel Aware": false,
+                "Parent Relationship": "Inner",
+                "Plan Rows": 1,
+                "Plan Width": 65,
+                "Relation Name": "events",
+                "Startup Cost": 0.0,
+                "Total Cost": 1.08
+              }
+            ],
+            "Startup Cost": 5.26,
+            "Total Cost": 23.17
+          }
+        ],
+        "Sort Key": [
+          "a.id",
+          "((o.doc ->> 'check_id'::text))"
+        ],
+        "Startup Cost": 23.18,
+        "Total Cost": 23.18
+      }
+    }
+  ],
+  "paths": [
+    {
+      "Plan": {
+        "Async Capable": false,
+        "Node Type": "Append",
+        "Parallel Aware": false,
+        "Plan Rows": 8,
+        "Plan Width": 161,
+        "Plans": [
+          {
+            "Async Capable": false,
+            "Node Type": "Recursive Union",
+            "Parallel Aware": false,
+            "Parent Relationship": "InitPlan",
+            "Plan Rows": 11,
+            "Plan Width": 175,
+            "Plans": [
+              {
+                "Alias": "relations",
+                "Async Capable": false,
+                "Filter": "((src = ANY ('{software:1c-erp}'::text[])) AND (kind = ANY ('{instance_of,subclass_of,subproperty_of}'::text[])) AND ((doc ->> 'access'::text) = 'public_fixture'::text) AND ((doc ->> 'state'::text) = 'approved'::text) AND ((doc ->> 'scope'::text) = 'D0'::text) AND (((doc ->> 'at'::text))::integer <= 2) AND (((((doc #> '{valid_time,from}'::text[]) ->> 'from'::text))::timestamp with time zone >= COALESCE((('2026-12-01T00:00:00Z'::cstring)::timestamp with time zone + '00:00:01'::interval))) IS NOT TRUE) AND ((((((doc #> '{valid_time,to}'::text[]) ->> 'to'::text))::timestamp with time zone - '00:00:01'::interval) <= ('2026-12-01T00:00:00Z'::cstring)::timestamp with time zone) IS NOT TRUE))",
+                "Node Type": "Seq Scan",
+                "Parallel Aware": false,
+                "Parent Relationship": "Outer",
+                "Plan Rows": 1,
+                "Plan Width": 157,
+                "Relation Name": "relations",
+                "Startup Cost": 0.0,
+                "Total Cost": 4.86
+              },
+              {
+                "Async Capable": false,
+                "Inner Unique": false,
+                "Join Filter": "((relations_1.src = r.dst) AND (relations_1.kind = CASE WHEN (r.family = 'predicate'::text) THEN 'subproperty_of'::text ELSE 'subclass_of'::text END) AND (relations_1.dst <> ALL (r.visited)))",
+                "Join Type": "Inner",
+                "Node Type": "Nested Loop",
+                "Parallel Aware": false,
+                "Parent Relationship": "Inner",
+                "Plan Rows": 1,
+                "Plan Width": 175,
+                "Plans": [
+                  {
+                    "Alias": "relations_1",
+                    "Async Capable": false,
+                    "Filter": "((kind = ANY ('{instance_of,subclass_of,subproperty_of}'::text[])) AND ((doc ->> 'access'::text) = 'public_fixture'::text) AND ((doc ->> 'state'::text) = 'approved'::text) AND ((doc ->> 'scope'::text) = 'D0'::text) AND (((doc ->> 'at'::text))::integer <= 2) AND (((((doc #> '{valid_time,from}'::text[]) ->> 'from'::text))::timestamp with time zone >= COALESCE((('2026-12-01T00:00:00Z'::cstring)::timestamp with time zone + '00:00:01'::interval))) IS NOT TRUE) AND ((((((doc #> '{valid_time,to}'::text[]) ->> 'to'::text))::timestamp with time zone - '00:00:01'::interval) <= ('2026-12-01T00:00:00Z'::cstring)::timestamp with time zone) IS NOT TRUE))",
+                    "Node Type": "Seq Scan",
+                    "Parallel Aware": false,
+                    "Parent Relationship": "Outer",
+                    "Plan Rows": 1,
+                    "Plan Width": 368,
+                    "Relation Name": "relations",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 4.76
+                  },
+                  {
+                    "Alias": "r",
+                    "Async Capable": false,
+                    "CTE Name": "reach",
+                    "Filter": "(cardinality(path) <= 16)",
+                    "Node Type": "WorkTable Scan",
+                    "Parallel Aware": false,
+                    "Parent Relationship": "Inner",
+                    "Plan Rows": 3,
+                    "Plan Width": 193,
+                    "Startup Cost": 0.0,
+                    "Total Cost": 0.25
+                  }
+                ],
+                "Startup Cost": 0.0,
+                "Total Cost": 5.16
+              }
+            ],
+            "Startup Cost": 0.0,
+            "Subplan Name": "CTE reach",
+            "Total Cost": 56.58
+          },
+          {
+            "Alias": "answers",
+            "Async Capable": false,
+            "Node Type": "Subquery Scan",
+            "Parallel Aware": false,
+            "Parent Relationship": "Member",
+            "Plan Rows": 4,
+            "Plan Width": 161,
+            "Plans": [
+              {
+                "Async Capable": false,
+                "Node Type": "Unique",
+                "Parallel Aware": false,
+                "Parent Relationship": "Subquery",
+                "Plan Rows": 4,
+                "Plan Width": 165,
+                "Plans": [
+                  {
+                    "Async Capable": false,
+                    "Node Type": "Sort",
+                    "Parallel Aware": false,
+                    "Parent Relationship": "Outer",
+                    "Plan Rows": 4,
+                    "Plan Width": 165,
+                    "Plans": [
+                      {
+                        "Alias": "reach",
+                        "Async Capable": false,
+                        "CTE Name": "reach",
+                        "Filter": "(cardinality(path) <= 16)",
+                        "Node Type": "CTE Scan",
+                        "Parallel Aware": false,
+                        "Parent Relationship": "Outer",
+                        "Plan Rows": 4,
+                        "Plan Width": 165,
+                        "Startup Cost": 0.0,
+                        "Total Cost": 0.29
+                      }
+                    ],
+                    "Sort Key": [
+                      "reach.family",
+                      "reach.src",
+                      "reach.dst",
+                      "reach.uncertain",
+                      "(cardinality(reach.path))",
+                      "reach.path"
+                    ],
+                    "Startup Cost": 0.33,
+                    "Total Cost": 0.34
+                  }
+                ],
+                "Startup Cost": 0.33,
+                "Total Cost": 0.37
+              }
+            ],
+            "Startup Cost": 0.33,
+            "Total Cost": 0.41
+          },
+          {
+            "Async Capable": false,
+            "Group Key": [
+              "reach_1.family",
+              "reach_1.src"
+            ],
+            "Node Type": "Aggregate",
+            "Parallel Aware": false,
+            "Parent Relationship": "Member",
+            "Partial Mode": "Simple",
+            "Plan Rows": 4,
+            "Plan Width": 161,
+            "Planned Partitions": 0,
+            "Plans": [
+              {
+                "Alias": "reach_1",
+                "Async Capable": false,
+                "CTE Name": "reach",
+                "Filter": "(cardinality(path) > 16)",
+                "Node Type": "CTE Scan",
+                "Parallel Aware": false,
+                "Parent Relationship": "Outer",
+                "Plan Rows": 4,
+                "Plan Width": 161,
+                "Startup Cost": 0.0,
+                "Total Cost": 0.28
+              }
+            ],
+            "Startup Cost": 0.3,
+            "Strategy": "Hashed",
+            "Total Cost": 0.34
+          }
+        ],
+        "Startup Cost": 56.91,
+        "Subplans Removed": 0,
+        "Total Cost": 57.36
+      }
+    }
+  ]
+}
