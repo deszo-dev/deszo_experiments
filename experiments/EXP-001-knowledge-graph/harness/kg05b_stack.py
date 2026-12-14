@@ -14,6 +14,25 @@ from harness import (
 )
 
 
+def resources():
+    # Docker Desktop may briefly fail to spawn a WSL probe. Never substitute
+    # stale values, and never retry a measured capacity violation.
+    for attempt in range(3):
+        try:
+            return env.resources()
+        except subprocess.CalledProcessError as exc:
+            if (
+                not env.WINDOWS
+                or not isinstance(exc.cmd, (list, tuple))
+                or not exc.cmd
+                or exc.cmd[0] != "wsl.exe"
+                or attempt == 2
+            ):
+                raise
+            print("WSL capacity probe failed, retry", attempt + 1, flush=True)
+            time.sleep(attempt + 1)
+
+
 def invoke(run, volume, arm, phase, source, dest, task, start):
     neo = arm.startswith("B3")
     role = phase + "-" + task
@@ -87,7 +106,7 @@ def invoke(run, volume, arm, phase, source, dest, task, start):
                     except subprocess.TimeoutExpired:
                         if time.monotonic() >= end:
                             raise
-                        env.check_space(start, env.resources())
+                        env.check_space(start, resources())
             except BaseException:
                 for container in env.docker(
                     "ps",

@@ -2,6 +2,11 @@
 
 import json
 import unittest
+import subprocess
+from unittest.mock import patch
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from harness import kg05b, kg05b_stack as stack
 from copy import deepcopy
 from fixtures import scaling
 from harness import kg05_review as audit, kg05b_review as check, kg05b_data as data
@@ -27,6 +32,36 @@ class Grouped(unittest.TestCase):
             audit.verify_answers(
                 b"", self.gold, {forged["requirement"]: forged}, self.proofs
             )
+
+    def test_spool(self):
+        with TemporaryDirectory() as d:
+            stream, manifest, oracle = [
+                Path(d) / name for name in ("source", "fixture", "oracle")
+            ]
+            kg05b.spool(10000, False, stream, manifest, oracle)
+            self.assertEqual(json.loads(manifest.read_bytes()), self.fixture)
+            self.assertEqual(
+                kg05b.restore(oracle, self.fixture), (self.base, self.gold, self.proofs)
+            )
+            self.assertEqual(
+                audit.sha(stream.read_bytes()), self.fixture["input_sha256"]
+            )
+
+    @patch.object(stack.env, "WINDOWS", True)
+    @patch.object(stack.time, "sleep")
+    def test_probe(self, sleep):
+        fail = subprocess.CalledProcessError(1, ("wsl.exe",))
+        with patch.object(stack.env, "resources", side_effect=[fail, {"fresh": True}]):
+            self.assertEqual(stack.resources(), {"fresh": True})
+            sleep.assert_called_once_with(1)
+        with patch.object(stack.env, "resources", side_effect=fail) as probe:
+            with self.assertRaises(subprocess.CalledProcessError):
+                stack.resources()
+            self.assertEqual(probe.call_count, 3)
+        with patch.object(stack.env, "resources", side_effect=RuntimeError) as probe:
+            with self.assertRaises(RuntimeError):
+                stack.resources()
+            self.assertEqual(probe.call_count, 1)
 
     def test_schedule(self):
         spec = data.requests(self.base, False, [1, 10, 100])

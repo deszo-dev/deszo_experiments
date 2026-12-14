@@ -1,6 +1,8 @@
 """KG-05B/C/D. Scoped reads, bounded loading and independent confirmation processes."""
 
 import argparse
+import json
+import multiprocessing
 import shutil
 import uuid
 from pathlib import Path
@@ -67,6 +69,25 @@ def capacity(series, engines, start, previous):
     return result
 
 
+def spool(size, branched, source, manifest, oracle):
+    # The generator exits before the DB starts. Gold and witnesses stay on the host.
+    base, gold, fixture, proofs = data.prepare(size, branched, source)
+    save(manifest, fixture)
+    with oracle.open("w", encoding="utf8", newline="\n") as f:
+        json.dump([base, gold, proofs], f, ensure_ascii=False, separators=(",", ":"))
+
+
+def restore(oracle, fixture):
+    with oracle.open("r", encoding="utf8") as f:
+        base, gold, proofs = json.load(f)
+    require(
+        sha(encode(base)) == fixture["request_sha256"]
+        and sha(encode(gold)) == fixture["gold_sha256"],
+        "spool identity",
+    )
+    return base, gold, {k: tuple(v) for k, v in proofs.items()}
+
+
 def run(args):
     series = args.series
     size = check.SIZES[series]
@@ -82,7 +103,7 @@ def run(args):
     run_id = "exp001-kg05b-" + uuid.uuid4().hex[:12]
     print(run_id, series, engines, flush=True)
     host = env.host()
-    start = env.resources()
+    start = runner.resources()
     projection = capacity(series, engines, start, args.previous)
     dirty = bool(
         env.output(
@@ -136,13 +157,24 @@ def run(args):
     audit.verify_sources(m)
 
     def checkpoint(tag):
-        snap = m["space"][tag] = env.resources()
+        snap = m["space"][tag] = runner.resources()
         env.check_space(start, snap)
         save(out / "run.json", m)
 
     baseline = {}
+    manifest = work / "fixture.json"
+    oracle = work / "oracle.json"
     try:
-        base, gold, fixture, proofs = data.prepare(size, branched, source)
+        if size >= 1000000:
+            child = multiprocessing.get_context("spawn").Process(
+                target=spool, args=(size, branched, source, manifest, oracle)
+            )
+            child.start()
+            child.join()
+            require(child.exitcode == 0, "fixture generator failed")
+            fixture = json.loads(manifest.read_bytes())
+        else:
+            base, gold, fixture, proofs = data.prepare(size, branched, source)
         m["fixture"] = fixture
         print(
             size,
@@ -174,6 +206,8 @@ def run(args):
                     flush=True,
                 )
                 checkpoint(e + "-load")
+                if size >= 1000000:
+                    base, gold, proofs = restore(oracle, fixture)
                 for key, arm, widths, c, trial in check.jobs(series, e):
                     print(key, "read", now(), flush=True)
                     spec = data.requests(base, branched, widths, c, trial)
@@ -218,6 +252,8 @@ def run(args):
                         flush=True,
                     )
                     checkpoint(key)
+                if size >= 1000000:
+                    del spec, base, gold, proofs
         (out / "answers.json").write_bytes(encode(baseline) + b"\n")
         require(audit.sources() == m["sources"], "sources changed during run")
         checkpoint("after")
@@ -232,6 +268,8 @@ def run(args):
             audit.checksums(out), encoding="ascii", newline="\n"
         )
         source.unlink(missing_ok=True)
+        manifest.unlink(missing_ok=True)
+        oracle.unlink(missing_ok=True)
     if args.record:
         check.review(out)
         out = shutil.copytree(out, ROOT / "runs" / run_id)
