@@ -148,6 +148,11 @@ def run(args):
         page_cache_mib=stack.stack.PAGE_CACHE_MIB,
         tx_timeout_ms=stack.TX_MS,
         phase_limit_s=1800,
+        capacity_probe=(
+            "Docker Desktop df + MemAvailable, Windows disk + RAM"
+            if env.WINDOWS
+            else "native"
+        ),
         capacity=projection,
         status="RUNNING",
         engines={},
@@ -190,7 +195,7 @@ def run(args):
             with stack.store(name, e) as volume:
                 dest = work / (e + "-load.jsonl")
                 db = runner.invoke(
-                    name, volume, e, "load", source, dest, "stream", start
+                    name, volume, e, "load", source, dest, "stream", start, m["space"]
                 )
                 rows = audit.read_lines(dest)
                 check.validate_load(e, fixture, rows)
@@ -215,7 +220,15 @@ def run(args):
                     request.write_bytes(encode(spec))
                     raw = work / "output.jsonl"
                     db = runner.invoke(
-                        name, volume, arm, "read", request, raw, key.lower(), start
+                        name,
+                        volume,
+                        arm,
+                        "read",
+                        request,
+                        raw,
+                        key.lower(),
+                        start,
+                        m["space"],
                     )
                     rows = audit.read_lines(raw)
                     details = rows.pop()

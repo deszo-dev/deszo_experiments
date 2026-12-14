@@ -66,19 +66,23 @@ def host():
     }
 
 
-def resources():
+def resources(guest_stats=None):
     if WINDOWS:
         vhd = Path(os.environ["LOCALAPPDATA"]) / "Docker/wsl/disk/docker_data.vhdx"
         disk = shutil.disk_usage(vhd.parent)
-        stats = output(
-            "wsl.exe",
-            "--distribution",
-            "docker-desktop",
-            "--exec",
-            "sh",
-            "-c",
-            "df -k /mnt/docker-desktop-disk; head -n 5 /proc/meminfo",
-        ).splitlines()
+        stats = (
+            guest_stats
+            if guest_stats is not None
+            else output(
+                "wsl.exe",
+                "--distribution",
+                "docker-desktop",
+                "--exec",
+                "sh",
+                "-c",
+                "df -k /mnt/docker-desktop-disk; head -n 5 /proc/meminfo",
+            ).splitlines()
+        )
         guest = int(stats[1].split()[3]) * 1024
         guest_mem = (
             int(

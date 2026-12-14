@@ -4,6 +4,7 @@ import shutil
 import subprocess
 import threading
 import time
+import uuid
 from contextlib import nullcontext
 from harness import (
     isolated as env,
@@ -14,26 +15,41 @@ from harness import (
 )
 
 
-def resources():
-    # Docker Desktop may briefly fail to spawn a WSL probe. Never substitute
-    # stale values, and never retry a measured capacity violation.
+def guest_stats(container=None, neo=False):
+    # Both paths live on Docker Desktop's Linux data disk. No bind mounts.
+    if container:
+        mount = "/work" if neo else "/var/lib/postgresql/data"
+        output = env.docker(
+            "exec", container, "sh", "-ec", f"df -k {mount}; head -n 5 /proc/meminfo"
+        )
+    else:
+        run = "exp001-kg05b-" + uuid.uuid4().hex[:12]
+        args = env.container(run, "space") + [
+            "--user",
+            "65534:65534",
+            env.image("rust"),
+            "-ec",
+            "df -k /; head -n 5 /proc/meminfo",
+        ]
+        output = env.output(*args)
+    return output.splitlines()
+
+
+def resources(container=None, neo=False):
+    if not env.WINDOWS:
+        return env.resources()
+    # Retry a failed command, never a measured capacity violation.
     for attempt in range(3):
         try:
-            return env.resources()
-        except subprocess.CalledProcessError as exc:
-            if (
-                not env.WINDOWS
-                or not isinstance(exc.cmd, (list, tuple))
-                or not exc.cmd
-                or exc.cmd[0] != "wsl.exe"
-                or attempt == 2
-            ):
+            return env.resources(guest_stats(container, neo))
+        except subprocess.CalledProcessError:
+            if attempt == 2:
                 raise
-            print("WSL capacity probe failed, retry", attempt + 1, flush=True)
+            print("Docker capacity probe failed, retry", attempt + 1, flush=True)
             time.sleep(attempt + 1)
 
 
-def invoke(run, volume, arm, phase, source, dest, task, start):
+def invoke(run, volume, arm, phase, source, dest, task, start, snapshots):
     neo = arm.startswith("B3")
     role = phase + "-" + task
     database = (
@@ -106,7 +122,9 @@ def invoke(run, volume, arm, phase, source, dest, task, start):
                     except subprocess.TimeoutExpired:
                         if time.monotonic() >= end:
                             raise
-                        env.check_space(start, resources())
+                        snap = resources(cid or run + "-" + role, neo)
+                        snapshots[f"{run}-{role}-{len(snapshots)}"] = snap
+                        env.check_space(start, snap)
             except BaseException:
                 for container in env.docker(
                     "ps",

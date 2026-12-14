@@ -47,13 +47,15 @@ class Grouped(unittest.TestCase):
                 audit.sha(stream.read_bytes()), self.fixture["input_sha256"]
             )
 
+    @patch.object(stack, "guest_stats", return_value=["fresh"])
     @patch.object(stack.env, "WINDOWS", True)
     @patch.object(stack.time, "sleep")
-    def test_probe(self, sleep):
-        fail = subprocess.CalledProcessError(1, ("wsl.exe",))
+    def test_probe(self, sleep, stats):
+        fail = subprocess.CalledProcessError(1, ("docker",))
         with patch.object(stack.env, "resources", side_effect=[fail, {"fresh": True}]):
             self.assertEqual(stack.resources(), {"fresh": True})
             sleep.assert_called_once_with(1)
+            self.assertEqual(stats.call_count, 2)
         with patch.object(stack.env, "resources", side_effect=fail) as probe:
             with self.assertRaises(subprocess.CalledProcessError):
                 stack.resources()
