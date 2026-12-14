@@ -1,0 +1,28 @@
+{
+  "revision": "0.1.1",
+  "base": "iam-00/MANIFEST.json",
+  "base_revision": "0.1.0",
+  "stage": "IAM-01",
+  "profiles": ["P0", "P1"],
+  "arms": ["A1", "A5", "A6", "A7", "A9"],
+  "add_object": {"id":"service1","owner":"service:svc","resource":"rs-a","tenant":null},
+  "machine_grant": {"actor":"service:svc","resource":"rs-a","scopes":["research:read"],"objects":["service1"]},
+  "O09a": "Validate the machine token, allow service1 and deny a1 under the same grant.",
+  "O15b": "P0 only. Conditional on legacy OAuth 2.0 token requests being supported. Reject an inconsistent registered callback in that mode.",
+  "M06_control": "IAM-02 only. Allow u4 with independent rs-b grant to read b2 before evaluating wrong-audience rejection on the same resource and subject.",
+  "login": "Independent IdP fixture required for I01-I03. Local account logins count only toward local flows.",
+  "tls": "Ephemeral test CA and pinned browser leaf public key. Only loopback publication. Internal non-public AS to gateway transport and database on a private Docker network.",
+  "authority": "https://as.iam.test:19443",
+  "web_redirect": "https://web.iam.test:19444/cb",
+  "native_redirect": "http://127.0.0.1:8765/cb",
+  "issued_at_tolerance_s": 5,
+  "bounds": {"cpu":4,"ram_mib":4096,"disk_gib":20},
+  "interpretation": [
+    "A documented or advertised capability never counts as a successful request.",
+    "Count P0/P4 O13a and O13b here only for P0. No P4 result is implied.",
+    "An incomplete assertion or unavailable prerequisite is not PASS. Keep observed failures distinct from harness limitations.",
+    "P0 token endpoint compatibility concerns are evaluated separately from user login and the legacy flow.",
+    "Client-only controls do not establish a property of the provider. A9 is a specialist, no standalone P1 claim.",
+    "No public accounts, remote clients, stress, discovery of vulnerabilities, credentials from outside the run, or production integration."
+  ]
+}

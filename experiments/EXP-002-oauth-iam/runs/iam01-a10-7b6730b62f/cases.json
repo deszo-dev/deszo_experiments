@@ -1,0 +1,182 @@
+[
+  {
+    "id": "O01",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_app_exited"
+  },
+  {
+    "id": "O02",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_app_exited"
+  },
+  {
+    "id": "O03a",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_app_exited"
+  },
+  {
+    "id": "O03b",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_app_exited"
+  },
+  {
+    "id": "O04",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_app_exited"
+  },
+  {
+    "id": "O05",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_app_exited"
+  },
+  {
+    "id": "O06a",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_app_exited"
+  },
+  {
+    "id": "O06b",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_app_exited"
+  },
+  {
+    "id": "O07a",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_app_exited"
+  },
+  {
+    "id": "O07b",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_app_exited"
+  },
+  {
+    "id": "O08",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_app_exited"
+  },
+  {
+    "id": "O09a",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_app_exited"
+  },
+  {
+    "id": "O09b",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_app_exited"
+  },
+  {
+    "id": "O10a",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_app_exited"
+  },
+  {
+    "id": "O10b",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_app_exited"
+  },
+  {
+    "id": "O11",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_app_exited"
+  },
+  {
+    "id": "O12",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_app_exited"
+  },
+  {
+    "id": "O13a",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_app_exited"
+  },
+  {
+    "id": "O13b",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_app_exited"
+  },
+  {
+    "id": "I01",
+    "profile": "P1",
+    "verdict": "BLOCKED",
+    "reason": "discovery_app_exited"
+  },
+  {
+    "id": "I02",
+    "profile": "P1",
+    "verdict": "BLOCKED",
+    "reason": "discovery_app_exited"
+  },
+  {
+    "id": "I03",
+    "profile": "P1",
+    "verdict": "BLOCKED",
+    "reason": "discovery_app_exited"
+  },
+  {
+    "id": "I04",
+    "profile": "P1",
+    "verdict": "BLOCKED",
+    "reason": "discovery_app_exited"
+  },
+  {
+    "id": "I05",
+    "profile": "P1",
+    "verdict": "BLOCKED",
+    "reason": "discovery_app_exited"
+  },
+  {
+    "id": "I06",
+    "profile": "P1",
+    "verdict": "BLOCKED",
+    "reason": "discovery_app_exited"
+  },
+  {
+    "id": "I07",
+    "profile": "P1",
+    "verdict": "BLOCKED",
+    "reason": "discovery_app_exited"
+  },
+  {
+    "id": "O14",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_app_exited"
+  },
+  {
+    "id": "O15a",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_app_exited"
+  },
+  {
+    "id": "O15b",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_app_exited"
+  },
+  {
+    "id": "O16",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_app_exited"
+  }
+]

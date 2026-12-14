@@ -1,0 +1,44 @@
+{
+  "A1": {
+    "tag": "quay.io/keycloak/keycloak:26.8.2",
+    "index": "sha256:8671e6d0c04be1cbad611282a4f01180c548af08a2b028686b00245e90c24406",
+    "platform": "linux/amd64",
+    "image": "quay.io/keycloak/keycloak@sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4"
+  },
+  "A5": {
+    "tag": "ghcr.io/logto-io/logto:1.47.0",
+    "index": "sha256:178f43826ac7fca253e1bb730ad6b18a969bec17894fd462ad655f8de4cd8bbf",
+    "platform": "linux/amd64",
+    "image": "ghcr.io/logto-io/logto@sha256:c978a471b214198592271e0f63c669ce2c87243f06481297ef9107e0ed68664f"
+  },
+  "A6": {
+    "tag": "ghcr.io/sebadob/rauthy:0.38.3",
+    "index": "sha256:f49977b946078400e6e112cfea020d4d242b8fa6f99661dd7e9eef63cf36f69d",
+    "platform": "linux/amd64",
+    "image": "ghcr.io/sebadob/rauthy@sha256:92e6b2ceb6cfa9bc0731c8b58b12421ce6c39d91978ce01e8de26a191facc979"
+  },
+  "A7": {
+    "tag": "docker.io/casbin/casdoor:v4.37.0",
+    "index": "sha256:b4b23adefe0e32cc15367a9ff4a0eb4d7eb5871659ba1bf4770d840a702edaea",
+    "platform": "linux/amd64",
+    "image": "docker.io/casbin/casdoor@sha256:b51d84f6357dd205db4145f0deb4b1f6c0bee7ea6a3e90e5d076a4a6a6926594"
+  },
+  "A9": {
+    "tag": "docker.io/authplane/authserver:0.2.4",
+    "index": "sha256:e6d0db462ee0d7039fe152f38bf9a01a22d01d6d72f01c51308dad33c6cf2754",
+    "platform": "linux/amd64",
+    "image": "docker.io/authplane/authserver@sha256:a3147c249853e5e365a7943799b7376c855bac81ecf0ad426e0e27ba08ad59a1"
+  },
+  "db": {
+    "tag": "docker.io/library/postgres:17.11-alpine3.23",
+    "index": "sha256:3a5d537cf82c9dc297fe985add4a7e1111b5c9ec52439073968d0fec9cf1ed08",
+    "platform": "linux/amd64",
+    "image": "docker.io/library/postgres@sha256:d680ba94a0b8e53652a59432dd9af9a84cf5029b4c8501f509bcd1e8f4587f6c"
+  },
+  "proxy": {
+    "tag": "docker.io/library/caddy:2-alpine",
+    "index": "sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+    "platform": "linux/amd64",
+    "image": "docker.io/library/caddy@sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424"
+  }
+}

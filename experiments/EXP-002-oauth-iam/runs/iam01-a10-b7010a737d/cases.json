@@ -1,0 +1,191 @@
+[
+  {
+    "id": "O01",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "utc": "2026-12-14T16:36:54+00:00",
+    "reason": "TimeoutError"
+  },
+  {
+    "id": "O02",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "utc": "2026-12-14T16:37:03+00:00",
+    "reason": "TimeoutError"
+  },
+  {
+    "id": "O03a",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "prerequisite_missing"
+  },
+  {
+    "id": "O03b",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "prerequisite_missing"
+  },
+  {
+    "id": "O04",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "prerequisite_missing"
+  },
+  {
+    "id": "O05",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "prerequisite_missing"
+  },
+  {
+    "id": "O06a",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "prerequisite_missing"
+  },
+  {
+    "id": "O06b",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "prerequisite_missing"
+  },
+  {
+    "id": "O07a",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "prerequisite_missing"
+  },
+  {
+    "id": "O07b",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "prerequisite_missing"
+  },
+  {
+    "id": "O08",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "prerequisite_missing"
+  },
+  {
+    "id": "O09a",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "utc": "2026-12-14T16:37:03+00:00",
+    "reason": "human_control_missing"
+  },
+  {
+    "id": "O09b",
+    "profile": "P0",
+    "verdict": "PASS",
+    "utc": "2026-12-14T16:37:03+00:00",
+    "response": "400/unauthorized_client"
+  },
+  {
+    "id": "O10a",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "prerequisite_missing"
+  },
+  {
+    "id": "O10b",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "prerequisite_missing"
+  },
+  {
+    "id": "O11",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "prerequisite_missing"
+  },
+  {
+    "id": "O12",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "prerequisite_missing"
+  },
+  {
+    "id": "O13a",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "prerequisite_missing"
+  },
+  {
+    "id": "O13b",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "prerequisite_missing"
+  },
+  {
+    "id": "I01",
+    "profile": "P1",
+    "verdict": "NOT RUN",
+    "utc": "2026-12-14T16:37:03+00:00",
+    "reason": "federation_not_configured"
+  },
+  {
+    "id": "I02",
+    "profile": "P1",
+    "verdict": "NOT RUN",
+    "utc": "2026-12-14T16:37:03+00:00",
+    "reason": "federation_not_configured"
+  },
+  {
+    "id": "I03",
+    "profile": "P1",
+    "verdict": "NOT RUN",
+    "utc": "2026-12-14T16:37:03+00:00",
+    "reason": "second_link_not_configured"
+  },
+  {
+    "id": "I04",
+    "profile": "P1",
+    "verdict": "BLOCKED",
+    "reason": "prerequisite_missing"
+  },
+  {
+    "id": "I05",
+    "profile": "P1",
+    "verdict": "NOT RUN",
+    "utc": "2026-12-14T16:37:03+00:00",
+    "reason": "session_lifecycle_not_exercised"
+  },
+  {
+    "id": "I06",
+    "profile": "P1",
+    "verdict": "BLOCKED",
+    "reason": "prerequisite_missing"
+  },
+  {
+    "id": "I07",
+    "profile": "P1",
+    "verdict": "NOT RUN",
+    "utc": "2026-12-14T16:37:03+00:00",
+    "reason": "admin_crud_not_exercised"
+  },
+  {
+    "id": "O14",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "prerequisite_missing"
+  },
+  {
+    "id": "O15a",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "prerequisite_missing"
+  },
+  {
+    "id": "O15b",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "prerequisite_missing"
+  },
+  {
+    "id": "O16",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "prerequisite_missing"
+  }
+]

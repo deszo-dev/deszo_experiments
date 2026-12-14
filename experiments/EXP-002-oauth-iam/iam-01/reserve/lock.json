@@ -1,0 +1,16 @@
+{
+  "arm": "A10",
+  "product": "Authorizer",
+  "edition": "OSS",
+  "base": "0.1.1",
+  "kind": "reserve for A9",
+  "tag": "quay.io/authorizer/authorizer:2.5.2",
+  "index": "sha256:a5d4f3d7a744a25b4699bd81bc48dd1dbbb0884f42b7c2267295dfc3d3b645df",
+  "image": "quay.io/authorizer/authorizer@sha256:51a3cdeba1c689897d022b4d6ea5faf6ea2835dcd726f8ab02faf3f12ab89538",
+  "platform": "linux/amd64",
+  "license": "Apache-2.0 core",
+  "license_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+  "repo_advisories": "https://api.github.com/repos/authorizerdev/authorizer/security-advisories?per_page=100",
+  "advisory_file_sha256": "c9562293db967348473240515a54842c0475965294dad1c52a658b10689e2594",
+  "date": "2026-12-14"
+}

@@ -1,0 +1,649 @@
+{
+  "retrieved_utc": "2026-12-14T15:04:28+00:00",
+  "scope": "IAM-00 P0/P1 review, release-specific license Git blobs, public GitHub repository advisories (preliminary version filter only), HTTPS response body SHA-256 after transport decoding. Mutable pages may change. No release of third-party snapshots.",
+  "products": {
+    "A1": {
+      "tag": "26.8.2",
+      "license_blob_verified": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "latest_release_at_capture": "26.8.2",
+      "published": "2026-11-05T16:00:19Z",
+      "advisories": "https://api.github.com/repos/keycloak/keycloak/security-advisories?per_page=100",
+      "feed_sha256": "8a7187064c12529063f02f867c13250e552556f21b6986c9e66fdaaf8621208b",
+      "entries": 84,
+      "review_high_critical": [
+        [
+          "GHSA-f8m4-v488-rmrm",
+          "org.keycloak:keycloak-services",
+          "< 26.37.1",
+          "26.7.1"
+        ],
+        [
+          "GHSA-5q66-v53q-pm35",
+          "org.keycloak.userprofile",
+          "22.0.2",
+          ">= 22.0.3"
+        ]
+      ]
+    },
+    "A5": {
+      "tag": "v1.47.0",
+      "license_blob_verified": "a612ad9813b006ce81d1ee438dd784da99a54007",
+      "latest_release_at_capture": "v1.47.0",
+      "published": "2026-12-07T07:20:52Z",
+      "advisories": "https://api.github.com/repos/logto-io/logto/security-advisories?per_page=100",
+      "feed_sha256": "90a11b517678fd2fc16c0443a760e781efc4b4033796522ba81a3342bd9f6598",
+      "entries": 36,
+      "review_high_critical": [
+        [
+          "GHSA-q2cp-fxqr-p6x9",
+          "@logto/core",
+          "= 1.46.0",
+          "1.47.0"
+        ],
+        [
+          "GHSA-59v6-83r4-9883",
+          "@logto/core-kit",
+          "<= 2.14.0",
+          "2.15.0"
+        ]
+      ]
+    },
+    "A6": {
+      "tag": "v0.38.3",
+      "license_blob_verified": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "latest_release_at_capture": "v0.38.3",
+      "published": "2026-12-11T10:35:05Z",
+      "advisories": "https://api.github.com/repos/sebadob/rauthy/security-advisories?per_page=100",
+      "feed_sha256": "f78a0a40fdf5e3e7195253c4cc34b79e3be60407d8b1fb14894728fda7d18969",
+      "entries": 7,
+      "review_high_critical": []
+    },
+    "A7": {
+      "tag": "v4.37.0",
+      "license_blob_verified": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "latest_release_at_capture": "v4.37.0",
+      "published": "2026-12-12T07:14:28Z",
+      "advisories": "https://api.github.com/repos/casdoor/casdoor/security-advisories?per_page=100",
+      "feed_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "entries": 0,
+      "review_high_critical": []
+    },
+    "A9": {
+      "tag": "v0.2.4",
+      "license_blob_verified": "dba13ed2ddf783ee8118c6a581dbf75305f816a3",
+      "latest_release_at_capture": "v0.2.4",
+      "published": "2026-11-20T02:03:10Z",
+      "advisories": "https://api.github.com/repos/AuthPlane/authserver/security-advisories?per_page=100",
+      "feed_sha256": "7afa5487c5eb82aa05d53191e74aee6ce559010ad6d183d6277fe45e3b22dcfc",
+      "entries": 3,
+      "review_high_critical": []
+    }
+  },
+  "documents": [
+    {
+      "id": "S1",
+      "url": "https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-18",
+      "utc": "2026-12-14T15:02:55+00:00",
+      "http": 200,
+      "bytes": 547673,
+      "sha256": "2242b34ed110090de13a4a918272b947ebb9fecc967420acf89c31ad8e30d5f5"
+    },
+    {
+      "id": "S1-old",
+      "url": "https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-13",
+      "utc": "2026-12-14T15:02:56+00:00",
+      "http": 200,
+      "bytes": 475023,
+      "sha256": "acdc5fa0519a2f371979847daa914aa6324c8958d232a5e4501e3f16d5ffc3de"
+    },
+    {
+      "id": "S2",
+      "url": "https://www.rfc-editor.org/rfc/rfc9700",
+      "utc": "2026-12-14T15:02:58+00:00",
+      "http": 200,
+      "final_url": "https://www.rfc-editor.org/info/rfc9700/",
+      "bytes": 1141593,
+      "sha256": "6f472098b65e802bfe50efc68a57fd77b1dfa6c8af34ccc42ba2707619e41bce"
+    },
+    {
+      "id": "S3a",
+      "url": "https://www.rfc-editor.org/rfc/rfc7636",
+      "utc": "2026-12-14T15:02:56+00:00",
+      "http": 200,
+      "final_url": "https://www.rfc-editor.org/info/rfc7636/",
+      "bytes": 296935,
+      "sha256": "d83d4a30eb9f20a4d4238453b58a2d4b0c294d5b0b2dc42948e5ce1df173d833"
+    },
+    {
+      "id": "S3b",
+      "url": "https://www.rfc-editor.org/rfc/rfc8252",
+      "utc": "2026-12-14T15:02:57+00:00",
+      "http": 200,
+      "final_url": "https://www.rfc-editor.org/info/rfc8252/",
+      "bytes": 328782,
+      "sha256": "2ae22f74f7093999f07556bbe57addca6e7880de0ca78f91ed20b3b795b494c4"
+    },
+    {
+      "id": "S3c",
+      "url": "https://www.rfc-editor.org/rfc/rfc9207",
+      "utc": "2026-12-14T15:02:57+00:00",
+      "http": 200,
+      "final_url": "https://www.rfc-editor.org/info/rfc9207/",
+      "bytes": 315918,
+      "sha256": "738294acb00ef924a280377310163650fcfb49bcfddc8bd7996be60c7e7dcb34"
+    },
+    {
+      "id": "S4a",
+      "url": "https://openid.net/specs/openid-connect-core-1_0.html",
+      "utc": "2026-12-14T15:02:54+00:00",
+      "http": 200,
+      "bytes": 437508,
+      "sha256": "4d016752a645e8a3c259baa4173b5a90cb6c82898ce868fc8444adde262a5aed"
+    },
+    {
+      "id": "S4b",
+      "url": "https://openid.net/specs/openid-connect-discovery-1_0.html",
+      "utc": "2026-12-14T15:02:55+00:00",
+      "http": 200,
+      "bytes": 109112,
+      "sha256": "0401a07b35de50e914e195aa2c3c64cc4f6542464381c885d24a2623fbf75ec2"
+    },
+    {
+      "id": "S4c",
+      "url": "https://www.rfc-editor.org/rfc/rfc8414",
+      "utc": "2026-12-14T15:02:58+00:00",
+      "http": 200,
+      "final_url": "https://www.rfc-editor.org/info/rfc8414/",
+      "bytes": 363767,
+      "sha256": "8fef746bd16fae688ae37db9fabf148be73f767dd0472b5615f9e6cf728e189a"
+    },
+    {
+      "id": "S5a",
+      "url": "https://www.rfc-editor.org/rfc/rfc7009",
+      "utc": "2026-12-14T15:02:57+00:00",
+      "http": 200,
+      "final_url": "https://www.rfc-editor.org/info/rfc7009/",
+      "bytes": 221869,
+      "sha256": "5bef901cc8e8e03dbe5b0cf3f465577a0875095809ed3f332476f6693524f4b8"
+    },
+    {
+      "id": "S5b",
+      "url": "https://www.rfc-editor.org/rfc/rfc7662",
+      "utc": "2026-12-14T15:02:58+00:00",
+      "http": 200,
+      "final_url": "https://www.rfc-editor.org/info/rfc7662/",
+      "bytes": 266705,
+      "sha256": "9dec6393de0652eb58c403c35bd6e506cc1e198a66561d44fac0a02b28ac0de6"
+    },
+    {
+      "id": "S5c",
+      "url": "https://www.rfc-editor.org/rfc/rfc9068",
+      "utc": "2026-12-14T15:02:58+00:00",
+      "http": 200,
+      "final_url": "https://www.rfc-editor.org/info/rfc9068/",
+      "bytes": 461398,
+      "sha256": "3ffc9aab7550998534da8b997040d11d122efaa981577a63cf6dd7a82e8e28ed"
+    },
+    {
+      "id": "S6a",
+      "url": "https://www.rfc-editor.org/rfc/rfc8707",
+      "utc": "2026-12-14T15:02:58+00:00",
+      "http": 200,
+      "final_url": "https://www.rfc-editor.org/info/rfc8707/",
+      "bytes": 317611,
+      "sha256": "715a858825ba2319acd774044366c01f8c9e70e00225e31176798bf28490bc7b"
+    },
+    {
+      "id": "S6b",
+      "url": "https://www.rfc-editor.org/rfc/rfc9728",
+      "utc": "2026-12-14T15:02:58+00:00",
+      "http": 200,
+      "final_url": "https://www.rfc-editor.org/info/rfc9728/",
+      "bytes": 744443,
+      "sha256": "eb7b007f88930e13bce8dc09bc4addb17175eb39431683dfe8313a13eae9d5b3"
+    },
+    {
+      "id": "S7a",
+      "url": "https://www.rfc-editor.org/rfc/rfc7591",
+      "utc": "2026-12-14T15:03:00+00:00",
+      "http": 200,
+      "final_url": "https://www.rfc-editor.org/info/rfc7591/",
+      "bytes": 465312,
+      "sha256": "0a245d91f14716c62ca3e2b0ad7093da97e6616cf31f3e467da0eb3180b03ccb"
+    },
+    {
+      "id": "S7b",
+      "url": "https://datatracker.ietf.org/doc/html/draft-ietf-oauth-client-id-metadata-document-03",
+      "utc": "2026-12-14T15:02:59+00:00",
+      "http": 200,
+      "bytes": 176040,
+      "sha256": "2da0edc2e24213ba19b43bab93c4a9b1921d3a4bedd264372f6893e47e8568fe"
+    },
+    {
+      "id": "S7-old",
+      "url": "https://datatracker.ietf.org/doc/html/draft-ietf-oauth-client-id-metadata-document-00",
+      "utc": "2026-12-14T15:03:00+00:00",
+      "http": 200,
+      "bytes": 100918,
+      "sha256": "f538b6f913a090e148306d3c066a97fd49b751f862b21490adc33fa2a930d842"
+    },
+    {
+      "id": "S8a",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization",
+      "utc": "2026-12-14T15:03:21+00:00",
+      "error": "ReadTimeout"
+    },
+    {
+      "id": "S8b",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/client-registration",
+      "utc": "2026-12-14T15:03:19+00:00",
+      "error": "ConnectTimeout"
+    },
+    {
+      "id": "S8c",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations",
+      "utc": "2026-12-14T15:03:19+00:00",
+      "error": "ConnectTimeout"
+    },
+    {
+      "id": "S8d",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/authorization-server-discovery",
+      "utc": "2026-12-14T15:03:03+00:00",
+      "http": 200,
+      "bytes": 166958,
+      "sha256": "8a01079acee5d4efa5e7f6ebcf025cabef729e192f50043261c6ea76c204875e"
+    },
+    {
+      "id": "S9",
+      "url": "https://developers.openai.com/plugins/build/auth",
+      "utc": "2026-12-14T15:03:03+00:00",
+      "http": 200,
+      "bytes": 752013,
+      "sha256": "19022920267761e16ac20bec05730c91404abba398f1199ccd53c7849f5bf30b"
+    },
+    {
+      "id": "S10",
+      "url": "https://developers.google.com/identity/openid-connect/openid-connect",
+      "utc": "2026-12-14T15:03:08+00:00",
+      "http": 200,
+      "bytes": 191411,
+      "sha256": "eaf68ff85a77e1a7a6c84cc6ac85f297d301c2d31c5718d5a12b47060daf7226"
+    },
+    {
+      "id": "A1.doc1",
+      "url": "https://www.keycloak.org/securing-apps/mcp-authz-server",
+      "utc": "2026-12-14T15:05:45+00:00",
+      "http": 200,
+      "sha256": "862ff30b7076054b896b0c8050f595ce756c1b963981ffe88a2f1f6d90ce4460",
+      "bytes": 61141
+    },
+    {
+      "id": "A1.doc2",
+      "url": "https://www.keycloak.org/docs/latest/server_admin/",
+      "utc": "2026-12-14T15:03:33+00:00",
+      "error": "ReadTimeout"
+    },
+    {
+      "id": "A1.doc3",
+      "url": "https://www.keycloak.org/docs/latest/upgrading/",
+      "utc": "2026-12-14T15:04:28+00:00",
+      "error": "ConnectTimeout"
+    },
+    {
+      "id": "A1.release",
+      "url": "https://github.com/keycloak/keycloak/releases/tag/26.8.2",
+      "utc": "2026-12-14T15:03:18+00:00",
+      "http": 200,
+      "bytes": 179661,
+      "sha256": "753a68a9d7cefa63ba3565484c7ae33dc88fe181ff91c6b737ac54c63ed6dec5"
+    },
+    {
+      "id": "A1.license",
+      "url": "https://raw.githubusercontent.com/keycloak/keycloak/26.8.2/LICENSE.txt",
+      "utc": "2026-12-14T15:03:19+00:00",
+      "http": 200,
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "id": "A1.README",
+      "url": "https://raw.githubusercontent.com/keycloak/keycloak/26.8.2/README.md",
+      "utc": "2026-12-14T15:03:20+00:00",
+      "http": 200,
+      "bytes": 4414,
+      "sha256": "5a5b61cb4caa1e113cc53fd07794fc8b78cafce254761ab6c690dcfb7355879c"
+    },
+    {
+      "id": "A5.doc1",
+      "url": "https://docs.logto.io/integrate-logto/third-party-applications/dynamic-apps",
+      "utc": "2026-12-14T15:03:21+00:00",
+      "http": 200,
+      "bytes": 99120,
+      "sha256": "1b596ff632868c1b8d46acf7aa7323e83b7b3bdc161886acd5fbf8146dfb0da7"
+    },
+    {
+      "id": "A5.doc2",
+      "url": "https://docs.logto.io/use-cases/ai/mcp-server-enable-third-party-ai-agent-access",
+      "utc": "2026-12-14T15:03:21+00:00",
+      "http": 200,
+      "bytes": 165961,
+      "sha256": "159a59b7ae8823e686472036961329181b34a4067d3a1eace850e2bdb905828b"
+    },
+    {
+      "id": "A5.doc3",
+      "url": "https://docs.logto.io/logto-cloud/logto-mcp-server",
+      "utc": "2026-12-14T15:03:24+00:00",
+      "http": 200,
+      "bytes": 121443,
+      "sha256": "4a542679f51fd4084774f85898fc8564ac8f32eba3994e7d72e71be9d1c8c68f"
+    },
+    {
+      "id": "A5.doc4",
+      "url": "https://blog.logto.io/changelogs.2026-august",
+      "utc": "2026-12-14T15:03:22+00:00",
+      "http": 404
+    },
+    {
+      "id": "A5.doc5",
+      "url": "https://blog.logto.io/",
+      "utc": "2026-12-14T15:03:22+00:00",
+      "http": 200,
+      "bytes": 89523,
+      "sha256": "ae06ff538aeba7d611fc1a6ab44e4bc1ba9bc7123a368c00f786e76a8a9e5fab"
+    },
+    {
+      "id": "A5.release",
+      "url": "https://github.com/logto-io/logto/releases/tag/v1.47.0",
+      "utc": "2026-12-14T15:03:24+00:00",
+      "http": 200,
+      "bytes": 183014,
+      "sha256": "b8ddbe27e74953d617da76a6d3b62be1958586e5bfa38946ea533c4769aa9dd6"
+    },
+    {
+      "id": "A5.license",
+      "url": "https://raw.githubusercontent.com/logto-io/logto/v1.47.0/LICENSE",
+      "utc": "2026-12-14T15:03:23+00:00",
+      "http": 200,
+      "bytes": 16725,
+      "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
+    },
+    {
+      "id": "A5.README",
+      "url": "https://raw.githubusercontent.com/logto-io/logto/v1.47.0/README.md",
+      "utc": "2026-12-14T15:03:23+00:00",
+      "http": 200,
+      "bytes": 7248,
+      "sha256": "6386fb6b534aee11852488647cf0ae27984b1ce53daa4c1f096aad9c18725d04"
+    },
+    {
+      "id": "A5.docker-compose.yml",
+      "url": "https://raw.githubusercontent.com/logto-io/logto/v1.47.0/docker-compose.yml",
+      "utc": "2026-12-14T15:03:24+00:00",
+      "http": 200,
+      "bytes": 1659,
+      "sha256": "acfe361a1218db0bdc80f30f6132a079b1beb52427a16025b8872d53710849fc"
+    },
+    {
+      "id": "A6.doc1",
+      "url": "https://sebadob.github.io/rauthy/config/config.html",
+      "utc": "2026-12-14T15:04:28+00:00",
+      "error": "ReadTimeout"
+    },
+    {
+      "id": "A6.doc2",
+      "url": "https://github.com/sebadob/rauthy/releases",
+      "utc": "2026-12-14T15:03:26+00:00",
+      "http": 200,
+      "bytes": 533488,
+      "sha256": "6f299f01581878b415331fde8c1b9a52113f204e159c574a97f79197d41a608f"
+    },
+    {
+      "id": "A6.release",
+      "url": "https://github.com/sebadob/rauthy/releases/tag/v0.38.3",
+      "utc": "2026-12-14T15:03:26+00:00",
+      "http": 200,
+      "bytes": 168682,
+      "sha256": "0e13fde951048ce4be8dec595d8b267c7e68c15a045a6c034d280bddbd61017a"
+    },
+    {
+      "id": "A6.license",
+      "url": "https://raw.githubusercontent.com/sebadob/rauthy/v0.38.3/LICENSE",
+      "utc": "2026-12-14T15:03:25+00:00",
+      "http": 200,
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "id": "A6.README",
+      "url": "https://raw.githubusercontent.com/sebadob/rauthy/v0.38.3/README.md",
+      "utc": "2026-12-14T15:03:26+00:00",
+      "http": 200,
+      "bytes": 14971,
+      "sha256": "9b7fb46ac7bc184bd2879a8fa83e59fcdfbbdcff2718e11e9440019494a12727"
+    },
+    {
+      "id": "A6.config.toml",
+      "url": "https://raw.githubusercontent.com/sebadob/rauthy/v0.38.3/config.toml",
+      "utc": "2026-12-14T15:03:27+00:00",
+      "http": 200,
+      "bytes": 138293,
+      "sha256": "a50f83669550050c797afffaafecf4f7ac01123628725a829aa5ff1fdf97a5f5"
+    },
+    {
+      "id": "A7.doc1",
+      "url": "https://casdoor.ai/docs/mcp-auth/overview/",
+      "utc": "2026-12-14T15:03:28+00:00",
+      "http": 200,
+      "bytes": 104030,
+      "sha256": "a470c31bd19d5c87e2ceffc44742e6b9ccf9bc142d291683be95f82c93a5a35b"
+    },
+    {
+      "id": "A7.doc2",
+      "url": "https://casdoor.ai/docs/mcp-auth/third-party-integration/",
+      "utc": "2026-12-14T15:03:28+00:00",
+      "http": 200,
+      "bytes": 383126,
+      "sha256": "e9c94306a846cd9f4267f8ced2119467a456f4c965b14bbba56ef976ec1c8b6d"
+    },
+    {
+      "id": "A7.doc3",
+      "url": "https://casdoor.ai/docs/application/dynamic-client-registration/",
+      "utc": "2026-12-14T15:03:29+00:00",
+      "http": 200,
+      "bytes": 134842,
+      "sha256": "e35eae84ac827539a9cd9fbbab76393b53d2e7c26a1182a9add405668ff12f3b"
+    },
+    {
+      "id": "A7.doc4",
+      "url": "https://casdoor.ai/docs/how-to-connect/oauth/",
+      "utc": "2026-12-14T15:03:29+00:00",
+      "http": 200,
+      "bytes": 247471,
+      "sha256": "aeae4d8c31ad5851cde34e9337d7f3f59fbe9ee5b48565dbf6e3a747cfe8444c"
+    },
+    {
+      "id": "A7.release",
+      "url": "https://github.com/casdoor/casdoor/releases/tag/v4.37.0",
+      "utc": "2026-12-14T15:03:31+00:00",
+      "http": 200,
+      "bytes": 149983,
+      "sha256": "2a1534f33fad0e045f995ac07869ead7c997485791da51045a24222a131dc911"
+    },
+    {
+      "id": "A7.license",
+      "url": "https://raw.githubusercontent.com/casdoor/casdoor/v4.37.0/LICENSE",
+      "utc": "2026-12-14T15:03:30+00:00",
+      "http": 200,
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "id": "A7.README",
+      "url": "https://raw.githubusercontent.com/casdoor/casdoor/v4.37.0/README.md",
+      "utc": "2026-12-14T15:03:30+00:00",
+      "http": 200,
+      "bytes": 22612,
+      "sha256": "5529fe9e2b2709dc439deba9866c72177230ebe62c99e915f03681e4635467bb"
+    },
+    {
+      "id": "A7.docker-compose.yml",
+      "url": "https://raw.githubusercontent.com/casdoor/casdoor/v4.37.0/docker-compose.yml",
+      "utc": "2026-12-14T15:03:31+00:00",
+      "http": 200,
+      "bytes": 957,
+      "sha256": "f9b7c5074b103bbfce81d9e807a43ca39b0d9ce2539a1c108fd1ef3fc3bbb9c6"
+    },
+    {
+      "id": "A7.conf_app.conf",
+      "url": "https://raw.githubusercontent.com/casdoor/casdoor/v4.37.0/conf/app.conf",
+      "utc": "2026-12-14T15:03:31+00:00",
+      "http": 200,
+      "bytes": 1138,
+      "sha256": "39a73cf5396d770b0aeba662efd6a41acd8046f902754fb3afb69e4d149fb972"
+    },
+    {
+      "id": "A9.doc1",
+      "url": "https://github.com/AuthPlane/authserver",
+      "utc": "2026-12-14T15:03:33+00:00",
+      "http": 200,
+      "bytes": 366278,
+      "sha256": "166942541b13e8bdf52a8adcb6aa17e1a7628eb83fa0b331cb0a81a008a23070"
+    },
+    {
+      "id": "A9.doc2",
+      "url": "https://www.authplane.ai/",
+      "utc": "2026-12-14T15:03:32+00:00",
+      "http": 200,
+      "bytes": 77943,
+      "sha256": "992554d2317e4e5dec9f4b92b437fe2b6cc95d50a2870c1dcd704b5609f6dd96"
+    },
+    {
+      "id": "A9.release",
+      "url": "https://github.com/AuthPlane/authserver/releases/tag/v0.2.4",
+      "utc": "2026-12-14T15:03:34+00:00",
+      "http": 200,
+      "bytes": 158706,
+      "sha256": "21bc9688f48689084d089059bdeefa22a8e686eb9728612ac6c90e13ad3b76f2"
+    },
+    {
+      "id": "A9.license",
+      "url": "https://raw.githubusercontent.com/AuthPlane/authserver/v0.2.4/LICENSE",
+      "utc": "2026-12-14T15:03:33+00:00",
+      "http": 200,
+      "bytes": 34520,
+      "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+    },
+    {
+      "id": "A9.README",
+      "url": "https://raw.githubusercontent.com/AuthPlane/authserver/v0.2.4/README.md",
+      "utc": "2026-12-14T15:03:34+00:00",
+      "http": 200,
+      "bytes": 15720,
+      "sha256": "9e18c079a6bce729952ea807a12d4fa600f223abcd7a10cfd8bbe6aeae20e2e6"
+    },
+    {
+      "id": "A9.docs_guides_federation_oidc.md",
+      "url": "https://raw.githubusercontent.com/AuthPlane/authserver/v0.2.4/docs/guides/federation/oidc.md",
+      "utc": "2026-12-14T15:03:34+00:00",
+      "http": 200,
+      "bytes": 10994,
+      "sha256": "0d4a835d45c6b724714e0e3f0576ccabcff039a44f35283007a893d273988f13"
+    },
+    {
+      "id": "A9.docs_guides_deploy_docker-compose.md",
+      "url": "https://raw.githubusercontent.com/AuthPlane/authserver/v0.2.4/docs/guides/deploy/docker-compose.md",
+      "utc": "2026-12-14T15:03:34+00:00",
+      "http": 200,
+      "bytes": 12878,
+      "sha256": "a7ec85a4351aaaecaa17548d8c732b08c787e20bc77b128b185f51f37bbea0e4"
+    },
+    {
+      "id": "A9.docs_reference_compliance.md",
+      "url": "https://raw.githubusercontent.com/AuthPlane/authserver/v0.2.4/docs/reference/compliance.md",
+      "utc": "2026-12-14T15:03:35+00:00",
+      "http": 200,
+      "bytes": 20540,
+      "sha256": "42cef661e83f220f9a880f7fe635bd85d3a46b333240b9321a50aae7f3fb2344"
+    },
+    {
+      "id": "A5-kit",
+      "url": "https://raw.githubusercontent.com/logto-io/logto/v1.47.0/packages/toolkit/core-kit/package.json",
+      "utc": "2026-12-14T15:06:51+00:00",
+      "http": 200,
+      "sha256": "39d5e0bb4a244c521d8d84df523d966548433690714227803a8be496a2893362",
+      "bytes": 2349
+    },
+    {
+      "id": "A1-sec",
+      "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-f8m4-v488-rmrm",
+      "utc": "2026-12-14T15:05:45+00:00",
+      "http": 200,
+      "sha256": "0e2b4d6791a16a4dc086913aba5df618bb643c35e7f30701b7886c3cab5819e6",
+      "bytes": 151830
+    },
+    {
+      "id": "A6-minimal-doc",
+      "url": "https://raw.githubusercontent.com/sebadob/rauthy/v0.38.3/book/src/config/config_minimal.md",
+      "utc": "2026-12-14T15:06:51+00:00",
+      "http": 200,
+      "sha256": "17fbbf3e9248b1e057f06864cc66907ec167730aabb0b53eb1662915e79a09ee",
+      "bytes": 5396
+    },
+    {
+      "id": "A6-dock",
+      "url": "https://raw.githubusercontent.com/sebadob/rauthy/v0.38.3/book/src/getting_started/docker.md",
+      "utc": "2026-12-14T15:06:51+00:00",
+      "http": 200,
+      "sha256": "ecdcd30ea330a3e9ac9bebf9a2b0a7ef6a0c448b50e2c815b22a92a0c2696853",
+      "bytes": 6742
+    },
+    {
+      "id": "A9-http",
+      "url": "https://raw.githubusercontent.com/AuthPlane/authserver/v0.2.4/docs/reference/http-api.md",
+      "utc": "2026-12-14T15:05:44+00:00",
+      "http": 200,
+      "sha256": "73f69c8733ded5b5e57a72c9de10734112d2b32655ebde91d69b97503e4363be",
+      "bytes": 80181
+    },
+    {
+      "id": "A5-seed",
+      "url": "https://raw.githubusercontent.com/logto-io/logto/v1.47.0/packages/cli/src/commands/database/seed/index.ts",
+      "utc": "2026-12-14T15:06:51+00:00",
+      "http": 200,
+      "sha256": "0ba8a7ab097d21e628dced2ec02f16c68fb412bd1f5e3816c6d1dd0a98ffc3e7",
+      "bytes": 4688
+    },
+    {
+      "id": "S8amd",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/main/docs/specification/2026-07-28/basic/authorization/index.mdx",
+      "utc": "2026-12-14T15:06:51+00:00",
+      "http": 200,
+      "sha256": "65ebc52e39d22886327e69fe3a4c2d3e310e61c5b57627bcaf443353f50f026e",
+      "bytes": 26166
+    },
+    {
+      "id": "S8bmd",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/main/docs/specification/2026-07-28/basic/authorization/client-registration.mdx",
+      "utc": "2026-12-14T15:05:46+00:00",
+      "http": 200,
+      "sha256": "7f63dc8756a751420df17a2d0c5e146b6ed8402a233fe0259a5d695adb489098",
+      "bytes": 10468
+    },
+    {
+      "id": "S8cmd",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/main/docs/specification/2026-07-28/basic/authorization/security-considerations.mdx",
+      "utc": "2026-12-14T15:05:46+00:00",
+      "http": 200,
+      "sha256": "9b62204a9ff17eb1de8c270975759f0d0c191a3534b8d1ba3939e5948ed08f3f",
+      "bytes": 9954
+    },
+    {
+      "id": "S8dmd",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/main/docs/specification/2026-07-28/basic/authorization/authorization-server-discovery.mdx",
+      "utc": "2026-12-14T15:05:46+00:00",
+      "http": 200,
+      "sha256": "2d80118a0187d16f0122e64e6092c49f13d901c650f69712dce1a241a08cfb1d",
+      "bytes": 7969
+    }
+  ]
+}

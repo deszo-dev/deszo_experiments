@@ -1,0 +1,362 @@
+[
+  {
+    "id": "O01",
+    "profile": "P0",
+    "verdict": "PASS",
+    "utc": "2026-12-14T15:56:46+00:00",
+    "exchange": 200,
+    "rs": 200,
+    "ttl_s": 300,
+    "read": true,
+    "oidc": true,
+    "refresh": true,
+    "iss_returned": true
+  },
+  {
+    "id": "O02",
+    "profile": "P0",
+    "verdict": "PASS",
+    "utc": "2026-12-14T15:56:57+00:00",
+    "exchange": 200,
+    "rs": 200,
+    "ttl_s": 300,
+    "read": true,
+    "oidc": true,
+    "refresh": true,
+    "iss_returned": true,
+    "missing_secret": "400",
+    "missing_verifier": "400"
+  },
+  {
+    "id": "O03a",
+    "profile": "P0",
+    "verdict": "PASS",
+    "utc": "2026-12-14T15:57:20+00:00",
+    "responses": [
+      "400",
+      "400/invalid_grant"
+    ]
+  },
+  {
+    "id": "O03b",
+    "profile": "P0",
+    "verdict": "PASS",
+    "utc": "2026-12-14T15:57:23+00:00",
+    "requests": [
+      [
+        400,
+        true
+      ],
+      [
+        400,
+        true
+      ]
+    ],
+    "wrong_proof": "400/invalid_grant"
+  },
+  {
+    "id": "O04",
+    "profile": "P0",
+    "verdict": "PASS",
+    "utc": "2026-12-14T15:57:27+00:00",
+    "successes": 1,
+    "statuses": [
+      "200",
+      "400/invalid_grant",
+      "400/invalid_grant"
+    ]
+  },
+  {
+    "id": "O05",
+    "profile": "P0",
+    "verdict": "PASS",
+    "utc": "2026-12-14T15:57:34+00:00",
+    "foreign_client": "400",
+    "invalid_secret": "401"
+  },
+  {
+    "id": "O06a",
+    "profile": "P0",
+    "verdict": "PASS",
+    "utc": "2026-12-14T15:56:58+00:00",
+    "checks": [
+      [
+        400,
+        true,
+        false
+      ],
+      [
+        400,
+        true,
+        false
+      ],
+      [
+        400,
+        true,
+        false
+      ],
+      [
+        400,
+        true,
+        false
+      ]
+    ]
+  },
+  {
+    "id": "O06b",
+    "profile": "P0",
+    "verdict": "FAIL",
+    "utc": "2026-12-14T15:57:15+00:00",
+    "other_host": 400,
+    "port_change": 400
+  },
+  {
+    "id": "O07a",
+    "profile": "P0",
+    "verdict": "PASS",
+    "utc": "2026-12-14T15:56:58+00:00",
+    "actor": "client",
+    "reject": [
+      403,
+      403,
+      403
+    ],
+    "control": 303
+  },
+  {
+    "id": "O07b",
+    "profile": "P0",
+    "verdict": "PASS",
+    "utc": "2026-12-14T15:56:58+00:00",
+    "actor": "client",
+    "reject": [
+      403
+    ],
+    "control": 303
+  },
+  {
+    "id": "O08",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "utc": "2026-12-14T15:57:34+00:00",
+    "implicit": 200,
+    "implicit_rejected": false,
+    "password_grant": "400"
+  },
+  {
+    "id": "O09a",
+    "profile": "P0",
+    "verdict": "PASS",
+    "utc": "2026-12-14T15:56:58+00:00",
+    "exchange": 200,
+    "distinct": true,
+    "own": 200,
+    "user_object": 403,
+    "subject_present": false
+  },
+  {
+    "id": "O09b",
+    "profile": "P0",
+    "verdict": "PASS",
+    "utc": "2026-12-14T15:56:58+00:00",
+    "response": "400"
+  },
+  {
+    "id": "O10a",
+    "profile": "P0",
+    "verdict": "FAIL",
+    "utc": "2026-12-14T15:59:31+00:00",
+    "response": "200",
+    "no_admin": true,
+    "execute_removed": false
+  },
+  {
+    "id": "O10b",
+    "profile": "P0",
+    "verdict": "PASS",
+    "utc": "2026-12-14T15:59:33+00:00",
+    "response": "200",
+    "no_admin": true,
+    "execute_removed": true
+  },
+  {
+    "id": "O11",
+    "profile": "P0",
+    "verdict": "PASS",
+    "utc": "2026-12-14T15:59:38+00:00",
+    "refresh": "200",
+    "changed": true,
+    "predecessor": "400/invalid_grant"
+  },
+  {
+    "id": "O12",
+    "profile": "P0",
+    "verdict": "PASS",
+    "utc": "2026-12-14T15:59:40+00:00",
+    "within_grant": true,
+    "pair": [
+      "200",
+      "400/invalid_grant"
+    ],
+    "lost_reply_retry": "400/invalid_grant",
+    "issued": 1
+  },
+  {
+    "id": "O13a",
+    "profile": "P0",
+    "verdict": "PASS",
+    "utc": "2026-12-14T16:02:12+00:00",
+    "renew": "400/invalid_grant",
+    "access_at_zero": 200,
+    "remaining_to_exp_s": 148.99,
+    "prior_probe": [
+      147.64,
+      200
+    ],
+    "final_probe": [
+      149.24,
+      401
+    ],
+    "renew_after": "400/invalid_grant"
+  },
+  {
+    "id": "O13b",
+    "profile": "P0",
+    "verdict": "PASS",
+    "utc": "2026-12-14T16:02:15+00:00",
+    "renew": "400/invalid_grant",
+    "access_at_zero": 200,
+    "remaining_to_exp_s": 148.85,
+    "prior_probe": [
+      147.51,
+      200
+    ],
+    "final_probe": [
+      149.11,
+      401
+    ],
+    "renew_after": "400/invalid_grant"
+  },
+  {
+    "id": "I01",
+    "profile": "P1",
+    "verdict": "NOT RUN",
+    "utc": "2026-12-14T16:02:15+00:00",
+    "reason": "federation_not_configured"
+  },
+  {
+    "id": "I02",
+    "profile": "P1",
+    "verdict": "NOT RUN",
+    "utc": "2026-12-14T16:02:15+00:00",
+    "reason": "federation_not_configured"
+  },
+  {
+    "id": "I03",
+    "profile": "P1",
+    "verdict": "NOT RUN",
+    "utc": "2026-12-14T16:02:15+00:00",
+    "reason": "second_link_not_configured"
+  },
+  {
+    "id": "I04",
+    "profile": "P1",
+    "verdict": "PASS",
+    "utc": "2026-12-14T15:56:58+00:00",
+    "actor": "client",
+    "valid": true,
+    "rejected": [
+      "signature",
+      "issuer",
+      "audience",
+      "nonce",
+      "expiry"
+    ]
+  },
+  {
+    "id": "I05",
+    "profile": "P1",
+    "verdict": "NOT RUN",
+    "utc": "2026-12-14T16:02:15+00:00",
+    "reason": "session_lifecycle_not_exercised"
+  },
+  {
+    "id": "I06",
+    "profile": "P1",
+    "verdict": "PASS",
+    "utc": "2026-12-14T15:57:15+00:00",
+    "authenticated_session": true,
+    "actor": "client",
+    "transaction_cookie": true,
+    "clean_callback": true,
+    "clean_app_storage": true
+  },
+  {
+    "id": "I07",
+    "profile": "P1",
+    "verdict": "BLOCKED",
+    "utc": "2026-12-14T15:56:58+00:00",
+    "events": [
+      {
+        "kind": "clients",
+        "ordinary": 401,
+        "create": 200,
+        "read": 200,
+        "edit": 200,
+        "verified": true,
+        "delete": 200
+      },
+      {
+        "kind": "users",
+        "ordinary": 400,
+        "create": 400
+      },
+      {
+        "kind": "roles",
+        "ordinary": 401,
+        "create": 200,
+        "read": 404,
+        "delete": 200
+      },
+      {
+        "kind": "scopes",
+        "ordinary": 400,
+        "create": 400
+      }
+    ],
+    "reason": "admin_audit_or_crud_incomplete"
+  },
+  {
+    "id": "O14",
+    "profile": "P0",
+    "verdict": "PASS",
+    "utc": "2026-12-14T15:57:34+00:00",
+    "success_issuer": true,
+    "error_issuer": true
+  },
+  {
+    "id": "O15a",
+    "profile": "P0",
+    "verdict": "FAIL",
+    "utc": "2026-12-14T15:57:38+00:00",
+    "response": "400"
+  },
+  {
+    "id": "O15b",
+    "profile": "P0",
+    "verdict": "PASS",
+    "utc": "2026-12-14T15:57:42+00:00",
+    "regular": 200,
+    "mismatch": "400"
+  },
+  {
+    "id": "O16",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "utc": "2026-12-14T15:57:15+00:00",
+    "query": 401,
+    "storage_clean": true,
+    "reported_rt_seconds": null,
+    "cap_source": "not_disclosed"
+  }
+]

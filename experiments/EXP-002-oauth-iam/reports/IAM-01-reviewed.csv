@@ -1,0 +1,151 @@
+arm,profile,case,primary_id,primary,supplement_id,supplement,verdict,basis
+A1,P0,O01,iam01-a1-0568d0ac2e,PASS,iam01-a1-c915121f3f,PASS,PASS,primary
+A1,P0,O02,iam01-a1-0568d0ac2e,PASS,iam01-a1-c915121f3f,PASS,PASS,primary
+A1,P0,O03a,iam01-a1-0568d0ac2e,PASS,,,PASS,primary
+A1,P0,O03b,iam01-a1-0568d0ac2e,PASS,,,PASS,primary
+A1,P0,O04,iam01-a1-0568d0ac2e,PASS,,,PASS,primary
+A1,P0,O05,iam01-a1-0568d0ac2e,PASS,,,PASS,primary
+A1,P0,O06a,iam01-a1-0568d0ac2e,PASS,,,PASS,primary
+A1,P0,O06b,iam01-a1-0568d0ac2e,FAIL,,,FAIL,primary
+A1,P0,O07a,iam01-a1-0568d0ac2e,PASS,,,PASS,primary
+A1,P0,O07b,iam01-a1-0568d0ac2e,PASS,,,PASS,primary
+A1,P0,O08,iam01-a1-0568d0ac2e,BLOCKED,iam01-a1-c915121f3f,PASS,PASS,supplement
+A1,P0,O09a,iam01-a1-0568d0ac2e,PASS,,,PASS,primary
+A1,P0,O09b,iam01-a1-0568d0ac2e,PASS,,,PASS,primary
+A1,P0,O10a,iam01-a1-0568d0ac2e,PASS,,,PASS,primary
+A1,P0,O10b,iam01-a1-0568d0ac2e,PASS,,,PASS,primary
+A1,P0,O11,iam01-a1-0568d0ac2e,PASS,,,PASS,primary
+A1,P0,O12,iam01-a1-0568d0ac2e,PASS,,,PASS,primary
+A1,P0,O13a,iam01-a1-0568d0ac2e,PASS,,,PASS,primary
+A1,P0,O13b,iam01-a1-0568d0ac2e,BLOCKED,iam01-a1-c915121f3f,PASS,PASS,supplement
+A1,P1,I01,iam01-a1-0568d0ac2e,PASS,iam01-a1-c915121f3f,PASS,PASS,primary
+A1,P1,I02,iam01-a1-0568d0ac2e,BLOCKED,iam01-a1-c915121f3f,PASS,PASS,supplement
+A1,P1,I03,iam01-a1-0568d0ac2e,NOT RUN,iam01-a1-c915121f3f,PASS,PASS,supplement
+A1,P1,I04,iam01-a1-0568d0ac2e,PASS,,,PASS,primary
+A1,P1,I05,iam01-a1-0568d0ac2e,BLOCKED,iam01-a1-c915121f3f,PASS,PASS,supplement
+A1,P1,I06,iam01-a1-0568d0ac2e,PASS,,,PASS,primary
+A1,P1,I07,iam01-a1-0568d0ac2e,BLOCKED,iam01-a1-c915121f3f,PASS,PASS,supplement
+A1,P0,O14,iam01-a1-0568d0ac2e,PASS,,,PASS,primary
+A1,P0,O15a,iam01-a1-0568d0ac2e,FAIL,,,FAIL,primary
+A1,P0,O15b,iam01-a1-0568d0ac2e,PASS,,,PASS,primary
+A1,P0,O16,iam01-a1-0568d0ac2e,PASS,,,PASS,primary
+A5,P0,O01,iam01-a5-f1f7177a8b,PASS,iam01-a5-934692aa41,PASS,PASS,primary
+A5,P0,O02,iam01-a5-f1f7177a8b,PASS,iam01-a5-934692aa41,PASS,PASS,primary
+A5,P0,O03a,iam01-a5-f1f7177a8b,PASS,,,PASS,primary
+A5,P0,O03b,iam01-a5-f1f7177a8b,PASS,,,PASS,primary
+A5,P0,O04,iam01-a5-f1f7177a8b,PASS,,,PASS,primary
+A5,P0,O05,iam01-a5-f1f7177a8b,PASS,,,PASS,primary
+A5,P0,O06a,iam01-a5-f1f7177a8b,PASS,,,PASS,primary
+A5,P0,O06b,iam01-a5-f1f7177a8b,PASS,,,PASS,primary
+A5,P0,O07a,iam01-a5-f1f7177a8b,PASS,,,PASS,primary
+A5,P0,O07b,iam01-a5-f1f7177a8b,PASS,,,PASS,primary
+A5,P0,O08,iam01-a5-f1f7177a8b,BLOCKED,iam01-a5-934692aa41,PASS,PASS,supplement
+A5,P0,O09a,iam01-a5-f1f7177a8b,PASS,,,PASS,primary
+A5,P0,O09b,iam01-a5-f1f7177a8b,PASS,,,PASS,primary
+A5,P0,O10a,iam01-a5-f1f7177a8b,PASS,,,PASS,primary
+A5,P0,O10b,iam01-a5-f1f7177a8b,PASS,,,PASS,primary
+A5,P0,O11,iam01-a5-f1f7177a8b,FAIL,,,FAIL,primary
+A5,P0,O12,iam01-a5-f1f7177a8b,BLOCKED,,,BLOCKED,primary
+A5,P0,O13a,iam01-a5-f1f7177a8b,PASS,,,PASS,primary
+A5,P0,O13b,iam01-a5-f1f7177a8b,BLOCKED,iam01-a5-934692aa41,PASS,PASS,supplement
+A5,P1,I01,iam01-a5-f1f7177a8b,NOT RUN,iam01-a5-934692aa41,PASS,PASS,supplement
+A5,P1,I02,iam01-a5-f1f7177a8b,NOT RUN,iam01-a5-934692aa41,BLOCKED,BLOCKED,supplement
+A5,P1,I03,iam01-a5-f1f7177a8b,NOT RUN,iam01-a5-934692aa41,BLOCKED,NOT RUN,no_link_roundtrip
+A5,P1,I04,iam01-a5-f1f7177a8b,PASS,,,PASS,primary
+A5,P1,I05,iam01-a5-f1f7177a8b,NOT RUN,iam01-a5-7eda6efd39,PASS,PASS,supplement
+A5,P1,I06,iam01-a5-f1f7177a8b,PASS,,,PASS,primary
+A5,P1,I07,iam01-a5-f1f7177a8b,BLOCKED,iam01-a5-934692aa41,BLOCKED,BLOCKED,supplement
+A5,P0,O14,iam01-a5-f1f7177a8b,PASS,,,PASS,primary
+A5,P0,O15a,iam01-a5-f1f7177a8b,PASS,,,PASS,primary
+A5,P0,O15b,iam01-a5-f1f7177a8b,PASS,,,PASS,primary
+A5,P0,O16,iam01-a5-f1f7177a8b,BLOCKED,iam01-a5-934692aa41,PASS,PASS,supplement
+A6,P0,O01,iam01-a6-29eb99c474,PASS,iam01-a6-bade2a4be8,PASS,PASS,primary
+A6,P0,O02,iam01-a6-29eb99c474,PASS,iam01-a6-bade2a4be8,PASS,PASS,primary
+A6,P0,O03a,iam01-a6-29eb99c474,PASS,,,PASS,primary
+A6,P0,O03b,iam01-a6-29eb99c474,PASS,,,PASS,primary
+A6,P0,O04,iam01-a6-29eb99c474,PASS,,,PASS,primary
+A6,P0,O05,iam01-a6-29eb99c474,PASS,,,PASS,primary
+A6,P0,O06a,iam01-a6-29eb99c474,PASS,,,PASS,primary
+A6,P0,O06b,iam01-a6-29eb99c474,FAIL,,,FAIL,primary
+A6,P0,O07a,iam01-a6-29eb99c474,PASS,,,PASS,primary
+A6,P0,O07b,iam01-a6-29eb99c474,PASS,,,PASS,primary
+A6,P0,O08,iam01-a6-29eb99c474,BLOCKED,iam01-a6-bade2a4be8,BLOCKED,BLOCKED,supplement
+A6,P0,O09a,iam01-a6-29eb99c474,PASS,,,PASS,primary
+A6,P0,O09b,iam01-a6-29eb99c474,PASS,,,PASS,primary
+A6,P0,O10a,iam01-a6-29eb99c474,FAIL,,,FAIL,primary
+A6,P0,O10b,iam01-a6-29eb99c474,PASS,,,PASS,primary
+A6,P0,O11,iam01-a6-29eb99c474,PASS,,,PASS,primary
+A6,P0,O12,iam01-a6-29eb99c474,PASS,,,PASS,primary
+A6,P0,O13a,iam01-a6-29eb99c474,PASS,,,PASS,primary
+A6,P0,O13b,iam01-a6-29eb99c474,PASS,,,PASS,primary
+A6,P1,I01,iam01-a6-29eb99c474,NOT RUN,iam01-a6-bade2a4be8,BLOCKED,BLOCKED,supplement
+A6,P1,I02,iam01-a6-29eb99c474,NOT RUN,iam01-a6-bade2a4be8,BLOCKED,BLOCKED,supplement
+A6,P1,I03,iam01-a6-29eb99c474,NOT RUN,iam01-a6-bade2a4be8,BLOCKED,NOT RUN,no_link_roundtrip
+A6,P1,I04,iam01-a6-29eb99c474,PASS,,,PASS,primary
+A6,P1,I05,iam01-a6-29eb99c474,NOT RUN,iam01-a6-bade2a4be8,BLOCKED,BLOCKED,supplement
+A6,P1,I06,iam01-a6-29eb99c474,PASS,,,PASS,primary
+A6,P1,I07,iam01-a6-29eb99c474,BLOCKED,iam01-a6-bade2a4be8,BLOCKED,BLOCKED,supplement
+A6,P0,O14,iam01-a6-29eb99c474,PASS,,,PASS,primary
+A6,P0,O15a,iam01-a6-29eb99c474,FAIL,,,FAIL,primary
+A6,P0,O15b,iam01-a6-29eb99c474,PASS,,,PASS,primary
+A6,P0,O16,iam01-a6-29eb99c474,BLOCKED,,,BLOCKED,primary
+A7,P0,O01,iam01-a7-4c6a347aac,PASS,iam01-a7-0a4fb35438,PASS,PASS,primary
+A7,P0,O02,iam01-a7-4c6a347aac,FAIL,iam01-a7-0a4fb35438,FAIL,FAIL,primary
+A7,P0,O03a,iam01-a7-4c6a347aac,PASS,,,PASS,primary
+A7,P0,O03b,iam01-a7-4c6a347aac,BLOCKED,,,BLOCKED,primary
+A7,P0,O04,iam01-a7-4c6a347aac,PASS,,,PASS,primary
+A7,P0,O05,iam01-a7-4c6a347aac,PASS,,,PASS,primary
+A7,P0,O06a,iam01-a7-4c6a347aac,BLOCKED,,,BLOCKED,primary
+A7,P0,O06b,iam01-a7-4c6a347aac,FAIL,iam01-a7-0a4fb35438,BLOCKED,BLOCKED,html_shell
+A7,P0,O07a,iam01-a7-4c6a347aac,PASS,,,PASS,primary
+A7,P0,O07b,iam01-a7-4c6a347aac,PASS,,,PASS,primary
+A7,P0,O08,iam01-a7-4c6a347aac,BLOCKED,iam01-a7-0a4fb35438,BLOCKED,BLOCKED,supplement
+A7,P0,O09a,iam01-a7-4c6a347aac,PASS,,,PASS,primary
+A7,P0,O09b,iam01-a7-4c6a347aac,PASS,,,PASS,primary
+A7,P0,O10a,iam01-a7-4c6a347aac,PASS,,,PASS,primary
+A7,P0,O10b,iam01-a7-4c6a347aac,PASS,,,PASS,primary
+A7,P0,O11,iam01-a7-4c6a347aac,PASS,,,PASS,primary
+A7,P0,O12,iam01-a7-4c6a347aac,PASS,,,PASS,primary
+A7,P0,O13a,iam01-a7-4c6a347aac,FAIL,,,FAIL,primary
+A7,P0,O13b,iam01-a7-4c6a347aac,BLOCKED,iam01-a7-0a4fb35438,FAIL,FAIL,supplement
+A7,P1,I01,iam01-a7-4c6a347aac,NOT RUN,iam01-a7-0a4fb35438,PASS,PASS,supplement
+A7,P1,I02,iam01-a7-4c6a347aac,NOT RUN,iam01-a7-0a4fb35438,FAIL,FAIL,supplement
+A7,P1,I03,iam01-a7-4c6a347aac,NOT RUN,iam01-a7-0a4fb35438,BLOCKED,NOT RUN,no_link_roundtrip
+A7,P1,I04,iam01-a7-4c6a347aac,PASS,,,PASS,primary
+A7,P1,I05,iam01-a7-4c6a347aac,NOT RUN,,,NOT RUN,primary
+A7,P1,I06,iam01-a7-4c6a347aac,PASS,,,PASS,primary
+A7,P1,I07,iam01-a7-4c6a347aac,NOT RUN,,,NOT RUN,primary
+A7,P0,O14,iam01-a7-4c6a347aac,BLOCKED,,,BLOCKED,primary
+A7,P0,O15a,iam01-a7-4c6a347aac,PASS,,,PASS,primary
+A7,P0,O15b,iam01-a7-4c6a347aac,FAIL,,,FAIL,primary
+A7,P0,O16,iam01-a7-4c6a347aac,BLOCKED,,,BLOCKED,primary
+A9,P0,O01,iam01-a9-7fcd70539f,BLOCKED,iam01-a9-ea22e34185,BLOCKED,BLOCKED,supplement
+A9,P0,O02,iam01-a9-7fcd70539f,BLOCKED,iam01-a9-ea22e34185,BLOCKED,BLOCKED,supplement
+A9,P0,O03a,iam01-a9-7fcd70539f,BLOCKED,iam01-a9-ea22e34185,BLOCKED,BLOCKED,supplement
+A9,P0,O03b,iam01-a9-7fcd70539f,BLOCKED,iam01-a9-ea22e34185,BLOCKED,BLOCKED,supplement
+A9,P0,O04,iam01-a9-7fcd70539f,BLOCKED,iam01-a9-ea22e34185,BLOCKED,BLOCKED,supplement
+A9,P0,O05,iam01-a9-7fcd70539f,BLOCKED,iam01-a9-ea22e34185,BLOCKED,BLOCKED,supplement
+A9,P0,O06a,iam01-a9-7fcd70539f,BLOCKED,iam01-a9-ea22e34185,BLOCKED,BLOCKED,supplement
+A9,P0,O06b,iam01-a9-7fcd70539f,BLOCKED,iam01-a9-ea22e34185,BLOCKED,BLOCKED,supplement
+A9,P0,O07a,iam01-a9-7fcd70539f,BLOCKED,iam01-a9-ea22e34185,BLOCKED,BLOCKED,supplement
+A9,P0,O07b,iam01-a9-7fcd70539f,BLOCKED,iam01-a9-ea22e34185,BLOCKED,BLOCKED,supplement
+A9,P0,O08,iam01-a9-7fcd70539f,BLOCKED,iam01-a9-ea22e34185,BLOCKED,BLOCKED,supplement
+A9,P0,O09a,iam01-a9-7fcd70539f,BLOCKED,iam01-a9-ea22e34185,BLOCKED,BLOCKED,supplement
+A9,P0,O09b,iam01-a9-7fcd70539f,BLOCKED,iam01-a9-ea22e34185,BLOCKED,BLOCKED,supplement
+A9,P0,O10a,iam01-a9-7fcd70539f,BLOCKED,iam01-a9-ea22e34185,BLOCKED,BLOCKED,supplement
+A9,P0,O10b,iam01-a9-7fcd70539f,BLOCKED,iam01-a9-ea22e34185,BLOCKED,BLOCKED,supplement
+A9,P0,O11,iam01-a9-7fcd70539f,BLOCKED,iam01-a9-ea22e34185,BLOCKED,BLOCKED,supplement
+A9,P0,O12,iam01-a9-7fcd70539f,BLOCKED,iam01-a9-ea22e34185,BLOCKED,BLOCKED,supplement
+A9,P0,O13a,iam01-a9-7fcd70539f,BLOCKED,iam01-a9-ea22e34185,BLOCKED,BLOCKED,supplement
+A9,P0,O13b,iam01-a9-7fcd70539f,BLOCKED,iam01-a9-ea22e34185,BLOCKED,BLOCKED,supplement
+A9,P1,I01,iam01-a9-7fcd70539f,BLOCKED,iam01-a9-ea22e34185,BLOCKED,BLOCKED,supplement
+A9,P1,I02,iam01-a9-7fcd70539f,BLOCKED,iam01-a9-ea22e34185,BLOCKED,BLOCKED,supplement
+A9,P1,I03,iam01-a9-7fcd70539f,BLOCKED,iam01-a9-ea22e34185,BLOCKED,BLOCKED,supplement
+A9,P1,I04,iam01-a9-7fcd70539f,BLOCKED,iam01-a9-ea22e34185,BLOCKED,BLOCKED,supplement
+A9,P1,I05,iam01-a9-7fcd70539f,BLOCKED,iam01-a9-ea22e34185,BLOCKED,BLOCKED,supplement
+A9,P1,I06,iam01-a9-7fcd70539f,BLOCKED,iam01-a9-ea22e34185,BLOCKED,BLOCKED,supplement
+A9,P1,I07,iam01-a9-7fcd70539f,BLOCKED,iam01-a9-ea22e34185,BLOCKED,BLOCKED,supplement
+A9,P0,O14,iam01-a9-7fcd70539f,BLOCKED,iam01-a9-ea22e34185,BLOCKED,BLOCKED,supplement
+A9,P0,O15a,iam01-a9-7fcd70539f,BLOCKED,iam01-a9-ea22e34185,BLOCKED,BLOCKED,supplement
+A9,P0,O15b,iam01-a9-7fcd70539f,BLOCKED,iam01-a9-ea22e34185,BLOCKED,BLOCKED,supplement
+A9,P0,O16,iam01-a9-7fcd70539f,BLOCKED,iam01-a9-ea22e34185,BLOCKED,BLOCKED,supplement

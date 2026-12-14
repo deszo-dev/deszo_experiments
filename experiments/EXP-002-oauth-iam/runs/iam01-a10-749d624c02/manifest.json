@@ -1,0 +1,135 @@
+{
+  "run_id": "iam01-a10-749d624c02",
+  "arm": "A10",
+  "stage": "IAM-01",
+  "kind": "reserve",
+  "replaces": "A9",
+  "profile": "0.1.1",
+  "protocol": "0.1.0",
+  "started_utc": "2026-12-14T16:39:43+00:00",
+  "status": "EXECUTED",
+  "hash": "SHA-256, text LF",
+  "inputs": {
+    "harness/checks.py": "c439645c151d61bd76b8e106fa77a1d2b914da11f757429f8b5a1712ebfd3f3f",
+    "harness/identity.py": "fa9d79039b699d468caf30a48e5795bdfeb46e10de700b8543b2aefb95d0fd2e",
+    "harness/lab.py": "0dd03d6125b3212e2c706e949edd231d66ea5dba114da6724d0b9890ac5187a8",
+    "harness/providers.py": "0f0d54e64bff892ac7059a4ecd3a0d811eb72718ba0a3c9a7fed436316507e6e",
+    "harness/requirements.txt": "2289bea3491faec15f8b842142d9a9fd55bf1a10ea7154ced508485cc7027be2",
+    "harness/resource.py": "d0bd6384de0a571d8a03c4b745c26656e00bb4b391dad19ed5a95a141620cde2",
+    "harness/run.py": "e4300fa1b335f406e0f6fa30e4bfd385b43dadc8979d48cbfb53037bccf83c1f",
+    "harness/scenarios.py": "73fabfe62cfcc147e53084b321907088e9d911ac8bef33ce939e9386b225049e",
+    "harness/setup_clients.py": "66428491ec2ab16b29cae13948b9290fcc9dadda6305d9a59eb394d31e69aab3",
+    "iam-00/CANDIDATES.json": "347ff8fabb5ff71d729c99790f8cc99c271db5722d32506c0134c2661d7e8f20",
+    "iam-00/CASES.json": "4207dccc527f501a906d738014adb4555b2b099e1da3bc4e8b7b05eeb7d16c4c",
+    "iam-00/D0.json": "45bf45f0a389eedf68403305f4fa0623fbd0a181080254cf2ff6d62425913ee3",
+    "iam-00/MANIFEST.json": "90588b6a25786e9346ce1e6a13aa78e5c4ebee09290bdac927612494036c2f84",
+    "iam-00/PROFILE.md": "3a68b0441235eb0781d9fa789e46d3abf8394f10275be0c0a5ee209b2130accd",
+    "iam-00/SOURCES.json": "4db99d89014068996678e733424961baf58f9344da1e19ea50490bb9f285f7ac",
+    "iam-01/images.json": "40617ed2e7d95f2942224385976e1f3287f64837a2df0b5febcc1cc3533d28db",
+    "iam-01/profile.json": "62a035ceb05a830bb001b6c3e8efb599ae76f3009c455797dc7889acc15ba13d",
+    "iam-01/sources.json": "31e5e9a0df404c6187206dcf1e21a9d13ec8e0596eb425553261ec7fba4d9610",
+    "PROTOCOL.md": "c1202fff5e4db146982629052a684e207d3107f77ba4ae3ef8cfb47be3e0d407",
+    "reports/IAM-00-review.md": "577b0a468cf5e1280a190a7dbf8670bef0cf4799a7fb4379b43a5c5bf4cb1ae9",
+    "iam-01/reserve/authorizer.py": "70947868a38534c5fb6429121c9b6f1edeb9b06fa0d46a70469281420898ea16",
+    "iam-01/reserve/lock.json": "8ed4bd76d0439317f5ba547013a85511c85543318641d98534022080dc497d3c",
+    "iam-01/reserve/README.md": "7485af06307c0bbf4d00687596575db7fc2a7b608698a2bcf33c25bd27c9ca24"
+  },
+  "fixture_sha256": "47b3ad0554baeba9d9fa9436dfeb60ff7761be7b19a9c7a3e0e03df38eeac888",
+  "command": "python iam-01/reserve/authorizer.py",
+  "base_commit": "387ba0439e30c658c1b7c8ddda7ac514d5249d91",
+  "host": {
+    "context": "desktop-linux",
+    "engine": "29.9.3",
+    "platform": "linux/amd64",
+    "cpu": 8,
+    "ram": 8221057024,
+    "host": "Windows Docker Desktop WSL2",
+    "host_free": 80125345792,
+    "vhdx_length": 124486942720,
+    "compose": "5.7.0"
+  },
+  "budget": {
+    "cpu": 4,
+    "ram_mib": 4096,
+    "disk_gib": 20
+  },
+  "images": {
+    "app": "quay.io/authorizer/authorizer@sha256:51a3cdeba1c689897d022b4d6ea5faf6ea2835dcd726f8ab02faf3f12ab89538",
+    "gateway": "docker.io/library/caddy@sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424"
+  },
+  "observations": {
+    "offline_access_requested": true,
+    "discovery": {
+      "issuer_match": true,
+      "jwks": true,
+      "s256": true,
+      "resource_scope_advertised": false,
+      "registration": true
+    },
+    "browser": "160.0.8195.19",
+    "registration": "201",
+    "native_ready": true,
+    "service_create": 200,
+    "service_ready": true,
+    "signup": [
+      200,
+      200,
+      200,
+      200
+    ],
+    "client_setup": "configured",
+    "login_form": "email",
+    "optional_mfa_setup": "deferred_in_ui",
+    "admin_disable": 200
+  },
+  "python": "3.11.0",
+  "tools": {
+    "playwright": "1.66.0",
+    "requests": "2.34.2",
+    "PyJWT": "2.15.1",
+    "cryptography": "51.0.1"
+  },
+  "cost": "Local, no paid services. TCO not assessed.",
+  "configuration": "iam-01/reserve/authorizer.py + iam-01/profile.json",
+  "redaction": "Only status, counts, timestamps, labels and booleans. Raw response values and CLI inputs discarded.",
+  "containers": {
+    "gateway": {
+      "id": "4ef461971fe30e60a370c55b2a3cd1d2f5a390fd292ba867d41e961e61910f1a",
+      "cpu": 0.25,
+      "ram": 201326592,
+      "image_id": "sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424"
+    },
+    "app": {
+      "id": "1c25b1a77754dc87e847e73aaf13e6afcb674757b35cf4fddc46f7b88b132011",
+      "cpu": 3.74,
+      "ram": 4026531840,
+      "image_id": "sha256:51a3cdeba1c689897d022b4d6ea5faf6ea2835dcd726f8ab02faf3f12ab89538"
+    }
+  },
+  "owned": {
+    "container": [
+      "4ef461971fe30e60a370c55b2a3cd1d2f5a390fd292ba867d41e961e61910f1a",
+      "1c25b1a77754dc87e847e73aaf13e6afcb674757b35cf4fddc46f7b88b132011"
+    ],
+    "volume": [
+      "iam01-a10-749d624c02_data"
+    ],
+    "network": [
+      "833c03957b66c88a4c9de6b90ea48249c1e38d449bdf2b66ac6e0a8a02297f4f",
+      "6bd76756a19e6053b43260e6b3e8b699b95efddcecfea3e221f3c1b64aa8728b"
+    ]
+  },
+  "ended_utc": "2026-12-14T16:46:10+00:00",
+  "cleanup": "verified",
+  "counts": {
+    "PASS": 18,
+    "FAIL": 6,
+    "NOT RUN": 5,
+    "BLOCKED": 1
+  },
+  "evidence": {
+    "path": "cases.json",
+    "sha256": "ccea05724748fa77cd75461be7f692ff1c8eae9559ea74e830f02db10200e086"
+  },
+  "finished_utc": "2026-12-14T16:46:13+00:00"
+}

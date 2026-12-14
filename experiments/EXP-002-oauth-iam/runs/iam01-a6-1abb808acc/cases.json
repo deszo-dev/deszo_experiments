@@ -1,0 +1,182 @@
+[
+  {
+    "id": "O01",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_SSLError"
+  },
+  {
+    "id": "O02",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_SSLError"
+  },
+  {
+    "id": "O03a",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_SSLError"
+  },
+  {
+    "id": "O03b",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_SSLError"
+  },
+  {
+    "id": "O04",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_SSLError"
+  },
+  {
+    "id": "O05",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_SSLError"
+  },
+  {
+    "id": "O06a",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_SSLError"
+  },
+  {
+    "id": "O06b",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_SSLError"
+  },
+  {
+    "id": "O07a",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_SSLError"
+  },
+  {
+    "id": "O07b",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_SSLError"
+  },
+  {
+    "id": "O08",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_SSLError"
+  },
+  {
+    "id": "O09a",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_SSLError"
+  },
+  {
+    "id": "O09b",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_SSLError"
+  },
+  {
+    "id": "O10a",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_SSLError"
+  },
+  {
+    "id": "O10b",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_SSLError"
+  },
+  {
+    "id": "O11",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_SSLError"
+  },
+  {
+    "id": "O12",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_SSLError"
+  },
+  {
+    "id": "O13a",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_SSLError"
+  },
+  {
+    "id": "O13b",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_SSLError"
+  },
+  {
+    "id": "I01",
+    "profile": "P1",
+    "verdict": "BLOCKED",
+    "reason": "discovery_SSLError"
+  },
+  {
+    "id": "I02",
+    "profile": "P1",
+    "verdict": "BLOCKED",
+    "reason": "discovery_SSLError"
+  },
+  {
+    "id": "I03",
+    "profile": "P1",
+    "verdict": "BLOCKED",
+    "reason": "discovery_SSLError"
+  },
+  {
+    "id": "I04",
+    "profile": "P1",
+    "verdict": "BLOCKED",
+    "reason": "discovery_SSLError"
+  },
+  {
+    "id": "I05",
+    "profile": "P1",
+    "verdict": "BLOCKED",
+    "reason": "discovery_SSLError"
+  },
+  {
+    "id": "I06",
+    "profile": "P1",
+    "verdict": "BLOCKED",
+    "reason": "discovery_SSLError"
+  },
+  {
+    "id": "I07",
+    "profile": "P1",
+    "verdict": "BLOCKED",
+    "reason": "discovery_SSLError"
+  },
+  {
+    "id": "O14",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_SSLError"
+  },
+  {
+    "id": "O15a",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_SSLError"
+  },
+  {
+    "id": "O15b",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_SSLError"
+  },
+  {
+    "id": "O16",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "reason": "discovery_SSLError"
+  }
+]

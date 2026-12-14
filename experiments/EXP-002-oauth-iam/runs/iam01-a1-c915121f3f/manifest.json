@@ -1,0 +1,228 @@
+{
+  "run_id": "iam01-a1-c915121f3f",
+  "arm": "A1",
+  "stage": "IAM-01",
+  "kind": "supplement",
+  "profile": "0.1.1",
+  "protocol": "0.1.0",
+  "hash": "SHA-256, text LF",
+  "base_commit": "387ba0439e30c658c1b7c8ddda7ac514d5249d91",
+  "fixture_sha256": "47b3ad0554baeba9d9fa9436dfeb60ff7761be7b19a9c7a3e0e03df38eeac888",
+  "budget": {
+    "cpu": 4,
+    "ram_mib": 4096,
+    "disk_gib": 20
+  },
+  "python": "3.11.0",
+  "tools": {
+    "playwright": "1.66.0",
+    "requests": "2.34.2",
+    "PyJWT": "2.15.1",
+    "cryptography": "51.0.1"
+  },
+  "configuration": "harness/providers.py + iam-01/{profile.json,followup.py,federation.py}",
+  "cost": "Local only, no paid services. TCO not assessed.",
+  "command": "python iam-01/followup.py A1",
+  "inputs": {
+    "harness/checks.py": "c439645c151d61bd76b8e106fa77a1d2b914da11f757429f8b5a1712ebfd3f3f",
+    "harness/identity.py": "fa9d79039b699d468caf30a48e5795bdfeb46e10de700b8543b2aefb95d0fd2e",
+    "harness/lab.py": "0dd03d6125b3212e2c706e949edd231d66ea5dba114da6724d0b9890ac5187a8",
+    "harness/providers.py": "0f0d54e64bff892ac7059a4ecd3a0d811eb72718ba0a3c9a7fed436316507e6e",
+    "harness/requirements.txt": "2289bea3491faec15f8b842142d9a9fd55bf1a10ea7154ced508485cc7027be2",
+    "harness/resource.py": "d0bd6384de0a571d8a03c4b745c26656e00bb4b391dad19ed5a95a141620cde2",
+    "harness/run.py": "e4300fa1b335f406e0f6fa30e4bfd385b43dadc8979d48cbfb53037bccf83c1f",
+    "harness/scenarios.py": "73fabfe62cfcc147e53084b321907088e9d911ac8bef33ce939e9386b225049e",
+    "harness/setup_clients.py": "66428491ec2ab16b29cae13948b9290fcc9dadda6305d9a59eb394d31e69aab3",
+    "iam-00/CANDIDATES.json": "347ff8fabb5ff71d729c99790f8cc99c271db5722d32506c0134c2661d7e8f20",
+    "iam-00/CASES.json": "4207dccc527f501a906d738014adb4555b2b099e1da3bc4e8b7b05eeb7d16c4c",
+    "iam-00/D0.json": "45bf45f0a389eedf68403305f4fa0623fbd0a181080254cf2ff6d62425913ee3",
+    "iam-00/MANIFEST.json": "90588b6a25786e9346ce1e6a13aa78e5c4ebee09290bdac927612494036c2f84",
+    "iam-00/PROFILE.md": "3a68b0441235eb0781d9fa789e46d3abf8394f10275be0c0a5ee209b2130accd",
+    "iam-00/SOURCES.json": "4db99d89014068996678e733424961baf58f9344da1e19ea50490bb9f285f7ac",
+    "iam-01/images.json": "40617ed2e7d95f2942224385976e1f3287f64837a2df0b5febcc1cc3533d28db",
+    "iam-01/profile.json": "62a035ceb05a830bb001b6c3e8efb599ae76f3009c455797dc7889acc15ba13d",
+    "iam-01/sources.json": "31e5e9a0df404c6187206dcf1e21a9d13ec8e0596eb425553261ec7fba4d9610",
+    "PROTOCOL.md": "c1202fff5e4db146982629052a684e207d3107f77ba4ae3ef8cfb47be3e0d407",
+    "reports/IAM-00-review.md": "577b0a468cf5e1280a190a7dbf8670bef0cf4799a7fb4379b43a5c5bf4cb1ae9",
+    "iam-01/followup.py": "eb327203b78488e1f9ee41d03c31cee5e5647b43a9c30e3e9d2f17dff06e0f22",
+    "iam-01/federation.py": "2e77d04d8db607a6d21b7f000f8ec3bf478338c8f7676140879efa62b1cd85cf"
+  },
+  "host": {
+    "context": "desktop-linux",
+    "engine": "29.9.3",
+    "platform": "linux/amd64",
+    "cpu": 8,
+    "ram": 8221057024,
+    "host": "Windows Docker Desktop WSL2",
+    "host_free": 80154685440,
+    "vhdx_length": 124486942720,
+    "compose": "5.7.0"
+  },
+  "redaction": "status, counts and logical fixture labels only",
+  "images": {
+    "up": "quay.io/keycloak/keycloak@sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4",
+    "db": "docker.io/library/postgres@sha256:d680ba94a0b8e53652a59432dd9af9a84cf5029b4c8501f509bcd1e8f4587f6c",
+    "app": "quay.io/keycloak/keycloak@sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4",
+    "gateway": "docker.io/library/caddy@sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424"
+  },
+  "started_utc": "2026-12-14T16:04:44+00:00",
+  "observations": {
+    "discovery": {
+      "issuer_match": true,
+      "s256": true,
+      "jwks": true
+    },
+    "browser": "160.0.8195.19",
+    "kc_admin_api_authorized": true,
+    "linking": {
+      "initial_single": true,
+      "primary_proof": true,
+      "still_single_before_proof": true,
+      "both": true,
+      "secondary_removed": true,
+      "final_request": 400,
+      "last_retained": true,
+      "login_again": true
+    },
+    "lifecycle": {
+      "logout": {
+        "admin": 204,
+        "before": 1,
+        "after": 0,
+        "refresh": "400/invalid_grant",
+        "new_token": false
+      },
+      "consent": {
+        "admin": 204,
+        "before": 1,
+        "after": 1,
+        "refresh": "400/invalid_grant",
+        "new_token": false
+      },
+      "reset": {
+        "admin": 204,
+        "before": 1,
+        "after": 1,
+        "refresh": "200",
+        "new_token": true
+      },
+      "disable": {
+        "admin": 204,
+        "before": 1,
+        "after": 1,
+        "refresh": "400/invalid_grant",
+        "new_token": false
+      }
+    },
+    "catalog": {
+      "clients": {
+        "ordinary": [
+          401,
+          401,
+          401,
+          401
+        ],
+        "admin": [
+          201,
+          200,
+          204,
+          204
+        ]
+      },
+      "users": {
+        "ordinary": [
+          401,
+          401,
+          401,
+          401
+        ],
+        "admin": [
+          201,
+          200,
+          204,
+          204
+        ]
+      },
+      "client-scopes": {
+        "ordinary": [
+          401,
+          401,
+          401,
+          401
+        ],
+        "admin": [
+          201,
+          200,
+          204,
+          204
+        ]
+      },
+      "roles": {
+        "ordinary": [
+          401,
+          401,
+          401,
+          401
+        ],
+        "admin": [
+          201,
+          200,
+          204,
+          204
+        ]
+      }
+    }
+  },
+  "status": "EXECUTED",
+  "containers": {
+    "app": {
+      "id": "9243c916192bd04a8b0382c31965d1acbf8c293a06644e298b4962bb16c5ffda",
+      "cpu": 3.0,
+      "ram": 3254779904,
+      "image_id": "sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4"
+    },
+    "db": {
+      "id": "85f7237d4fdc4b24d88a0327ed47bf9008d8f7c6595b8fc136af9d971246811b",
+      "cpu": 0.75,
+      "ram": 805306368,
+      "image_id": "sha256:d680ba94a0b8e53652a59432dd9af9a84cf5029b4c8501f509bcd1e8f4587f6c"
+    },
+    "gateway": {
+      "id": "0cff84bc36c16c94fc2f19f13b7bc7ca69d6ecea3d43fd4da41050e34b81055c",
+      "cpu": 0.25,
+      "ram": 201326592,
+      "image_id": "sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424"
+    },
+    "up": {
+      "id": "8453566d40924c56641759eeb2ed8f5023dd915ee265079dc8bb28431bd9c3e3",
+      "cpu": 1.35,
+      "ram": 1656750080,
+      "image_id": "sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4"
+    }
+  },
+  "owned": {
+    "container": [
+      "9243c916192bd04a8b0382c31965d1acbf8c293a06644e298b4962bb16c5ffda",
+      "85f7237d4fdc4b24d88a0327ed47bf9008d8f7c6595b8fc136af9d971246811b",
+      "0cff84bc36c16c94fc2f19f13b7bc7ca69d6ecea3d43fd4da41050e34b81055c",
+      "8453566d40924c56641759eeb2ed8f5023dd915ee265079dc8bb28431bd9c3e3"
+    ],
+    "volume": [
+      "iam01-a1-c915121f3f_data"
+    ],
+    "network": [
+      "756398c686e58f94d838c6b52bff8a98a0e5c9990ad7a548931bacb41d1de46b",
+      "5919a082be60a0f00a00f220bbd34dcb2f52fa5d06c6cc09fe24c8995710ba90"
+    ]
+  },
+  "ended_utc": "2026-12-14T16:11:50+00:00",
+  "cleanup": "verified",
+  "evidence": {
+    "path": "cases.json",
+    "sha256": "7cbfcb4895e515a2a15ecd900ee2cedcff8dabcb18b5412e2e7ccdd4986a16cc"
+  },
+  "counts": {
+    "PASS": 9
+  },
+  "finished_utc": "2026-12-14T16:11:54+00:00"
+}

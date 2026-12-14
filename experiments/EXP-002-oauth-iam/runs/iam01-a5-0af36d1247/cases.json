@@ -1,0 +1,45 @@
+[
+  {
+    "id": "I05",
+    "profile": "P1",
+    "verdict": "BLOCKED",
+    "utc": "2026-12-14T16:29:36+00:00",
+    "transitions": {
+      "logout": {
+        "before": 1,
+        "linked_grant": true,
+        "change": 404,
+        "reason": "action_unconfirmed"
+      },
+      "consent": {
+        "before": 1,
+        "linked_grant": true,
+        "change": 204,
+        "after": 1,
+        "refresh": "400/invalid_grant",
+        "issued": false,
+        "refused": true
+      },
+      "reset": {
+        "before": 1,
+        "linked_grant": true,
+        "change": 200,
+        "after": 1,
+        "refresh": "200",
+        "issued": true,
+        "refused": false
+      },
+      "disable": {
+        "before": 1,
+        "linked_grant": true,
+        "change": 200,
+        "after": 0,
+        "refresh": "400/invalid_grant",
+        "issued": false,
+        "refused": true
+      }
+    },
+    "logout_target": "all",
+    "reset": "observation_only_per_product_policy"
+  }
+]

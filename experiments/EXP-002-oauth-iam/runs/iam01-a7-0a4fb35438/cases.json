@@ -1,0 +1,91 @@
+[
+  {
+    "id": "O01",
+    "profile": "P0",
+    "verdict": "PASS",
+    "utc": "2026-12-14T16:20:23+00:00",
+    "exchange": 200,
+    "rs": 200,
+    "ttl_s": 3600,
+    "read": true,
+    "oidc": true,
+    "refresh": true,
+    "iss_returned": true
+  },
+  {
+    "id": "O02",
+    "profile": "P0",
+    "verdict": "FAIL",
+    "utc": "2026-12-14T16:20:27+00:00",
+    "exchange": 200,
+    "rs": 200,
+    "ttl_s": 3600,
+    "read": true,
+    "oidc": true,
+    "refresh": true,
+    "iss_returned": true,
+    "missing_secret": "200",
+    "missing_verifier": "400/invalid_grant"
+  },
+  {
+    "id": "O08",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "utc": "2026-12-14T16:20:27+00:00",
+    "implicit_status": 200,
+    "implicit_refused": false,
+    "returned_in_fragment": false,
+    "password_grant": "400/unsupported_grant_type"
+  },
+  {
+    "id": "O06b",
+    "profile": "P0",
+    "verdict": "BLOCKED",
+    "utc": "2026-12-14T16:20:31+00:00",
+    "other_host": 200,
+    "explicit_refusal": false,
+    "on_as": true,
+    "port_change": "200",
+    "alternative_success": true
+  },
+  {
+    "id": "I01",
+    "profile": "P1",
+    "verdict": "PASS",
+    "utc": "2026-12-14T16:20:36+00:00",
+    "stable": true,
+    "upstream": "alpha"
+  },
+  {
+    "id": "I02",
+    "profile": "P1",
+    "verdict": "FAIL",
+    "utc": "2026-12-14T16:20:37+00:00",
+    "reason": "unexpected_identity_collision"
+  },
+  {
+    "id": "I03",
+    "profile": "P1",
+    "verdict": "BLOCKED",
+    "utc": "2026-12-14T16:20:37+00:00",
+    "reason": "independent_link_and_unlink_not_confirmed"
+  },
+  {
+    "id": "O13b",
+    "profile": "P0",
+    "verdict": "FAIL",
+    "utc": "2026-12-14T16:25:32+00:00",
+    "renew": "400/invalid_grant",
+    "access_at_zero": 200,
+    "remaining_to_exp_s": 3599.39,
+    "prior_probe": [
+      298.67,
+      200
+    ],
+    "final_probe": [
+      300.27,
+      200
+    ],
+    "renew_after": "400/invalid_grant"
+  }
+]

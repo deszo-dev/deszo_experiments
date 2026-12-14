@@ -1,0 +1,198 @@
+[
+  {
+    "id": "O01",
+    "profile": "P0",
+    "verdict": "PASS",
+    "utc": "2026-12-14T16:06:48+00:00",
+    "exchange": 200,
+    "rs": 200,
+    "ttl_s": 300,
+    "read": true,
+    "oidc": true,
+    "refresh": true,
+    "iss_returned": true
+  },
+  {
+    "id": "O02",
+    "profile": "P0",
+    "verdict": "PASS",
+    "utc": "2026-12-14T16:06:49+00:00",
+    "exchange": 200,
+    "rs": 200,
+    "ttl_s": 300,
+    "read": true,
+    "oidc": true,
+    "refresh": true,
+    "iss_returned": true,
+    "missing_secret": "401/unauthorized_client",
+    "missing_verifier": "400/invalid_grant"
+  },
+  {
+    "id": "O08",
+    "profile": "P0",
+    "verdict": "PASS",
+    "utc": "2026-12-14T16:06:49+00:00",
+    "implicit_status": 302,
+    "implicit_refused": true,
+    "returned_in_fragment": true,
+    "password_grant": "400/unauthorized_client"
+  },
+  {
+    "id": "I01",
+    "profile": "P1",
+    "verdict": "PASS",
+    "utc": "2026-12-14T16:06:53+00:00",
+    "first": true,
+    "stable": true,
+    "upstream": "alpha"
+  },
+  {
+    "id": "I02",
+    "profile": "P1",
+    "verdict": "PASS",
+    "utc": "2026-12-14T16:06:55+00:00",
+    "second": "challenge",
+    "stable_after_change": true
+  },
+  {
+    "id": "I03",
+    "profile": "P1",
+    "verdict": "PASS",
+    "utc": "2026-12-14T16:06:59+00:00",
+    "linking": {
+      "initial_single": true,
+      "primary_proof": true,
+      "still_single_before_proof": true,
+      "both": true,
+      "secondary_removed": true,
+      "final_request": 400,
+      "last_retained": true,
+      "login_again": true
+    }
+  },
+  {
+    "id": "I05",
+    "profile": "P1",
+    "verdict": "PASS",
+    "utc": "2026-12-14T16:07:02+00:00",
+    "transitions": {
+      "logout": {
+        "admin": 204,
+        "before": 1,
+        "after": 0,
+        "refresh": "400/invalid_grant",
+        "new_token": false
+      },
+      "consent": {
+        "admin": 204,
+        "before": 1,
+        "after": 1,
+        "refresh": "400/invalid_grant",
+        "new_token": false
+      },
+      "reset": {
+        "admin": 204,
+        "before": 1,
+        "after": 1,
+        "refresh": "200",
+        "new_token": true
+      },
+      "disable": {
+        "admin": 204,
+        "before": 1,
+        "after": 1,
+        "refresh": "400/invalid_grant",
+        "new_token": false
+      }
+    },
+    "reset": "observation_only_per_product_policy"
+  },
+  {
+    "id": "I07",
+    "profile": "P1",
+    "verdict": "PASS",
+    "utc": "2026-12-14T16:07:03+00:00",
+    "crud": {
+      "clients": {
+        "ordinary": [
+          401,
+          401,
+          401,
+          401
+        ],
+        "admin": [
+          201,
+          200,
+          204,
+          204
+        ]
+      },
+      "users": {
+        "ordinary": [
+          401,
+          401,
+          401,
+          401
+        ],
+        "admin": [
+          201,
+          200,
+          204,
+          204
+        ]
+      },
+      "client-scopes": {
+        "ordinary": [
+          401,
+          401,
+          401,
+          401
+        ],
+        "admin": [
+          201,
+          200,
+          204,
+          204
+        ]
+      },
+      "roles": {
+        "ordinary": [
+          401,
+          401,
+          401,
+          401
+        ],
+        "admin": [
+          201,
+          200,
+          204,
+          204
+        ]
+      }
+    },
+    "audit": {
+      "clients": true,
+      "users": true,
+      "client-scopes": true,
+      "roles": true
+    }
+  },
+  {
+    "id": "O13b",
+    "profile": "P0",
+    "verdict": "PASS",
+    "utc": "2026-12-14T16:11:49+00:00",
+    "renew": "400/invalid_grant",
+    "access_at_zero": 200,
+    "remaining_to_exp_s": 298.98,
+    "prior_probe": [
+      297.66,
+      200
+    ],
+    "final_probe": [
+      299.23,
+      401
+    ],
+    "renew_after": "400/invalid_grant"
+  }
+]
