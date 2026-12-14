@@ -54,14 +54,12 @@ def sources():
     }
 
 
-def dependencies():
-    for package in tomllib.loads((ROOT / "Cargo.lock").read_text(encoding="utf8"))[
-        "package"
-    ]:
+def dependencies(lock=ROOT / "Cargo.lock", vendor=isolated.VENDOR):
+    for package in tomllib.loads(lock.read_text(encoding="utf8"))["package"]:
         if "checksum" not in package:
             continue
         name, release = package["name"], package["version"]
-        folder = isolated.VENDOR / f"{name}-{release}"
+        folder = vendor / f"{name}-{release}"
         require(
             json.loads((folder / ".cargo-checksum.json").read_bytes())["package"]
             == package["checksum"],
@@ -188,6 +186,7 @@ def run(record):
             "\n".join(checks) + "\n", encoding="utf8", newline="\n"
         )
         print(out.relative_to(ROOT))
+    return run_id
 
 
 if __name__ == "__main__":

@@ -77,9 +77,12 @@ def subject_window(q):
     return when, when + timedelta(seconds=1)
 
 
-def valid_throughout(record, q):
+def valid_throughout(record, q, observed=None):
     """The latest possible start and earliest possible end must cover the window."""
     lo, hi = subject_window(q)
+    if observed is not None:
+        lo = min(lo, datetime.fromisoformat(observed["from"]))
+        hi = max(hi, datetime.fromisoformat(observed["to"]))
     for side, boundary in record["valid_time"].items():
         if boundary is None:
             continue
@@ -99,7 +102,6 @@ def proof_chain(link, index, q):
     e = index["evidence"][o["evidence"]]
     v = index["versions"][e["version"]]
     s = index["sources"][v["source"]]
-    valid_throughout(b, q)
     lo, hi = subject_window(q)
     if not q["historical"]:
         lo -= timedelta(days=P["max_age_days_inclusive"])
@@ -112,6 +114,7 @@ def proof_chain(link, index, q):
         <= hi,
         "observation outside requested window",
     )
+    valid_throughout(b, q, obs)
     require(q["catalog"] is None or s["catalog"] == q["catalog"], "catalog source")
     require(
         link
@@ -145,7 +148,7 @@ def proof_chain(link, index, q):
             and ev["access"] == q["access"]
             and (
                 ev["kind"] == "retracted"
-                or ev["effective"] <= (q["historical"] or [q["as_of"]])[0]
+                or datetime.fromisoformat(ev["effective"]) < hi
             )
             for ev in index["events"].values()
         ),
@@ -342,7 +345,9 @@ def actions(a, g, q, index):
         expected = (
             "HOLD"
             if part in g.get("held", [])
-            else code if code.startswith("DEFER_") else "SEND"
+            else code
+            if code.startswith("DEFER_")
+            else "SEND"
         )
         require(
             x["action"] == expected
@@ -492,7 +497,7 @@ def operations(results, rows, index, first):
     )
 
 
-def verify(doc, data, bindings):
+def verify(doc, data, bindings, *, embedded=False):
     index = {
         name: {r["id"]: r for r in table} for name, table in data["tables"].items()
     }
@@ -512,8 +517,11 @@ def verify(doc, data, bindings):
         doc["replayed_per_arm"] == sum(q["snapshot"] == 1 for q in data["queries"]),
         "K1 replay count",
     )
-    require(set(doc["answers"]) == {"B0", "B1"}, "arms")
-    operations(doc["operations"], ops, index, doc["answers"]["B1"][0])
+    arms = {"B4"} if embedded else {"B0", "B1"}
+    require(set(doc["answers"]) == arms, "arms")
+    operations(
+        doc["operations"], ops, index, doc["answers"]["B4" if embedded else "B1"][0]
+    )
     schema = json.loads((ROOT / "schemas/assessment.schema.json").read_bytes())
     Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(

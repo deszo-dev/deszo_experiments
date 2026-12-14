@@ -1,7 +1,7 @@
 use crate::{
     J, hash, json,
+    model::{Edge, Slice},
     proof::{Claim, Quality, candidates, predicate, quantity},
-    store::{Edge, Slice},
     string,
 };
 use anyhow::Result;

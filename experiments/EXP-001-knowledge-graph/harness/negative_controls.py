@@ -42,7 +42,11 @@ def check_tampering(doc, data, bindings):
         ("E64", ["proof", 0, "source_version"], "0" * 64),
         ("T01", ["proof", 0, "assertion"], "0" * 64),
         ("T36", ["proof", 0, "source"], "src:hidden16"),
-        ("T37", ["proof"], doc["answers"]["B1"][0]["proof"]),
+        (
+            "T37",
+            ["proof"],
+            doc["answers"]["B4" if "B4" in doc["answers"] else "B1"][0]["proof"],
+        ),
         ("T38", ["edges"], [{"id": "hidden", "version": 1}]),
         ("T14", ["parts", 1, "action"], "HOLD"),
         ("E45", ["parts", 1, "reason"], "REUSE_ATTEMPT"),
@@ -53,7 +57,7 @@ def check_tampering(doc, data, bindings):
         ("T53", ["fallback"], False),
         ("T49", ["need_search"], False),
     ]
-    for arm in ("B0", "B1"):
+    for arm in doc["answers"]:
         for case, path, replacement in attacks:
             reject(arm, case, path, replacement)
-    return 2 * len(attacks)
+    return len(doc["answers"]) * len(attacks)

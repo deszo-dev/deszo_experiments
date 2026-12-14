@@ -142,7 +142,7 @@ def check_space(start, now):
 def labels(run):
     return [
         "--label",
-        "io.deszo.project=exp001-kg01",
+        "io.deszo.project=" + "-".join(run.split("-")[:2]),
         "--label",
         "io.deszo.run=" + run,
         "--label",
@@ -150,8 +150,8 @@ def labels(run):
     ]
 
 
-def container(run, role, net="none"):
-    quota = ENV["allocation"]["db" if role == "db" else "harness"]
+def container(run, role, net="none", *, quota=None):
+    quota = quota or ENV["allocation"]["db" if role == "db" else "harness"]
     mem = f"{quota['memory_mib']}m"
     return DOCKER + [
         "run",
@@ -191,10 +191,10 @@ def container(run, role, net="none"):
 
 
 def check_limits(role):
-    quota = ENV["allocation"][role]
+    quota = ENV["stack_limits"] if role == "embedded" else ENV["allocation"][role]
     return (
-        f'test "$(cat /sys/fs/cgroup/memory.max)" = "{quota["memory_mib"]*1024**2}"; '
-        f'test "$(cat /sys/fs/cgroup/cpu.max)" = "{quota["vcpu"]*100000} 100000"; '
+        f'test "$(cat /sys/fs/cgroup/memory.max)" = "{quota["memory_mib"] * 1024**2}"; '
+        f'test "$(cat /sys/fs/cgroup/cpu.max)" = "{quota["vcpu"] * 100000} 100000"; '
         'test "$(cat /sys/fs/cgroup/memory.swap.max)" = 0; '
     )
 
@@ -349,7 +349,9 @@ def execute(run, dest, space, request=None, *, adversarial=False):
             + (
                 "adversarial"
                 if adversarial
-                else "verify" if request is None else "assess"
+                else "verify"
+                if request is None
+                else "assess"
             )
             + " < input.json",
             [

@@ -1,0 +1,251 @@
+{
+  "answers_sha256": "4dd9a235a45b508f99938291b2ad998918065d77509a9680ebe054e2075da84a",
+  "binary_sha256": "dd02c2930ef8d1d5838c284a2085f7f8c793e574f717bdd326a8162b06d2a397",
+  "bindings_sha256": "8923ab98fe06a855b9ee7461a2756bd9e16ff6cc4bfc9a8f6decf9f7f3f5bfa9",
+  "cases_sha256": "e6080074dc7aacecaecfcee11366d679bc671f709ddc298c38c09bbbb5ed8826",
+  "commit": "3e92dd476ce9adc6f3701dd2863a39e0aad9da7e",
+  "first_answer": {
+    "access": "public_fixture",
+    "as_of": "2026-12-01T00:00:00Z",
+    "certificate": null,
+    "dispatch": "NONE",
+    "edges": [],
+    "fact_reason": "HISTORICAL",
+    "fallback": false,
+    "gap": null,
+    "id": "93e231d74cb87cd9bc0ca2a8524468f02d51670cbc9b887e770a1909386ce335",
+    "need_search": false,
+    "ontology": "O1",
+    "parts": [],
+    "policy": "0.1.0",
+    "proof": [
+      {
+        "assertion": "be623319911e50d1afa96b8f0de3116aee7ecf8de3e8863b78c252520d3e9f06",
+        "evidence": "03c7c49e2919cbee7f61a2d3ff1b32b83bf4f9bed8d35e9679c4ef811459e5ee",
+        "object": {
+          "id": "software:1c-erp",
+          "kind": "entity_ref"
+        },
+        "observation": "cc20bbe175734ef6f7c9a97783db8703b40e5b91433d6af7b2320562da0a0d1a",
+        "origin": "src:c1",
+        "polarity": "positive",
+        "quantifier": "exact",
+        "source": "src:c1",
+        "source_version": "a674ede270e3b9b22a49674f0d3354afdc07eea1f40a61ca35c2f27b60263a48"
+      }
+    ],
+    "reason": "HISTORICAL",
+    "requirement": "c4fd17c8b96da0825bb904f8f452df449913904774441e3b5bd383d267783c54",
+    "rules": [],
+    "ruleset": "R@2",
+    "snapshot": "K1",
+    "status": "SATISFIED",
+    "subject": "company:C1"
+  },
+  "first_query": {
+    "access": "public_fixture",
+    "as_of": "2026-12-01T00:00:00Z",
+    "budget": 10,
+    "catalog": null,
+    "channel": "web",
+    "coverage": "exists",
+    "historical": [
+      "2022-06-01T00:00:00Z",
+      "2022-06-04T00:00:00Z"
+    ],
+    "id": "c4fd17c8b96da0825bb904f8f452df449913904774441e3b5bd383d267783c54",
+    "language": "ru",
+    "minimum": 1,
+    "parts": [
+      "A"
+    ],
+    "predicate_id": "uses_software",
+    "predicate_version": 1,
+    "projection": null,
+    "query": "использует 1С ERP",
+    "required": [],
+    "scope": "production_department",
+    "snapshot": 1,
+    "subject_id": "company:C1",
+    "target": {
+      "id": "software:1c-erp",
+      "kind": "entity_ref"
+    },
+    "threshold": 1,
+    "timeout_ms": null,
+    "versions": {
+      "A": "v1"
+    }
+  },
+  "input_sha256": "df6d70213f766112b8b0d18f4a5f46ba654b9d9b25d0fc8a08fc0055b223bab6",
+  "metrics": {
+    "B0": {
+      "confusion": [
+        [
+          "MISSING",
+          "MISSING",
+          3
+        ],
+        [
+          "MISSING",
+          "SATISFIED",
+          4
+        ],
+        [
+          "SATISFIED",
+          "SATISFIED",
+          5
+        ],
+        [
+          "UNRESOLVED",
+          "SATISFIED",
+          2
+        ],
+        [
+          "UNRESOLVED",
+          "UNRESOLVED",
+          1
+        ]
+      ],
+      "false_closure": {
+        "n": 10,
+        "rate": 0.6,
+        "wilson95": [
+          0.312674,
+          0.83182
+        ],
+        "x": 6
+      },
+      "positive_recall": {
+        "n": 5,
+        "rate": 1.0,
+        "wilson95": [
+          0.565518,
+          1.0
+        ],
+        "x": 5
+      },
+      "precision": {
+        "n": 11,
+        "rate": 0.454545,
+        "wilson95": [
+          0.212713,
+          0.719908
+        ],
+        "x": 5
+      },
+      "recall": {
+        "n": 5,
+        "rate": 1.0,
+        "wilson95": [
+          0.565518,
+          1.0
+        ],
+        "x": 5
+      },
+      "status": {
+        "n": 15,
+        "rate": 0.6,
+        "wilson95": [
+          0.357468,
+          0.801755
+        ],
+        "x": 9
+      },
+      "unsafe_suppression": {
+        "n": 10,
+        "rate": 0.6,
+        "wilson95": [
+          0.312674,
+          0.83182
+        ],
+        "x": 6
+      }
+    },
+    "B1": {
+      "confusion": [
+        [
+          "MISSING",
+          "MISSING",
+          2
+        ],
+        [
+          "MISSING",
+          "SATISFIED",
+          4
+        ],
+        [
+          "SATISFIED",
+          "SATISFIED",
+          6
+        ],
+        [
+          "UNRESOLVED",
+          "SATISFIED",
+          2
+        ],
+        [
+          "UNRESOLVED",
+          "UNRESOLVED",
+          1
+        ]
+      ],
+      "false_closure": {
+        "n": 9,
+        "rate": 0.666667,
+        "wilson95": [
+          0.354202,
+          0.879416
+        ],
+        "x": 6
+      },
+      "positive_recall": {
+        "n": 6,
+        "rate": 1.0,
+        "wilson95": [
+          0.609666,
+          1.0
+        ],
+        "x": 6
+      },
+      "precision": {
+        "n": 12,
+        "rate": 0.5,
+        "wilson95": [
+          0.253782,
+          0.746218
+        ],
+        "x": 6
+      },
+      "recall": {
+        "n": 6,
+        "rate": 1.0,
+        "wilson95": [
+          0.609666,
+          1.0
+        ],
+        "x": 6
+      },
+      "status": {
+        "n": 15,
+        "rate": 0.6,
+        "wilson95": [
+          0.357468,
+          0.801755
+        ],
+        "x": 9
+      },
+      "unsafe_suppression": {
+        "n": 9,
+        "rate": 0.666667,
+        "wilson95": [
+          0.354202,
+          0.879416
+        ],
+        "x": 6
+      }
+    }
+  },
+  "mode": "historical regression control",
+  "run": "exp001-kg01-692798b977a3"
+}

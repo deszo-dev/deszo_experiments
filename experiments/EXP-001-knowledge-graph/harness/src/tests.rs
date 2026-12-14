@@ -1,5 +1,5 @@
 use super::*;
-use store::{Observation, Slice};
+use model::{Observation, Slice};
 
 fn observe(pred: &str, negative: bool) -> Observation {
     let content = if negative { "Нет" } else { "Да" };
@@ -25,10 +25,10 @@ fn example() -> (Slice, J, J) {
         rows: vec![observe("child", false), observe("parent", true)],
         attempts: vec![],
         certificates: vec![],
-        paths: store::Paths {
+        paths: model::Paths {
             known: [(
                 ("predicate".into(), "child@1".into(), "parent@1".into()),
-                vec![store::Edge {
+                vec![model::Edge {
                     id: "edge-42".into(),
                     version: 42,
                 }],
@@ -54,7 +54,7 @@ fn derived_conflict_blocks_both_predicates() -> Result<()> {
             assert_eq!(d.proof.len(), 2);
             assert_eq!(
                 d.edges,
-                [store::Edge {
+                [model::Edge {
                     id: "edge-42".into(),
                     version: 42
                 }]
@@ -146,5 +146,26 @@ fn unfinished_search_is_scoped_to_its_root_and_family() -> Result<()> {
         assert_eq!((a.status, a.reason), ("UNRESOLVED", "TRUNCATED"));
         assert!(a.proof.is_empty());
     }
+    Ok(())
+}
+
+#[test]
+fn evidence_needs_a_valid_window_and_a_compatible_observation() -> Result<()> {
+    let (mut s, mut q, p) = example();
+    s.rows.pop();
+    q["predicate_id"] = json!("child");
+    let day =
+        json!({"from":"2026-11-01T12:00:00Z","to":"2026-11-01T12:00:01Z","precision":"second"});
+    let start =
+        json!({"from":"2026-11-02T00:00:00Z","to":"2026-11-02T00:00:01Z","precision":"second"});
+    s.rows[0].assertion["body"]["valid_time"] = json!({"from":day,"to":null});
+    assert_eq!(assess::evaluate(&q, &p, &s, true)?.status, "UNRESOLVED");
+    s.rows[0].assertion["body"]["valid_time"]["from"] = start.clone();
+    assert_eq!(assess::evaluate(&q, &p, &s, true)?.status, "MISSING");
+    q["historical"] = json!(["2026-11-01T00:00:00Z", "2026-11-04T00:00:00Z"]);
+    s.rows[0].assertion["body"]["valid_time"] = json!({"from":null,"to":start});
+    assert_eq!(assess::evaluate(&q, &p, &s, true)?.status, "MISSING");
+    q["historical"][1] = start["from"].clone();
+    assert_eq!(assess::evaluate(&q, &p, &s, true)?.status, "SATISFIED");
     Ok(())
 }

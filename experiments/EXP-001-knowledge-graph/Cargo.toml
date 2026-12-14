@@ -4,14 +4,23 @@ version = "0.1.0"
 edition = "2024"
 publish = false
 
+[lib]
+name = "kg_core"
+path = "harness/src/lib.rs"
+
+[features]
+default = ["pg"]
+pg = ["dep:postgres"]
+
 [[bin]]
+required-features = ["pg"]
 name = "kg-exp"
 path = "harness/src/main.rs"
 
 [dependencies]
 anyhow = "1"
 chrono = { version = "0.4", default-features = false, features = ["std"] }
-postgres = { version = "0.19", features = ["with-serde_json-1"] }
+postgres = { optional = true, version = "0.19", features = ["with-serde_json-1"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.10"

@@ -1,27 +1,12 @@
 use crate::{J, hash, json, string};
 use anyhow::{Result, ensure};
+pub use kg_core::model::TABLES;
+use kg_core::model::{Edge, Observation, Paths, Slice, roots};
 use postgres::{Client, GenericClient, NoTls, Transaction};
-use std::collections::{BTreeMap, BTreeSet};
 
 const SCHEMA: &str = include_str!("../../adapters/postgres/schema.sql");
 const PATHS: &str = include_str!("../../adapters/postgres/paths.sql");
 const READ: &str = include_str!("../../adapters/postgres/observations.sql");
-pub const TABLES: [&str; 13] = [
-    "entities",
-    "concepts",
-    "predicates",
-    "relations",
-    "assertions",
-    "sources",
-    "versions",
-    "evidence",
-    "observations",
-    "events",
-    "attempts",
-    "certificates",
-    "archive",
-];
-
 pub fn connect() -> Result<Client> {
     ensure!(
         std::env::var("KG_EPHEMERAL").as_deref() == Ok("D0"),
@@ -103,33 +88,6 @@ pub fn roundtrip(db: &mut Client, tables: &J) -> Result<J> {
     Ok(report)
 }
 
-pub struct Observation {
-    pub assertion: J,
-    pub obs: J,
-    pub evidence: J,
-    pub version: J,
-    pub source: J,
-}
-#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize)]
-pub struct Edge {
-    pub id: String,
-    pub version: i64,
-}
-
-#[derive(Default)]
-pub struct Paths {
-    pub known: BTreeMap<(String, String, String), Vec<Edge>>,
-    pub uncertain: BTreeSet<(String, String, String)>,
-    pub incomplete: BTreeSet<(String, String)>,
-}
-pub struct Slice {
-    pub known: bool,
-    pub rows: Vec<Observation>,
-    pub attempts: Vec<J>,
-    pub certificates: Vec<J>,
-    pub paths: Paths,
-}
-
 pub fn read(db: &mut impl GenericClient, q: &J, policy: &J, semantic: bool) -> Result<Slice> {
     let id = string(&q["subject_id"]);
     let acl = string(&q["access"]);
@@ -151,7 +109,7 @@ pub fn read(db: &mut impl GenericClient, q: &J, policy: &J, semantic: bool) -> R
         .as_str()
         .unwrap_or_else(|| string(&q["as_of"]));
     let rows: Vec<Observation> = db
-        .query(READ, &[&id, &acl, &k, &when])?
+        .query(READ, &[&id, &acl, &k, &crate::proof::window(q)?.1])?
         .iter()
         .map(|r| Observation {
             assertion: r.get(0),
@@ -176,79 +134,36 @@ pub fn read(db: &mut impl GenericClient, q: &J, policy: &J, semantic: bool) -> R
     };
     let attempts = accessible("attempts")?;
     let certificates = accessible("certificates")?;
-    // B0 may traverse only for the shared safety guard.
-    let both = ["positive", "negative"].iter().all(|polarity| {
-        rows.iter()
-            .any(|r| r.assertion["body"]["polarity"] == *polarity)
-    });
     let mut paths = Paths::default();
-    if semantic || both {
-        let mut roots = BTreeSet::new();
-        let requested = crate::proof::predicate(q);
-        let negative_predicates: BTreeSet<_> = rows
-            .iter()
-            .map(|row| &row.assertion["body"])
-            .filter(|b| b["polarity"] == "negative")
-            .map(crate::proof::predicate)
-            .collect();
-        let class_denial = rows
-            .iter()
-            .any(|r| r.assertion["body"]["quantifier"] == "none");
-        for row in &rows {
-            let body = &row.assertion["body"];
-            if body["modality"] != policy["default_modality"]
-                || body["qualifiers"]["scope"] != q["scope"]
-            {
+    let roots = roots(&rows, q, policy, semantic);
+    let until = q["historical"][1].as_str();
+    if !roots.is_empty() {
+        for r in db.query(PATHS, &[&acl, &k, &limit, &roots, &when, &until])? {
+            let (family, src, dst): (String, String, Option<String>) =
+                (r.get(0), r.get(1), r.get(2));
+            ensure!(
+                roots.binary_search(&src).is_ok(),
+                "path outside requirement roots"
+            );
+            let Some(dst) = dst else {
+                paths.incomplete.insert((family, src));
+                continue;
+            };
+            let key = (family, src, dst);
+            if r.get::<_, bool>(5) {
+                paths.uncertain.insert(key);
                 continue;
             }
-            if body["polarity"] == "positive" {
-                let pred = crate::proof::predicate(body);
-                if (semantic && pred != requested)
-                    || negative_predicates.iter().any(|neg| neg != &pred)
-                {
-                    roots.insert(pred);
-                }
-                if class_denial || (semantic && q["target"]["kind"] == "concept_ref") {
-                    if let Some(id) = body["object"]["id"].as_str() {
-                        roots.insert(id.to_owned());
-                    }
-                }
-            } else if body["quantifier"] == "none" {
-                if let Some(id) = q["target"]["id"].as_str().filter(|v| *v != "*") {
-                    roots.insert(id.to_owned());
-                }
-            }
-        }
-        let roots: Vec<_> = roots.into_iter().collect();
-        let until = q["historical"][1].as_str();
-        if !roots.is_empty() {
-            for r in db.query(PATHS, &[&acl, &k, &limit, &roots, &when, &until])? {
-                let (family, src, dst): (String, String, Option<String>) =
-                    (r.get(0), r.get(1), r.get(2));
-                ensure!(
-                    roots.binary_search(&src).is_ok(),
-                    "path outside requirement roots"
-                );
-                let Some(dst) = dst else {
-                    paths.incomplete.insert((family, src));
-                    continue;
-                };
-                let key = (family, src, dst);
-                if r.get::<_, bool>(5) {
-                    paths.uncertain.insert(key);
-                    continue;
-                }
-                let ids: Vec<String> = r.get(3);
-                let versions: Vec<i64> = r.get(4);
-                ensure!(ids.len() == versions.len() && ids.len() <= limit as usize);
-                paths.known.insert(
-                    key,
-                    ids.into_iter()
-                        .zip(versions)
-                        .map(|(id, version)| Edge { id, version })
-                        .collect(),
-                );
-            }
+            let ids: Vec<String> = r.get(3);
+            let versions: Vec<i64> = r.get(4);
+            ensure!(ids.len() == versions.len() && ids.len() <= limit as usize);
+            paths.known.insert(
+                key,
+                ids.into_iter()
+                    .zip(versions)
+                    .map(|(id, version)| Edge { id, version })
+                    .collect(),
+            );
         }
     }
     Ok(Slice {
@@ -281,7 +196,7 @@ pub fn diagnostics(db: &mut Client) -> Result<J> {
                 &"company:C1",
                 &"public_fixture",
                 &1i32,
-                &"2026-12-01T00:00:00Z",
+                &(crate::timestamp(&json!("2026-12-01T00:00:00Z"))? + 1),
             ],
         )?
         .get::<_, J>(0);

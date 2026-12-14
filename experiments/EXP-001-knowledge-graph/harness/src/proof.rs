@@ -1,4 +1,4 @@
-use crate::{J, hash, json, sha, store::Observation, string, timestamp};
+use crate::{J, hash, json, model::Observation, sha, string, timestamp};
 use anyhow::{Result, ensure};
 use std::collections::BTreeSet;
 
@@ -26,7 +26,22 @@ impl Quality {
     }
 }
 
-fn validity(body: &J, when: i64) -> Result<Quality> {
+pub fn window(q: &J) -> Result<(i64, i64)> {
+    let history = &q["historical"];
+    if history.is_null() {
+        let now = timestamp(&q["as_of"])?;
+        Ok((now, now + 1))
+    } else {
+        let (lo, hi) = (timestamp(&history[0])?, timestamp(&history[1])?);
+        ensure!(lo < hi, "empty historical interval");
+        Ok((lo, hi))
+    }
+}
+
+// A requested state must cover every second. For an imprecise observation
+// any possible second can be the true one, so partial overlap is uncertain.
+pub fn validity(body: &J, (begin, end): (i64, i64), throughout: bool) -> Result<Quality> {
+    ensure!(begin < end, "empty interval");
     let mut uncertain = false;
     for (k, start) in [("from", true), ("to", false)] {
         let boundary = &body["valid_time"][k];
@@ -39,10 +54,18 @@ fn validity(body: &J, when: i64) -> Result<Quality> {
         }
         let lo = timestamp(&boundary["from"])?;
         let hi = timestamp(&boundary["to"])?;
-        if (start && when < lo) || (!start && when >= hi - 1) {
+        ensure!(lo < hi, "empty validity boundary");
+        let impossible = if throughout {
+            if start { lo > begin } else { hi - 1 < end }
+        } else if start {
+            lo >= end
+        } else {
+            hi - 1 <= begin
+        };
+        if impossible {
             return Ok(Quality::Unrelated);
         }
-        if when >= lo && when < hi - 1 {
+        if (start && hi - 1 > begin) || (!start && lo < end) {
             uncertain = true;
         }
     }
@@ -87,12 +110,12 @@ fn freshness(time: &J, q: &J, p: &J) -> Result<Quality> {
 
 fn check(row: &Observation, q: &J, p: &J) -> Result<Quality> {
     let b = &row.assertion["body"];
-    let at = if q["historical"].is_array() {
-        &q["historical"][0]
-    } else {
-        &q["as_of"]
-    };
-    let applicable = validity(b, timestamp(at)?)?;
+    let mut applicable = validity(b, window(q)?, true)?;
+    let observed = &row.obs["observed_as_of"];
+    if observed["precision"] != "unknown" {
+        let interval = (timestamp(&observed["from"])?, timestamp(&observed["to"])?);
+        applicable = applicable.min(validity(b, interval, false)?);
+    }
     if applicable == Quality::Unrelated {
         return Ok(applicable);
     }
