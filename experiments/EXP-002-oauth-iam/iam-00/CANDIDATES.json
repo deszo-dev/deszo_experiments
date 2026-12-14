@@ -1,0 +1,362 @@
+{
+  "revision": "0.1.0",
+  "status": "DOCUMENTARY ONLY",
+  "candidates": [
+    {
+      "id": "A1",
+      "product": "Keycloak",
+      "version": "26.8.2",
+      "released": "2026-11-05",
+      "repo": "keycloak/keycloak",
+      "tag": "26.8.2",
+      "license": "Apache-2.0",
+      "license_file": "LICENSE.txt",
+      "license_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "stack": "Keycloak (Java/Quarkus), PostgreSQL; reverse proxy",
+      "p0": "DOCUMENTED",
+      "p1": "DOCUMENTED",
+      "resource": "DOCUMENTED / EXPERIMENTAL",
+      "cimd": "DOCUMENTED / EXPERIMENTAL",
+      "dcr": "DOCUMENTED; restrict registration",
+      "decision": "SHORTLIST",
+      "arms": [
+        "A1-stable: P0/P1; fixed audience is not RFC8707 evidence",
+        "A1-preview: P2 with resource-indicators,cimd flags"
+      ],
+      "docs": [
+        "https://www.keycloak.org/securing-apps/mcp-authz-server",
+        "https://www.keycloak.org/docs/latest/server_admin/",
+        "https://www.keycloak.org/docs/latest/upgrading/"
+      ],
+      "limits": "Both resource-indicators and CIMD experimental in MCP guide; no stable P2 claim. Verify public refresh rotation; release contains account-linking and DCR/logout security fixes.",
+      "status": "NOT RUN",
+      "oci_digest": null,
+      "release_url": "https://github.com/keycloak/keycloak/releases/tag/26.8.2",
+      "license_url": "https://github.com/keycloak/keycloak/blob/26.8.2/LICENSE.txt",
+      "checked_on": "2026-12-14"
+    },
+    {
+      "id": "A2",
+      "product": "Ory Hydra + Kratos OSS",
+      "version": "v26.2.0 + v26.2.0",
+      "released": "2026-03-20",
+      "repo": "ory/hydra",
+      "tag": "v26.2.0",
+      "license": "Apache-2.0 (Hydra/Kratos core)",
+      "license_file": "LICENSE",
+      "license_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "stack": "Hydra + Kratos + PostgreSQL + login/consent UI/integration + reverse proxy",
+      "p0": "DOCUMENTED",
+      "p1": "DOCUMENTED COMPONENTS / COMPOSITION UNKNOWN",
+      "resource": "UNKNOWN for pinned OSS edition; managed docs DOCUMENTED",
+      "cimd": "UNKNOWN for pinned OSS edition; paid managed documented",
+      "dcr": "DOCUMENTED in managed guide; pinned OSS verification required",
+      "decision": "RESERVE",
+      "arms": [
+        "OSS composition",
+        "Enterprise/cloud separate; not authorized for purchase"
+      ],
+      "docs": [
+        "https://www.ory.com/docs/guides/mcp/hydra-oauth",
+        "https://www.ory.com/docs/hydra/self-hosted/install",
+        "https://www.ory.com/open-source",
+        "https://changelog.ory.com/announcements/ory-network-ory-hydra-ory-kratos-ory-polis-v26-4-28-released",
+        "https://github.com/ory/kratos/releases/tag/v26.2.0",
+        "https://github.com/ory/kratos/blob/v26.2.0/LICENSE"
+      ],
+      "limits": "Hydra not identity store; ready supported consent composition and OSS vs enterprise security maintenance unresolved. Latest observed enterprise v26.4.28 (2026-12-08) does not establish OSS features.",
+      "status": "NOT RUN",
+      "oci_digest": null,
+      "release_url": "https://github.com/ory/hydra/releases/tag/v26.2.0",
+      "license_url": "https://github.com/ory/hydra/blob/v26.2.0/LICENSE",
+      "checked_on": "2026-12-14"
+    },
+    {
+      "id": "A3",
+      "product": "ZITADEL",
+      "version": "v4.22.0",
+      "released": "2026-12-09",
+      "repo": "zitadel/zitadel",
+      "tag": "v4.22.0",
+      "license": "AGPL-3.0 (tagged source; review commercial terms)",
+      "license_file": "LICENSE",
+      "license_blob": "bae94e189e62df1b8d5bd11435d954b25bee9d7b",
+      "stack": "Go service + PostgreSQL + supported login UI",
+      "p0": "DOCUMENTED",
+      "p1": "DOCUMENTED",
+      "resource": "UNSUPPORTED for documented DCR flow: resource ignored, aud not narrowed; static flow UNKNOWN",
+      "cimd": "UNKNOWN",
+      "dcr": "DOCUMENTED; disabled by default; private_key_jwt not supported for DCR",
+      "decision": "RESERVE IAM / EXCLUDE DOCUMENTED DCR ARM FROM P2",
+      "arms": [
+        "P1 reserve; static resource flow requires new evidence"
+      ],
+      "docs": [
+        "https://zitadel.com/docs/guides/integrate/dynamic-client-registration",
+        "https://zitadel.com/docs/self-hosting/deploy/overview"
+      ],
+      "limits": "Vendor explicitly documents resource ignored for DCR and project-wide audience. Do not infer all static flows fail; do not substitute project aud for strict RFC8707.",
+      "status": "NOT RUN",
+      "oci_digest": null,
+      "release_url": "https://github.com/zitadel/zitadel/releases/tag/v4.22.0",
+      "license_url": "https://github.com/zitadel/zitadel/blob/v4.22.0/LICENSE",
+      "checked_on": "2026-12-14"
+    },
+    {
+      "id": "A4",
+      "product": "authentik",
+      "version": "2026.11.0",
+      "released": "2026-12-03",
+      "repo": "goauthentik/authentik",
+      "tag": "version/2026.11.0",
+      "license": "MIT core; separate enterprise license; docs CC-BY-SA",
+      "license_file": "LICENSE",
+      "license_blob": "66089a4c2afa9b024f52507c51e3413975670b3a",
+      "stack": "server + worker + PostgreSQL; confirm dependencies from pinned compose",
+      "p0": "DOCUMENTED",
+      "p1": "DOCUMENTED",
+      "resource": "UNKNOWN",
+      "cimd": "UNKNOWN",
+      "dcr": "DOCUMENTED; requires authorized user/bearer for registration",
+      "decision": "RESERVE",
+      "arms": [
+        "P1; pre-registration P2 only if resource binding established"
+      ],
+      "docs": [
+        "https://docs.goauthentik.io/add-secure-apps/providers/oauth2/",
+        "https://docs.goauthentik.io/add-secure-apps/providers/oauth2/dynamic-client-registration/"
+      ],
+      "limits": "Authenticated DCR does not demonstrate unattended ChatGPT/Codex registration. Release includes DPoP fixes. No proof of strict resource parameter and CIMD in pinned edition.",
+      "status": "NOT RUN",
+      "oci_digest": null,
+      "release_url": "https://github.com/goauthentik/authentik/releases/tag/version/2026.11.0",
+      "license_url": "https://github.com/goauthentik/authentik/blob/version/2026.11.0/LICENSE",
+      "checked_on": "2026-12-14"
+    },
+    {
+      "id": "A5",
+      "product": "Logto OSS",
+      "version": "v1.47.0",
+      "released": "2026-12-07",
+      "repo": "logto-io/logto",
+      "tag": "v1.47.0",
+      "license": "MPL-2.0 core; self-host Pro entitlements separate",
+      "license_file": "LICENSE",
+      "license_blob": "a612ad9813b006ce81d1ee438dd784da99a54007",
+      "stack": "Node/TypeScript Logto + PostgreSQL + built-in UI; proxy",
+      "p0": "DOCUMENTED",
+      "p1": "DOCUMENTED",
+      "resource": "DOCUMENTED; self-host guide; exact edition/tag verification needed",
+      "cimd": "DOCUMENTED public dynamic apps; refresh documented since 1.44; private_key_jwt UNKNOWN",
+      "dcr": "UNKNOWN in OSS; not offered in documented cloud MCP example",
+      "decision": "SHORTLIST",
+      "arms": [
+        "OSS free only initially; paid entitlement separate"
+      ],
+      "docs": [
+        "https://docs.logto.io/integrate-logto/third-party-applications/dynamic-apps",
+        "https://docs.logto.io/use-cases/ai/mcp-server-enable-third-party-ai-agent-access",
+        "https://docs.logto.io/logto-cloud/logto-mcp-server",
+        "https://blog.logto.io/changelogs.2026-august",
+        "https://blog.logto.io/"
+      ],
+      "limits": "Dynamic apps share maximum permissions; test policy per client/resource and untrusted wildcard redirects. SSRF protection cannot be disabled. Confirm CIMD and resource entitlement in exact OSS image, no inference from cloud example.",
+      "status": "NOT RUN",
+      "oci_digest": null,
+      "release_url": "https://github.com/logto-io/logto/releases/tag/v1.47.0",
+      "license_url": "https://github.com/logto-io/logto/blob/v1.47.0/LICENSE",
+      "checked_on": "2026-12-14"
+    },
+    {
+      "id": "A6",
+      "product": "Rauthy",
+      "version": "v0.38.3",
+      "released": "2026-12-11",
+      "repo": "sebadob/rauthy",
+      "tag": "v0.38.3",
+      "license": "Apache-2.0",
+      "license_file": "LICENSE",
+      "license_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "stack": "Rust Rauthy + embedded Hiqlite/SQLite/Raft storage; built-in UI",
+      "p0": "DOCUMENTED",
+      "p1": "DOCUMENTED; upstream linking oracle not verified",
+      "resource": "DOCUMENTED; inspect allowed resource policy",
+      "cimd": "DOCUMENTED; auth methods exact version UNKNOWN",
+      "dcr": "DOCUMENTED; configuration/registration guard to verify",
+      "decision": "SHORTLIST",
+      "arms": [
+        "safe resource allowlist; no danger flags"
+      ],
+      "docs": [
+        "https://sebadob.github.io/rauthy/config/config.html",
+        "https://github.com/sebadob/rauthy/releases"
+      ],
+      "limits": "v0.36.1 refresh client binding fix, v0.37.1 CIMD SSRF fix, v0.38.0 storage migration/rollback requires backup, v0.38.3 parser DoS fix; verify exact config and document-provided resource precedence. Do not enable danger_allow_unvalidated_resource or danger_allow_private_addresses.",
+      "status": "NOT RUN",
+      "oci_digest": null,
+      "release_url": "https://github.com/sebadob/rauthy/releases/tag/v0.38.3",
+      "license_url": "https://github.com/sebadob/rauthy/blob/v0.38.3/LICENSE",
+      "checked_on": "2026-12-14"
+    },
+    {
+      "id": "A7",
+      "product": "Casdoor",
+      "version": "v4.37.0",
+      "released": "2026-12-12",
+      "repo": "casdoor/casdoor",
+      "tag": "v4.37.0",
+      "license": "Apache-2.0",
+      "license_file": "LICENSE",
+      "license_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "stack": "Go Casdoor + supported SQL DB (PostgreSQL preferred for common lab) + built-in UI",
+      "p0": "DOCUMENTED",
+      "p1": "DOCUMENTED",
+      "resource": "DOCUMENTED in dedicated MCP docs; exact release verification needed",
+      "cimd": "DOCUMENTED URL clients; globally shared registration semantics require tenant checks",
+      "dcr": "DOCUMENTED; open registration/guard to verify",
+      "decision": "SHORTLIST",
+      "arms": [
+        "OSS, no protocol extensions"
+      ],
+      "docs": [
+        "https://casdoor.ai/docs/mcp-auth/overview/",
+        "https://casdoor.ai/docs/mcp-auth/third-party-integration/",
+        "https://casdoor.ai/docs/application/dynamic-client-registration/",
+        "https://casdoor.ai/docs/how-to-connect/oauth/"
+      ],
+      "limits": "Dedicated docs claim RFC8707, PKCE, CIMD and DCR. Verify public RT rotation, resource refresh binding, exact redirect, global CIMD across organizations, disabled legacy grants. Release contains SAML logout and auth_time fixes.",
+      "status": "NOT RUN",
+      "oci_digest": null,
+      "release_url": "https://github.com/casdoor/casdoor/releases/tag/v4.37.0",
+      "license_url": "https://github.com/casdoor/casdoor/blob/v4.37.0/LICENSE",
+      "checked_on": "2026-12-14"
+    },
+    {
+      "id": "A8",
+      "product": "FusionAuth",
+      "version": "1.72.0",
+      "released": "2026-12-08",
+      "repo": null,
+      "tag": null,
+      "license": "Proprietary distribution; Community/Enterprise terms; commercial terms not verified",
+      "stack": "FusionAuth + supported database; search/index dependencies per selected deployment",
+      "p0": "DOCUMENTED",
+      "p1": "DOCUMENTED",
+      "resource": "DOCUMENTED in MCP guide; free edition availability UNKNOWN",
+      "cimd": "DOCUMENTED; Enterprise required",
+      "dcr": "UNSUPPORTED according to registration documentation",
+      "decision": "RESERVE PAID / STATIC ARM UNKNOWN",
+      "arms": [
+        "Community pre-registration only if entitlement confirmed",
+        "Enterprise CIMD; no purchase authorized"
+      ],
+      "docs": [
+        "https://fusionauth.io/docs/release-notes",
+        "https://fusionauth.io/direct-download",
+        "https://fusionauth.io/docs/authentication/oauth/mcp-clients-claude-chatgpt",
+        "https://mta-sts.fusionauth.io/docs/lifecycle/authenticate-users/oauth/client-registration",
+        "https://fusionauth.io/docs/concepts/types/cimd-domains"
+      ],
+      "limits": "CIMD introduced 1.70, enterprise gate; CIMD client restrictions differ from ordinary applications. Release notes include IdP validation fixes. No purchase or free edition equivalence assumed.",
+      "status": "NOT RUN",
+      "oci_digest": null,
+      "release_url": "https://fusionauth.io/docs/release-notes",
+      "license_url": null,
+      "checked_on": "2026-12-14"
+    },
+    {
+      "id": "A9",
+      "product": "AuthPlane",
+      "version": "v0.2.4",
+      "released": "2026-11-20",
+      "repo": "AuthPlane/authserver",
+      "tag": "v0.2.4",
+      "license": "AGPL-3.0 (tagged source)",
+      "license_file": "LICENSE",
+      "license_blob": "dba13ed2ddf783ee8118c6a581dbf75305f816a3",
+      "stack": "Go AuthPlane + SQLite/PostgreSQL + ready upstream IdP + proxy",
+      "p0": "DOCUMENTED MCP subset; client credentials UNKNOWN",
+      "p1": "UNKNOWN as complete IAM; federation component",
+      "resource": "DOCUMENTED vendor MCP claim; independent verification needed",
+      "cimd": "DOCUMENTED vendor claim; enabled by default",
+      "dcr": "UNKNOWN",
+      "decision": "SHORTLIST CONDITIONAL SPECIALIST",
+      "arms": [
+        "P2-first; pair with ready upstream IdP; full stack measured"
+      ],
+      "docs": [
+        "https://github.com/AuthPlane/authserver",
+        "https://www.authplane.ai/"
+      ],
+      "limits": "Pre-1.0; v0.2.4 security DoS fix; independent audit and full lifecycle not established. Not replacement for standalone IAM; no custom AS glue. Must establish resource/issuer/consent and public RT rotation before running.",
+      "status": "NOT RUN",
+      "oci_digest": null,
+      "release_url": "https://github.com/AuthPlane/authserver/releases/tag/v0.2.4",
+      "license_url": "https://github.com/AuthPlane/authserver/blob/v0.2.4/LICENSE",
+      "checked_on": "2026-12-14"
+    },
+    {
+      "id": "A10",
+      "product": "Authorizer",
+      "version": "2.5.2",
+      "released": "2026-12-07",
+      "repo": "authorizerdev/authorizer",
+      "tag": "2.5.2",
+      "license": "Apache-2.0 core",
+      "license_file": "LICENSE",
+      "license_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "stack": "Authorizer + supported DB; dependencies per deployment",
+      "p0": "DOCUMENTED",
+      "p1": "LIMITED DOCUMENTED client registry; wider multi-app profile UNKNOWN",
+      "resource": "DOCUMENTED generic AS claim; external RS not verified",
+      "cimd": "DOCUMENTED public clients",
+      "dcr": "DOCUMENTED public clients; off by default",
+      "decision": "RESERVE SPECIALIST",
+      "arms": [
+        "Alternative to A9 after screening"
+      ],
+      "docs": [
+        "https://docs.authorizer.dev/core/mcp/",
+        "https://docs.authorizer.dev/core/client-registry/",
+        "https://docs.authorizer.dev/enterprise/agent-identity"
+      ],
+      "limits": "Interactive admin-created client registry limitations (boot-seeded client); service accounts separate. Vendor own MCP example not proof of third-party protected resource. v2.5.2 verification fix; previous delegated credentials advisory GHSA-x74r-v2fv-4cg6.",
+      "status": "NOT RUN",
+      "oci_digest": null,
+      "release_url": "https://github.com/authorizerdev/authorizer/releases/tag/2.5.2",
+      "license_url": "https://github.com/authorizerdev/authorizer/blob/2.5.2/LICENSE",
+      "checked_on": "2026-12-14"
+    },
+    {
+      "id": "A11",
+      "product": "QAuth",
+      "version": "v0.2.11",
+      "released": "2026-12-11",
+      "repo": "qauth-labs/qauth",
+      "tag": "v0.2.11",
+      "license": "Apache-2.0 core",
+      "license_file": "LICENSE",
+      "license_blob": "b2fb9fa7a6348ea89d552d5b91a71dbfdc97b503",
+      "stack": "ready QAuth service + DB; exact supported deployment unknown",
+      "p0": "DOCUMENTED vendor claims",
+      "p1": "UNKNOWN",
+      "resource": "DOCUMENTED vendor claim",
+      "cimd": "DOCUMENTED vendor claim",
+      "dcr": "UNKNOWN",
+      "decision": "RESERVE SPECIALIST",
+      "arms": [
+        "Reconsider after maturity/artifact verification"
+      ],
+      "docs": [
+        "https://github.com/qauth-labs/qauth",
+        "https://docs.qauth.dev/operate/upgrades/"
+      ],
+      "limits": "Pre-1.0; audit/certification roadmap, not completed evidence. Release notes mention staged SDK publishing; verify release image provenance.",
+      "status": "NOT RUN",
+      "oci_digest": null,
+      "release_url": "https://github.com/qauth-labs/qauth/releases/tag/v0.2.11",
+      "license_url": "https://github.com/qauth-labs/qauth/blob/v0.2.11/LICENSE",
+      "checked_on": "2026-12-14"
+    }
+  ]
+}

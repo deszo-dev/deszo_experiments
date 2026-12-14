@@ -1,0 +1,182 @@
+{
+  "revision": "0.1.0",
+  "seed": 20261214,
+  "reference_utc": "2026-12-14T12:00:00Z",
+  "synthetic": true,
+  "tenant_ids": [
+    "t-alpha",
+    "t-beta"
+  ],
+  "upstream_issuers": [
+    "https://idp-a.iam.test",
+    "https://idp-b.iam.test"
+  ],
+  "issuer_template": "https://as.iam.test",
+  "users": [
+    {
+      "id": "u1",
+      "tenant": "t-alpha",
+      "role": "member",
+      "identity": {
+        "iss": "https://idp-a.iam.test",
+        "sub": "alpha-001",
+        "email": "collision@example.test",
+        "email_verified": true
+      }
+    },
+    {
+      "id": "u2",
+      "tenant": "t-alpha",
+      "role": "admin",
+      "identity": {
+        "iss": "https://idp-a.iam.test",
+        "sub": "alpha-002",
+        "email": "admin@example.test",
+        "email_verified": true
+      }
+    },
+    {
+      "id": "u3",
+      "tenant": "t-beta",
+      "role": "member",
+      "identity": {
+        "iss": "https://idp-b.iam.test",
+        "sub": "beta-001",
+        "email": "collision@example.test",
+        "email_verified": true
+      }
+    },
+    {
+      "id": "u4",
+      "tenant": "t-beta",
+      "role": "admin",
+      "identity": {
+        "iss": "https://idp-b.iam.test",
+        "sub": "beta-002",
+        "email": "beta-admin@example.test",
+        "email_verified": true
+      }
+    }
+  ],
+  "identity_collision_policy": "Never silently merge u1/u3. Provider may block second account; record safe rejection, provision u3 with unique fallback beta-member@example.test for subsequent tests; preserve distinct (iss,sub). Link u1 to independent new identity only after explicit proof of both sessions.",
+  "resources": [
+    {
+      "id": "rs-a",
+      "uri": "https://a.iam.test/mcp",
+      "scopes": [
+        "research:read",
+        "research:execute",
+        "research:admin"
+      ],
+      "tools": [
+        "research_list",
+        "research_execute"
+      ]
+    },
+    {
+      "id": "rs-b",
+      "uri": "https://b.iam.test/mcp",
+      "scopes": [
+        "research:read",
+        "research:execute"
+      ],
+      "tools": [
+        "research_list",
+        "research_execute"
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "id": "web-bff",
+      "type": "confidential",
+      "redirect": "https://web.iam.test/cb",
+      "pkce": "S256"
+    },
+    {
+      "id": "native",
+      "type": "public",
+      "redirect": "http://127.0.0.1:8765/cb",
+      "pkce": "S256",
+      "native_loopback": true
+    },
+    {
+      "id": "mcp-static",
+      "type": "public",
+      "redirect": "https://client.iam.test/cb",
+      "pkce": "S256"
+    },
+    {
+      "id": "mcp-cimd",
+      "type": "public",
+      "client_id": "https://client.iam.test/client.json",
+      "redirect": "https://client.iam.test/cb",
+      "pkce": "S256"
+    },
+    {
+      "id": "mcp-dcr",
+      "type": "public",
+      "redirect": "https://client.iam.test/cb",
+      "pkce": "S256"
+    },
+    {
+      "id": "svc",
+      "type": "confidential_machine",
+      "scopes": [
+        "research:read"
+      ],
+      "resource": "rs-a",
+      "subject": "service:svc"
+    }
+  ],
+  "objects": [
+    {
+      "id": "a1",
+      "tenant": "t-alpha",
+      "owner": "u1",
+      "resource": "rs-a"
+    },
+    {
+      "id": "a2",
+      "tenant": "t-alpha",
+      "owner": "u2",
+      "resource": "rs-a"
+    },
+    {
+      "id": "b1",
+      "tenant": "t-beta",
+      "owner": "u3",
+      "resource": "rs-a"
+    },
+    {
+      "id": "b2",
+      "tenant": "t-beta",
+      "owner": "u4",
+      "resource": "rs-b"
+    }
+  ],
+  "policy": {
+    "member": "own tenant AND own object AND matching scope AND correct resource",
+    "admin": "own tenant AND matching scope AND correct resource; admin scope additionally needed for tenant-wide access",
+    "machine": "separate explicitly authorized synthetic service object only; no user impersonation",
+    "default_grant": {
+      "actor": "u1",
+      "client": "mcp-static",
+      "resource": "rs-a",
+      "scopes": [
+        "research:read"
+      ]
+    },
+    "allowed_step_up": [
+      "research:execute"
+    ],
+    "other_resource": "rs-b never included in default grant; distinct authorization required",
+    "rt_rotation": "required for public MCP",
+    "at_ttl_s": 300,
+    "rt_absolute_target_s": 86400,
+    "code_target_s": 60,
+    "rs_introspection_cache_max_s": 30,
+    "revoke_cap_s": 300,
+    "privacy": "no real PII, no token values persisted"
+  }
+}

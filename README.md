@@ -7,7 +7,7 @@
 | ID | Эксперимент | Статус |
 |---|---|---|
 | EXP-001 | [Knowledge Graph for Company Facts](experiments/EXP-001-knowledge-graph/README.md) — формализация и переиспользование фактов, сравнение SQL, property graph и RDF | [KG-00](experiments/EXP-001-knowledge-graph/reports/KG-00.md) закрыт. [KG-01](experiments/EXP-001-knowledge-graph/reports/KG-01.md) и [KG-02](experiments/EXP-001-knowledge-graph/reports/KG-02.md) приняты по ревью исправлений. В [KG-03](experiments/EXP-001-knowledge-graph/reports/KG-03.md) AGE и Neo4j повторили все 167 ответов PostgreSQL до и после перезапуска. Независимый запуск и нагрузочные испытания ожидаются |
-| EXP-002 | [OAuth 2.1 & IAM: готовые решения](experiments/EXP-002-oauth-iam/README.md) — сравнение готовых Authorization Server / IdP для MCP, ChatGPT, Codex и общей IAM | PROPOSED / NOT RUN. [Протокол 0.1.0](experiments/EXP-002-oauth-iam/PROTOCOL.md). Собственная реализация исключена |
+| EXP-002 | [OAuth 2.1 & IAM: готовые решения](experiments/EXP-002-oauth-iam/README.md) — сравнение готовых Authorization Server / IdP для MCP, ChatGPT, Codex и общей IAM | IAM-00: [авторский отчёт / review pending](experiments/EXP-002-oauth-iam/reports/IAM-00.md), runtime NOT RUN. [Протокол 0.1.0](experiments/EXP-002-oauth-iam/PROTOCOL.md). Собственная реализация исключена |
 
 ## Предлагаемая организация
 

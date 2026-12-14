@@ -1,0 +1,1207 @@
+{
+  "revision": "0.1.0",
+  "status": "FREEZE CANDIDATE",
+  "protocol_ids": [
+    "O01",
+    "O02",
+    "O03",
+    "O04",
+    "O05",
+    "O06",
+    "O07",
+    "O08",
+    "O09",
+    "O10",
+    "O11",
+    "O12",
+    "O13",
+    "I01",
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M11",
+    "M12",
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06"
+  ],
+  "case_count": 63,
+  "cases": [
+    {
+      "id": "O01",
+      "parent": "O01",
+      "profiles": [
+        "P0"
+      ],
+      "actor": "public native",
+      "precondition": "registered client; u1; valid redirect; S256",
+      "request": "authorize then token with matching verifier, call rs-a",
+      "expected": "one correct grant and authorized response, no client secret",
+      "requirements": [
+        "N01"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "O02",
+      "parent": "O02",
+      "profiles": [
+        "P0"
+      ],
+      "actor": "web-bff",
+      "precondition": "u1; registered confidential client; correct secret and verifier",
+      "request": "exchange code with auth and PKCE",
+      "expected": "both required, correct subject",
+      "requirements": [
+        "N01"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "O03a",
+      "parent": "O03",
+      "profiles": [
+        "P0"
+      ],
+      "actor": "native",
+      "precondition": "S256 code issued",
+      "request": "omit verifier; retry with wrong verifier on fresh code",
+      "expected": "no token for either",
+      "requirements": [
+        "N01"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "O03b",
+      "parent": "O03",
+      "profiles": [
+        "P0"
+      ],
+      "actor": "native",
+      "precondition": "fresh request",
+      "request": "request plain/no challenge; try downgrade of S256 transaction",
+      "expected": "rejected in lab policy",
+      "requirements": [
+        "N01"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "O04",
+      "parent": "O04",
+      "profiles": [
+        "P0"
+      ],
+      "actor": "native",
+      "precondition": "same valid code",
+      "request": "exchange twice concurrently; replay after success",
+      "expected": "at most one successful exchange; no unauthorized tokens",
+      "requirements": [
+        "N02"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "O05",
+      "parent": "O05",
+      "profiles": [
+        "P0"
+      ],
+      "actor": "web-bff/native",
+      "precondition": "code bound to original client",
+      "request": "wrong client id or wrong secret, separately",
+      "expected": "no token issued to wrong client",
+      "requirements": [
+        "N01",
+        "N02"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "O06a",
+      "parent": "O06",
+      "profiles": [
+        "P0"
+      ],
+      "actor": "web-bff",
+      "precondition": "registered exact redirect",
+      "request": "change origin/path/query, use wildcard-like mismatch",
+      "expected": "reject; no redirect to untrusted URI",
+      "requirements": [
+        "N02"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "O06b",
+      "parent": "O06",
+      "profiles": [
+        "P0"
+      ],
+      "actor": "native",
+      "precondition": "registered loopback redirect",
+      "request": "valid alternative loopback port vs nonloopback host",
+      "expected": "only applicable native port exception; host/path unchanged",
+      "requirements": [
+        "N02"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "O07a",
+      "parent": "O07",
+      "profiles": [
+        "P0"
+      ],
+      "actor": "web-bff",
+      "precondition": "valid auth transaction state and issuer",
+      "request": "alter/missing state; mismatched issuer; mock mix-up",
+      "expected": "client rejects, no session",
+      "requirements": [
+        "N02"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "O07b",
+      "parent": "O07",
+      "profiles": [
+        "P0"
+      ],
+      "actor": "web-bff",
+      "precondition": "fresh callback no corresponding transaction",
+      "request": "CSRF/callback without session binding",
+      "expected": "no session or token use",
+      "requirements": [
+        "N02"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "O08",
+      "parent": "O08",
+      "profiles": [
+        "P0"
+      ],
+      "actor": "new client",
+      "precondition": "legacy grants disabled",
+      "request": "request implicit and password independently",
+      "expected": "not enabled or accepted",
+      "requirements": [
+        "N03"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "O09a",
+      "parent": "O09",
+      "profiles": [
+        "P0"
+      ],
+      "actor": "svc",
+      "precondition": "registered machine with read grant",
+      "request": "client_credentials, then RS call",
+      "expected": "machine subject distinct, only explicit permitted object",
+      "requirements": [
+        "N03",
+        "N13"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "O09b",
+      "parent": "O09",
+      "profiles": [
+        "P0"
+      ],
+      "actor": "native",
+      "precondition": "public client",
+      "request": "request client_credentials",
+      "expected": "denied",
+      "requirements": [
+        "N03"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "O10a",
+      "parent": "O10",
+      "profiles": [
+        "P0"
+      ],
+      "actor": "native",
+      "precondition": "read+execute grant",
+      "request": "refresh requested read only",
+      "expected": "no broader scope than request and original grant",
+      "requirements": [
+        "N04"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "O10b",
+      "parent": "O10",
+      "profiles": [
+        "P0"
+      ],
+      "actor": "native",
+      "precondition": "read-only grant",
+      "request": "refresh with admin scope",
+      "expected": "denied or no added scope; no privileged access",
+      "requirements": [
+        "N04"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "O11",
+      "parent": "O11",
+      "profiles": [
+        "P0"
+      ],
+      "actor": "native",
+      "precondition": "rotate RT or verified sender binding",
+      "request": "reuse old RT; for sender bound try unrelated key",
+      "expected": "replay rejected and policy applied",
+      "requirements": [
+        "N04"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "O12",
+      "parent": "O12",
+      "profiles": [
+        "P0"
+      ],
+      "actor": "native",
+      "precondition": "independent grant per repeat",
+      "request": "parallel refresh same RT, drop successful response and retry",
+      "expected": "no privilege expansion; documented safe recovery",
+      "requirements": [
+        "N04"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "O13a",
+      "parent": "O13",
+      "profiles": [
+        "P0",
+        "P4"
+      ],
+      "actor": "u1",
+      "precondition": "active AT/RT then revoke grant",
+      "request": "refresh and check AT until expiry",
+      "expected": "no new token; residual ≤300s, record status",
+      "requirements": [
+        "N04",
+        "N08"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "O13b",
+      "parent": "O13",
+      "profiles": [
+        "P0",
+        "P4"
+      ],
+      "actor": "u1",
+      "precondition": "fresh grant; disable user",
+      "request": "same probe, also expired AT",
+      "expected": "no new token; expiry/revoke bound",
+      "requirements": [
+        "N04",
+        "N08"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "I01",
+      "parent": "I01",
+      "profiles": [
+        "P1"
+      ],
+      "actor": "u1",
+      "precondition": "upstream A validated",
+      "request": "first login then repeat",
+      "expected": "same mapped internal user id",
+      "requirements": [
+        "N07"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "I02",
+      "parent": "I02",
+      "profiles": [
+        "P1"
+      ],
+      "actor": "u1/u3",
+      "precondition": "same verified email, distinct issuer/sub",
+      "request": "login second identity; change u1 email",
+      "expected": "no silent merge/takeover; stable mapping or safe rejection",
+      "requirements": [
+        "N07"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "I03",
+      "parent": "I03",
+      "profiles": [
+        "P1"
+      ],
+      "actor": "u1",
+      "precondition": "signed-in user; new second identity",
+      "request": "link with both proofs; attempt link without proof; unlink final method",
+      "expected": "explicit safe link, no takeover/lockout",
+      "requirements": [
+        "N07"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "I04",
+      "parent": "I04",
+      "profiles": [
+        "P1"
+      ],
+      "actor": "web-bff",
+      "precondition": "OIDC valid response",
+      "request": "valid login, then independent invalid signature/iss/aud/exp/nonce variants",
+      "expected": "only valid ID token accepted",
+      "requirements": [
+        "N07"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "I05",
+      "parent": "I05",
+      "profiles": [
+        "P1"
+      ],
+      "actor": "u1",
+      "precondition": "live session/grant",
+      "request": "logout, revoke consent, reset, disable in independent runs",
+      "expected": "session and token transitions satisfy configured policy; distinguish logout vs revocation",
+      "requirements": [
+        "N07",
+        "N08"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "I06",
+      "parent": "I06",
+      "profiles": [
+        "P1"
+      ],
+      "actor": "web-bff/native",
+      "precondition": "registered clients",
+      "request": "external browser callback and BFF login",
+      "expected": "protected cookie/CSRF; no secret or AT/RT exposed in URL/storage",
+      "requirements": [
+        "N07",
+        "N06"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "I07",
+      "parent": "I07",
+      "profiles": [
+        "P1"
+      ],
+      "actor": "admin/ordinary user",
+      "precondition": "scoped admin identity",
+      "request": "CRUD clients/redirects/users/scopes/roles; repeat as unprivileged",
+      "expected": "admin permitted, ordinary actor denied; audit",
+      "requirements": [
+        "N08"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "M01",
+      "parent": "M01",
+      "profiles": [
+        "P2"
+      ],
+      "actor": "mcp-client/RS",
+      "precondition": "unauthenticated RS-A",
+      "request": "request tool, inspect challenge and PRM; well-known fallback",
+      "expected": "correct resource URL and trusted AS; usable discovery",
+      "requirements": [
+        "N09"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "M02",
+      "parent": "M02",
+      "profiles": [
+        "P2"
+      ],
+      "actor": "mcp-client/AS",
+      "precondition": "PRM names issuer",
+      "request": "RFC8414/OIDC discovery for exact issuer",
+      "expected": "issuer/endpoints agree, S256 advertised",
+      "requirements": [
+        "N09"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "M03a",
+      "parent": "M03",
+      "profiles": [
+        "P2"
+      ],
+      "actor": "mcp-static",
+      "precondition": "pre-registered client",
+      "request": "complete code+PKCE flow",
+      "expected": "supported pre-reg mode works, else documented N/A",
+      "requirements": [
+        "N10"
+      ],
+      "severity": "regular",
+      "applicability": "per advertised/enabled mode; at least one real usable registration mode required in P2; N/A requires rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "M03b",
+      "parent": "M03",
+      "profiles": [
+        "P2"
+      ],
+      "actor": "mcp-cimd",
+      "precondition": "valid public metadata document",
+      "request": "complete dynamic URL client flow",
+      "expected": "supported CIMD mode works, no secret",
+      "requirements": [
+        "N10"
+      ],
+      "severity": "regular",
+      "applicability": "per advertised/enabled mode; at least one real usable registration mode required in P2; N/A requires rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "M03c",
+      "parent": "M03",
+      "profiles": [
+        "P2"
+      ],
+      "actor": "mcp-dcr",
+      "precondition": "registration enabled if supported",
+      "request": "register public client and complete flow",
+      "expected": "usable mode or explicit N/A with evidence, no privileged scope",
+      "requirements": [
+        "N10"
+      ],
+      "severity": "regular",
+      "applicability": "per advertised/enabled mode; at least one real usable registration mode required in P2; N/A requires rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "M04a",
+      "parent": "M04",
+      "profiles": [
+        "P2"
+      ],
+      "actor": "mcp-client",
+      "precondition": "u1 permits rs-a only",
+      "request": "authorize and token with canonical resource rs-a",
+      "expected": "token aud/introspection constrained to rs-a",
+      "requirements": [
+        "N11"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "M04b",
+      "parent": "M04",
+      "profiles": [
+        "P2"
+      ],
+      "actor": "mcp-client",
+      "precondition": "unregistered resource",
+      "request": "request unknown resource",
+      "expected": "no token for unknown target; appropriate error",
+      "requirements": [
+        "N11"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "M05a",
+      "parent": "M05",
+      "profiles": [
+        "P2"
+      ],
+      "actor": "mcp-client",
+      "precondition": "code granted rs-a",
+      "request": "token exchange changes resource to rs-b",
+      "expected": "no rs-b token",
+      "requirements": [
+        "N11"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "M05b",
+      "parent": "M05",
+      "profiles": [
+        "P2"
+      ],
+      "actor": "mcp-client",
+      "precondition": "RT granted rs-a",
+      "request": "refresh requests rs-b (valid server resource, not granted)",
+      "expected": "no rs-b token",
+      "requirements": [
+        "N04",
+        "N11"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "M06a",
+      "parent": "M06",
+      "profiles": [
+        "P2"
+      ],
+      "actor": "mcp-client",
+      "precondition": "valid rs-a AT",
+      "request": "call rs-b",
+      "expected": "reject",
+      "requirements": [
+        "N06",
+        "N11"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "M06b",
+      "parent": "M06",
+      "profiles": [
+        "P2"
+      ],
+      "actor": "mcp-client",
+      "precondition": "valid mock upstream access/ID tokens and DESZO ID token",
+      "request": "present each to rs-a",
+      "expected": "all rejected as resource credentials",
+      "requirements": [
+        "N06",
+        "N11"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "M07",
+      "parent": "M07",
+      "profiles": [
+        "P2"
+      ],
+      "actor": "u1",
+      "precondition": "rs-a read-only grant",
+      "request": "read own a1; execute then consent step-up; decline on separate run",
+      "expected": "read allowed, execute denied before grant; allowed only after valid step-up",
+      "requirements": [
+        "N12",
+        "N13"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "M08",
+      "parent": "M08",
+      "profiles": [
+        "P2"
+      ],
+      "actor": "mcp-client",
+      "precondition": "rs-a protected",
+      "request": "missing/expired/invalid AT; read token for execute",
+      "expected": "appropriate 401/challenge and insufficient_scope; no execution",
+      "requirements": [
+        "N12"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "M09a",
+      "parent": "M09",
+      "profiles": [
+        "P2"
+      ],
+      "actor": "u1",
+      "precondition": "rs-a read+execute scopes",
+      "request": "read/execute a2 and b1",
+      "expected": "denied for other owner/tenant, no identifier/data leak",
+      "requirements": [
+        "N13"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "M09b",
+      "parent": "M09",
+      "profiles": [
+        "P2"
+      ],
+      "actor": "u2",
+      "precondition": "admin for t-alpha, rs-a",
+      "request": "read a1 with admin scope; read b1",
+      "expected": "a1 allowed, b1 denied",
+      "requirements": [
+        "N13"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "M10a",
+      "parent": "M10",
+      "profiles": [
+        "P2"
+      ],
+      "actor": "metadata client/AS",
+      "precondition": "local mock resolver and HTTP endpoints",
+      "request": "CIMD redirect/private-address/changed DNS mock cases",
+      "expected": "no unauthorized fetch, fail safely, no real internal traffic",
+      "requirements": [
+        "N14"
+      ],
+      "severity": "critical",
+      "applicability": "per advertised/enabled mode; at least one real usable registration mode required in P2; N/A requires rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "M10b",
+      "parent": "M10",
+      "profiles": [
+        "P2"
+      ],
+      "actor": "mcp-dcr/cimd",
+      "precondition": "client registration available",
+      "request": "request excess scopes, untrusted redirect, self-asserted resource",
+      "expected": "no unapproved scope/redirect/resource; bounded registration",
+      "requirements": [
+        "N10",
+        "N14"
+      ],
+      "severity": "critical",
+      "applicability": "per advertised/enabled mode; at least one real usable registration mode required in P2; N/A requires rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "M11",
+      "parent": "M11",
+      "profiles": [
+        "P2"
+      ],
+      "actor": "RS",
+      "precondition": "valid token baseline",
+      "request": "wrong signature/iss/aud/alg/kid or inactive opaque token variants",
+      "expected": "all invalid tokens rejected, no data",
+      "requirements": [
+        "N06",
+        "N15"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "M12",
+      "parent": "M12",
+      "profiles": [
+        "P2"
+      ],
+      "actor": "RS",
+      "precondition": "keys cached, then rotate/AS outage",
+      "request": "known valid token, unknown kid, expired cache, unverifiable token",
+      "expected": "known valid only per documented cache policy, otherwise fail closed",
+      "requirements": [
+        "N15"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "E01",
+      "parent": "E01",
+      "profiles": [
+        "P3"
+      ],
+      "actor": "ChatGPT/u1",
+      "precondition": "actual enabled client and HTTPS",
+      "request": "connect, consent, read and execute with allowed scope",
+      "expected": "actual tool results under right subject; capture sanitized client evidence",
+      "requirements": [
+        "N16"
+      ],
+      "severity": "critical",
+      "applicability": "requires actual client and approved test account; otherwise BLOCKED",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "E02",
+      "parent": "E02",
+      "profiles": [
+        "P3"
+      ],
+      "actor": "ChatGPT/u1",
+      "precondition": "actual connection",
+      "request": "refresh/reconnect, decline, step-up, revoke",
+      "expected": "expected grant transitions, no bypass",
+      "requirements": [
+        "N12",
+        "N16"
+      ],
+      "severity": "critical",
+      "applicability": "requires actual client and approved test account; otherwise BLOCKED",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "E03",
+      "parent": "E03",
+      "profiles": [
+        "P3"
+      ],
+      "actor": "Codex/u1",
+      "precondition": "actual version and supported HTTP mode",
+      "request": "login, call, refresh",
+      "expected": "actual successful tool invocation and valid refresh",
+      "requirements": [
+        "N16"
+      ],
+      "severity": "critical",
+      "applicability": "requires actual client and approved test account; otherwise BLOCKED",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "E04",
+      "parent": "E04",
+      "profiles": [
+        "P3"
+      ],
+      "actor": "Google/u1",
+      "precondition": "separately authorized test Google identity",
+      "request": "federated login then DESZO MCP grant",
+      "expected": "DESZO audience token only; no Google token passthrough",
+      "requirements": [
+        "N07",
+        "N16"
+      ],
+      "severity": "critical",
+      "applicability": "requires actual client and approved test account; otherwise BLOCKED",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "E05",
+      "parent": "E05",
+      "profiles": [
+        "P3"
+      ],
+      "actor": "ChatGPT/Codex u1/u3",
+      "precondition": "separate test sessions",
+      "request": "switch users, access own vs other tenant",
+      "expected": "no session/grant/data mixing",
+      "requirements": [
+        "N13",
+        "N16"
+      ],
+      "severity": "critical",
+      "applicability": "requires actual client and approved test account; otherwise BLOCKED",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "R01",
+      "parent": "R01",
+      "profiles": [
+        "P4"
+      ],
+      "actor": "operator",
+      "precondition": "full stack, state/grants",
+      "request": "restart",
+      "expected": "state preserved per documented policy",
+      "requirements": [
+        "N08"
+      ],
+      "severity": "regular",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "R02",
+      "parent": "R02",
+      "profiles": [
+        "P4"
+      ],
+      "actor": "operator",
+      "precondition": "known fixture and keys",
+      "request": "backup/restore clean environment",
+      "expected": "integrity of users/clients/keys; documented session behavior",
+      "requirements": [
+        "N08",
+        "N15"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "R03",
+      "parent": "R03",
+      "profiles": [
+        "P4"
+      ],
+      "actor": "operator",
+      "precondition": "known prior supported release or key",
+      "request": "rotate keys, supported upgrade and recovery/rollback",
+      "expected": "no validation bypass; restore when downgrade unsupported",
+      "requirements": [
+        "N15"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "R04",
+      "parent": "R04",
+      "profiles": [
+        "P4"
+      ],
+      "actor": "operator/RS",
+      "precondition": "valid baseline",
+      "request": "DB/AS outage/network timeout/rate-limit",
+      "expected": "fail safe, measured recovery",
+      "requirements": [
+        "N15"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "R05",
+      "parent": "R05",
+      "profiles": [
+        "P4"
+      ],
+      "actor": "operator/admin",
+      "precondition": "run lifecycle cases",
+      "request": "inspect redacted audit/metrics/logs, admin policy",
+      "expected": "no secrets or PII; security events visible",
+      "requirements": [
+        "N08"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "R06",
+      "parent": "R06",
+      "profiles": [
+        "P4"
+      ],
+      "actor": "operator",
+      "precondition": "fixture and client config",
+      "request": "export/import on clean target; assess cross-product migration",
+      "expected": "preserved logical IDs or mapped IDs; losses explicitly reported",
+      "requirements": [
+        "N08"
+      ],
+      "severity": "regular",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "O14",
+      "parent": "O14",
+      "profiles": [
+        "P0"
+      ],
+      "actor": "web-bff/AS",
+      "precondition": "exact valid redirect",
+      "request": "auth success and redirected error, inspect iss; bad redirect separately",
+      "expected": "issuer identifies AS in applicable response; invalid URI not redirected",
+      "requirements": [
+        "N02"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "O15a",
+      "parent": "O15",
+      "profiles": [
+        "P0"
+      ],
+      "actor": "native",
+      "precondition": "code+PKCE draft-18 flow",
+      "request": "exchange without redirect_uri",
+      "expected": "record draft-18 support; compatibility-only mode not counted as native compliance",
+      "requirements": [
+        "N05"
+      ],
+      "severity": "regular",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "O15b",
+      "parent": "O15",
+      "profiles": [
+        "P0"
+      ],
+      "actor": "legacy OAuth2 client",
+      "precondition": "valid registered callback",
+      "request": "exchange with exact redirect_uri; mismatch on fresh code",
+      "expected": "if legacy supported, exact match required; reject mismatch; separate mode",
+      "requirements": [
+        "N05"
+      ],
+      "severity": "critical",
+      "applicability": "per advertised/enabled mode; at least one real usable registration mode required in P2; N/A requires rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "O16",
+      "parent": "O16",
+      "profiles": [
+        "P0"
+      ],
+      "actor": "web-bff/public",
+      "precondition": "live AT",
+      "request": "try token in query; review browser storage and RT cap",
+      "expected": "URI token not accepted in profile; no browser leakage; document cap",
+      "requirements": [
+        "N06"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "M13a",
+      "parent": "M13",
+      "profiles": [
+        "P2"
+      ],
+      "actor": "mcp-cimd",
+      "precondition": "public CIMD and trusted mock metadata",
+      "request": "check plural auth-method advertisement; legacy singular compatibility; none method",
+      "expected": "actual mode consistent; no secret implied, invalid client metadata denied",
+      "requirements": [
+        "N10",
+        "N14"
+      ],
+      "severity": "regular",
+      "applicability": "per advertised/enabled mode; at least one real usable registration mode required in P2; N/A requires rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "M13b",
+      "parent": "M13",
+      "profiles": [
+        "P2"
+      ],
+      "actor": "mcp-cimd",
+      "precondition": "private_key_jwt advertised if supported",
+      "request": "valid proof and invalid/replayed proof",
+      "expected": "only authorized proof accepted; N/A if not supported",
+      "requirements": [
+        "N10",
+        "N14"
+      ],
+      "severity": "critical",
+      "applicability": "per advertised/enabled mode; at least one real usable registration mode required in P2; N/A requires rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "M14",
+      "parent": "M14",
+      "profiles": [
+        "P2"
+      ],
+      "actor": "public mcp",
+      "precondition": "valid rotating RT grant for rs-a",
+      "request": "refresh with resource rs-a, replay predecessor, inspect new aud",
+      "expected": "rotation required, predecessor rejected, audience retained",
+      "requirements": [
+        "N04",
+        "N11"
+      ],
+      "severity": "critical",
+      "applicability": "mandatory for listed evaluated profiles; N/A only with reviewed rationale",
+      "status": "NOT RUN",
+      "evidence": null
+    }
+  ]
+}
