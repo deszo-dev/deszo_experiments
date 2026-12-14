@@ -1,0 +1,62 @@
+{
+  "checked_on": "2026-12-14",
+  "platform": "linux/amd64",
+  "postgres": {
+    "arms": ["B0", "B1", "B2"],
+    "version": "17.12",
+    "license": "PostgreSQL",
+    "source": "https://www.postgresql.org/about/licence/",
+    "image": "library/postgres:17.12-bookworm",
+    "index": "sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7",
+    "manifest": "sha256:c7a16500f728a9c09731e772f228ee7a29615585e8019772f05b620522f62d03"
+  },
+  "rust": {
+    "version": "1.97.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://rust-lang.org/policies/licenses/",
+    "image": "library/rust:1.97.1-slim-bookworm",
+    "index": "sha256:2775a09d208ff0d7c1f50490c45b62db929e87ba1dcbc3f2132ac71a704bcdd3",
+    "manifest": "sha256:39f68a3e8e3ff425f8945ffa91128e60ff930d53e17fbb5214e95824bdd46f1b"
+  },
+  "age": {
+    "arms": ["B2"],
+    "version": "1.7.0",
+    "postgres_major": 17,
+    "license": "Apache-2.0",
+    "source": "https://downloads.apache.org/age/PG17/1.7.0/",
+    "url": "https://downloads.apache.org/age/PG17/1.7.0/apache-age-1.7.0-src.tar.gz",
+    "sha512": "301f02088f6828adb8cfa70e7701d9fb541ee9212de97a99f2cf9106e0b0d8bce82f95c20579302bdac5efc3d5ffe35732755b1d093526cec4beba9f30ec82f0"
+  },
+  "neo4j": {
+    "arms": ["B3"],
+    "version": "5.26.35",
+    "edition": "Community",
+    "license": "GPL-3.0",
+    "source": "https://github.com/neo4j/neo4j",
+    "image": "library/neo4j:5.26.35-community",
+    "index": "sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f",
+    "manifest": "sha256:56fba9f0bce661a21895118238da30663035baf521dbf38e79bd0b7c48981952"
+  },
+  "oxigraph": {
+    "arms": ["B4"],
+    "version": "0.5.14",
+    "rust_min": "1.87",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/oxigraph/0.5.14",
+    "url": "https://static.crates.io/crates/oxigraph/oxigraph-0.5.14.crate",
+    "sha256": "b505081fd0e3308e8039558559ca5b1b7f4c4e295ca1fcb7e02de95db2a306cb"
+  },
+  "graphdb": {
+    "arms": ["B5"],
+    "version": "11.4.3",
+    "edition": "Free",
+    "license": "LicenseRef-GraphDB-Free",
+    "source": "https://graphdb.ontotext.com/documentation/11.4/licensing.html",
+    "image": "ontotext/graphdb:11.4.3",
+    "index": "sha256:d445e112d6a575826ef17cd4a1997e740439826f24b55f4f32296cb7567a7a93",
+    "manifest": "sha256:c8397b15d92dd194ba4e11cd5a8af464c2216f2d86a435283b263cea43b98be2",
+    "status": "BLOCKED",
+    "reason": "LICENSE_AND_ELIGIBILITY_UNCONFIRMED",
+    "planned_concurrency": [1]
+  }
+}

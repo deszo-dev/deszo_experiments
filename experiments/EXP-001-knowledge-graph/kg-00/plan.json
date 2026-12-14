@@ -1,0 +1,62 @@
+{
+  "experiment": "EXP-001",
+  "phase": "KG-00",
+  "revision": "0.1.0-rc.1",
+  "protocol_revision": "0.1.0",
+  "status": "EXTERNAL_REVIEW_PENDING",
+  "seed": 1729,
+  "environment": {
+    "platform": "linux/amd64",
+    "isolated_stacks": 1,
+    "public_ports": false,
+    "outbound_network": false,
+    "stack_limits": {"vcpu": 4, "memory_mib": 4096, "swap_mib": 0},
+    "allocation": {
+      "db": {"vcpu": 3, "memory_mib": 3072},
+      "harness": {"vcpu": 1, "memory_mib": 1024}
+    },
+    "storage": {
+      "host_reserve_gib": 20,
+      "host_reserve_percent": 10,
+      "guest_reserve_gib": 10,
+      "max_run_growth_gib": 16,
+      "max_log_mib_per_file": 10,
+      "max_log_files_per_container": 3,
+      "max_tmpfs_mib_per_container": 128
+    },
+    "postgres": {
+      "encoding": "UTF8", "locale": "C", "TimeZone": "UTC",
+      "shared_buffers": "768MB", "work_mem": "4MB", "maintenance_work_mem": "128MB",
+      "max_connections": 24, "max_parallel_workers_per_gather": 2,
+      "max_wal_size": "1GB", "temp_file_limit": "256MB",
+      "fsync": "on", "full_page_writes": "on", "synchronous_commit": "on", "jit": "off"
+    }
+  },
+  "datasets": {
+    "D0_min": {"companies": 30, "concepts": 200, "assertions": 300, "observations": 600, "search_attempts": 100, "gold_requirements": 80},
+    "D1_min": {"pairs": 300, "unsafe": 100, "valid_nonliteral": 75, "review_passes": 2},
+    "D2_assertions": [10000, 100000, 1000000, 10000000],
+    "D2_optional": 100000000,
+    "D3_min_per_group": {"repeat": 20, "extend": 20, "stricter": 20, "overlap": 20, "disjoint_or_freshness": 20}
+  },
+  "trials": {
+    "warmup_excluded": 30, "measured_per_trial_min": 100, "trial_count_min": 3,
+    "concurrency": [1, 4, 8], "common_concurrency": 1,
+    "latency_quantiles": [0.5, 0.95, 0.99], "confidence": 0.95
+  },
+  "quality": {
+    "mandatory_pass": 1, "round_trip": 1, "snapshot_repeatability": 1,
+    "false_closures": 0, "leaks": 0, "invalid_proofs_accepted": 0,
+    "unsafe_suppressions": 0, "lost_records": 0, "silent_stale_answers": 0,
+    "precision_min": 0.99, "recall_min": 0.90, "status_accuracy_min": 0.95,
+    "H1_recall_gain_pp_min": 10, "H5_dispatch_saving_fraction_min": 0.20
+  },
+  "engine_decision": {
+    "reference": "B1", "milestone_assertions": 1000000,
+    "high_value": ["Q03", "Q05", "Q07", "Q11"], "wins_min": 2,
+    "p95_speedup_min": 2, "storage_or_peak_memory_saving_min": 0.30,
+    "p95_regression_max_for_savings": 0.20,
+    "protect": ["Q01", "Q02", "Q04", "Q06"], "unexplained_p95_regression_max": 0.20,
+    "unique_required_capability_requires_review": true
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "P1",
+  "revision": "0.1.0-rc.1",
+  "schema": "exp-001/0.1",
+  "ontology": "O1",
+  "ruleset": "R@1",
+  "default_snapshot": "K1",
+  "snapshots": {
+    "K1": "2026-12-01T00:00:00Z",
+    "K2": "2026-12-02T00:00:00Z"
+  },
+  "as_of": "2026-12-01T00:00:00Z",
+  "access_scope": "public_fixture",
+  "default_scope": "production_department",
+  "default_modality": "asserted_actual",
+  "coverage": "exists",
+  "max_age_days_inclusive": 90,
+  "unknown_observed_as_of": "UNRESOLVED",
+  "evidence": {
+    "admissible": ["direct_verified"],
+    "min_independent_origins": 1,
+    "accept_explicit_negative": true,
+    "finite_absence_requires_certificate": true
+  },
+  "assertion_key": [
+    "schema_version", "subject_id", "predicate_id", "predicate_version", "object",
+    "polarity", "modality", "qualifiers", "valid_time", "event_at", "access_scope"
+  ],
+  "rules": {
+    "R1": "subclass_transitive",
+    "R2": "instance_up",
+    "R3": "existential_lift",
+    "R4": "approved_subproperty",
+    "R5": "same_dimension_conversion"
+  },
+  "allowed_rules": {
+    "B0": ["R5"],
+    "B1": ["R1", "R2", "R3", "R4", "R5"]
+  },
+  "max_hierarchy_edges": 16,
+  "units": {
+    "kW": ["power", "1"],
+    "MW": ["power", "1000"],
+    "kWh": ["energy", "1"]
+  },
+  "priority": [
+    ["guard_failure", "UNRESOLVED"],
+    ["undecidable_conflict", "CONFLICT"],
+    ["complete_positive", "SATISFIED"],
+    ["complete_negative", "EXPLICIT_NEGATIVE"],
+    ["incomplete_coverage", "PARTIAL"],
+    ["unknown_time", "UNRESOLVED"],
+    ["expired_observation", "STALE"],
+    ["inadmissible_proof", "INSUFFICIENT_EVIDENCE"],
+    ["no_match", "MISSING"]
+  ],
+  "search": {
+    "default_sources": ["A"],
+    "attempt_ttl_seconds": 604800,
+    "retry_backoff_seconds": 3600,
+    "covered_statuses": ["SATISFIED", "EXPLICIT_NEGATIVE"],
+    "attempt_statuses": ["FOUND", "NOT_FOUND_WITHIN_SCOPE", "PARTIAL", "FAILED", "CANCELLED"]
+  }
+}
