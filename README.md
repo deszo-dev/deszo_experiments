@@ -6,7 +6,7 @@
 
 | ID | Эксперимент | Статус |
 |---|---|---|
-| EXP-001 | [Knowledge Graph for Company Facts](experiments/EXP-001-knowledge-graph/README.md) — формализация и переиспользование фактов, сравнение SQL, property graph и RDF | [KG-01 · PostgreSQL B0/B1](experiments/EXP-001-knowledge-graph/reports/KG-01.md) проверен на D0. Ожидается независимое ревью |
+| EXP-001 | [Knowledge Graph for Company Facts](experiments/EXP-001-knowledge-graph/README.md) — формализация и переиспользование фактов, сравнение SQL, property graph и RDF | [KG-00](experiments/EXP-001-knowledge-graph/reports/KG-00.md) закрыт. [KG-01 · PostgreSQL B0/B1](experiments/EXP-001-knowledge-graph/reports/KG-01.md#независимое-ревью-kg-01) ожидает внешнего ревью после локальной проверки D0 |
 
 ## Предлагаемая организация
 
