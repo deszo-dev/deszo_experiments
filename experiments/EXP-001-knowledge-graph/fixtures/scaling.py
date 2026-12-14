@@ -21,7 +21,8 @@ DEPTHS = (1, 3, 5, 10, 16)
 SEED = PLAN["seed"]
 
 
-def dataset(size):
+def chunks(size, branched=False):
+    """Emit complete proof chains per chunk and a final query manifest."""
     if size < 5000 or size % 500:
         raise ValueError("D2 requires balanced groups of 20 companies")
     count = size // 25
@@ -40,6 +41,16 @@ def dataset(size):
         obj = f"software:d{depth}"
         base.put("entities", obj, kind="product", title=obj)
         base.edge(f"d2-leaf-{depth}", obj, f"class:level{17 - depth}")
+    if branched:
+        # Add equal-length alternatives, a high-degree side hub, and multiple parents.
+        # Existing d2-* edge IDs precede z-* for deterministic tie-breaking.
+        for i in (2, 6, 10, 13):
+            alt = f"class:term{i}"
+            base.edge(f"z-a{i}", f"class:level{i}", alt, "subclass_of")
+            base.edge(f"z-b{i}", alt, f"class:level{i+2}", "subclass_of")
+        for i in range(20, 60):
+            base.edge(f"z-hub-{i}", "class:level8", f"class:term{i}", "subclass_of")
+            base.edge(f"z-merge-{i}", f"class:term{i}", "class:root", "subclass_of")
     # A 20-company block has 500 assertions. Heavy subjects also have suppliers.
     weights = [10] * 10 + [25] * 6 + [50] * 3 + [100]
     labels = ["MISSING"] * 2 + ["STALE"] * 2 + ["CONFLICT"] + ["SATISFIED"] * 15
@@ -99,6 +110,19 @@ def dataset(size):
                     label=name,
                     text=f"{n}. {100 + i} kW.",
                 )
+        if branched and j % 10 == 0:
+            base.cert(n, [obj])
+            base.attempt(request(n, target, snapshot=2))
+            base.rows["attempts"][-1]["id"] = f"attempt:d2:{n}"
+            base.put(
+                "events",
+                f"event:d2:{n}",
+                assertion=base.rows["assertions"][-1]["id"],
+                kind="retracted",
+                effective=None,
+                at=1,
+                access=P["access_scope"],
+            )
         q = request(n, target, snapshot=2)
         q["id"] = sha(encode(q))
         gold[q["id"]] = dict(
@@ -110,6 +134,9 @@ def dataset(size):
             inserted=dest is delta,
         )
         queries.append(q)
+        if (j + 1) % 100 == 0 or j + 1 == count:
+            yield 1, j + 1 == count, base.rows
+            base = Corpus()
     for table in ("observations", "assertions"):
         for row in delta.rows[table]:
             row.update(at=2, recorded_at=P["snapshots"]["K2"])
@@ -122,6 +149,21 @@ def dataset(size):
     )
     queries[0], queries[first] = queries[first], queries[0]
     policy = {k: v for k, v in P.items() if k != "time_vectors"}
+    yield 2, True, delta.rows
+    yield 0, True, (dict(policy=policy, queries=queries), gold)
+
+
+def dataset(size):
+    # Preserve the original two-line encoding for historical KG-05A reports.
+    base, delta = Corpus(), Corpus()
+    count = size // 25
+    for stage, _, rows in chunks(size):
+        if not stage:
+            data, gold = rows
+            break
+        for name, values in rows.items():
+            (base if stage == 1 else delta).rows[name].extend(values)
+    policy, queries = data["policy"], data["queries"]
     stages = [dict(tables=d.rows, policy=policy, queries=[]) for d in (base, delta)]
     records = {}
     for table in base.rows:

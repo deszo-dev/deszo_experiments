@@ -85,7 +85,7 @@ pub(super) fn plans(db: &mut dyn Engine, q: &J, p: &J) -> Result<J> {
 
 // Engines enumerate and filter whole paths, including a one-edge lookahead.
 // Rust selects the shortest, lexicographically first witness in each family.
-fn paths(found: Vec<J>, limit: u64, trace: &mut Trace) -> Result<Paths> {
+pub(super) fn paths(found: Vec<J>, limit: u64, trace: &mut Trace) -> Result<Paths> {
     let mut out = Paths::default();
     trace.returned_paths += found.len();
     for row in found {
@@ -127,7 +127,7 @@ fn depth(p: &J) -> Result<u64> {
 
 // AGE parses the Cypher string as a SQL constant. Only validated fixture
 // identifiers and bounded integers are interpolated into those templates.
-fn code(value: &str) -> Result<&str> {
+pub(super) fn code(value: &str) -> Result<&str> {
     ensure!(
         !value.is_empty()
             && value
@@ -140,9 +140,13 @@ fn code(value: &str) -> Result<&str> {
 
 fn age_proof(subject: &str, k: i32) -> Result<String> {
     let subject = code(subject)?;
+    age_chain(&format!("(t:Term {{code:'{subject}'}})"), "", k)
+}
+
+pub(super) fn age_chain(start: &str, filter: &str, k: i32) -> Result<String> {
     Ok(format!(
         r#"WITH matches AS MATERIALIZED (SELECT c.x::text::jsonb AS ids
-      FROM cypher('deszo',$cy$MATCH (t:Term {{code:'{subject}'}}){chain}
+      FROM cypher('deszo',$cy$MATCH {start}{chain}{filter}
         AND a.pos<={k} AND o.pos<={k} RETURN [a.code,o.code,e.code,v.code,s.code]$cy$) AS c(x agtype))
       SELECT a.doc,o.doc,e.doc,v.doc,s.doc FROM matches
       JOIN kg01.assertions a ON a.id=(ids->>0)
@@ -160,11 +164,14 @@ fn age_proof(subject: &str, k: i32) -> Result<String> {
 
 fn age_paths(root: &str, limit: u64, k: i32) -> Result<String> {
     let root = code(root)?;
+    age_traversal(&format!("(a:Term {{code:'{root}'}})"), "", limit, k)
+}
+pub(super) fn age_traversal(start: &str, filter: &str, limit: u64, k: i32) -> Result<String> {
     let lookahead = limit + 1;
     Ok(format!(
         r#"WITH candidates AS MATERIALIZED (
       SELECT r.x::text::jsonb AS path FROM cypher('deszo',$cy$
-      MATCH p=(a:Term {{code:'{root}'}})-[:Arc*1..{lookahead} {{acl:'public_fixture',scope:'D0',eligible:true}}]->(b:Term)
+      MATCH p={start}-[:Arc*1..{lookahead} {{acl:'public_fixture',scope:'D0',eligible:true}}]->(b:Term){filter}
       RETURN [e IN relationships(p) | properties(e)]$cy$) AS r(x agtype)
     )
     SELECT jsonb_build_array(
@@ -274,13 +281,13 @@ pub(super) fn pg(db: &mut Age, q: &J, p: &J, trace: &mut Trace, explain: bool) -
     })
 }
 
-const NEO_PROOF:&str="MATCH (t:Term {code:$subject})<-[:About]-(a:Assertion)<-[:Observed]-(o:Observation)-[:BasedOn]->(e:Evidence)-[:InVersion]->(v:Version)-[:FromSource]->(s:Source)
+pub(super) const NEO_PROOF:&str="MATCH (t:Term {code:$subject})<-[:About]-(a:Assertion)<-[:Observed]-(o:Observation)-[:BasedOn]->(e:Evidence)-[:InVersion]->(v:Version)-[:FromSource]->(s:Source)
     WHERE a.acl=$acl AND s.acl=$acl AND a.pos<=$k AND o.pos<=$k
     AND NOT EXISTS { MATCH (x:Event)-[:Changes]->(a) WHERE x.pos<=$k AND x.acl=$acl AND
                         (x.kind='retracted' OR x.effective<$hi) }
     RETURN [a.doc,o.doc,e.doc,v.doc,s.doc]";
 
-fn neo_paths(limit: u64) -> String {
+pub(super) fn neo_paths(limit: u64) -> String {
     let lookahead = limit + 1;
     format!("UNWIND $roots AS root MATCH p=(a:Term {{code:root}})-[:Arc*1..{lookahead} {{acl:$acl,scope:'D0',eligible:true}}]->(b:Term)
     WHERE all(n IN nodes(p) WHERE single(v IN nodes(p) WHERE n=v))

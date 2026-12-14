@@ -271,6 +271,16 @@ impl Engine for Age {
 }
 
 fn publish(tx: &mut postgres::Transaction, graph: Projection, p: &J, k: i32) -> Result<()> {
+    publish_chunk(tx, graph, p, k, true, false)
+}
+pub(super) fn publish_chunk(
+    tx: &mut postgres::Transaction,
+    graph: Projection,
+    p: &J,
+    k: i32,
+    last: bool,
+    bounded: bool,
+) -> Result<()> {
     // Bulk-load the AGE labels inside the same transaction as the SQL journal.
     // Let AGE generate graphids, resolve endpoints against both snapshots.
     let mut ids = HashMap::new();
@@ -280,7 +290,26 @@ fn publish(tx: &mut postgres::Transaction, graph: Projection, p: &J, k: i32) -> 
                 r#"INSERT INTO deszo."{label}"(properties)
                     SELECT value::text::agtype FROM jsonb_array_elements($1)"#
             );
-            tx.execute(&insert, &[&json!(rows)])?;
+            if bounded {
+                // KG-05 groups keep each proof chain together. Only Term endpoints
+                // (the registry) can cross a chunk boundary.
+                for r in tx.query(
+                    &format!(r#"{insert} RETURNING properties::text::jsonb->>'code',id::text"#),
+                    &[&J::Array(rows.clone())],
+                )? {
+                    if label != "Term" {
+                        ensure!(
+                            ids.insert((label, r.get::<_, String>(0)), r.get::<_, String>(1))
+                                .is_none()
+                        );
+                    }
+                }
+            } else {
+                tx.execute(&insert, &[&json!(rows)])?;
+            }
+        }
+        if bounded && label != "Term" {
+            continue;
         }
         let select =
             format!(r#"SELECT properties::text::jsonb->>'code',id::text FROM deszo."{label}""#);
@@ -309,6 +338,9 @@ fn publish(tx: &mut postgres::Transaction, graph: Projection, p: &J, k: i32) -> 
             );
             ensure!(tx.execute(&insert, &[&J::Array(values)])? == edges.len() as u64);
         }
+    }
+    if !last {
+        return Ok(());
     }
     let marker = sql(&format!(
         "CREATE (s:Snapshot {{code:'K{k}', policy:'{}'}}) RETURN [s.code]",

@@ -1,12 +1,14 @@
 //! KG-03 property graph adapters. Single-writer, offline D0 correctness run.
 mod age;
 pub(crate) mod bench;
+pub(crate) mod grouped;
 mod native;
 mod neo;
 mod operations;
 mod projection;
 mod read;
 mod review;
+mod stream;
 
 use crate::{Batch, J, hash, json, validate};
 use anyhow::{Result, bail, ensure};

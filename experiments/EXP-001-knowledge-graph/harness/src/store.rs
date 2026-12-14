@@ -156,33 +156,11 @@ pub(crate) fn read_paths(
     let roots = roots(&rows, q, policy, semantic);
     let until = q["historical"][1].as_str();
     if !roots.is_empty() {
-        for r in db.query(paths_sql, &[&acl, &k, &limit, &roots, &when, &until])? {
-            let (family, src, dst): (String, String, Option<String>) =
-                (r.get(0), r.get(1), r.get(2));
-            ensure!(
-                roots.binary_search(&src).is_ok(),
-                "path outside requirement roots"
-            );
-            let Some(dst) = dst else {
-                paths.incomplete.insert((family, src));
-                continue;
-            };
-            let key = (family, src, dst);
-            if r.get::<_, bool>(5) {
-                paths.uncertain.insert(key);
-                continue;
-            }
-            let ids: Vec<String> = r.get(3);
-            let versions: Vec<i64> = r.get(4);
-            ensure!(ids.len() == versions.len() && ids.len() <= limit as usize);
-            paths.known.insert(
-                key,
-                ids.into_iter()
-                    .zip(versions)
-                    .map(|(id, version)| Edge { id, version })
-                    .collect(),
-            );
-        }
+        paths = decode_paths(
+            db.query(paths_sql, &[&acl, &k, &limit, &roots, &when, &until])?,
+            &roots,
+            limit,
+        )?;
     }
     Ok(Slice {
         known,
@@ -224,4 +202,39 @@ pub fn diagnostics(db: &mut Client) -> Result<J> {
          WHERE name IN ('TimeZone','shared_buffers','work_mem','maintenance_work_mem','max_connections',
          'max_parallel_workers_per_gather','max_wal_size','temp_file_limit','fsync','full_page_writes','synchronous_commit','jit','server_encoding','lc_collate')))",&[])?.get(0);
     Ok(json!({"postgres":info,"plans":{"paths":plan,"direct":direct}}))
+}
+
+pub(crate) fn decode_paths(
+    rows: Vec<postgres::Row>,
+    roots: &[String],
+    limit: i32,
+) -> Result<Paths> {
+    let mut paths = Paths::default();
+    for r in rows {
+        let (family, src, dst): (String, String, Option<String>) = (r.get(0), r.get(1), r.get(2));
+        ensure!(
+            roots.binary_search(&src).is_ok(),
+            "path outside requirement roots"
+        );
+        let Some(dst) = dst else {
+            paths.incomplete.insert((family, src));
+            continue;
+        };
+        let key = (family, src, dst);
+        if r.get::<_, bool>(5) {
+            paths.uncertain.insert(key);
+            continue;
+        }
+        let ids: Vec<String> = r.get(3);
+        let versions: Vec<i64> = r.get(4);
+        ensure!(ids.len() == versions.len() && ids.len() <= limit as usize);
+        paths.known.insert(
+            key,
+            ids.into_iter()
+                .zip(versions)
+                .map(|(id, version)| Edge { id, version })
+                .collect(),
+        );
+    }
+    Ok(paths)
 }

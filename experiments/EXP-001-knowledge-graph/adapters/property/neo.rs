@@ -19,6 +19,28 @@ fn statement(text: &str, params: J) -> J {
 }
 
 impl Neo {
+    pub(super) fn publish_chunk(&mut self, tables: &J, p: &J, k: i32, last: bool) -> Result<()> {
+        let graph = Projection::new(tables, true);
+        let (mut statements, mut counts) = nodes(graph.nodes);
+        for (kind, src, dst) in LINKS {
+            if let Some(edges) = graph.edges.get(kind) {
+                statements.push(statement(&format!("UNWIND $rows AS r MATCH (a:{src} {{code:r.src}}),(b:{dst} {{code:r.dst}}) CREATE (a)-[e:{kind}]->(b) SET e=r.props RETURN count(e)"),json!({"rows":edges})));
+                counts.push(edges.len());
+            }
+        }
+        if last {
+            statements.push(statement(
+                "CREATE (:Snapshot {code:$code,policy:$policy})",
+                json!({"code":format!("K{k}"),"policy":hash(p)}),
+            ));
+        }
+        ensure!(
+            self.send(json!({"statements":statements,"counts":counts}))? == true,
+            "missing edge endpoint"
+        );
+        Ok(())
+    }
+
     pub fn connect(initial: bool) -> Result<Self> {
         let mut child = Command::new("java")
             .args(std::env::var("KG_JVM")?.split_ascii_whitespace())
@@ -185,23 +207,7 @@ impl Engine for Neo {
     }
 
     fn load(&mut self, tables: &J, p: &J, k: i32) -> Result<()> {
-        let graph = Projection::new(tables, true);
-        let (mut statements, mut counts) = nodes(graph.nodes);
-        for (kind, src, dst) in LINKS {
-            if let Some(edges) = graph.edges.get(kind) {
-                statements.push(statement(&format!("UNWIND $rows AS r MATCH (a:{src} {{code:r.src}}),(b:{dst} {{code:r.dst}}) CREATE (a)-[e:{kind}]->(b) SET e=r.props RETURN count(e)"),json!({"rows":edges})));
-                counts.push(edges.len());
-            }
-        }
-        statements.push(statement(
-            "CREATE (:Snapshot {code:$code,policy:$policy})",
-            json!({"code":format!("K{k}"),"policy":hash(p)}),
-        ));
-        ensure!(
-            self.send(json!({"statements":statements,"counts":counts}))? == true,
-            "missing edge endpoint"
-        );
-        Ok(())
+        self.publish_chunk(tables, p, k, true)
     }
 
     fn documents(&mut self) -> Result<J> {

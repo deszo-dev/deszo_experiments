@@ -3,6 +3,8 @@
 import argparse
 import json
 import math
+import re
+import subprocess
 import statistics
 from pathlib import Path
 
@@ -30,7 +32,67 @@ def sources():
     }
 
 
-def verify_answers(payload, gold, answers):
+def verify_sources(manifest):
+    """Validate the pinned source tree even after the working tree evolves."""
+    revision = manifest["commit"]
+    require(
+        re.fullmatch("[0-9a-f]{40}", revision) and not manifest["dirty"],
+        "clean revision",
+    )
+    prefix = (
+        subprocess.check_output(["git", "rev-parse", "--show-prefix"], cwd=ROOT)
+        .decode()
+        .strip()
+    )
+    paths = (
+        subprocess.check_output(
+            [
+                "git",
+                "ls-tree",
+                "-r",
+                "--name-only",
+                revision,
+                "--",
+                "harness",
+                "fixtures",
+                "adapters",
+                "kg-00",
+                "Cargo.toml",
+                "Cargo.lock",
+                "PROTOCOL.md",
+            ],
+            cwd=ROOT,
+        )
+        .decode()
+        .splitlines()
+    )
+    names = [
+        p
+        for p in paths
+        if Path(p).suffix
+        in (".rs", ".sql", ".java", ".py", ".json", ".toml", ".lock", ".txt", ".md")
+        and ("generated" not in Path(p).parts and "target" not in Path(p).parts)
+        and (not p.endswith(".md") or p == "PROTOCOL.md")
+    ]
+    require(set(names) == set(manifest["sources"]), "source list")
+    keys = "".join(f"{revision}:{prefix}{p}\n" for p in names)
+    blobs = subprocess.check_output(
+        ["git", "cat-file", "--batch"], cwd=ROOT, input=keys.encode()
+    )
+    for name in names:
+        header, blobs = blobs.split(b"\n", 1)
+        oid, kind, length = header.split()
+        n = int(length)
+        require(
+            kind == b"blob"
+            and sha(blobs[:n].replace(b"\r\n", b"\n")) == manifest["sources"][name],
+            f"revision mismatch {name}",
+        )
+        blobs = blobs[n + 1 :]
+    require(not blobs, "extra Git data")
+
+
+def verify_answers(payload, gold, answers, witnesses=None):
     # Reconstruct every witness from the input, independently of the seven readers.
     required = ("assertions", "observations", "evidence", "versions", "sources")
     tables = {k: {} for k in required}
@@ -67,6 +129,12 @@ def verify_answers(payload, gold, answers):
                 "ordered hierarchy witness",
             )
         for w in a["proof"]:
+            if witnesses is not None:
+                require(
+                    witnesses.get(w["observation"]) == (a["subject"], sha(encode(w))),
+                    "broken proof chain",
+                )
+                continue
             obs = tables["observations"][w["observation"]]
             assertion = tables["assertions"][obs["assertion"]]
             body = assertion["body"]
@@ -267,9 +335,10 @@ def review(folder):
     )
     m = json.loads((folder / "run.json").read_bytes())
     require(
-        m["status"] == "PASS" and m["sources"] == sources() and not m["dirty"],
+        m["status"] == "PASS" and not m["dirty"],
         "run/source identity",
     )
+    verify_sources(m)
     data, base, gold, meta = scaling.dataset(m["fixture"]["assertions"])
     require(meta == m["fixture"], "D2 fixture")
     spec = scaling.requests(base, m["widths"], m["profile"], m["deadline_ms"])

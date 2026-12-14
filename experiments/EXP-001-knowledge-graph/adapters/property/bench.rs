@@ -8,15 +8,15 @@ use std::{io::stdin, time::Instant};
 
 // The closure is built from the same recursive query, for *all* candidate roots.
 // It is private to this run with one pinned policy, scope, depth and point in time.
-const CACHED: &str = "SELECT family,src,dst,path,versions,uncertain FROM kg01.closure
+pub(super) const CACHED: &str = "SELECT family,src,dst,path,versions,uncertain FROM kg01.closure
  WHERE scope=$1 AND snapshot=$2 AND depth=$3 AND src=ANY($4::text[])
  AND instant=$5 AND $6::text IS NULL";
-const CLOSURE: &str =
+pub(super) const CLOSURE: &str =
     "CREATE TABLE kg01.closure(scope text,snapshot integer,depth integer,instant text,
  family text,src text,dst text,path text[],versions bigint[],uncertain boolean);
  CREATE INDEX closure_by_root ON kg01.closure(snapshot,src)";
 
-fn materialize(tx: &mut Transaction, p: &J, k: i32) -> Result<J> {
+pub(super) fn materialize(tx: &mut Transaction, p: &J, k: i32) -> Result<J> {
     let start = Instant::now();
     let roots: Vec<String> = tx
         .query("SELECT DISTINCT src FROM relations", &[])?
@@ -42,7 +42,7 @@ fn materialize(tx: &mut Transaction, p: &J, k: i32) -> Result<J> {
     Ok(json!({"closure_rows":n,"build_us":start.elapsed().as_micros()}))
 }
 
-fn space(db: &mut Client) -> Result<J> {
+pub(super) fn space(db: &mut Client) -> Result<J> {
     db.batch_execute("CHECKPOINT")?;
     Ok(db.query_one("SELECT jsonb_build_object(
         'database_bytes',pg_database_size(current_database()),
