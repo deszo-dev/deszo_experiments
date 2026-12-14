@@ -1,9 +1,10 @@
 {
   "id": "P1",
-  "revision": "0.1.0-rc.1",
-  "schema": "exp-001/0.1",
+  "revision": "0.1.0-rc.2",
+  "schema": "exp-001/0.2",
+  "assertion_namespace": "exp-001/assertion/v2",
   "ontology": "O1",
-  "ruleset": "R@1",
+  "ruleset": "R@2",
   "default_snapshot": "K1",
   "snapshots": {
     "K1": "2026-12-01T00:00:00Z",
@@ -16,6 +17,31 @@
   "coverage": "exists",
   "max_age_days_inclusive": 90,
   "unknown_observed_as_of": "UNRESOLVED",
+  "time": {
+    "zone": "UTC", "tick_seconds": 1, "bounds": "[from,to)",
+    "precision": ["second", "day", "month", "year", "range", "unknown"],
+    "freshness": {"inside": "FRESH", "before": "STALE", "after": "INAPPLICABLE", "overlap": "UNRESOLVED"}
+  },
+  "time_vectors": {
+    "T01": {"from":"2026-11-20T00:00:00Z","precision":"day","to":"2026-11-21T00:00:00Z"},
+    "T31": {"from":null,"precision":"unknown","to":null},
+    "E01": {"from":"2026-09-02T00:00:00Z","precision":"second","to":"2026-09-02T00:00:01Z"},
+    "E02": {"from":"2026-09-01T23:59:59Z","precision":"second","to":"2026-09-02T00:00:00Z"},
+    "E03": {"from":"2026-10-01T00:00:00Z","precision":"month","to":"2026-11-01T00:00:00Z"},
+    "E04": {"from":"2026-09-01T00:00:00Z","precision":"month","to":"2026-10-01T00:00:00Z"},
+    "E49": {"from":"2026-08-01T00:00:00Z","precision":"month","to":"2026-09-01T00:00:00Z"},
+    "E50": {"from":"2026-12-01T00:00:00Z","precision":"month","to":"2027-01-01T00:00:00Z"},
+    "E51": {"from":"2027-01-01T00:00:00Z","precision":"year","to":"2028-01-01T00:00:00Z"},
+    "E52": {"from":"2026-09-02T00:00:00Z","precision":"second","to":"2026-09-02T00:00:01Z"},
+    "E53": {"from":"2026-09-01T23:00:00Z","precision":"range","to":"2026-09-02T00:00:00Z"},
+    "E54": {"from":"2026-12-01T00:00:00Z","precision":"second","to":"2026-12-01T00:00:01Z"}
+  },
+  "quantifiers": {
+    "exact": {"target": "value", "polarity": ["positive", "negative"]},
+    "exists": {"target": "concept_ref", "polarity": ["positive"]},
+    "none": {"target": "concept_ref", "polarity": ["negative"]}
+  },
+  "conflict_guard": {"all_arms": true, "membership": "approved_only", "before_closure": true},
   "evidence": {
     "admissible": ["direct_verified"],
     "min_independent_origins": 1,
@@ -24,7 +50,7 @@
   },
   "assertion_key": [
     "schema_version", "subject_id", "predicate_id", "predicate_version", "object",
-    "polarity", "modality", "qualifiers", "valid_time", "event_at", "access_scope"
+    "quantifier", "polarity", "modality", "qualifiers", "valid_time", "event_at", "access_scope"
   ],
   "rules": {
     "R1": "subclass_transitive",
@@ -58,6 +84,15 @@
     "default_sources": ["A"],
     "attempt_ttl_seconds": 604800,
     "retry_backoff_seconds": 3600,
+    "reuse": {
+      "source_version": {"UNCHANGED": true, "CHANGED": false, "UNKNOWN": false},
+      "require_equal": ["subject_id", "predicate_id", "predicate_version", "qualifiers", "modality", "polarity",
+                        "object_condition", "coverage", "as_of", "temporal_policy", "evidence_policy",
+                        "access_scope", "ruleset", "ontology", "policy_revision"],
+      "web": "EXACT_REQUEST_AND_COVERED_PARTS",
+      "catalog": "VERIFIED_SUBSET",
+      "completed_parts_only": true
+    },
     "covered_statuses": ["SATISFIED", "EXPLICIT_NEGATIVE"],
     "attempt_statuses": ["FOUND", "NOT_FOUND_WITHIN_SCOPE", "PARTIAL", "FAILED", "CANCELLED"]
   }

@@ -1,6 +1,6 @@
 # EXP-001 — Knowledge Graph for Company Facts
 
-**Статус:** KG-00 / EXTERNAL REVIEW PENDING · замеры NOT RUN
+**Статус:** KG-00 · `0.1.0-rc.2` ожидает повторного ревью · замеры NOT RUN
 
 **Редакция протокола:** 0.1.0  
 **Дата:** 2026-12-14  
@@ -83,15 +83,17 @@ DESZO предполагает исследования, в которых аг�
 
 ```json
 {
-  "schema_version": "exp-001/0.1",
+  "schema_version": "exp-001/0.2",
   "subject_id": "company:synthetic-a",
   "predicate_id": "uses_software",
   "predicate_version": 1,
   "object": {"kind": "entity_ref", "id": "software:1c-erp"},
+  "quantifier": "exact",
   "polarity": "positive",
   "modality": "asserted_actual",
   "qualifiers": {"scope": "production_department"},
-  "valid_time": {"from": null, "to": null, "precision": "unknown"},
+  "valid_time": {"from": null, "to": null},
+  "event_at": null,
   "access_scope": "public_fixture"
 }
 ```
@@ -165,7 +167,7 @@ SearchAttempt со статусом FOUND, NOT_FOUND_WITHIN_SCOPE, PARTIAL, FAIL
 
 | ID | Технология | Режим |
 |---|---|---|
-| B0 | Точное совпадение нормализованных IDs в PostgreSQL | Семантический контроль: без расширения по иерархии |
+| B0 | Точное совпадение нормализованных IDs в PostgreSQL | Иерархия участвует только в общей проверке противоречий. Для закрытия требуется точное совпадение |
 | B1 | PostgreSQL, нормализованные таблицы + индексы + recursive CTE | Полный baseline; дополнительно materialized closure как отдельный режим |
 | B2 | PostgreSQL + Apache AGE | Те же записи и graph projection, openCypher + SQL; проверить совместимость конкретных версий и план join |
 | B3 | Neo4j Community (если доступен) | Property graph, Cypher, reified Assertion nodes; аналогичные правила на query/app layer |

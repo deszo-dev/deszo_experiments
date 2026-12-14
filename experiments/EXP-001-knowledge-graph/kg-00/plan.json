@@ -1,9 +1,10 @@
 {
   "experiment": "EXP-001",
   "phase": "KG-00",
-  "revision": "0.1.0-rc.1",
+  "revision": "0.1.0-rc.2",
   "protocol_revision": "0.1.0",
   "status": "EXTERNAL_REVIEW_PENDING",
+  "oracle_text_sha256": "f5c44de29da6562a907940c0337b6057949cc13895f2c45cb1a15ebc08d1c54b",
   "seed": 1729,
   "environment": {
     "platform": "linux/amd64",
@@ -16,6 +17,7 @@
       "harness": {"vcpu": 1, "memory_mib": 1024}
     },
     "storage": {
+      "preflight": ["host_free_memory", "host_free_disk", "guest_free_disk", "docker_vhdx_growth_on_wsl2"],
       "host_reserve_gib": 20,
       "host_reserve_percent": 10,
       "guest_reserve_gib": 10,
