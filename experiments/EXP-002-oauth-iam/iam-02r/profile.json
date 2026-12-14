@@ -1,0 +1,22 @@
+{
+  "revision": "0.1.3",
+  "base": "0.1.2",
+  "base_commit": "d1e592f1052bc7d1d71d6f0f275cc96979f39e35",
+  "status": "Exploratory. G1 and G2 open. Preparation for static registration only.",
+  "arms": ["A5", "A6", "A1x"],
+  "registration": {
+    "A5": "Native pair with matching settings and callbacks, third party A read and execute plus B read. Inspect tenant CIMD without address exemptions or upstream IdP.",
+    "A6": "MCP static, two allowed APIs and no default audience. No upstream IdP.",
+    "A1x": "Original 0.1.2 experimental configuration, resource-indicators,cimd, separate P0/P1 observations and local upstream IdP."
+  },
+  "common": ["PURPOSE", "ISOLATION", "RENEW-A", "RENEW-B", "FAMILY", "M04b", "M05a", "M05b"],
+  "unique": {
+    "A5": ["PAIR", "FIRST", "THIRD", "CHOICE", "TENANT", "DOCUMENT", "DYNAMIC"],
+    "A6": ["SINGLETON", "SEMANTIC"],
+    "A1x": ["SETTINGS"]
+  },
+  "sampling": "One deployment per arm. No substitution between deployments. One authorized grant per resource for the A/B controls, followed by same-target renewal. Separate u1 grant for token purpose and Logto consent.",
+  "guardrails": "Only synthetic users, read-only provider controls or approved fixture administration. No predecessor replay, grant substitution, third-party connections, live accounts or network exceptions. Server-side negative gates stay open.",
+  "rs": "Verify signatures and exact issuer, require current lifetime, client binding, configured target and READ. Check purpose independently from audience. A6 alone may also contain the registered client in aud.",
+  "provenance": "Unchanged baseline input files. SHA-256 after LF normalization. Retain status codes and comparisons only. Trials never imply production readiness."
+}
