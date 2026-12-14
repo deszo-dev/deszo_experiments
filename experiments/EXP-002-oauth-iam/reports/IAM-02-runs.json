@@ -1,0 +1,150 @@
+{
+  "arms": {
+    "A1": {
+      "counts": {
+        "P0": {
+          "BLOCKED": 4,
+          "FAIL": 2,
+          "NOT RUN": 8,
+          "PASS": 9
+        },
+        "P1": {
+          "BLOCKED": 2,
+          "PASS": 5
+        },
+        "P2": {
+          "BLOCKED": 8,
+          "NOT RUN": 2,
+          "PASS": 12
+        }
+      },
+      "digest": "ef3f3577281a34545da0723845c7a3b183d1fec2a23557674b5508bbac90f850",
+      "run": "iamr-a1-80b8c99cbc",
+      "tag": "quay.io/keycloak/keycloak:26.8.2"
+    },
+    "A1x": {
+      "counts": {
+        "P2": {
+          "BLOCKED": 7,
+          "NOT RUN": 2,
+          "PASS": 13
+        }
+      },
+      "digest": "c4129f7d5a0efe73b88d5522c3ca56c959bcb8d75f814268f6472f0e4623300e",
+      "run": "iamr-a1x-0f304fa7bc",
+      "tag": "quay.io/keycloak/keycloak:26.8.2"
+    },
+    "A5": {
+      "counts": {
+        "P0": {
+          "BLOCKED": 5,
+          "NOT RUN": 8,
+          "PASS": 10
+        },
+        "P1": {
+          "BLOCKED": 2,
+          "NOT RUN": 1,
+          "PASS": 4
+        },
+        "P2": {
+          "BLOCKED": 9,
+          "NOT RUN": 2,
+          "PASS": 11
+        }
+      },
+      "digest": "32b372efce4358cbe5cc3c2bb97e9a5e57677eceab3f2fdf857fa2a65f7ad27e",
+      "run": "iamr-a5-08ada9a8ca",
+      "tag": "ghcr.io/logto-io/logto:1.47.0"
+    },
+    "A6": {
+      "counts": {
+        "P0": {
+          "BLOCKED": 5,
+          "FAIL": 3,
+          "NOT RUN": 8,
+          "PASS": 7
+        },
+        "P1": {
+          "BLOCKED": 4,
+          "NOT RUN": 1,
+          "PASS": 2
+        },
+        "P2": {
+          "BLOCKED": 7,
+          "FAIL": 1,
+          "NOT RUN": 2,
+          "PASS": 12
+        }
+      },
+      "digest": "1365cd41fc8ec9549da70e4fe2d962f156bc3fe3f11cabee8698f2c44758b048",
+      "run": "iamr-a6-39b201e344",
+      "tag": "ghcr.io/sebadob/rauthy:0.38.3"
+    }
+  },
+  "attempts": [
+    {
+      "arm": "A5",
+      "finished": "2026-12-14T17:56:18+00:00",
+      "manifest_sha256": "07ac12a865b19db06ee6851b8c973cb2994c8f16da1f257af007c107dcf872f8",
+      "run": "iamr-a5-521a950c64",
+      "started": "2026-12-14T17:43:31+00:00",
+      "timeouts": [
+        "O10a",
+        "I05",
+        "M07"
+      ]
+    },
+    {
+      "arm": "A6",
+      "finished": "2026-12-14T18:07:49+00:00",
+      "manifest_sha256": "d121a3c5eace61c1de863de832bbec173f8e38d19d4eed5b49730daa551a4051",
+      "run": "iamr-a6-6a3dca6d70",
+      "started": "2026-12-14T17:56:21+00:00",
+      "timeouts": [
+        "I01",
+        "M03c",
+        "M07",
+        "O15a"
+      ]
+    },
+    {
+      "arm": "A1",
+      "finished": "2026-12-14T18:16:09+00:00",
+      "manifest_sha256": "ef3f3577281a34545da0723845c7a3b183d1fec2a23557674b5508bbac90f850",
+      "run": "iamr-a1-80b8c99cbc",
+      "started": "2026-12-14T18:07:51+00:00",
+      "timeouts": []
+    },
+    {
+      "arm": "A1x",
+      "finished": "2026-12-14T18:23:33+00:00",
+      "manifest_sha256": "c4129f7d5a0efe73b88d5522c3ca56c959bcb8d75f814268f6472f0e4623300e",
+      "run": "iamr-a1x-0f304fa7bc",
+      "started": "2026-12-14T18:16:12+00:00",
+      "timeouts": []
+    },
+    {
+      "arm": "A5",
+      "finished": "2026-12-14T18:32:32+00:00",
+      "manifest_sha256": "32b372efce4358cbe5cc3c2bb97e9a5e57677eceab3f2fdf857fa2a65f7ad27e",
+      "run": "iamr-a5-08ada9a8ca",
+      "started": "2026-12-14T18:23:44+00:00",
+      "timeouts": [
+        "M09b"
+      ]
+    },
+    {
+      "arm": "A6",
+      "finished": "2026-12-14T18:43:22+00:00",
+      "manifest_sha256": "1365cd41fc8ec9549da70e4fe2d962f156bc3fe3f11cabee8698f2c44758b048",
+      "run": "iamr-a6-39b201e344",
+      "started": "2026-12-14T18:32:38+00:00",
+      "timeouts": [
+        "I01"
+      ]
+    }
+  ],
+  "harness": "bc6ee338aa94b771d27651a9d8cba8f2c3d45f1b",
+  "profile": "0.1.2",
+  "selection": "Single complete deployment per arm. Minimize cases containing TimeoutError, earliest start breaks ties. No verdict selection."
+}

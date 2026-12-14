@@ -1,6 +1,6 @@
 # EXP-002 — OAuth 2.1 & IAM: готовые решения
 
-**Статус** — [IAM-01](reports/IAM-01.md), локальная проверка P0/P1 с ограничениями. Независимое воспроизведение ожидается.
+**Статус** — [IAM-01R](reports/IAM-01R.md) и [IAM-02 Exploratory](reports/IAM-02.md). Локальные измерения продолжают [IAM-01](reports/IAM-01.md). G1 и G2 остаются открытыми.
 
 **Редакция протокола:** 0.1.0  
 **Дата:** 2026-12-14  
@@ -27,9 +27,10 @@
 |---|---|---|
 | IAM-00 | Обзор готовых продуктов, нормативная матрица, фиксация версий, критериев и бюджета | [Скрининг](reports/IAM-00.md) и [условный допуск P0/P1](reports/IAM-00-review.md) |
 | IAM-01 | Локальная проверка OAuth/OIDC и security cases | [EXPLORATORY](reports/IAM-01.md) · [Результаты по сценариям](reports/IAM-01-reserve.csv) · [Исходная пятёрка](reports/IAM-01-reviewed.csv) |
-| IAM-02 | Совместимость MCP на одинаковом тестовом ресурсе | NOT RUN |
+| IAM-01R | Проверка замечаний R01–R06 и единый профиль трёх кандидатов | [Разбор](reports/IAM-01R.md) · [Исходная разметка](reports/IAM-01R-baseline.csv) · [Повтор](reports/IAM-01R.csv) |
+| IAM-02 | HTTP MCP с двумя ресурсами и тремя режимами регистрации | [EXPLORATORY](reports/IAM-02.md) · [Матрица P2](reports/IAM-02.csv) · [Запуски](reports/IAM-02-runs.json) |
 | IAM-03 | Реальный ChatGPT / Codex / Google и прикладной smoke test | NOT RUN |
 | IAM-04 | Нагрузка, отказоустойчивость, backup/restore, обновления | NOT RUN |
 | IAM-05 | Сравнение стоимости, рисков и независимое итоговое ревью | NOT RUN |
 
-Сохранены [исходный профиль](iam-00/PROFILE.md), [уточнения IAM-01](iam-01/profile.json), [закреплённые образы](iam-01/images.json) и [инструкция по повторению](harness/README.md). Первый локальный прогон выявил ограничения. Допуска к production и выводов о совместимости с MCP, Google, ChatGPT или Codex пока нет.
+Сохранены [исходный профиль](iam-00/PROFILE.md), [уточнения IAM-01](iam-01/profile.json), [закреплённые образы](iam-01/images.json) и [инструкция по повторению](harness/README.md). [Профиль 0.1.2](iam-01r/profile.json) и [воспроизведение IAM-01R и IAM-02](iam-02/README.md) описывают локальную проверку с синтетическими объектами. Реальные Google, ChatGPT, Codex и research_exec в ней не участвовали. Допуска к production нет.
