@@ -1,0 +1,138 @@
+{
+  "revision": "0.1.0",
+  "status": "FREEZE CANDIDATE / REVIEW PENDING",
+  "date": "2026-12-14",
+  "base_commit": "b13ccd6ef82172aa11e0a85b6aba6d46e9ae6840",
+  "protocol_git_blob_sha": "a91bd28b16b3340a15fdc110e2aa6ce0c59f63ea",
+  "artifact_git_blobs": {
+    "experiments/EXP-002-oauth-iam/reports/IAM-00.md": "8aa83d0ec58a321bceb79d43c7c76d09413f016d",
+    "experiments/EXP-002-oauth-iam/iam-00/PROFILE.md": "6f5c381c09f8f373d2a12f58fa9803794d8706d8",
+    "experiments/EXP-002-oauth-iam/iam-00/CANDIDATES.json": "504cbfac255057adb9caefb395671fb433f69847",
+    "experiments/EXP-002-oauth-iam/iam-00/SOURCES.json": "0feada8f7aad13fa143b14d1a004d36dbbba2f4f",
+    "experiments/EXP-002-oauth-iam/iam-00/D0.json": "97c64fda3b5cbb978626bd177582cf69cd391289",
+    "experiments/EXP-002-oauth-iam/iam-00/CASES.json": "503bfd9bb81c9cad90d1d7703862ffdee6ee60f7"
+  },
+  "candidate_tags": [
+    {
+      "id": "A1",
+      "tag": "26.8.2",
+      "edition": "Keycloak",
+      "oci_digest": null
+    },
+    {
+      "id": "A2",
+      "tag": "v26.2.0",
+      "edition": "Ory Hydra + Kratos OSS",
+      "oci_digest": null
+    },
+    {
+      "id": "A3",
+      "tag": "v4.22.0",
+      "edition": "ZITADEL",
+      "oci_digest": null
+    },
+    {
+      "id": "A4",
+      "tag": "version/2026.11.0",
+      "edition": "authentik",
+      "oci_digest": null
+    },
+    {
+      "id": "A5",
+      "tag": "v1.47.0",
+      "edition": "Logto OSS",
+      "oci_digest": null
+    },
+    {
+      "id": "A6",
+      "tag": "v0.38.3",
+      "edition": "Rauthy",
+      "oci_digest": null
+    },
+    {
+      "id": "A7",
+      "tag": "v4.37.0",
+      "edition": "Casdoor",
+      "oci_digest": null
+    },
+    {
+      "id": "A8",
+      "tag": "1.72.0",
+      "edition": "FusionAuth",
+      "oci_digest": null
+    },
+    {
+      "id": "A9",
+      "tag": "v0.2.4",
+      "edition": "AuthPlane",
+      "oci_digest": null
+    },
+    {
+      "id": "A10",
+      "tag": "2.5.2",
+      "edition": "Authorizer",
+      "oci_digest": null
+    },
+    {
+      "id": "A11",
+      "tag": "v0.2.11",
+      "edition": "QAuth",
+      "oci_digest": null
+    }
+  ],
+  "case_count": 63,
+  "protocol_ids": [
+    "O01",
+    "O02",
+    "O03",
+    "O04",
+    "O05",
+    "O06",
+    "O07",
+    "O08",
+    "O09",
+    "O10",
+    "O11",
+    "O12",
+    "O13",
+    "I01",
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M11",
+    "M12",
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06"
+  ],
+  "missing_protocol_ids": [],
+  "unresolved": [
+    "independent review",
+    "raw source SHA256 acquisition",
+    "OCI digest and edition validation",
+    "complete applicable security advisory and license/entitlement verification"
+  ],
+  "tests": "NOT RUN",
+  "note": "Git object IDs identify authored bytes; no claim these are SHA256 of external sources."
+}

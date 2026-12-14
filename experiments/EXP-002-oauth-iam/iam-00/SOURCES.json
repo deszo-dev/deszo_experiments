@@ -1,0 +1,355 @@
+{
+  "retrieval_date": "2026-12-14",
+  "method": "Official web documentation and tagged GitHub releases/LICENSE via read-only connector. Raw source bytes could not be downloaded from local environment (DNS/network restriction); raw_sha256=null is unresolved. Git blob SHA is retrieved identifier, not SHA-256. Candidate docs often live/latest; tag existence/license do not establish version-specific feature support.",
+  "normative": [
+    {
+      "id": "S1",
+      "url": "https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-18",
+      "description": "OAuth 2.1 draft-18, 2026-12-11",
+      "git_blob_sha": null,
+      "raw_sha256": null
+    },
+    {
+      "id": "S1-old",
+      "url": "https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-13",
+      "description": "MCP normative OAuth draft, 2025-05-28",
+      "git_blob_sha": null,
+      "raw_sha256": null
+    },
+    {
+      "id": "S2",
+      "url": "https://www.rfc-editor.org/rfc/rfc9700",
+      "description": "Security BCP",
+      "git_blob_sha": null,
+      "raw_sha256": null
+    },
+    {
+      "id": "S3a",
+      "url": "https://www.rfc-editor.org/rfc/rfc7636",
+      "description": "PKCE",
+      "git_blob_sha": null,
+      "raw_sha256": null
+    },
+    {
+      "id": "S3b",
+      "url": "https://www.rfc-editor.org/rfc/rfc8252",
+      "description": "Native apps",
+      "git_blob_sha": null,
+      "raw_sha256": null
+    },
+    {
+      "id": "S3c",
+      "url": "https://www.rfc-editor.org/rfc/rfc9207",
+      "description": "Issuer identification",
+      "git_blob_sha": null,
+      "raw_sha256": null
+    },
+    {
+      "id": "S4a",
+      "url": "https://openid.net/specs/openid-connect-core-1_0.html",
+      "description": "OIDC Core",
+      "git_blob_sha": null,
+      "raw_sha256": null
+    },
+    {
+      "id": "S4b",
+      "url": "https://openid.net/specs/openid-connect-discovery-1_0.html",
+      "description": "OIDC Discovery",
+      "git_blob_sha": null,
+      "raw_sha256": null
+    },
+    {
+      "id": "S4c",
+      "url": "https://www.rfc-editor.org/rfc/rfc8414",
+      "description": "AS metadata",
+      "git_blob_sha": null,
+      "raw_sha256": null
+    },
+    {
+      "id": "S5a",
+      "url": "https://www.rfc-editor.org/rfc/rfc7009",
+      "description": "Revocation",
+      "git_blob_sha": null,
+      "raw_sha256": null
+    },
+    {
+      "id": "S5b",
+      "url": "https://www.rfc-editor.org/rfc/rfc7662",
+      "description": "Introspection",
+      "git_blob_sha": null,
+      "raw_sha256": null
+    },
+    {
+      "id": "S5c",
+      "url": "https://www.rfc-editor.org/rfc/rfc9068",
+      "description": "JWT AT optional profile",
+      "git_blob_sha": null,
+      "raw_sha256": null
+    },
+    {
+      "id": "S6a",
+      "url": "https://www.rfc-editor.org/rfc/rfc8707",
+      "description": "Resource indicators",
+      "git_blob_sha": null,
+      "raw_sha256": null
+    },
+    {
+      "id": "S6b",
+      "url": "https://www.rfc-editor.org/rfc/rfc9728",
+      "description": "Protected resource metadata",
+      "git_blob_sha": null,
+      "raw_sha256": null
+    },
+    {
+      "id": "S7a",
+      "url": "https://www.rfc-editor.org/rfc/rfc7591",
+      "description": "DCR",
+      "git_blob_sha": null,
+      "raw_sha256": null
+    },
+    {
+      "id": "S7b",
+      "url": "https://datatracker.ietf.org/doc/html/draft-ietf-oauth-client-id-metadata-document-03",
+      "description": "CIMD draft-03, 2026-11-02",
+      "git_blob_sha": null,
+      "raw_sha256": null
+    },
+    {
+      "id": "S7-old",
+      "url": "https://datatracker.ietf.org/doc/html/draft-ietf-oauth-client-id-metadata-document-00",
+      "description": "MCP normative CIMD draft",
+      "git_blob_sha": null,
+      "raw_sha256": null
+    },
+    {
+      "id": "S8a",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization",
+      "description": "MCP authorization",
+      "git_blob_sha": "cfa634781ee945a84f8ee36e7bf96750c3c62bfd",
+      "raw_sha256": null
+    },
+    {
+      "id": "S8b",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/client-registration",
+      "description": "MCP client registration",
+      "git_blob_sha": "add1320e9744dc08800db5d5b7947a012fc28fdd",
+      "raw_sha256": null
+    },
+    {
+      "id": "S8c",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations",
+      "description": "MCP security",
+      "git_blob_sha": "b45830c74d4801c04605943b50a86eb17de52025",
+      "raw_sha256": null
+    },
+    {
+      "id": "S8d",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/authorization-server-discovery",
+      "description": "MCP discovery",
+      "git_blob_sha": null,
+      "raw_sha256": null
+    },
+    {
+      "id": "S9",
+      "url": "https://developers.openai.com/plugins/build/auth",
+      "description": "OpenAI plugin auth; mutable",
+      "git_blob_sha": null,
+      "raw_sha256": null
+    },
+    {
+      "id": "S10",
+      "url": "https://developers.google.com/identity/openid-connect/openid-connect",
+      "description": "Google OIDC; mutable",
+      "git_blob_sha": null,
+      "raw_sha256": null
+    }
+  ],
+  "products": [
+    {
+      "id": "A1",
+      "release_url": "https://github.com/keycloak/keycloak/releases/tag/26.8.2",
+      "license_url": "https://github.com/keycloak/keycloak/blob/26.8.2/LICENSE.txt",
+      "license_git_blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "docs": [
+        "https://www.keycloak.org/securing-apps/mcp-authz-server",
+        "https://www.keycloak.org/docs/latest/server_admin/",
+        "https://www.keycloak.org/docs/latest/upgrading/"
+      ],
+      "raw_sha256": null
+    },
+    {
+      "id": "A2",
+      "release_url": "https://github.com/ory/hydra/releases/tag/v26.2.0",
+      "license_url": "https://github.com/ory/hydra/blob/v26.2.0/LICENSE",
+      "license_git_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "docs": [
+        "https://www.ory.com/docs/guides/mcp/hydra-oauth",
+        "https://www.ory.com/docs/hydra/self-hosted/install",
+        "https://www.ory.com/open-source",
+        "https://changelog.ory.com/announcements/ory-network-ory-hydra-ory-kratos-ory-polis-v26-4-28-released",
+        "https://github.com/ory/kratos/releases/tag/v26.2.0",
+        "https://github.com/ory/kratos/blob/v26.2.0/LICENSE"
+      ],
+      "raw_sha256": null
+    },
+    {
+      "id": "A3",
+      "release_url": "https://github.com/zitadel/zitadel/releases/tag/v4.22.0",
+      "license_url": "https://github.com/zitadel/zitadel/blob/v4.22.0/LICENSE",
+      "license_git_blob_sha": "bae94e189e62df1b8d5bd11435d954b25bee9d7b",
+      "docs": [
+        "https://zitadel.com/docs/guides/integrate/dynamic-client-registration",
+        "https://zitadel.com/docs/self-hosting/deploy/overview"
+      ],
+      "raw_sha256": null
+    },
+    {
+      "id": "A4",
+      "release_url": "https://github.com/goauthentik/authentik/releases/tag/version/2026.11.0",
+      "license_url": "https://github.com/goauthentik/authentik/blob/version/2026.11.0/LICENSE",
+      "license_git_blob_sha": "66089a4c2afa9b024f52507c51e3413975670b3a",
+      "docs": [
+        "https://docs.goauthentik.io/add-secure-apps/providers/oauth2/",
+        "https://docs.goauthentik.io/add-secure-apps/providers/oauth2/dynamic-client-registration/"
+      ],
+      "raw_sha256": null
+    },
+    {
+      "id": "A5",
+      "release_url": "https://github.com/logto-io/logto/releases/tag/v1.47.0",
+      "license_url": "https://github.com/logto-io/logto/blob/v1.47.0/LICENSE",
+      "license_git_blob_sha": "a612ad9813b006ce81d1ee438dd784da99a54007",
+      "docs": [
+        "https://docs.logto.io/integrate-logto/third-party-applications/dynamic-apps",
+        "https://docs.logto.io/use-cases/ai/mcp-server-enable-third-party-ai-agent-access",
+        "https://docs.logto.io/logto-cloud/logto-mcp-server",
+        "https://blog.logto.io/changelogs.2026-august",
+        "https://blog.logto.io/"
+      ],
+      "raw_sha256": null
+    },
+    {
+      "id": "A6",
+      "release_url": "https://github.com/sebadob/rauthy/releases/tag/v0.38.3",
+      "license_url": "https://github.com/sebadob/rauthy/blob/v0.38.3/LICENSE",
+      "license_git_blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "docs": [
+        "https://sebadob.github.io/rauthy/config/config.html",
+        "https://github.com/sebadob/rauthy/releases"
+      ],
+      "raw_sha256": null
+    },
+    {
+      "id": "A7",
+      "release_url": "https://github.com/casdoor/casdoor/releases/tag/v4.37.0",
+      "license_url": "https://github.com/casdoor/casdoor/blob/v4.37.0/LICENSE",
+      "license_git_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "docs": [
+        "https://casdoor.ai/docs/mcp-auth/overview/",
+        "https://casdoor.ai/docs/mcp-auth/third-party-integration/",
+        "https://casdoor.ai/docs/application/dynamic-client-registration/",
+        "https://casdoor.ai/docs/how-to-connect/oauth/"
+      ],
+      "raw_sha256": null
+    },
+    {
+      "id": "A8",
+      "release_url": "https://fusionauth.io/docs/release-notes",
+      "license_url": null,
+      "license_git_blob_sha": null,
+      "docs": [
+        "https://fusionauth.io/docs/release-notes",
+        "https://fusionauth.io/direct-download",
+        "https://fusionauth.io/docs/authentication/oauth/mcp-clients-claude-chatgpt",
+        "https://mta-sts.fusionauth.io/docs/lifecycle/authenticate-users/oauth/client-registration",
+        "https://fusionauth.io/docs/concepts/types/cimd-domains"
+      ],
+      "raw_sha256": null
+    },
+    {
+      "id": "A9",
+      "release_url": "https://github.com/AuthPlane/authserver/releases/tag/v0.2.4",
+      "license_url": "https://github.com/AuthPlane/authserver/blob/v0.2.4/LICENSE",
+      "license_git_blob_sha": "dba13ed2ddf783ee8118c6a581dbf75305f816a3",
+      "docs": [
+        "https://github.com/AuthPlane/authserver",
+        "https://www.authplane.ai/"
+      ],
+      "raw_sha256": null
+    },
+    {
+      "id": "A10",
+      "release_url": "https://github.com/authorizerdev/authorizer/releases/tag/2.5.2",
+      "license_url": "https://github.com/authorizerdev/authorizer/blob/2.5.2/LICENSE",
+      "license_git_blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "docs": [
+        "https://docs.authorizer.dev/core/mcp/",
+        "https://docs.authorizer.dev/core/client-registry/",
+        "https://docs.authorizer.dev/enterprise/agent-identity"
+      ],
+      "raw_sha256": null
+    },
+    {
+      "id": "A11",
+      "release_url": "https://github.com/qauth-labs/qauth/releases/tag/v0.2.11",
+      "license_url": "https://github.com/qauth-labs/qauth/blob/v0.2.11/LICENSE",
+      "license_git_blob_sha": "b2fb9fa7a6348ea89d552d5b91a71dbfdc97b503",
+      "docs": [
+        "https://github.com/qauth-labs/qauth",
+        "https://docs.qauth.dev/operate/upgrades/"
+      ],
+      "raw_sha256": null
+    }
+  ],
+  "additional": [
+    {
+      "product": "Dex",
+      "version": "v2.46.1",
+      "released": "2026-10-21",
+      "url": "https://github.com/dexidp/dex/releases/tag/v2.46.1",
+      "depth": "discovery only"
+    },
+    {
+      "product": "Authelia",
+      "version": "v4.39.28",
+      "released": "2026-09-17",
+      "url": "https://github.com/authelia/authelia/releases/tag/v4.39.28",
+      "depth": "discovery only"
+    },
+    {
+      "product": "Kanidm",
+      "version": "v1.12.3",
+      "released": "2026-12-08",
+      "url": "https://github.com/kanidm/kanidm/releases/tag/v1.12.3",
+      "depth": "discovery only"
+    },
+    {
+      "product": "Pocket ID",
+      "version": "v3.1.0",
+      "released": "2026-12-13",
+      "url": "https://github.com/pocket-id/pocket-id/releases/tag/v3.1.0",
+      "depth": "discovery only"
+    },
+    {
+      "product": "Janssen",
+      "version": "v2.7.1",
+      "released": "2026-12-08",
+      "url": "https://github.com/JanssenProject/jans/releases/tag/v2.7.1",
+      "depth": "discovery only"
+    },
+    {
+      "product": "WSO2 IS",
+      "version": "v7.3.0",
+      "released": "2026-05-13",
+      "url": "https://github.com/wso2/product-is/releases/tag/v7.3.0",
+      "depth": "discovery only"
+    },
+    {
+      "product": "Supabase Auth",
+      "version": "v2.199.0",
+      "released": "2026-11-25",
+      "url": "https://github.com/supabase/auth/releases/tag/v2.199.0",
+      "depth": "discovery only"
+    }
+  ]
+}
