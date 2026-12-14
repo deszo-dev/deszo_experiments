@@ -1,0 +1,34 @@
+{
+  "revision": "0.1.2",
+  "base": "0.1.1",
+  "base_commit": "f87b6fd36db7d3c7ec3e4e8e8c6890252c1cc03b",
+  "intent": "IAM-01R and IAM-02 exploratory only. No G1/G2 closure or external client approval.",
+  "arms": [
+    "A1",
+    "A5",
+    "A6",
+    "A1x"
+  ],
+  "arm_rules": {
+    "A1": "stable. Exact native callback. Separate Keycloak client registered for loopback without a port. Stable MCP control with fixed audience.",
+    "A1x": "Separate experimental Keycloak resource-indicators and cimd features. P2 only.",
+    "A5": "OSS Native MCP application and two distinct API resources.",
+    "A6": "Two explicitly allowed resources on separate public static and registered clients. Preserve refresh nbf."
+  },
+  "cost": "local Docker, no cloud services or publication",
+  "protocol": "2026-07-28",
+  "login": "Synthetic users and fresh TLS material per isolated deployment. SHA-256 text LF. No credentials, token values, HTTP bodies or account identifiers retained.",
+  "jwks_cache_s": 30,
+  "rs_access": "Use verified issuer, signature, audience, expiry, scope and independently bound D0 membership. Deny ambiguous principals.",
+  "timing": "Durations from a monotonic clock. No retries counted as additional samples.",
+  "review": [
+    "Retain original P0/P1 results. Independent follow-up observations do not upgrade any original verdict.",
+    "One deployment per arm. No cross-run merging or counting a client-only test as provider functionality.",
+    "Protocol conformance and application controls only. No attack validation against third-party products. No external IdPs/accounts or production data."
+  ],
+  "case_count": {
+    "P0": 23,
+    "P1": 7,
+    "P2": 22
+  }
+}
