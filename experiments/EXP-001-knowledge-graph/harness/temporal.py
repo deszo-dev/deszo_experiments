@@ -23,9 +23,9 @@ def validate(data, gold, pairs, *, control=False):
     index = {name: {r["id"]: r for r in rows} for name, rows in data["tables"].items()}
     results, stats = [], {}
     for q, g, pair in zip(data["queries"], gold, pairs, strict=True):
-        require(set(pair) in ({"B0", "B1"}, {"B4"}), "arms")
+        require(set(pair) in ({"B0", "B1"}, {"B2"}, {"B3"}, {"B4"}), "arms")
         for arm, a in pair.items():
-            row, binding = expectation(g, "B1" if arm == "B4" else arm)
+            row, binding = expectation(g, "B0" if arm == "B0" else "B1")
             row["step"] = binding["step"] = f"K{q['snapshot']}"
             validator.validate(a)
             stats.setdefault(arm, []).append((row, a))

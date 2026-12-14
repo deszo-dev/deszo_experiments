@@ -45,7 +45,7 @@ def check_tampering(doc, data, bindings):
         (
             "T37",
             ["proof"],
-            doc["answers"]["B4" if "B4" in doc["answers"] else "B1"][0]["proof"],
+            next(v for k, v in doc["answers"].items() if k != "B0")[0]["proof"],
         ),
         ("T38", ["edges"], [{"id": "hidden", "version": 1}]),
         ("T14", ["parts", 1, "action"], "HOLD"),

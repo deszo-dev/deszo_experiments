@@ -43,6 +43,8 @@ def sources():
         "harness/*.py",
         "harness/src/*.rs",
         "adapters/postgres/*.sql",
+        "adapters/property/*.rs",
+        "adapters/property/*.java",
         "schemas/*.json",
     ]:
         files.extend(ROOT.glob(pattern))

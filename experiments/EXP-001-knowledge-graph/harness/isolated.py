@@ -254,7 +254,13 @@ def build(run, *, source=ROOT, dest=BINARY):
     )
     files = [
         (source / file, file)
-        for file in ("Cargo.toml", "Cargo.lock", "harness/src", "adapters/postgres")
+        for file in (
+            "Cargo.toml",
+            "Cargo.lock",
+            "harness/src",
+            "adapters/postgres",
+            "adapters/property",
+        )
     ]
     rust(run, "build", cmd, files + [(VENDOR, "vendor")], dest)
     if dest == BINARY:
@@ -270,6 +276,7 @@ def build_key():
         ROOT / "Cargo.lock",
         *sorted((ROOT / "harness/src").glob("*.rs")),
         *sorted((ROOT / "adapters/postgres").glob("*.sql")),
+        *sorted((ROOT / "adapters/property").glob("*.rs")),
         BINARY,
     ]
     digest.update(image("rust").encode())

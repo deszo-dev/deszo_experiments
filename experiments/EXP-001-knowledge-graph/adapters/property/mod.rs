@@ -1,0 +1,221 @@
+//! KG-03 property graph adapters. Single-writer, offline D0 correctness run.
+mod age;
+mod neo;
+mod operations;
+mod projection;
+mod read;
+
+use crate::{Batch, J, hash, json, validate};
+use anyhow::{Result, bail, ensure};
+use projection::Projection;
+
+macro_rules! chain {
+    () => { "<-[:About]-(a:Assertion)<-[:Observed]-(o:Observation)-[:BasedOn]->(e:Evidence)-[:InVersion]->(v:Version)-[:FromSource]->(s:Source) WHERE a.acl='public_fixture' AND s.acl='public_fixture'" };
+}
+const ARCHIVE_PROOF: &str = chain!();
+const PROOF: &str = concat!(
+    "MATCH (t:Term)",
+    chain!(),
+    " RETURN [t.code,a.code,o.code,e.code,v.code,s.code]"
+);
+const ARCS: &str = "MATCH (a:Term)-[r:Arc]->(b:Term) RETURN [r.code,a.code,b.code]";
+const SUPPLY:&str="MATCH (x:Term)<-[:About]-(a:Assertion)-[:RefersTo]->(y:Term)<-[:About]-(b:Assertion)-[:RefersTo]->(z:Term)
+ WHERE x.code='company:C110' AND z.code='company:C112' AND a.verb='supplies@1' AND b.verb='supplies@1'
+ AND a.acl='public_fixture' AND b.acl='public_fixture' RETURN [a.code,y.code,b.code]";
+const DIRECT:&str="MATCH (x:Term)<-[:About]-(a:Assertion)-[:RefersTo]->(z:Term)
+ WHERE x.code='company:C110' AND z.code='company:C112' AND a.verb='supplies@1' AND a.acl='public_fixture' RETURN [a.code]";
+const CLASS:&str="MATCH (x:Term)-[a:Arc]->(y:Term)-[b:Arc]->(z:Term)
+ WHERE x.code='software:1c-erp' AND z.code='class:enterprise_software' RETURN [a.code,y.code,b.code]";
+
+#[derive(PartialEq, Eq, Copy, Clone)]
+enum Delivery {
+    Normal,
+    Race,
+    Interrupt,
+}
+
+trait Engine {
+    fn deliver(&mut self, tables: &J, mode: Delivery) -> Result<bool>;
+    fn save(&mut self, manifest: &J, answer: &J) -> Result<()>;
+    fn saved(&mut self) -> Result<J>;
+    fn revoke(&mut self) -> Result<()>;
+    fn erase(&mut self, link: &J, keys: &J) -> Result<()>;
+    fn info(&mut self) -> Result<J>;
+    fn load(&mut self, tables: &J, p: &J, k: i32) -> Result<()>;
+    fn documents(&mut self) -> Result<J>;
+    fn cypher(&mut self, text: &str) -> Result<Vec<J>>;
+    fn archive(&self, condition: &str) -> String;
+    fn plan(&mut self, text: &str) -> Result<J>;
+    fn cancel(&mut self, ms: u64) -> Result<()>;
+    fn finish(&mut self) -> Result<()>;
+}
+
+fn inspect(db: &mut dyn Engine, k: i64, p: &J) -> Result<(J, J)> {
+    let seals = db.cypher("MATCH (s:Snapshot) RETURN [s.code,s.policy] ORDER BY s.code")?;
+    ensure!(
+        seals
+            == (1..=k)
+                .map(|n| json!([format!("K{n}"), hash(p)]))
+                .collect::<Vec<_>>(),
+        "snapshot or policy mismatch"
+    );
+    let tables = db.documents()?;
+    let projection = Projection::new(&tables, false);
+    let nodes=db.cypher("MATCH (n) WHERE n.bucket IS NOT NULL RETURN [labels(n)[0],n.code,n.bucket,n.acl,n.verb,n.edition,n.growth]")?;
+    let edges = db.cypher(
+        "MATCH (a)-[r]->(b) RETURN [type(r),labels(a)[0],a.code,labels(b)[0],b.code,r.code]",
+    )?;
+    let stats = json!({"projection":projection.check(nodes,edges)?,"records":projection::rows(&tables)?,"snapshots":seals});
+    Ok((tables, stats))
+}
+
+fn probes(
+    db: &mut dyn Engine,
+    queries: &[J],
+    answers: &[J],
+    p: &J,
+    plans: &mut J,
+    initial: bool,
+) -> Result<J> {
+    let supply = db.cypher(SUPPLY)?;
+    let direct = db.cypher(DIRECT)?;
+    let class = db.cypher(CLASS)?;
+    ensure!(supply.len() == 1 && supply[0][1] == "company:C111" && direct.is_empty());
+    ensure!(class.len() == 1 && class[0][1] == "class:ERP");
+    for (name, text) in [
+        ("proof", PROOF),
+        ("class", CLASS),
+        ("supply", SUPPLY),
+        ("direct", DIRECT),
+    ] {
+        plans[name] = json!({"query":text,"explain":db.plan(text)?});
+    }
+    let pos = queries
+        .iter()
+        .position(|q| q["subject_id"] == "company:C1" && q["snapshot"] == 1)
+        .unwrap();
+    let q = &queries[pos];
+    let answer = &answers[pos];
+    let link = &answer["proof"][0];
+    ensure!(answer["status"] == "SATISFIED" && answer["proof"].as_array().unwrap().len() == 1);
+    let mut manifests = vec![];
+    for condition in ["> 10", ">= 11"] {
+        let text = db.archive(condition);
+        let result = db.cypher(&text)?;
+        ensure!(
+            result
+                == [json!([
+                    q["subject_id"],
+                    link["assertion"],
+                    link["observation"],
+                    link["evidence"],
+                    link["source_version"],
+                    link["source"]
+                ])],
+            "archive proof mismatch"
+        );
+        let mut manifest = json!({"program":hash(&json!(format!("growth {condition}"))),"input":q["id"],"candidates":[q["subject_id"]],
+            "archive":"archive@1","snapshot":"K1","policy":hash(p),"result":answer["id"],"proof":result,
+            "access":q["access"],"facts":answer["proof"]});
+        manifest["id"] = json!(hash(&manifest));
+        if initial {
+            db.save(&manifest, answer)?;
+        }
+        manifests.push(manifest);
+        if initial {
+            operations::verify_saved(db, &manifests, answer)?;
+        }
+        plans[format!("archive {condition}")] = json!({"query":text,"explain":db.plan(&text)?});
+    }
+    ensure!(manifests[0]["id"] != manifests[1]["id"]);
+    operations::verify_saved(db, &manifests, answer)?;
+    Ok(json!({"supply":supply,"direct":direct,"class":class,"archive":manifests}))
+}
+
+pub fn run(mut input: J) -> Result<J> {
+    ensure!(std::env::var("KG_EPHEMERAL").as_deref() == Ok("D0"));
+    let args = std::env::args().collect::<Vec<_>>();
+    ensure!(args.len() == 4 && matches!(args[3].as_str(), "load" | "resume" | "erased"));
+    let initial = args[3] == "load";
+    let suite = input.as_object_mut().unwrap().remove("suite").unwrap();
+    if !initial {
+        ensure!(input.get("tables").is_none(), "data sent on restart");
+        input["tables"] = json!(null);
+    }
+    let batch: Batch = serde_json::from_value(input)?;
+    let p = &batch.policy;
+    let queries = &batch.queries;
+    if initial {
+        validate(&batch)?;
+    }
+    let mut db: Box<dyn Engine> = match args[2].as_str() {
+        "B2" => Box::new(age::Age::connect(initial)?),
+        "B3" => Box::new(neo::Neo::connect(initial)?),
+        _ => bail!("unknown graph"),
+    };
+    let db = db.as_mut();
+    let info = db.info()?;
+    if args[3] == "erased" {
+        ensure!(suite == "d0");
+        let result = operations::after_erasure(db, p, queries)?;
+        db.finish()?;
+        return Ok(result);
+    }
+    let mut before = None;
+    let mut operations = json!({});
+    if initial {
+        let k1 = projection::stage(&batch.tables, 1);
+        if suite == "d0" {
+            operations = operations::ingest(db, &k1, p, queries)?;
+        } else {
+            db.load(&k1, p, 1)?;
+        }
+        let (tables, mut stats) = inspect(db, 1, p)?;
+        ensure!(projection::rows(&k1)? == stats["records"], "K1 changed");
+        let (early, chains) = read::answers(db, &tables, p, queries, 1)?;
+        stats["chains"] = json!(chains);
+        before = Some((early, stats));
+        db.load(&projection::stage(&batch.tables, 2), p, 2)?;
+    }
+    let (tables, mut stats) = inspect(db, 2, p)?;
+    if initial {
+        ensure!(
+            projection::rows(&batch.tables)? == stats["records"],
+            "K2 changed"
+        );
+    }
+    validate(&Batch {
+        tables: tables.clone(),
+        queries: queries.clone(),
+        policy: p.clone(),
+    })?;
+    let (answers, chains) = read::answers(db, &tables, p, queries, 2)?;
+    stats["chains"] = json!(chains);
+    let mut plans = json!({});
+    let mut doc = json!({"info":info,"answers":answers,"final":stats});
+    if let Some((early, mut k1)) = before {
+        let repeated: Vec<_> = queries
+            .iter()
+            .zip(&answers)
+            .filter(|(q, _)| q["snapshot"] == 1)
+            .map(|(_, a)| a)
+            .collect();
+        ensure!(json!(early) == json!(repeated), "K1 replay");
+        k1["answers"] = json!({"count":early.len(),"sha256":hash(&json!(early))});
+        doc["k1"] = k1;
+    }
+    if suite == "d0" {
+        doc["probes"] = probes(db, queries, &answers, p, &mut plans, initial)?;
+        if initial {
+            operations::archive(&mut operations, &doc["probes"], &answers[0]);
+        } else {
+            let (revoked, erased) = operations::retention(db, &tables, p, queries, &answers[0])?;
+            operations["REVOKED"] = revoked;
+            doc["post_erase"] = erased;
+        }
+        doc["operations"] = operations;
+        doc["plans"] = plans;
+    }
+    db.finish()?;
+    Ok(doc)
+}

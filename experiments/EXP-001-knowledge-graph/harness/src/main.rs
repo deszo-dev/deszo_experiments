@@ -1,5 +1,7 @@
 mod operations;
 mod pg_review;
+#[path = "../../adapters/property/mod.rs"]
+mod property;
 mod store;
 use anyhow::{Result, ensure};
 use kg_core::{Batch, J, assess, hash, json, proof, search, string, timestamp, validate};
@@ -35,6 +37,11 @@ fn run_query(db: &mut Client, q: &J, p: &J, semantic: bool) -> Result<J> {
 
 fn main() -> Result<()> {
     let mode = std::env::args().nth(1).unwrap_or_default();
+    if mode == "property" {
+        let result = property::run(serde_json::from_reader(stdin().lock())?)?;
+        serde_json::to_writer(stdout().lock(), &result)?;
+        return Ok(());
+    }
     if mode == "integrity" {
         let mut db = store::connect()?;
         store::init(&mut db)?;

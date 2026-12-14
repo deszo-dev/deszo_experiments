@@ -345,9 +345,7 @@ def actions(a, g, q, index):
         expected = (
             "HOLD"
             if part in g.get("held", [])
-            else code
-            if code.startswith("DEFER_")
-            else "SEND"
+            else code if code.startswith("DEFER_") else "SEND"
         )
         require(
             x["action"] == expected
@@ -497,7 +495,7 @@ def operations(results, rows, index, first):
     )
 
 
-def verify(doc, data, bindings, *, embedded=False):
+def verify(doc, data, bindings, *, embedded=False, property_arm=None):
     index = {
         name: {r["id"]: r for r in table} for name, table in data["tables"].items()
     }
@@ -517,11 +515,13 @@ def verify(doc, data, bindings, *, embedded=False):
         doc["replayed_per_arm"] == sum(q["snapshot"] == 1 for q in data["queries"]),
         "K1 replay count",
     )
-    arms = {"B4"} if embedded else {"B0", "B1"}
-    require(set(doc["answers"]) == arms, "arms")
-    operations(
-        doc["operations"], ops, index, doc["answers"]["B4" if embedded else "B1"][0]
+    require(
+        property_arm in (None, "B2", "B3") and not (embedded and property_arm), "arm"
     )
+    single = "B4" if embedded else property_arm
+    arms = {single} if single else {"B0", "B1"}
+    require(set(doc["answers"]) == arms, "arms")
+    operations(doc["operations"], ops, index, doc["answers"][single or "B1"][0])
     schema = json.loads((ROOT / "schemas/assessment.schema.json").read_bytes())
     Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(
