@@ -77,18 +77,19 @@ def age(run):
 
 
 @contextmanager
-def postgres(run, mounts, initial):
+def postgres(run, mounts, phase):
     opts = " ".join(
         "-c " + shlex.quote(k + "=" + str(v))
         for k, v in env.ENV["postgres"].items()
         if k not in ("encoding", "locale")
     )
     cmd = env.check_limits("db") + "export PGDATA=/var/lib/postgresql/data/d0; "
-    if initial:
+    if phase in ("load", "integrity", "lag"):
         cmd += "initdb -U postgres --locale=C --encoding=UTF8 --auth=trust >/dev/null; "
     cmd += "exec postgres -h 127.0.0.1 -k /tmp " + opts
     cid = env.output(
-        *env.container(run, "db"),
+        # A stopped --rm container may still own its name during cleanup.
+        *env.container(run, "db-" + phase, quota=env.ENV["allocation"]["db"]),
         "-d",
         "--user",
         "postgres",
@@ -185,8 +186,8 @@ def execute(run, arm, request, phase, dest, store):
     files = [(env.BINARY, "kg-exp"), (request, "input.json")]
     cmd = f"chmod 500 kg-exp; exec ./kg-exp property {arm} {phase} < input.json"
     if arm == "B2":
-        with postgres(run, store, phase in ("load", "integrity", "lag")) as cid:
-            env.rust(run, "verify", cmd, files, dest, "container:" + cid)
+        with postgres(run, store, phase) as cid:
+            env.rust(run, "verify-" + phase, cmd, files, dest, "container:" + cid)
     elif arm == "B3":
         argv = oxbuild.base(run, phase, store) + [
             "--hostname",
