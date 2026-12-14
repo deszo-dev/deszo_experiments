@@ -184,31 +184,7 @@ pub fn retention(
         denied.push(action);
     }
 
-    // T60 uses C1's sole source. Include events referencing its orphaned assertion.
-    let link = &first["proof"][0];
-    let mut keys = vec![];
-    let mut kept = tables.clone();
-    for (name, field) in [
-        ("assertions", "assertion"),
-        ("observations", "observation"),
-        ("sources", "source"),
-        ("versions", "source_version"),
-        ("evidence", "evidence"),
-        ("events", "assertion"),
-    ] {
-        kept[name].as_array_mut().unwrap().retain(|d| {
-            let remove = if name == "events" {
-                d["assertion"] == link[field]
-            } else {
-                d["id"] == link[field]
-            };
-            if remove {
-                keys.push(d["id"].clone());
-            }
-            !remove
-        });
-    }
-    db.erase(link, &J::Array(keys))?;
+    let kept = super::review::erase(db, tables, string(&first["proof"][0]["source"]))?;
     let after = after_erasure(db, p, queries)?;
     ensure!(after["graph"]["records"] == projection::rows(&kept)?);
     Ok((

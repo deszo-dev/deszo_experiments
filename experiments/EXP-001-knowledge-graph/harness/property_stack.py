@@ -171,12 +171,21 @@ def footprint(run, arm, store):
 
 
 def execute(run, arm, request, phase, dest, store):
-    if phase not in ("load", "resume", "erased"):
+    if phase not in (
+        "load",
+        "resume",
+        "erased",
+        "integrity",
+        "batch",
+        "targeted",
+        "lag",
+        "recover",
+    ):
         raise ValueError(phase)
     files = [(env.BINARY, "kg-exp"), (request, "input.json")]
     cmd = f"chmod 500 kg-exp; exec ./kg-exp property {arm} {phase} < input.json"
     if arm == "B2":
-        with postgres(run, store, phase == "load") as cid:
+        with postgres(run, store, phase in ("load", "integrity", "lag")) as cid:
             env.rust(run, "verify", cmd, files, dest, "container:" + cid)
     elif arm == "B3":
         argv = oxbuild.base(run, phase, store) + [

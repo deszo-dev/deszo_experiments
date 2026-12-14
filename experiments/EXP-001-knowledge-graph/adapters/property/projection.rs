@@ -57,6 +57,39 @@ pub struct Projection {
     pub edges: BTreeMap<&'static str, Vec<J>>,
 }
 
+// Epoch bounds match proof::validity for a possibly imprecise [from,to) interval.
+// Keep both the possible and certain range so the DB cannot drop counterevidence.
+fn arc(row: &J) -> J {
+    let mut first = -9_000_000_000_000_i64;
+    let mut last = -first;
+    let (mut certain_start, mut certain_end) = (first, last);
+    let mut unknown = false;
+    for side in ["from", "to"] {
+        let b = &row["valid_time"][side];
+        if b.is_null() {
+            continue;
+        }
+        if b["precision"] == "unknown" {
+            unknown = true;
+            continue;
+        }
+        let lo = crate::timestamp(&b["from"]).expect("validated date");
+        let hi = crate::timestamp(&b["to"]).expect("validated date") - 1;
+        assert!(lo <= hi);
+        if side == "from" {
+            first = lo;
+            certain_start = hi;
+        } else {
+            last = hi;
+            certain_end = lo;
+        }
+    }
+    json!({"code":row["id"],"src":row["src"],"dst":row["dst"],"kind":row["kind"],
+      "version":row["version"],"pos":row["at"],"acl":row["access"],"scope":row["scope"],
+      "eligible":row["state"]=="approved" && matches!(row["kind"].as_str(),Some("instance_of"|"subclass_of"|"subproperty_of")),
+      "earliest":first,"latest":last,"certain_start":certain_start,"certain_end":certain_end,"unknown":unknown})
+}
+
 impl Projection {
     pub fn new(tables: &J, with_doc: bool) -> Self {
         let mut graph = Self::default();
@@ -67,12 +100,31 @@ impl Projection {
                 if with_doc {
                     node["doc"] = json!(row.to_string());
                 }
+                if row["at"].is_number() {
+                    node["pos"] = row["at"].clone();
+                }
+                if matches!(bucket, "attempts" | "certificates" | "events") {
+                    node["acl"] = row["access"].clone();
+                }
+                if matches!(bucket, "attempts" | "certificates") {
+                    node["subject"] = row["subject"].clone();
+                }
+                if bucket == "events" {
+                    node["kind"] = row["kind"].clone();
+                    if !row["effective"].is_null() {
+                        node["effective"] =
+                            json!(crate::timestamp(&row["effective"]).expect("event time"));
+                    }
+                }
+                if bucket == "entities" {
+                    node["kind"] = row["kind"].clone();
+                }
                 let mut edge = |kind, src: &J, dst: &J| {
                     graph
                         .edges
                         .entry(kind)
                         .or_default()
-                        .push(json!({"src":src,"dst":dst,"code":id}));
+                        .push(json!({"src":src,"dst":dst,"code":id,"props": if kind=="Arc" {arc(row)} else {json!({"code":id})}}));
                 };
                 match bucket {
                     "assertions" => {

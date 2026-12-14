@@ -1,9 +1,11 @@
 //! KG-03 property graph adapters. Single-writer, offline D0 correctness run.
 mod age;
+mod native;
 mod neo;
 mod operations;
 mod projection;
 mod read;
+mod review;
 
 use crate::{Batch, J, hash, json, validate};
 use anyhow::{Result, bail, ensure};
@@ -35,11 +37,24 @@ enum Delivery {
 }
 
 trait Engine {
+    fn targeted(
+        &mut self,
+        q: &J,
+        p: &J,
+        trace: &mut native::Trace,
+        explain: bool,
+    ) -> Result<kg_core::model::Slice>;
     fn deliver(&mut self, tables: &J, mode: Delivery) -> Result<bool>;
-    fn save(&mut self, manifest: &J, answer: &J) -> Result<()>;
+    fn write_receipts(&mut self, rows: &[(&str, &J)]) -> Result<Option<String>>;
+    fn probe(&mut self, table: &str, row: &J) -> Result<Option<String>>;
+    fn save(&mut self, manifest: &J, answer: &J) -> Result<()> {
+        let rejection = self.write_receipts(&[("research", manifest), ("cached", answer)])?;
+        ensure!(rejection.is_none(), "valid receipt rejected: {rejection:?}");
+        Ok(())
+    }
     fn saved(&mut self) -> Result<J>;
     fn revoke(&mut self) -> Result<()>;
-    fn erase(&mut self, link: &J, keys: &J) -> Result<()>;
+    fn erase(&mut self, source: &str, keys: &J) -> Result<()>;
     fn info(&mut self) -> Result<J>;
     fn load(&mut self, tables: &J, p: &J, k: i32) -> Result<()>;
     fn documents(&mut self) -> Result<J>;
@@ -135,7 +150,26 @@ fn probes(
 pub fn run(mut input: J) -> Result<J> {
     ensure!(std::env::var("KG_EPHEMERAL").as_deref() == Ok("D0"));
     let args = std::env::args().collect::<Vec<_>>();
-    ensure!(args.len() == 4 && matches!(args[3].as_str(), "load" | "resume" | "erased"));
+    if args.len() == 4 && args[2] == "B2" && matches!(args[3].as_str(), "lag" | "recover") {
+        return age::lag(input, args[3] == "lag");
+    }
+    if args.len() == 4 && args[3] == "integrity" {
+        let mut db: Box<dyn Engine> = match args[2].as_str() {
+            "B2" => Box::new(age::Age::connect(true)?),
+            "B3" => Box::new(neo::Neo::connect(true)?),
+            _ => bail!("unknown graph"),
+        };
+        let doc = review::integrity(db.as_mut(), &input)?;
+        db.finish()?;
+        return Ok(doc);
+    }
+    ensure!(
+        args.len() == 4
+            && matches!(
+                args[3].as_str(),
+                "load" | "resume" | "erased" | "targeted" | "batch"
+            )
+    );
     let initial = args[3] == "load";
     let suite = input.as_object_mut().unwrap().remove("suite").unwrap();
     if !initial {
@@ -155,13 +189,31 @@ pub fn run(mut input: J) -> Result<J> {
     };
     let db = db.as_mut();
     let info = db.info()?;
+    if matches!(args[3].as_str(), "targeted" | "batch") {
+        let data = if args[3] == "targeted" {
+            native::run(db, p, queries, 2, false)?
+        } else {
+            let start = std::time::Instant::now();
+            let tables = db.documents()?;
+            let (answers, chains) = read::answers(db, &tables, p, queries, 2)?;
+            json!({"answers":answers,"elapsed_us":start.elapsed().as_micros(),"proof_rows":chains})
+        };
+        db.finish()?;
+        return Ok(data);
+    }
     if args[3] == "erased" {
+        if suite == "extra" {
+            let result = review::audit(db, p, queries)?;
+            db.finish()?;
+            return Ok(result);
+        }
         ensure!(suite == "d0");
         let result = operations::after_erasure(db, p, queries)?;
         db.finish()?;
         return Ok(result);
     }
     let mut before = None;
+    let mut native_k1 = J::Null;
     let mut operations = json!({});
     if initial {
         let k1 = projection::stage(&batch.tables, 1);
@@ -174,6 +226,9 @@ pub fn run(mut input: J) -> Result<J> {
         ensure!(projection::rows(&k1)? == stats["records"], "K1 changed");
         let (early, chains) = read::answers(db, &tables, p, queries, 1)?;
         stats["chains"] = json!(chains);
+        let targeted = native::run(db, p, queries, 1, false)?;
+        ensure!(targeted["answers"] == json!(early), "targeted K1 mismatch");
+        native_k1 = json!({"count":early.len(),"sha256":hash(&targeted["answers"]),"trace":targeted["trace"]});
         before = Some((early, stats));
         db.load(&projection::stage(&batch.tables, 2), p, 2)?;
     }
@@ -189,10 +244,26 @@ pub fn run(mut input: J) -> Result<J> {
         queries: queries.clone(),
         policy: p.clone(),
     })?;
-    let (answers, chains) = read::answers(db, &tables, p, queries, 2)?;
+    let targeted = native::run(db, p, queries, 2, initial && suite == "d0")?;
+    let start = std::time::Instant::now();
+    let export = db.documents()?;
+    let (answers, chains) = read::answers(db, &export, p, queries, 2)?;
+    let elapsed = start.elapsed().as_micros();
+    for (idx, answer) in answers.iter().enumerate() {
+        ensure!(
+            targeted["answers"][idx] == *answer,
+            "targeted mismatch at {idx} {} expected {} got {}",
+            queries[idx]["subject_id"],
+            answer["status"],
+            targeted["answers"][idx]["status"]
+        );
+    }
     stats["chains"] = json!(chains);
     let mut plans = json!({});
     let mut doc = json!({"info":info,"answers":answers,"final":stats});
+    doc["targeted"] = targeted;
+    doc["targeted_k1"] = native_k1;
+    doc["batch_us"] = json!(elapsed);
     if let Some((early, mut k1)) = before {
         let repeated: Vec<_> = queries
             .iter()
@@ -215,6 +286,9 @@ pub fn run(mut input: J) -> Result<J> {
         }
         doc["operations"] = operations;
         doc["plans"] = plans;
+    }
+    if suite == "extra" && !initial {
+        doc["erasure"] = review::pairs(db, p, queries, &answers)?;
     }
     db.finish()?;
     Ok(doc)

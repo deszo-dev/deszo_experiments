@@ -11,7 +11,7 @@ use anyhow::{Context, Result, ensure};
 use postgres::{Client, error::SqlState};
 use std::collections::HashMap;
 
-pub struct Age(Client);
+pub struct Age(pub(super) Client);
 
 // The query text consists only of static adapter templates. Fixture values
 // go through typed SQL parameters. The K1/K2 marker uses internal constants.
@@ -44,6 +44,15 @@ impl Age {
 }
 
 impl Engine for Age {
+    fn targeted(
+        &mut self,
+        q: &J,
+        p: &J,
+        trace: &mut super::native::Trace,
+        explain: bool,
+    ) -> Result<kg_core::model::Slice> {
+        super::native::pg(self, q, p, trace, explain)
+    }
     fn deliver(&mut self, tables: &J, mode: super::Delivery) -> Result<bool> {
         use super::Delivery;
         use std::{
@@ -101,15 +110,50 @@ impl Engine for Age {
         Ok(true)
     }
 
-    fn save(&mut self, manifest: &J, answer: &J) -> Result<()> {
+    fn write_receipts(&mut self, rows: &[(&str, &J)]) -> Result<Option<String>> {
         let mut tx = self.0.transaction()?;
-        store::insert(&mut tx, "research", &json!([manifest]))?;
-        tx.execute(
-            "INSERT INTO cached(answer) VALUES ($1) ON CONFLICT (id) DO NOTHING",
-            &[answer],
-        )?;
+        for &(name, doc) in rows {
+            match name {
+                "research" => store::insert(&mut tx, name, &json!([doc]))?,
+                "cached" => {
+                    tx.execute(
+                        "INSERT INTO cached(answer) VALUES ($1) ON CONFLICT (id) DO NOTHING",
+                        &[doc],
+                    )?;
+                    let stored: J = tx
+                        .query_one(
+                            "SELECT answer FROM cached WHERE id=$1",
+                            &[&string(&doc["id"])],
+                        )?
+                        .get(0);
+                    ensure!(stored == *doc, "changed cache key");
+                }
+                _ => anyhow::bail!("unexpected receipt"),
+            }
+        }
         tx.commit()?;
-        Ok(())
+        Ok(None)
+    }
+
+    fn probe(&mut self, table: &str, row: &J) -> Result<Option<String>> {
+        let result = if matches!(table, "research" | "cached") {
+            self.write_receipts(&[(table, row)])
+        } else {
+            self.deliver(&json!({table:[row]}), super::Delivery::Normal)
+                .map(|_| None)
+        };
+        match result {
+            Ok(value) => Ok(value),
+            Err(err) => {
+                let state = err.downcast_ref::<postgres::Error>().and_then(|e| e.code());
+                match state {
+                    Some(&SqlState::FOREIGN_KEY_VIOLATION | &SqlState::CHECK_VIOLATION) => {
+                        Ok(Some(state.unwrap().code().into()))
+                    }
+                    _ => Err(err),
+                }
+            }
+        }
     }
 
     fn saved(&mut self) -> Result<J> {
@@ -131,30 +175,20 @@ impl Engine for Age {
         Ok(())
     }
 
-    fn erase(&mut self, link: &J, keys: &J) -> Result<()> {
+    fn erase(&mut self, source: &str, keys: &J) -> Result<()> {
         let mut tx = self.0.transaction()?;
-        ensure!(
-            tx.execute(
-                "DELETE FROM sources WHERE id=$1",
-                &[&string(&link["source"])]
-            )? == 1
-        );
-        ensure!(
-            tx.execute(
-                "DELETE FROM assertions WHERE id=$1 AND NOT EXISTS
-            (SELECT FROM observations WHERE assertion=$1)",
-                &[&string(&link["assertion"])]
-            )? == 1
-        );
+        ensure!(tx.execute("DELETE FROM sources WHERE id=$1", &[&source])? == 1);
+        let removed=tx.execute("DELETE FROM assertions a WHERE id IN (SELECT jsonb_array_elements_text($1::jsonb->'assertions'))
+                AND NOT EXISTS (SELECT FROM observations WHERE assertion=a.id)",&[keys])?;
+        ensure!(removed == keys["assertions"].as_array().unwrap().len() as u64);
         tx.execute(
             "DELETE FROM deszo._ag_label_edge e USING deszo._ag_label_vertex v
             WHERE (e.start_id=v.id OR e.end_id=v.id)
-              AND v.properties::text::jsonb->>'code' IN (SELECT jsonb_array_elements_text($1))",
+              AND ($1::jsonb->(v.properties::text::jsonb->>'bucket')) ? (v.properties::text::jsonb->>'code')",
             &[keys],
         )?;
         tx.execute(
-            "DELETE FROM deszo._ag_label_vertex WHERE properties::text::jsonb->>'code'
-            IN (SELECT jsonb_array_elements_text($1))",
+            "DELETE FROM deszo._ag_label_vertex WHERE ($1::jsonb->(properties::text::jsonb->>'bucket')) ? (properties::text::jsonb->>'code')",
             &[keys],
         )?;
         tx.batch_execute("INSERT INTO audit VALUES ('erased')")?;
@@ -171,52 +205,8 @@ impl Engine for Age {
         for bucket in TABLES {
             store::insert(&mut tx, bucket, &tables[bucket])?;
         }
-        // Bulk-load the AGE labels inside the same transaction as the SQL journal.
-        // Let AGE generate graphids, resolve endpoints against both snapshots.
-        let mut ids = HashMap::new();
-        for label in labels() {
-            if let Some(rows) = graph.nodes.get(label) {
-                let insert = format!(
-                    r#"INSERT INTO deszo."{label}"(properties)
-                    SELECT value::text::agtype FROM jsonb_array_elements($1)"#
-                );
-                tx.execute(&insert, &[&json!(rows)])?;
-            }
-            let select =
-                format!(r#"SELECT properties::text::jsonb->>'code',id::text FROM deszo."{label}""#);
-            for row in tx.query(&select, &[])? {
-                let code: String = row.get(0);
-                let id: String = row.get(1);
-                ensure!(ids.insert((label, code), id).is_none(), "duplicate vertex");
-            }
-        }
-        for (kind, src, dst) in LINKS {
-            if let Some(edges) = graph.edges.get(kind) {
-                let mut values = vec![];
-                for e in edges {
-                    let a = ids
-                        .get(&(src, string(&e["src"]).to_owned()))
-                        .context("missing source")?;
-                    let b = ids
-                        .get(&(dst, string(&e["dst"]).to_owned()))
-                        .context("missing destination")?;
-                    values.push(json!({"src":a,"dst":b,"props":{"code":e["code"]}}));
-                }
-                let insert = format!(
-                    r#"INSERT INTO deszo."{kind}"(start_id,end_id,properties)
-                    SELECT (value->>'src')::graphid,(value->>'dst')::graphid,(value->>'props')::agtype
-                    FROM jsonb_array_elements($1)"#
-                );
-                ensure!(tx.execute(&insert, &[&J::Array(values)])? == edges.len() as u64);
-            }
-        }
         store::seal(&mut tx, p, k)?;
-        let marker = sql(&format!(
-            "CREATE (s:Snapshot {{code:'K{k}', policy:'{}'}}) RETURN [s.code]",
-            hash(p)
-        ));
-        let code: J = tx.query_one(&marker, &[])?.get(0);
-        ensure!(code == json!([format!("K{k}")]));
+        publish(&mut tx, graph, p, k)?;
         tx.commit()?;
         self.0.batch_execute("ANALYZE")?;
         Ok(())
@@ -277,5 +267,111 @@ impl Engine for Age {
 
     fn finish(&mut self) -> Result<()> {
         Ok(())
+    }
+}
+
+fn publish(tx: &mut postgres::Transaction, graph: Projection, p: &J, k: i32) -> Result<()> {
+    // Bulk-load the AGE labels inside the same transaction as the SQL journal.
+    // Let AGE generate graphids, resolve endpoints against both snapshots.
+    let mut ids = HashMap::new();
+    for label in labels() {
+        if let Some(rows) = graph.nodes.get(label) {
+            let insert = format!(
+                r#"INSERT INTO deszo."{label}"(properties)
+                    SELECT value::text::agtype FROM jsonb_array_elements($1)"#
+            );
+            tx.execute(&insert, &[&json!(rows)])?;
+        }
+        let select =
+            format!(r#"SELECT properties::text::jsonb->>'code',id::text FROM deszo."{label}""#);
+        for row in tx.query(&select, &[])? {
+            let code: String = row.get(0);
+            let id: String = row.get(1);
+            ensure!(ids.insert((label, code), id).is_none(), "duplicate vertex");
+        }
+    }
+    for (kind, src, dst) in LINKS {
+        if let Some(edges) = graph.edges.get(kind) {
+            let mut values = vec![];
+            for e in edges {
+                let a = ids
+                    .get(&(src, string(&e["src"]).to_owned()))
+                    .context("missing source")?;
+                let b = ids
+                    .get(&(dst, string(&e["dst"]).to_owned()))
+                    .context("missing destination")?;
+                values.push(json!({"src":a,"dst":b,"props":e["props"]}));
+            }
+            let insert = format!(
+                r#"INSERT INTO deszo."{kind}"(start_id,end_id,properties)
+                    SELECT (value->>'src')::graphid,(value->>'dst')::graphid,(value->>'props')::agtype
+                    FROM jsonb_array_elements($1)"#
+            );
+            ensure!(tx.execute(&insert, &[&J::Array(values)])? == edges.len() as u64);
+        }
+    }
+    let marker = sql(&format!(
+        "CREATE (s:Snapshot {{code:'K{k}', policy:'{}'}}) RETURN [s.code]",
+        hash(p)
+    ));
+    let code: J = tx.query_one(&marker, &[])?.get(0);
+    ensure!(code == json!([format!("K{k}")]));
+    Ok(())
+}
+
+// A separate, intentionally asynchronous stack. No inspect() until the
+// marker catches up. Rebuild only from the committed canonical journal.
+pub(super) fn lag(input: J, initial: bool) -> Result<J> {
+    let mut db = Age::connect(initial)?;
+    let p = &input["policy"];
+    let queries: Vec<_> = input["queries"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|q| q["snapshot"] == 2 && q["projection"].is_null())
+        .cloned()
+        .collect();
+    ensure!(!queries.is_empty());
+    if initial {
+        let batch: crate::Batch = serde_json::from_value(input.clone())?;
+        crate::validate(&batch)?;
+        db.load(&super::projection::stage(&batch.tables, 1), p, 1)?;
+        store::stage(&mut db.0, &batch.tables, 2, Some(p))?;
+    } else {
+        ensure!(input.get("tables").is_none());
+    }
+    let read = |db: &mut Age| -> Result<J> {
+        let state: J =
+            db.0.query_one(
+                r#"SELECT jsonb_build_object(
+          'journal',(SELECT max(position) FROM journal),
+          'projection',(SELECT max(properties::text::jsonb->>'code') FROM deszo."Snapshot"),
+          'events_sql',(SELECT count(*) FROM events),
+          'events_graph',(SELECT count(*) FROM deszo."Event"),
+          'arcs_graph',(SELECT count(*) FROM deszo."Arc"))"#,
+                &[],
+            )?
+            .get(0);
+        let result = super::native::run(db, p, &queries, 2, false)?;
+        Ok(json!({"state":state,"answers":result["answers"],"trace":result["trace"]}))
+    };
+    let lagged = read(&mut db)?;
+    ensure!(lagged["state"]["journal"] == 2 && lagged["state"]["projection"] == "K1");
+    ensure!(lagged["trace"]["fallback"] == queries.len());
+    let canonical = db.documents()?;
+    let delta = super::projection::stage(&canonical, 2);
+    let mut tx = db.0.transaction()?;
+    publish(&mut tx, Projection::new(&delta, false), p, 2)?;
+    if initial {
+        tx.rollback()?;
+        let failed = read(&mut db)?;
+        ensure!(lagged == failed, "rolled back projection visible");
+        Ok(json!({"lagged":lagged,"after_rollback":failed}))
+    } else {
+        tx.commit()?;
+        let recovered = read(&mut db)?;
+        ensure!(recovered["trace"]["fallback"] == 0 && recovered["state"]["projection"] == "K2");
+        let (_, stats) = super::inspect(&mut db, 2, p)?;
+        Ok(json!({"reopened":lagged,"recovered":recovered,"final":stats}))
     }
 }

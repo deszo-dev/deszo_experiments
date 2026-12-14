@@ -45,7 +45,7 @@ impl Neo {
         Ok(db)
     }
 
-    fn send(&mut self, request: J) -> Result<J> {
+    pub(super) fn send(&mut self, request: J) -> Result<J> {
         let tx = self.child.stdin.as_mut().unwrap();
         serde_json::to_writer(&mut *tx, &request)?;
         tx.write_all(b"\n")?;
@@ -75,7 +75,26 @@ fn nodes(data: std::collections::BTreeMap<&'static str, Vec<J>>) -> (Vec<J>, Vec
     (statements, counts)
 }
 
+fn outcome(result: J) -> Result<Option<String>> {
+    if result == true {
+        return Ok(None);
+    }
+    let reason = result["rejected"]
+        .as_str()
+        .ok_or_else(|| anyhow::anyhow!("unexpected transaction response: {result}"))?;
+    Ok(Some(reason.into()))
+}
+
 impl Engine for Neo {
+    fn targeted(
+        &mut self,
+        q: &J,
+        p: &J,
+        trace: &mut super::native::Trace,
+        explain: bool,
+    ) -> Result<kg_core::model::Slice> {
+        super::native::neo(self, q, p, trace, explain)
+    }
     fn deliver(&mut self, tables: &J, mode: super::Delivery) -> Result<bool> {
         use super::Delivery;
         let graph = Projection::new(tables, true);
@@ -86,16 +105,49 @@ impl Engine for Neo {
             ensure!(result == json!([true, true]));
             return Ok(true);
         }
-        Ok(result == true)
+        if mode == Delivery::Interrupt || result == false {
+            return Ok(false);
+        }
+        Ok(outcome(result)?.is_none())
     }
 
-    fn save(&mut self, manifest: &J, answer: &J) -> Result<()> {
-        self.send(json!({"statements":[statement(
-            "MERGE (r:Research {code:$id}) ON CREATE SET r.doc=$doc,r.source=$source
-             MERGE (c:Assessment {code:$aid}) ON CREATE SET c.doc=$answer,c.source=$source",
-            json!({"id":manifest["id"],"doc":manifest.to_string(),"source":answer["proof"][0]["source"],
-                   "aid":answer["id"],"answer":answer.to_string()}))]}))?;
-        Ok(())
+    fn write_receipts(&mut self, rows: &[(&str, &J)]) -> Result<Option<String>> {
+        let mut statements = vec![];
+        for &(bucket, doc) in rows {
+            let (label, field) = match bucket {
+                "cached" => ("Assessment", "proof"),
+                "research" => ("Research", "facts"),
+                _ => anyhow::bail!("unknown materialization"),
+            };
+            let dependencies = doc[field]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .filter_map(|link| link["source"].as_str())
+                .collect::<std::collections::BTreeSet<_>>();
+            let item = json!({"bucket":bucket,"code":doc["id"],"doc":doc.to_string(),"sources":dependencies});
+            statements.push(statement(
+                &format!(
+                    "UNWIND $rows AS r MERGE (n:{label} {{code:r.code}})
+                 ON CREATE SET n.doc=r.doc,n.sources=r.sources
+                 WITH n,r WHERE n.doc=r.doc AND n.sources=r.sources RETURN count(n)"
+                ),
+                json!({"rows":[item]}),
+            ));
+        }
+        let result = self.send(json!({"statements":statements,"counts":vec![1;rows.len()]}))?;
+        outcome(result)
+    }
+
+    fn probe(&mut self, table: &str, row: &J) -> Result<Option<String>> {
+        if matches!(table, "research" | "cached") {
+            self.write_receipts(&[(table, row)])
+        } else {
+            let pack = json!({table:[row]});
+            let (statements, counts) = nodes(Projection::new(&pack, true).nodes);
+            ensure!(!counts.is_empty(), "unrecognized table");
+            outcome(self.send(json!({"statements":statements,"counts":counts}))?)
+        }
     }
 
     fn saved(&mut self) -> Result<J> {
@@ -118,10 +170,10 @@ impl Engine for Neo {
         Ok(())
     }
 
-    fn erase(&mut self, link: &J, keys: &J) -> Result<()> {
+    fn erase(&mut self, source: &str, keys: &J) -> Result<()> {
         self.send(json!({"statements":[
-            statement("MATCH (n) WHERE n.bucket IS NOT NULL AND n.code IN $keys DETACH DELETE n",json!({"keys":keys})),
-            statement("MATCH (n) WHERE (n:Research OR n:Assessment) AND n.source=$source DELETE n",json!({"source":link["source"]})),
+            statement("MATCH (n) WHERE n.bucket IS NOT NULL AND n.code IN $keys[n.bucket] DETACH DELETE n",json!({"keys":keys})),
+            statement("MATCH (n) WHERE (n:Research OR n:Assessment) AND  $source IN n.sources DELETE n",json!({"source":source})),
             statement("CREATE (:Audit {action:'erased'})",json!({}))
         ]}))?;
         Ok(())
@@ -137,7 +189,7 @@ impl Engine for Neo {
         let (mut statements, mut counts) = nodes(graph.nodes);
         for (kind, src, dst) in LINKS {
             if let Some(edges) = graph.edges.get(kind) {
-                statements.push(statement(&format!("UNWIND $rows AS r MATCH (a:{src} {{code:r.src}}),(b:{dst} {{code:r.dst}}) CREATE (a)-[e:{kind} {{code:r.code}}]->(b) RETURN count(e)"),json!({"rows":edges})));
+                statements.push(statement(&format!("UNWIND $rows AS r MATCH (a:{src} {{code:r.src}}),(b:{dst} {{code:r.dst}}) CREATE (a)-[e:{kind}]->(b) SET e=r.props RETURN count(e)"),json!({"rows":edges})));
                 counts.push(edges.len());
             }
         }
