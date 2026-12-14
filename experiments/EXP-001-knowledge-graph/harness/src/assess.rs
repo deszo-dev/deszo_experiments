@@ -1,7 +1,7 @@
 use crate::{
     J, hash, json,
     proof::{Claim, Quality, candidates, predicate, quantity},
-    store::Slice,
+    store::{Edge, Slice},
     string,
 };
 use anyhow::Result;
@@ -12,7 +12,7 @@ pub struct Decision {
     pub reason: &'static str,
     pub gap: &'static str,
     pub proof: Vec<J>,
-    pub edges: Vec<String>,
+    pub edges: Vec<Edge>,
     pub rules: BTreeSet<&'static str>,
     pub certificate: J,
     pub missing: Vec<J>,
@@ -49,7 +49,7 @@ impl Decision {
 
 #[derive(Default)]
 struct Path {
-    edges: Vec<String>,
+    edges: Vec<Edge>,
     rules: BTreeSet<&'static str>,
 }
 impl Path {
@@ -64,6 +64,7 @@ struct Matcher<'a> {
     policy: &'a J,
     semantic: bool,
     truncated: bool,
+    uncertain: bool,
     dimension: bool,
 }
 
@@ -72,11 +73,13 @@ impl Matcher<'_> {
         if a == b {
             return Some(Path::default());
         }
-        let edges = self.slice.paths.get(&(family.into(), a.into(), b.into()))?;
-        if edges.len() > self.slice.limit {
-            self.truncated = true;
+        let paths = &self.slice.paths;
+        let key = (family.to_owned(), a.to_owned(), b.to_owned());
+        let Some(edges) = paths.known.get(&key) else {
+            self.truncated |= paths.incomplete.contains(&(key.0.clone(), key.1.clone()));
+            self.uncertain |= paths.uncertain.contains(&key);
             return None;
-        }
+        };
         let mut rules = BTreeSet::new();
         if family == "predicate" {
             rules.insert("R4");
@@ -205,6 +208,7 @@ pub fn evaluate(q: &J, p: &J, s: &Slice, semantic: bool) -> Result<Decision> {
         policy: p,
         semantic,
         truncated: false,
+        uncertain: false,
         dimension: false,
     };
     let mut disputed = BTreeSet::new();
@@ -241,6 +245,7 @@ pub fn evaluate(q: &J, p: &J, s: &Slice, semantic: bool) -> Result<Decision> {
     let mut best = Quality::Unrelated;
     let mut positives = BTreeMap::new();
     let mut negative = None;
+    let mut unnamed = None;
     for (i, c) in claims.iter().enumerate() {
         if disputed.contains(&i) || c.quality == Quality::Unrelated {
             continue;
@@ -264,6 +269,14 @@ pub fn evaluate(q: &J, p: &J, s: &Slice, semantic: bool) -> Result<Decision> {
             d.add(c, &path);
             negative = Some(d);
         } else {
+            // An existential witness can name the very same product as any
+            // exact observation. It never supplies a distinct object ID.
+            if q["coverage"] == "count"
+                && (c.body["quantifier"] != "exact" || c.body["object"]["kind"] != "entity_ref")
+            {
+                unnamed.get_or_insert((c, path));
+                continue;
+            }
             let item = &c.body["object"];
             let key = item["id"]
                 .as_str()
@@ -274,6 +287,9 @@ pub fn evaluate(q: &J, p: &J, s: &Slice, semantic: bool) -> Result<Decision> {
     }
     if m.truncated {
         return Ok(Decision::truncated());
+    }
+    if m.uncertain {
+        return Ok(Decision::new("UNRESOLVED", "UNKNOWN_TIME", "DATE"));
     }
     if let Some(d) = conflict {
         if positives.is_empty() || q["coverage"] != "exists" {
@@ -288,6 +304,12 @@ pub fn evaluate(q: &J, p: &J, s: &Slice, semantic: bool) -> Result<Decision> {
         if let Some(c) = cert.filter(|c| c["items"] == json!([])) {
             let mut d = Decision::new("EXPLICIT_NEGATIVE", "CERTIFIED_EMPTY", "");
             d.certificate = c.clone();
+            return Ok(d);
+        }
+        if let Some((claim, path)) = unnamed {
+            let mut d = Decision::new("PARTIAL", "COUNT_GAP", "COUNT_DEFICIT");
+            d.deficit = q["threshold"].as_u64().unwrap();
+            d.add(claim, &path);
             return Ok(d);
         }
         let (status, mut why, gap) = best.failure();

@@ -287,7 +287,7 @@ def ensure_binary(run):
         build(run)
 
 
-def execute(run, dest, space, request=None):
+def execute(run, dest, space, request=None, *, adversarial=False):
     volume = run + "-data"
     if docker("volume", "ls", "--filter", "name=^" + volume + "$", "--quiet"):
         raise RuntimeError("Volume already exists")
@@ -346,7 +346,11 @@ def execute(run, dest, space, request=None):
             run,
             "verify",
             "chmod 500 kg-exp; exec ./kg-exp "
-            + ("verify" if request is None else "assess")
+            + (
+                "adversarial"
+                if adversarial
+                else "verify" if request is None else "assess"
+            )
             + " < input.json",
             [
                 (BINARY, "kg-exp"),

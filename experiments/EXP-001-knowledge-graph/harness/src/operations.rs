@@ -293,7 +293,7 @@ fn access(db: &mut Client, queries: &[J], p: &J, out: &mut J) -> Result<()> {
     let q = query(queries, "company:C1");
     let warm = decide(db, &q, p, true)?;
     let source = string(&warm["proof"][0]["source"]);
-    db.execute("INSERT INTO cached VALUES($1,$2)", &[&source, &warm])?;
+    db.execute("INSERT INTO cached(answer) VALUES($1)", &[&warm])?;
     db.batch_execute(
         "CREATE ROLE fixture_reader NOLOGIN;
         GRANT USAGE ON SCHEMA kg01 TO fixture_reader;
@@ -334,12 +334,7 @@ fn access(db: &mut Client, queries: &[J], p: &J, out: &mut J) -> Result<()> {
        (SELECT FROM observations WHERE assertion=$1)",
         &[&string(&warm["proof"][0]["assertion"])],
     )?;
-    ensure!(
-        tx.execute(
-            "DELETE FROM research WHERE doc->'facts' @> $1",
-            &[&json!([{"source":source}])]
-        )? == 2
-    );
+    ensure!(tx.query("SELECT id FROM research", &[])?.is_empty());
     tx.batch_execute("INSERT INTO audit VALUES ('erased')")?;
     tx.commit()?;
     ensure!(db.query("SELECT * FROM cached", &[])?.is_empty());
@@ -370,4 +365,104 @@ pub fn verify(db: &mut Client, queries: &[J], p: &J, out: &mut J) -> Result<()> 
     out["PATH_ONLY"] = json!({"path":path,"direct":false});
     archive(db, queries, p, out)?;
     access(db, queries, p, out)
+}
+
+// Separate corpus. Each probe commits the erasure in its own pair of sources.
+// The other pairs are controls for accidental invalidation of unrelated results.
+pub fn erasure_probes(db: &mut Client, queries: &[J], answers: &[J], p: &J) -> Result<Vec<J>> {
+    let mut pairs = Vec::new();
+    for (q, row) in queries
+        .iter()
+        .zip(answers)
+        .filter(|(q, _)| q["minimum"] == 2)
+    {
+        let arm = if pairs.len() < 2 { "B0" } else { "B1" };
+        let answer = &row[arm];
+        ensure!(answer["status"] == "SATISFIED" && answer["proof"].as_array().unwrap().len() == 2);
+        let manifest = json!({"id":hash(&q["id"]),"result":answer["id"],"facts":answer["proof"]});
+        let mut tx = db.transaction()?;
+        tx.execute("INSERT INTO cached(answer) VALUES($1)", &[answer])?;
+        store::insert(&mut tx, "research", &json!([manifest]))?;
+        tx.commit()?;
+        pairs.push((q, arm, answer, manifest));
+    }
+    ensure!(pairs.len() == 4);
+    let mut report = vec![];
+    for (i, (q, arm, answer, manifest)) in pairs.into_iter().enumerate() {
+        let removed = &answer["proof"][i % 2];
+        let survivor = &answer["proof"][1 - i % 2];
+        let source = string(&removed["source"]);
+        let mut tx = db.transaction()?;
+        for sql in [
+            "SELECT source FROM cache_sources WHERE source=$1",
+            "SELECT source FROM research_sources WHERE source=$1",
+        ] {
+            for link in [removed, survivor] {
+                tx.query_one(sql, &[&string(&link["source"])])?;
+            }
+        }
+        ensure!(tx.execute("DELETE FROM sources WHERE id=$1", &[&source])? == 1);
+        tx.batch_execute("INSERT INTO audit VALUES ('erased')")?;
+        tx.commit()?;
+        let mut fresh = store::connect()?;
+        ensure!(counts(&mut fresh, string(&q["subject_id"]))? == json!([1, 1, 1, 1, 1]));
+        for table in ["cached", "research", "cache_sources", "research_sources"] {
+            let count: i64 = fresh
+                .query_one(&format!("SELECT count(*) FROM {table}"), &[])?
+                .get(0);
+            let factor = if table.ends_with("_sources") { 2 } else { 1 };
+            ensure!(
+                count == (3 - i) as i64 * factor,
+                "wrong invalidation in {table}"
+            );
+        }
+        ensure!(
+            fresh
+                .query("SELECT FROM cached WHERE id=$1", &[&string(&answer["id"])])?
+                .is_empty()
+        );
+        ensure!(
+            fresh
+                .query(
+                    "SELECT FROM research WHERE id=$1",
+                    &[&string(&manifest["id"])]
+                )?
+                .is_empty()
+        );
+        // Replaying a derived document cannot restore a deleted link.
+        for (sql, doc) in [
+            ("INSERT INTO cached(answer) VALUES($1)", answer),
+            ("INSERT INTO research(doc) VALUES($1)", &manifest),
+        ] {
+            let error = fresh.execute(sql, &[doc]).unwrap_err();
+            ensure!(error.code() == Some(&postgres::error::SqlState::FOREIGN_KEY_VIOLATION));
+        }
+        let rebuilt = decide(&mut fresh, q, p, arm == "B1")?;
+        ensure!(
+            rebuilt["status"] == "INSUFFICIENT_EVIDENCE"
+                && rebuilt["need_search"] == true
+                && rebuilt["proof"] == json!([])
+        );
+        let mut single = q.clone();
+        single["minimum"] = json!(1);
+        single.as_object_mut().unwrap().remove("id");
+        single["id"] = json!(hash(&single));
+        let reduced = decide(&mut fresh, &single, p, arm == "B1")?;
+        ensure!(reduced["proof"] == json!([survivor]));
+        // Exercise a real rematerialization, then remove only the probe row via rollback.
+        let mut rebuild = fresh.transaction()?;
+        rebuild.execute("INSERT INTO cached(answer) VALUES($1)", &[&reduced])?;
+        let materialized: J = rebuild
+            .query_one(
+                "SELECT answer FROM cached WHERE id=$1",
+                &[&string(&reduced["id"])],
+            )?
+            .get(0);
+        ensure!(materialized["proof"] == json!([survivor]));
+        rebuild.rollback()?;
+        report.push(json!({"arm":arm,"deleted_index":i%2,"requirement":q["id"],
+            "remaining_sources":1,"replayed_stale":0,"reopened":rebuilt["status"],
+            "survivor":survivor["source"],"stale_cache":0,"stale_research":0}));
+    }
+    Ok(report)
 }

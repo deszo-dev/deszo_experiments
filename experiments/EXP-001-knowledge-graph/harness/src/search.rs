@@ -2,6 +2,15 @@ use crate::{J, assess::Decision, hash, json, string, timestamp};
 use anyhow::Result;
 
 fn compatible(a: &J, q: &J, p: &J, part: &str, now: i64) -> Result<&'static str> {
+    // In P1, A1 and A2 are partitions of A. All other D0 parts
+    // are whole sources. A local label alone cannot authorize reuse.
+    let source = match part {
+        "A1" | "A2" => "A",
+        name => name,
+    };
+    if a["source"] != source {
+        return Ok("SOURCE_MISMATCH");
+    }
     let age = now - timestamp(&a["finished"])?;
     let search = &p["search"];
     if age < 0 || age >= search["attempt_ttl_seconds"].as_i64().unwrap() {
@@ -92,7 +101,10 @@ pub fn finish(d: Decision, q: &J, p: &J, attempts: &[J]) -> Result<J> {
                     x["channel"] == q["channel"] && x["part"] == part && x["result"] != "FOUND"
                 }) {
                     let outcome = compatible(a, q, p, part, now)?;
-                    if attempt.is_null() || matches!(outcome, "SUBSET_VERIFIED" | "REUSE_ATTEMPT") {
+                    if attempt.is_null()
+                        || why == "SOURCE_MISMATCH"
+                        || matches!(outcome, "SUBSET_VERIFIED" | "REUSE_ATTEMPT")
+                    {
                         why = outcome;
                         attempt = a["id"].clone();
                     }
@@ -151,11 +163,6 @@ pub fn finish(d: Decision, q: &J, p: &J, attempts: &[J]) -> Result<J> {
         "predicate":crate::proof::predicate(q),"target":q["target"],"scope":q["scope"],"missing":d.missing,
         "deficit":d.deficit,"reason":d.reason})
     };
-    let edges: Vec<_> = d
-        .edges
-        .iter()
-        .map(|e| json!({"id":e,"version":1}))
-        .collect();
     let rules: Vec<_> = d
         .rules
         .iter()
@@ -164,7 +171,7 @@ pub fn finish(d: Decision, q: &J, p: &J, attempts: &[J]) -> Result<J> {
     let mut a = json!({"requirement":q["id"],"subject":q["subject_id"],"snapshot":k,"as_of":q["as_of"],
        "access":q["access"],"policy":p["revision"],"ontology":p["ontology"],"ruleset":p["ruleset"],
        "status":d.status,"fact_reason":d.reason,"reason":reason,"need_search":need,
-       "dispatch":dispatch,"parts":actions,"proof":d.proof,"edges":edges,"rules":rules,
+       "dispatch":dispatch,"parts":actions,"proof":d.proof,"edges":d.edges,"rules":rules,
        "certificate":d.certificate,"gap":gap,"fallback":fallback});
     a["id"] = json!(hash(&a));
     Ok(a)

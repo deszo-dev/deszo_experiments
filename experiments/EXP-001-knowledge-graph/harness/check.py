@@ -3,7 +3,8 @@
 import csv
 import json
 from collections import Counter
-from datetime import datetime
+from datetime import datetime, timedelta
+from decimal import Decimal
 from math import sqrt
 from statistics import NormalDist
 
@@ -46,7 +47,10 @@ def metrics(pairs):
     )
     unsafe = sum(not a["need_search"] and r["need_search"] == "true" for r, a in pairs)
     required = [
-        (r["dispatch"][5:], a) for r, a in pairs if r["dispatch"].startswith("SEND_")
+        (part, a)
+        for r, a in pairs
+        if r["dispatch"].startswith("SEND_")
+        for part in r["dispatch"][5:].split("+")
     ]
     suppressed = sum(
         not any(x["part"] == part and x["action"] == "SEND" for x in a["parts"])
@@ -66,6 +70,28 @@ def metrics(pairs):
     }
 
 
+def subject_window(q):
+    if q["historical"]:
+        return tuple(map(datetime.fromisoformat, q["historical"]))
+    when = datetime.fromisoformat(q["as_of"])
+    return when, when + timedelta(seconds=1)
+
+
+def valid_throughout(record, q):
+    """The latest possible start and earliest possible end must cover the window."""
+    lo, hi = subject_window(q)
+    for side, boundary in record["valid_time"].items():
+        if boundary is None:
+            continue
+        require(boundary["precision"] != "unknown", "undated boundary")
+        start, end = map(datetime.fromisoformat, [boundary["from"], boundary["to"]])
+        require(start < end, "invalid boundary")
+        if side == "from":
+            require(end - timedelta(seconds=1) <= lo, "valid_from not established")
+        else:
+            require(start >= hi, "valid_to not established")
+
+
 def proof_chain(link, index, q):
     o = index["observations"][link["observation"]]
     a = index["assertions"][o["assertion"]]
@@ -73,6 +99,19 @@ def proof_chain(link, index, q):
     e = index["evidence"][o["evidence"]]
     v = index["versions"][e["version"]]
     s = index["sources"][v["source"]]
+    valid_throughout(b, q)
+    lo, hi = subject_window(q)
+    if not q["historical"]:
+        lo -= timedelta(days=P["max_age_days_inclusive"])
+    obs = o["observed_as_of"]
+    require(
+        obs["precision"] != "unknown"
+        and lo
+        <= datetime.fromisoformat(obs["from"])
+        < datetime.fromisoformat(obs["to"])
+        <= hi,
+        "observation outside requested window",
+    )
     require(q["catalog"] is None or s["catalog"] == q["catalog"], "catalog source")
     require(
         link
@@ -104,7 +143,10 @@ def proof_chain(link, index, q):
             ev["assertion"] == a["id"]
             and ev["at"] <= q["snapshot"]
             and ev["access"] == q["access"]
-            and (ev["kind"] == "retracted" or ev["effective"] <= q["as_of"])
+            and (
+                ev["kind"] == "retracted"
+                or ev["effective"] <= (q["historical"] or [q["as_of"]])[0]
+            )
             for ev in index["events"].values()
         ),
         "inactive assertion",
@@ -160,7 +202,12 @@ def proofs(a, g, q, index, miss):
         )
     path = [r["id"] for r in a["edges"]]
     require(path in ([[]] if miss else g["paths"] or [[]]), "proof path")
-    rules = set()
+    verify_path(a, bodies, q, index)
+
+
+def verify_path(a, bodies, q, index):
+    """Reconstruct ordered consequences from original assertions, not the gold IDs."""
+    relations = []
     for edge in a["edges"]:
         r = index["relations"][edge["id"]]
         require(
@@ -170,24 +217,113 @@ def proofs(a, g, q, index, miss):
             and r["version"] == edge["version"],
             "ineligible edge",
         )
-        rules.add(
-            {"instance_of": "R2", "subclass_of": "R1", "subproperty_of": "R4"}[
-                r["kind"]
-            ]
+        require(r["scope"] == "D0", "edge scope")
+        valid_throughout(r, q)
+        relations.append(r)
+
+    used = []
+    rules = set()
+
+    def follow(start, end, family):
+        if start == end:
+            return
+
+        def visit(node, visited):
+            if node == end:
+                return []
+            if len(visited) > P["max_hierarchy_edges"]:
+                return None
+            kind = (
+                "subproperty_of"
+                if family == "predicate"
+                else ("subclass_of" if node.startswith("class:") else "instance_of")
+            )
+            for r in relations:
+                if r["src"] != node or r["kind"] != kind or r["dst"] in visited:
+                    continue
+                rest = visit(r["dst"], visited | {r["dst"]})
+                if rest is not None:
+                    return [r] + rest
+            return None
+
+        chain = visit(start, {start})
+        require(
+            chain is not None and len(chain) <= P["max_hierarchy_edges"],
+            "unproven inference",
         )
-    if (
-        "R2" in rules
-        and q["target"]["kind"] == "concept_ref"
-        and any(b["polarity"] == "positive" for b in bodies)
-    ):
-        rules.add("R3")
-    if a["fact_reason"] == "UNIT_EQ":
-        rules.add("R5")
+        for r in chain:
+            rules.add(
+                {"instance_of": "R2", "subclass_of": "R1", "subproperty_of": "R4"}[
+                    r["kind"]
+                ]
+            )
+            if r["id"] not in used:
+                used.append(r["id"])
+
+    def pred(record):
+        return predicate(record["predicate_id"], record["predicate_version"])
+
+    def covers(item, target, negative=False):
+        if item == target:
+            return
+        if item["kind"] == "quantity" and target["kind"] == "quantity":
+
+            def normalized(value):
+                dimension, scale = P["units"][value["unit"]]
+                return dimension, Decimal(value["value"]) * Decimal(scale)
+
+            require(normalized(item) == normalized(target), "incompatible quantity")
+            rules.add("R5")
+            return
+        small, big = (target, item) if negative else (item, target)
+        require(big["kind"] == "concept_ref", "reverse class inference")
+        follow(small["id"], big["id"], "class")
+        if not negative:
+            rules.add("R3")
+
+    if a["status"] == "CONFLICT":
+        pos = next(b for b in bodies if b["polarity"] == "positive")
+        neg = next(b for b in bodies if b["polarity"] == "negative")
+        follow(pred(pos), pred(neg), "predicate")
+        if pos["object"] != neg["object"]:
+            require(neg["quantifier"] == "none", "negative exact cannot deny a class")
+            covers(neg["object"], pos["object"], True)
+        follow(pred(pos), pred(q), "predicate")
+        if q["target"].get("id") != "*":
+            covers(pos["object"], q["target"])
+    else:
+        for b in bodies:
+            negative = b["polarity"] == "negative"
+            require(negative == (a["status"] == "EXPLICIT_NEGATIVE"), "proof polarity")
+            if negative:
+                require(pred(b) == pred(q), "negative predicate lift")
+            else:
+                follow(pred(b), pred(q), "predicate")
+            if q["target"].get("id") != "*":
+                covers(b["object"], q["target"], negative)
+            else:
+                require(
+                    not negative and b["quantifier"] == "exact", "wildcard identity"
+                )
+    if q["coverage"] == "count" and a["status"] in {"SATISFIED", "PARTIAL"}:
+        distinct = {
+            b["object"]["id"]
+            for b in bodies
+            if b["quantifier"] == "exact" and b["object"]["kind"] == "entity_ref"
+        }
+        deficit = max(0, q["threshold"] - len(distinct))
+        require(
+            (a["gap"] or {}).get("deficit", 0) == deficit
+            and (a["status"] == "SATISFIED") == (deficit == 0),
+            "unproven cardinality",
+        )
+    require(used == [r["id"] for r in relations], "extraneous or disordered edge")
     require(a["rules"] == [{"id": r, "version": 1} for r in sorted(rules)], "rule set")
 
 
 # Expected part-level causes for the mixed scopes where the top-level code is insufficient.
 MIXED = {
+    "R04/mixed": {"A1": "REUSE_ATTEMPT", "A2": "SOURCE_MISMATCH"},
     "T14": {"A": "REUSE_ATTEMPT", "B": "NO_MATCH"},
     "T50": {"A1": "REUSE_ATTEMPT", "A2": "INCOMPLETE_ATTEMPT"},
     "E45": {"A1": "REUSE_ATTEMPT", "A2": "VERSION_UNKNOWN"},
@@ -233,6 +369,7 @@ def actions(a, g, q, index):
         ).total_seconds()
         require(
             0 <= age < P["search"]["attempt_ttl_seconds"]
+            and r["source"] == ("A" if part in {"A1", "A2"} else part)
             and r["completed"]
             and r["outcome"] == "NOT_FOUND_WITHIN_SCOPE"
             and r["key"] == reuse_key(q)

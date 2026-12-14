@@ -14,7 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from fixtures.generate import ROOT, encode, generate, sha
-from harness import isolated
+from harness import isolated, adversarial
 from harness.check import digest, require, verify
 from harness.negative_controls import check_tampering
 
@@ -34,6 +34,7 @@ def sources():
             "Cargo.toml",
             "Cargo.lock",
             "fixtures/generate.py",
+            "fixtures/adversarial.py",
             "fixtures/manifest.json",
             "harness/requirements.txt",
         )
@@ -174,6 +175,8 @@ def run(record):
         isolated.check_space(space["before"], space["after"])
         require(sources() == meta["sources"], "sources changed during the run")
         collect(raw, data, gold, out, meta)
+        meta["adversarial"] = adversarial.run(run_id, work, out)
+        require(sources() == meta["sources"], "sources changed during adversarial run")
         meta["status"] = "PASS"
     except BaseException as exc:
         meta.update(status="FAILED", error=str(exc))

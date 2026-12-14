@@ -25,12 +25,17 @@ fn example() -> (Slice, J, J) {
         rows: vec![observe("child", false), observe("parent", true)],
         attempts: vec![],
         certificates: vec![],
-        limit: 16,
-        paths: [(
-            ("predicate".into(), "child@1".into(), "parent@1".into()),
-            vec!["edge-42".into()],
-        )]
-        .into(),
+        paths: store::Paths {
+            known: [(
+                ("predicate".into(), "child@1".into(), "parent@1".into()),
+                vec![store::Edge {
+                    id: "edge-42".into(),
+                    version: 42,
+                }],
+            )]
+            .into(),
+            ..Default::default()
+        },
     };
     let p = json!({"default_modality":"actual","max_age_days_inclusive":90,"evidence":{"admissible":["direct_verified"]}});
     let q = json!({"predicate_id":"parent","predicate_version":1,"minimum":1,"scope":"plant",
@@ -47,7 +52,13 @@ fn derived_conflict_blocks_both_predicates() -> Result<()> {
             let d = assess::evaluate(&q, &p, &s, semantic)?;
             assert_eq!(d.status, "CONFLICT");
             assert_eq!(d.proof.len(), 2);
-            assert_eq!(d.edges, ["edge-42"]);
+            assert_eq!(
+                d.edges,
+                [store::Edge {
+                    id: "edge-42".into(),
+                    version: 42
+                }]
+            );
         }
     }
     Ok(())
@@ -92,5 +103,48 @@ fn unknown_time_does_not_renew_a_fact() -> Result<()> {
     s.rows.pop();
     s.rows[0].obs["observed_as_of"] = json!({"precision":"unknown","from":null,"to":null});
     assert_eq!(assess::evaluate(&q, &p, &s, true)?.status, "UNRESOLVED");
+    Ok(())
+}
+
+#[test]
+fn unknown_inference_cannot_be_used_to_close_a_conflict() -> Result<()> {
+    let (mut s, q, p) = example();
+    s.paths.known.clear();
+    s.paths
+        .uncertain
+        .insert(("predicate".into(), "child@1".into(), "parent@1".into()));
+    for semantic in [false, true] {
+        let answer = assess::evaluate(&q, &p, &s, semantic)?;
+        assert_eq!(
+            (answer.status, answer.reason),
+            ("UNRESOLVED", "UNKNOWN_TIME")
+        );
+        assert!(answer.edges.is_empty());
+    }
+    Ok(())
+}
+
+#[test]
+fn unfinished_search_is_scoped_to_its_root_and_family() -> Result<()> {
+    let (mut s, q, p) = example();
+    s.paths.known.clear();
+    s.paths
+        .incomplete
+        .insert(("class".into(), "child@1".into()));
+    s.paths
+        .incomplete
+        .insert(("predicate".into(), "other@1".into()));
+    assert_eq!(
+        assess::evaluate(&q, &p, &s, true)?.status,
+        "EXPLICIT_NEGATIVE"
+    );
+    s.paths
+        .incomplete
+        .insert(("predicate".into(), "child@1".into()));
+    for semantic in [false, true] {
+        let a = assess::evaluate(&q, &p, &s, semantic)?;
+        assert_eq!((a.status, a.reason), ("UNRESOLVED", "TRUNCATED"));
+        assert!(a.proof.is_empty());
+    }
     Ok(())
 }

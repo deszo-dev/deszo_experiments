@@ -92,15 +92,15 @@ fn run_query(db: &mut Client, q: &J, p: &J, semantic: bool) -> Result<J> {
 fn main() -> Result<()> {
     let mode = std::env::args().nth(1).unwrap_or_default();
     ensure!(
-        matches!(mode.as_str(), "verify" | "assess"),
-        "usage: kg-exp (verify|assess) < input.json"
+        matches!(mode.as_str(), "verify" | "assess" | "adversarial"),
+        "usage: kg-exp (verify|assess|adversarial) < input.json"
     );
     let batch: Batch = serde_json::from_reader(stdin().lock())?;
     validate(&batch)?;
     let p = &batch.policy;
     let mut db = store::connect()?;
     store::init(&mut db)?;
-    if mode == "assess" {
+    if mode != "verify" {
         for k in [1, 2] {
             store::stage(&mut db, &batch.tables, k, Some(p))?;
         }
@@ -110,7 +110,15 @@ fn main() -> Result<()> {
                 json!({"B0":run_query(&mut db,q,p,false)?,"B1":run_query(&mut db,q,p,true)?}),
             );
         }
-        serde_json::to_writer(stdout().lock(), &answers)?;
+        if mode == "adversarial" {
+            let erasures = operations::erasure_probes(&mut db, &batch.queries, &answers, p)?;
+            serde_json::to_writer(
+                stdout().lock(),
+                &json!({"answers":answers,"erasures":erasures}),
+            )?;
+        } else {
+            serde_json::to_writer(stdout().lock(), &answers)?;
+        }
         return Ok(());
     }
     let mut operations = operations::ingest(&mut db, &batch.tables, p, &batch.queries)?;
