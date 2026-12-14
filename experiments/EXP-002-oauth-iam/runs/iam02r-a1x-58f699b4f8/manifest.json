@@ -1,0 +1,202 @@
+{
+  "run_id": "iam02r-a1x-58f699b4f8",
+  "arm": "A1x",
+  "started_utc": "2026-12-14T19:27:10+00:00",
+  "stage": "IAM-02R exploratory",
+  "profile": "0.1.3",
+  "baseline": "d1e592f1052bc7d1d71d6f0f275cc96979f39e35",
+  "mcp": "2026-07-28",
+  "harness_commit": "ac875060e7a6718a2aab150a6921b06fe0a53743",
+  "inputs": {
+    "harness/checks.py": "c439645c151d61bd76b8e106fa77a1d2b914da11f757429f8b5a1712ebfd3f3f",
+    "harness/identity.py": "fa9d79039b699d468caf30a48e5795bdfeb46e10de700b8543b2aefb95d0fd2e",
+    "harness/lab.py": "0dd03d6125b3212e2c706e949edd231d66ea5dba114da6724d0b9890ac5187a8",
+    "harness/providers.py": "0f0d54e64bff892ac7059a4ecd3a0d811eb72718ba0a3c9a7fed436316507e6e",
+    "harness/requirements.txt": "2289bea3491faec15f8b842142d9a9fd55bf1a10ea7154ced508485cc7027be2",
+    "harness/resource.py": "d0bd6384de0a571d8a03c4b745c26656e00bb4b391dad19ed5a95a141620cde2",
+    "harness/run.py": "e4300fa1b335f406e0f6fa30e4bfd385b43dadc8979d48cbfb53037bccf83c1f",
+    "harness/scenarios.py": "73fabfe62cfcc147e53084b321907088e9d911ac8bef33ce939e9386b225049e",
+    "harness/setup_clients.py": "66428491ec2ab16b29cae13948b9290fcc9dadda6305d9a59eb394d31e69aab3",
+    "iam-00/CANDIDATES.json": "347ff8fabb5ff71d729c99790f8cc99c271db5722d32506c0134c2661d7e8f20",
+    "iam-00/CASES.json": "4207dccc527f501a906d738014adb4555b2b099e1da3bc4e8b7b05eeb7d16c4c",
+    "iam-00/D0.json": "45bf45f0a389eedf68403305f4fa0623fbd0a181080254cf2ff6d62425913ee3",
+    "iam-00/MANIFEST.json": "90588b6a25786e9346ce1e6a13aa78e5c4ebee09290bdac927612494036c2f84",
+    "iam-00/PROFILE.md": "3a68b0441235eb0781d9fa789e46d3abf8394f10275be0c0a5ee209b2130accd",
+    "iam-00/SOURCES.json": "4db99d89014068996678e733424961baf58f9344da1e19ea50490bb9f285f7ac",
+    "iam-01/images.json": "40617ed2e7d95f2942224385976e1f3287f64837a2df0b5febcc1cc3533d28db",
+    "iam-01/profile.json": "62a035ceb05a830bb001b6c3e8efb599ae76f3009c455797dc7889acc15ba13d",
+    "iam-01/sources.json": "31e5e9a0df404c6187206dcf1e21a9d13ec8e0596eb425553261ec7fba4d9610",
+    "PROTOCOL.md": "c1202fff5e4db146982629052a684e207d3107f77ba4ae3ef8cfb47be3e0d407",
+    "reports/IAM-00-review.md": "577b0a468cf5e1280a190a7dbf8670bef0cf4799a7fb4379b43a5c5bf4cb1ae9",
+    "iam-01/federation.py": "2e77d04d8db607a6d21b7f000f8ec3bf478338c8f7676140879efa62b1cd85cf",
+    "iam-01/followup.py": "eb327203b78488e1f9ee41d03c31cee5e5647b43a9c30e3e9d2f17dff06e0f22",
+    "iam-01/sessions.py": "2ed41f7208b955fec858277596348cd2769b0990b1cb7ab7f3cee4c9b175237e",
+    "iam-01r/controls.py": "771d3b4c9b6a22d47661e995785096da10ce40c4da694d1362d89e1f1e416da9",
+    "iam-01r/profile.json": "8facd6ed784f911f7133df899359cd5101280bc1f225f202e83827ed8cfc4751",
+    "iam-01r/recheck.py": "bb3457042d6875eef089b91618ed7b459dab5701a472f09a777f7f38d4f66a80",
+    "iam-02/experiment.py": "b7e3df74185349ebe1e4118dc4056070b85339850ac34fc99ba8cc69eddc3a49",
+    "iam-02/probes.py": "08e8b18ceb2c73c7150d9eb9edbea0ed4c2e172149c61dfb89dd07a46131689f",
+    "iam-02/stack.py": "ca1fba6497c65e9b71c504b0afd51424483c5ebbfcd76da690a9b7b4a104cc52",
+    "iam-02/transport.py": "086ec3d72355ef3060c654c1076845f1b9849811f3f26116a1c1ae40c4f4ef06",
+    "iam-02r/profile.json": "e0d547826c6faa6a793e26c89181566ed9c32f2de8c385e4b4b7d11a23a3822b",
+    "iam-02r/measures.py": "8401c43726b606eccf4ba3ce2828171bec08057787eb74e01fb37956b14deb47",
+    "iam-02r/partners.py": "aa5e96450dd87db189a14c98d90388eede95ddb098d0a8de1f35fccb08a2541b",
+    "iam-02r/purpose.py": "246214cae6b93fd84f38aac5d30774eeeb571adbc9e988febb69dbb3b24c6e1a",
+    "iam-02r/study.py": "3a7e24eb641e382f2a501c0e7b0849c6600e058fd91239cde1b16268307a754e"
+  },
+  "hash": "SHA-256, LF",
+  "fixture_sha256": "47b3ad0554baeba9d9fa9436dfeb60ff7761be7b19a9c7a3e0e03df38eeac888",
+  "host": {
+    "context": "desktop-linux",
+    "engine": "29.9.3",
+    "platform": "linux/amd64",
+    "cpu": 8,
+    "ram": 8221057024,
+    "host": "Windows Docker Desktop WSL2",
+    "host_free": 72464769024,
+    "vhdx_length": 129318780928,
+    "compose": "5.7.0"
+  },
+  "python": "3.11.0",
+  "tools": {
+    "playwright": "1.66.0",
+    "requests": "2.34.2",
+    "PyJWT": "2.15.1",
+    "cryptography": "51.0.1"
+  },
+  "command": "python iam-02r/study.py A1x",
+  "budget": {
+    "cpu": 4,
+    "ram_mib": 4096,
+    "disk_gib": 20
+  },
+  "images": {
+    "up": "quay.io/keycloak/keycloak@sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4",
+    "db": "docker.io/library/postgres@sha256:d680ba94a0b8e53652a59432dd9af9a84cf5029b4c8501f509bcd1e8f4587f6c",
+    "app": "quay.io/keycloak/keycloak@sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4",
+    "gateway": "docker.io/library/caddy@sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424"
+  },
+  "configuration": "Original 0.1.2 experimental configuration, resource-indicators,cimd, separate P0/P1 observations and local upstream IdP.",
+  "observations": {
+    "experimental": true,
+    "local_upstream": true,
+    "browser": "160.0.8195.19",
+    "kc_admin_api_authorized": true,
+    "confidential_registration": true,
+    "resource_config": "resource_url",
+    "cimd_policy": {
+      "profiles": 204,
+      "profiles_readback": true,
+      "policies": 204,
+      "policies_readback": true
+    },
+    "login_screen": 200,
+    "provisioned": true,
+    "loopback_special": {
+      "registered": "http://127.0.0.1",
+      "actual": "http://127.0.0.1:8766",
+      "exchange": 200,
+      "identity_and_scope": true,
+      "rs": 200
+    },
+    "lifecycle": {
+      "logout": {
+        "admin": 204,
+        "before": 1,
+        "after": 0,
+        "refresh": "400/invalid_grant",
+        "new_token": false
+      },
+      "consent": {
+        "admin": 204,
+        "before": 1,
+        "after": 1,
+        "refresh": "400/invalid_grant",
+        "new_token": false
+      },
+      "reset": {
+        "admin": 204,
+        "before": 3,
+        "after": 3,
+        "refresh": "200",
+        "new_token": true
+      },
+      "disable": {
+        "admin": 204,
+        "before": 1,
+        "after": 1,
+        "refresh": "400/invalid_grant",
+        "new_token": false
+      }
+    }
+  },
+  "redaction": "Synthetic users and fresh TLS material per isolated deployment. SHA-256 text LF. No credentials, token values, HTTP bodies or account identifiers retained.",
+  "status": "EXECUTED",
+  "cleanup": "verified",
+  "containers": {
+    "app": {
+      "id": "6153f46311895bd7a9cb041b80f121d55df066ff13e8ff6613a50c3700d86eac",
+      "cpu": 3.0,
+      "ram": 3254779904,
+      "image_id": "sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4"
+    },
+    "up": {
+      "id": "b2c5dc8b6d04edb18a9ee241c92edcca784ee2692393a7f0186af5d96f9cd28e",
+      "cpu": 1.35,
+      "ram": 1656750080,
+      "image_id": "sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4"
+    },
+    "db": {
+      "id": "e003e0e0e73cc6bb8734d8e357e0caaae52165d28a542db3035dc826d30df8e0",
+      "cpu": 0.75,
+      "ram": 805306368,
+      "image_id": "sha256:d680ba94a0b8e53652a59432dd9af9a84cf5029b4c8501f509bcd1e8f4587f6c"
+    },
+    "gateway": {
+      "id": "34a9fb0de7636e2111277d9ffef51e3026218e1fd05374aa97b5a8b9889ee388",
+      "cpu": 0.25,
+      "ram": 201326592,
+      "image_id": "sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424"
+    }
+  },
+  "owned": {
+    "container": [
+      "6153f46311895bd7a9cb041b80f121d55df066ff13e8ff6613a50c3700d86eac",
+      "b2c5dc8b6d04edb18a9ee241c92edcca784ee2692393a7f0186af5d96f9cd28e",
+      "e003e0e0e73cc6bb8734d8e357e0caaae52165d28a542db3035dc826d30df8e0",
+      "34a9fb0de7636e2111277d9ffef51e3026218e1fd05374aa97b5a8b9889ee388"
+    ],
+    "volume": [
+      "iam02r-a1x-58f699b4f8_data"
+    ],
+    "network": [
+      "a069325d4048832cd0a496a2c3668753acc649d2372b91a5f2cbd57f940eb413",
+      "bae79f8abf85b30beb829fefc13d9d820331480387c56d6e155e3f986575dfa6"
+    ]
+  },
+  "ready_s": 326.84,
+  "ended_utc": "2026-12-14T19:39:19+00:00",
+  "elapsed_s": 746.59,
+  "counts": {
+    "P0": {
+      "PASS": 9,
+      "BLOCKED": 4,
+      "NOT RUN": 8,
+      "FAIL": 2
+    },
+    "P1": {
+      "BLOCKED": 4,
+      "PASS": 3
+    },
+    "followup": {
+      "PASS": 5,
+      "BLOCKED": 1,
+      "NOT RUN": 3
+    }
+  },
+  "evidence": {
+    "path": "cases.json",
+    "sha256": "2ee05c36ec0d07a166427507a173f4789871bc5d42a1be5827fb05854be88607"
+  },
+  "finished_utc": "2026-12-14T19:39:37+00:00"
+}
