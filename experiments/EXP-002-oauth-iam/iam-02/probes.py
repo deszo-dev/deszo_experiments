@@ -135,7 +135,7 @@ class Trial(Cases):
             cimd=d.get("client_id_metadata_document_supported", False) is True,
         )
 
-    def grant(self, user="u1", uri=A, extra="", mode="static"):
+    def mcp_grant(self, user="u1", uri=A, extra="", mode="static"):
         g = self.s.request_grant(user, uri, extra, mode)
         token = g["tokens"]["access_token"]
         try:
@@ -173,7 +173,7 @@ class Trial(Cases):
                 raise Incomplete("cimd_not_advertised")
         if mode == "dcr":
             dcr(self)
-        g = self.grant(mode=mode)
+        g = self.mcp_grant(mode=mode)
         at = g["at"]
         a = self.client.call(A, at, "server/discover")
         b = self.client.call(A, at)
@@ -221,9 +221,9 @@ class Trial(Cases):
 
     def isolation(self, k):
         # The same actor, client and READ scope. Only the target API changes.
-        ga = self.grant("u4")
+        ga = self.mcp_grant("u4")
         try:
-            gb = self.grant("u4", B)
+            gb = self.mcp_grant("u4", B)
         except jwt.InvalidAudienceError:
             return self.record(
                 k,
@@ -284,7 +284,7 @@ class Trial(Cases):
         )
         deny = self.s.request_grant(more=EXEC, deny=True)
         denied_clean = self.srv.executions == before
-        g = self.grant(extra=EXEC)
+        g = self.mcp_grant(extra=EXEC)
         self.grants["execute"] = g
         after = self.client.tool(A, g["at"], execute=True)
         ok = (
@@ -328,7 +328,7 @@ class Trial(Cases):
         )
 
     def admin(self, k):
-        g = self.grant("u2", extra=ADMIN)
+        g = self.mcp_grant("u2", extra=ADMIN)
         x = self.client.tool(A, g["at"], "a1")
         y = self.client.tool(A, g["at"], "b1")
         self.record(

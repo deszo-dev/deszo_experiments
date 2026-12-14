@@ -92,7 +92,7 @@ def execute(arm):
         lab.start()
         m.update(containers=lab.containers, owned=lab.owned)
         step = "oidc"
-        md = lab.ready(lab.discovery, 540)
+        md = lab.ready(lab.discovery, 900)
         step = "fixture"
         issuer = UP + "/realms/alpha"
         if (

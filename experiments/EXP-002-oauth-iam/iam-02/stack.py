@@ -327,12 +327,29 @@ class Session(Suite):
         seen = False
         try:
             page = ctx.new_page()
-            page.goto(self.endpoint(f), wait_until="domcontentloaded", timeout=45000)
+            result = page.goto(
+                self.endpoint(f), wait_until="domcontentloaded", timeout=45000
+            )
+            if mode != "static":
+                self.lab.observed[mode + "_browser_http"] = (
+                    result.status if result else None
+                )
             if not f.callback:
                 try:
                     self.signin(page, f, actor)
                 except Exception:
                     if not f.callback:
+                        text = page.locator("body").inner_text(timeout=2500).lower()
+                        for marker, label in [
+                            ("client not found", "unknown_client"),
+                            ("invalid client", "invalid_client"),
+                            ("invalid scope", "invalid_scope"),
+                            ("invalid parameter", "invalid_parameter"),
+                            ("invalid redirect", "invalid_redirect"),
+                            ("client metadata", "metadata_screen"),
+                        ]:
+                            if marker in text:
+                                raise Incomplete("authorization_" + label) from None
                         raise Incomplete("authorization_ui") from None
             if not f.callback:
                 locator = page.locator(

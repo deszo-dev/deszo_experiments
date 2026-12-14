@@ -7,7 +7,8 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from experiment import plan
-from probes import metadata_ok
+from probes import metadata_ok, Trial
+from scenarios import Cases
 from controls import (
     valid_exchange,
     review_response,
@@ -115,6 +116,10 @@ class PolicyTests(unittest.TestCase):
         self.assertTrue(bound(A, A, (A, B)))
         self.assertFalse(bound(A, B, (A, B)))
         self.assertFalse(bound(B, B, (A,)))
+
+    def test_distinct_grant_paths(self):
+        self.assertIs(Trial.grant, Cases.grant)
+        self.assertIsNot(Trial.mcp_grant, Cases.grant)
 
     def test_allocations(self):
         self.assertEqual(len(plan("A1x")), 22)
