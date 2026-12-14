@@ -1,0 +1,36 @@
+{
+  "counts": {
+    "archive": 3,
+    "assertions": 404,
+    "assessment_steps": 118,
+    "attempts": 136,
+    "certificates": 3,
+    "companies": 150,
+    "concepts": 200,
+    "entities": 174,
+    "events": 2,
+    "evidence": 807,
+    "gold_requirements": 115,
+    "observations": 808,
+    "predicates": 11,
+    "relations": 35,
+    "search_attempts": 136,
+    "sources": 806,
+    "versions": 807
+  },
+  "dataset": "D0",
+  "files": {
+    "bindings.json": "e4edd8b550e2168d2662d3d280bda99c0335996202972bb848f96ebe4c8929dd",
+    "input.json": "36fe64f1cb3d110f6ab44b0e272edb9d309ac50f9d113bc0b0798b986f36e69a"
+  },
+  "holdout": "D1 NOT RUN",
+  "revision": "0.1.0",
+  "seed": 1729,
+  "sources": {
+    "fixtures/generate.py": "ef59a6bcbf3783b192f1485ace7de9c63ce581f5bd8c696a21cc52b887d2b9d2",
+    "kg-00/SHA256SUMS": "54b7e4e5e94131b159ef6ddd7e5b0b7716b38124db3cc2b3b9e1070ef524c0a6",
+    "kg-00/oracle.tsv": "371924d96e18daa3bdc17961d2e919a637918f9ccb40c1a4f26fdc99607a4fca",
+    "kg-00/policy.json": "98eb068317586dabdb41d4fa7242b7d5be17f19a907008dcdbc18207ea8e451f",
+    "schemas/d0.schema.json": "e722077f6232bde7cc10ca1e12bad8683e6dc91c0bcaae4e42789d61b0e15bab"
+  }
+}

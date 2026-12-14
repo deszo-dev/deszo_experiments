@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EXP-001 D0 Assessment 0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id","requirement","subject","snapshot","as_of","access","policy","ontology","ruleset","status","fact_reason","reason","need_search","dispatch","parts","proof","edges","rules","certificate","gap","fallback"],
+  "properties": {
+    "id": {"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "requirement": {"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "subject": {"type":"string","minLength":1},
+    "snapshot": {"enum":["K1","K2"]},
+    "as_of": {"type":"string","format":"date-time","pattern":"Z$"},
+    "access": {"type":"string","minLength":1},
+    "policy": {"type":"string","minLength":1},
+    "ontology": {"type":"string","minLength":1},
+    "ruleset": {"type":"string","minLength":1},
+    "status": {
+      "enum": ["MISSING","SATISFIED","EXPLICIT_NEGATIVE","PARTIAL","STALE","UNRESOLVED","INSUFFICIENT_EVIDENCE","CONFLICT"]
+    },
+    "fact_reason": {"type":"string","minLength":1},
+    "reason": {"type":"string","minLength":1},
+    "need_search": {"type":"boolean"},
+    "dispatch": {"type":"string","minLength":1},
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["part","action","attempt","reason"],
+        "properties": {
+          "part": {"type":"string","minLength":1},
+          "action": {"enum":["SEND","HOLD","DEFER_BUDGET","DEFER_RETRY","DEFER_LOCAL"]},
+          "attempt": {"anyOf":[{"type":"string","minLength":1},{"type":"null"}]},
+          "reason": {"type":"string","minLength":1}
+        }
+      }
+    },
+    "proof": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["assertion","observation","evidence","source_version","source","origin","object","polarity","quantifier"],
+        "properties": {
+          "assertion": {"type":"string","pattern":"^[0-9a-f]{64}$"},
+          "observation": {"type":"string","pattern":"^[0-9a-f]{64}$"},
+          "evidence": {"type":"string","pattern":"^[0-9a-f]{64}$"},
+          "source_version": {"type":"string","pattern":"^[0-9a-f]{64}$"},
+          "source": {"type":"string","minLength":1},
+          "origin": {"type":"string","minLength":1},
+          "object": {"type":"object"},
+          "polarity": {"enum":["positive","negative"]},
+          "quantifier": {"enum":["exact","exists","none"]}
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id","version"],
+        "properties": {"id":{"type":"string","minLength":1},"version":{"type":"integer","minimum":1}}
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id","version"],
+        "properties": {"id":{"type":"string","minLength":1},"version":{"type":"integer","minimum":1}}
+      }
+    },
+    "certificate": {"anyOf":[{"type":"object"},{"type":"null"}]},
+    "gap": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind","subject","predicate","target","scope","missing","deficit","reason"],
+          "properties": {
+            "kind": {"type":"string","minLength":1},
+            "subject": {"type":"string","minLength":1},
+            "predicate": {"type":"string","minLength":1},
+            "target": {"type":"object"},
+            "scope": {"type":"string","minLength":1},
+            "missing": {"type":"array","items":{"type":"string","minLength":1},"uniqueItems":true},
+            "deficit": {"type":"integer","minimum":0},
+            "reason": {"type":"string","minLength":1}
+          }
+        },
+        {"type":"null"}
+      ]
+    },
+    "fallback": {"type":"boolean"}
+  }
+}
