@@ -121,8 +121,8 @@ def send(argv, files, dest):
             subprocess.run(argv, stdin=payload, stdout=out, cwd=ROOT, check=True)
 
 
-def build(run, volume, initial=True):
-    files = [(ROOT / x, x) for x in FILES]
+def build(run, volume, initial=True, *, source=ROOT, dest=BINARY):
+    files = [(source / x, x) for x in FILES]
     if initial:
         verify_wheel()
         with zipfile.ZipFile(WHEEL) as archive:
@@ -135,7 +135,9 @@ def build(run, volume, initial=True):
     cfg = '[source.crates-io]\nreplace-with = "local"\n[source.local]\ndirectory = "/work/vendor"\n'
     cmd = (
         env.check_limits("embedded")
-        + "tar xf -; mkdir -p .cargo /work/tmp; export TMPDIR=/work/tmp; printf %s "
+        # Reusing the build volume can otherwise reuse a newer binary from a different checkout.
+        + "tar xf -; touch harness/src/*.rs adapters/oxigraph/src/*.rs; "
+        + "mkdir -p .cargo /work/tmp; export TMPDIR=/work/tmp; printf %s "
         + shlex.quote(cfg)
         + (
             " > .cargo/config.toml; cd adapters/oxigraph; rustc --version >&2; "
@@ -156,8 +158,9 @@ def build(run, volume, initial=True):
         "-ec",
         cmd,
     ]
-    send(argv, files, BINARY)
-    BINARY.with_suffix(".key").write_text(build_key(), encoding="ascii")
+    send(argv, files, dest)
+    if dest == BINARY:
+        BINARY.with_suffix(".key").write_text(build_key(), encoding="ascii")
 
 
 def build_key():

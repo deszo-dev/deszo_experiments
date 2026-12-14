@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from fixtures import adversarial, history
 from fixtures.generate import ROOT, encode, generate, sha
-from harness import isolated, oxbuild, oxigraph, run as pg, temporal
+from harness import integrity, isolated, oxbuild, oxigraph, run as pg, temporal
 from harness.check import verify, require, digest, proof_chain
 from harness.negative_controls import check_tampering
 
@@ -22,6 +22,7 @@ def read(path):
 def sources():
     paths = [
         ROOT / "fixtures/history.py",
+        ROOT / "fixtures/integrity.py",
         ROOT / "adapters/oxigraph/Cargo.toml",
         ROOT / "adapters/oxigraph/Cargo.lock",
         *(ROOT / "adapters/oxigraph/src").glob("*.rs"),
@@ -159,7 +160,8 @@ def postgres(run, work, out, meta, temporal_data):
     data, gold = temporal_data
     path = work / "pg-history"
     path.mkdir()
-    pairs, space = temporal.postgres(run + "-history", path, data)
+    history_doc, space = temporal.postgres(run + "-history", path, data)
+    pairs = history_doc["answers"]
     pg_history, stats = temporal.validate(data, gold, pairs)
     meta["postgres"]["history"] = {
         "space": space,
@@ -170,9 +172,16 @@ def postgres(run, work, out, meta, temporal_data):
         out / "history-example.json",
         dict(query=data["queries"][0], answer=pairs[0]["B1"]),
     )
+    d0 = read(local / "raw.json")
+    extra = read(local / "adversarial.json")
+    meta["postgres"]["cache_roundtrips"] = {
+        "d0": d0["cache_roundtrips"],
+        "extra": extra["cache_roundtrips"],
+        "history": history_doc["cache_roundtrips"],
+    }
     return {
-        "d0": read(local / "raw.json")["answers"]["B1"],
-        "extra": [a["B1"] for a in read(local / "adversarial.json")["answers"]],
+        "d0": d0["answers"]["B1"],
+        "extra": [a["B1"] for a in extra["answers"]],
         "history": [a["B1"] for a in pairs],
     }, pg_history
 
@@ -235,6 +244,9 @@ def run(record):
         run=run_id,
         started_utc=datetime.now(timezone.utc).isoformat(timespec="seconds"),
         commit=isolated.output("git", "rev-parse", "HEAD"),
+        working_tree_modified=bool(
+            isolated.output("git", "status", "--porcelain", "--", ".")
+        ),
         sources=sources(),
         mode="KG-02 author correctness",
         independent_run="NOT RUN",
@@ -260,10 +272,18 @@ def run(record):
         with (out / "cases.jsonl").open("wb") as stream:
             for name, (data, gold) in suites.items():
                 doc, stats = oxigraph.execute(run_id, work / name, name, data, before)
+                require(
+                    doc["cache_roundtrips"]
+                    == meta["postgres"]["cache_roundtrips"][name]
+                    == len(data["queries"]),
+                    f"{name} cache replay",
+                )
+                stats["cache_roundtrips"] = doc["cache_roundtrips"]
                 meta["suites"][name] = stats
                 records = compare(name, data, gold, doc, stats, references[name], out)
                 for row in records + (history_cases if name == "history" else []):
                     stream.write(encode({"suite": name, **row}) + b"\n")
+        meta["integrity"] = integrity.run(run_id, work / "integrity", out, before)
         meta["space"]["after"] = isolated.resources()
         isolated.check_space(before, meta["space"]["after"])
         require(

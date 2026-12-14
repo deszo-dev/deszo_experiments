@@ -1,0 +1,244 @@
+{
+  "adjacency": {
+    "plan": {
+      "plan": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [
+                              {
+                                "children": [
+                                  {
+                                    "children": [
+                                      {
+                                        "children": [],
+                                        "name": "QuadPattern(?edge <urn:exp001:field:src> \"software:1c-erp\" <urn:exp001:graph:relations>)"
+                                      },
+                                      {
+                                        "children": [],
+                                        "name": "QuadPattern(?edge <urn:exp001:field:access> \"public_fixture\" <urn:exp001:graph:relations>)"
+                                      }
+                                    ],
+                                    "name": "Lateral"
+                                  },
+                                  {
+                                    "children": [],
+                                    "name": "QuadPattern(?edge <urn:exp001:field:scope> \"D0\" <urn:exp001:graph:relations>)"
+                                  }
+                                ],
+                                "name": "Lateral"
+                              },
+                              {
+                                "children": [],
+                                "name": "QuadPattern(?edge <urn:exp001:field:state> \"approved\" <urn:exp001:graph:relations>)"
+                              }
+                            ],
+                            "name": "Lateral"
+                          },
+                          {
+                            "children": [],
+                            "name": "QuadPattern(?edge <urn:exp001:field:at> ?k <urn:exp001:graph:relations>)"
+                          }
+                        ],
+                        "name": "Lateral"
+                      }
+                    ],
+                    "name": "Filter((?k <= \"1\"^^<http://www.w3.org/2001/XMLSchema#integer>))"
+                  },
+                  {
+                    "children": [],
+                    "name": "QuadPattern(?edge <urn:exp001:field:kind> ?kind <urn:exp001:graph:relations>)"
+                  }
+                ],
+                "name": "Lateral"
+              }
+            ],
+            "name": "Filter((((\"instance_of\" = ?kind) || (\"subproperty_of\" = ?kind)) || (\"subclass_of\" = ?kind)))"
+          }
+        ],
+        "name": "Project(?edge)"
+      },
+      "planning duration in seconds": 0.0002085
+    },
+    "query": "PREFIX g: <urn:exp001:graph:>\nPREFIX f: <urn:exp001:field:>\nPREFIX b: <urn:exp001:body:>\nPREFIX l: <urn:exp001:link:>\nSELECT ?edge WHERE { GRAPH g:relations {\n        ?edge f:src \"software:1c-erp\" ; f:access \"public_fixture\" ; f:at ?k ; f:scope \"D0\" ; f:state \"approved\" ; f:kind ?kind .\n        FILTER(?k <= 1 && ?kind IN (\"instance_of\", \"subclass_of\", \"subproperty_of\"))\n    } }",
+    "results": 1
+  },
+  "evidence": {
+    "plan": {
+      "plan": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [
+                              {
+                                "children": [
+                                  {
+                                    "children": [
+                                      {
+                                        "children": [
+                                          {
+                                            "children": [
+                                              {
+                                                "children": [
+                                                  {
+                                                    "children": [
+                                                      {
+                                                        "children": [
+                                                          {
+                                                            "children": [
+                                                              {
+                                                                "children": [
+                                                                  {
+                                                                    "children": [],
+                                                                    "name": "QuadPattern(?a <urn:exp001:link:subject> <urn:exp001:id:entities:57a1e2517ce3151fac5cdfb906ebf9aa2b8441c81b5d90107e9a40061ba22982> <urn:exp001:graph:assertions>)"
+                                                                  },
+                                                                  {
+                                                                    "children": [],
+                                                                    "name": "QuadPattern(?a <urn:exp001:body:access_scope> \"public_fixture\" <urn:exp001:graph:assertions>)"
+                                                                  }
+                                                                ],
+                                                                "name": "Lateral"
+                                                              },
+                                                              {
+                                                                "children": [],
+                                                                "name": "QuadPattern(?a <urn:exp001:field:at> ?aK <urn:exp001:graph:assertions>)"
+                                                              }
+                                                            ],
+                                                            "name": "Lateral"
+                                                          }
+                                                        ],
+                                                        "name": "Filter((?aK <= \"1\"^^<http://www.w3.org/2001/XMLSchema#integer>))"
+                                                      },
+                                                      {
+                                                        "children": [],
+                                                        "name": "QuadPattern(?a <urn:exp001:field:id> ?aid <urn:exp001:graph:assertions>)"
+                                                      }
+                                                    ],
+                                                    "name": "Lateral"
+                                                  },
+                                                  {
+                                                    "children": [],
+                                                    "name": "QuadPattern(?o <urn:exp001:link:assertion> ?a <urn:exp001:graph:observations>)"
+                                                  }
+                                                ],
+                                                "name": "Lateral"
+                                              },
+                                              {
+                                                "children": [],
+                                                "name": "QuadPattern(?o <urn:exp001:link:evidence> ?e <urn:exp001:graph:observations>)"
+                                              }
+                                            ],
+                                            "name": "Lateral"
+                                          },
+                                          {
+                                            "children": [],
+                                            "name": "QuadPattern(?o <urn:exp001:field:at> ?oK <urn:exp001:graph:observations>)"
+                                          }
+                                        ],
+                                        "name": "Lateral"
+                                      }
+                                    ],
+                                    "name": "Filter((?oK <= \"1\"^^<http://www.w3.org/2001/XMLSchema#integer>))"
+                                  },
+                                  {
+                                    "children": [],
+                                    "name": "QuadPattern(?o <urn:exp001:field:check_id> ?check <urn:exp001:graph:observations>)"
+                                  }
+                                ],
+                                "name": "Lateral"
+                              },
+                              {
+                                "children": [],
+                                "name": "QuadPattern(?e <urn:exp001:link:version> ?v <urn:exp001:graph:evidence>)"
+                              }
+                            ],
+                            "name": "Lateral"
+                          },
+                          {
+                            "children": [],
+                            "name": "QuadPattern(?v <urn:exp001:link:source> ?s <urn:exp001:graph:versions>)"
+                          }
+                        ],
+                        "name": "Lateral"
+                      },
+                      {
+                        "children": [],
+                        "name": "QuadPattern(?s <urn:exp001:field:access> \"public_fixture\" <urn:exp001:graph:sources>)"
+                      }
+                    ],
+                    "name": "Lateral"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [
+                              {
+                                "children": [
+                                  {
+                                    "children": [
+                                      {
+                                        "children": [],
+                                        "name": "QuadPattern(?ev <urn:exp001:link:assertion> ?a <urn:exp001:graph:events>)"
+                                      },
+                                      {
+                                        "children": [],
+                                        "name": "QuadPattern(?ev <urn:exp001:field:at> ?evK <urn:exp001:graph:events>)"
+                                      }
+                                    ],
+                                    "name": "Join(HashBuildLeftProbeRight, keys = )"
+                                  },
+                                  {
+                                    "children": [],
+                                    "name": "QuadPattern(?ev <urn:exp001:field:access> \"public_fixture\" <urn:exp001:graph:events>)"
+                                  }
+                                ],
+                                "name": "Join(HashBuildLeftProbeRight, keys = )"
+                              },
+                              {
+                                "children": [],
+                                "name": "QuadPattern(?ev <urn:exp001:field:kind> ?kind <urn:exp001:graph:events>)"
+                              }
+                            ],
+                            "name": "Join(HashBuildLeftProbeRight, keys = )"
+                          },
+                          {
+                            "children": [],
+                            "name": "QuadPattern(?ev <urn:exp001:link:effective> ?effective <urn:exp001:graph:events>)"
+                          }
+                        ],
+                        "name": "Join(HashBuildLeftProbeRight, keys = )"
+                      }
+                    ],
+                    "name": "Filter(((?evK <= \"1\"^^<http://www.w3.org/2001/XMLSchema#integer>) && ((?effective < \"1796083201\"^^<http://www.w3.org/2001/XMLSchema#integer>) || (\"retracted\" = ?kind))))"
+                  }
+                ],
+                "name": "Filter(NOT EXISTS { GRAPH <urn:exp001:graph:events> { ?ev <urn:exp001:link:assertion> ?a . } GRAPH <urn:exp001:graph:events> { ?ev <urn:exp001:field:at> ?evK . } GRAPH <urn:exp001:graph:events> { ?ev <urn:exp001:field:access> \"public_fixture\" . } GRAPH <urn:exp001:graph:events> { ?ev <urn:exp001:field:kind> ?kind . } GRAPH <urn:exp001:graph:events> { ?ev <urn:exp001:link:effective> ?effective . } FILTER(((?evK <= \"1\"^^<http://www.w3.org/2001/XMLSchema#integer>) && ((?effective < \"1796083201\"^^<http://www.w3.org/2001/XMLSchema#integer>) || (\"retracted\" = ?kind)))) })"
+              }
+            ],
+            "name": "Sort(ASC(?aid), ASC(?check))"
+          }
+        ],
+        "name": "Project(?a, ?o, ?e, ?v, ?s)"
+      },
+      "planning duration in seconds": 0.0006448
+    },
+    "query": "PREFIX g: <urn:exp001:graph:>\nPREFIX f: <urn:exp001:field:>\nPREFIX b: <urn:exp001:body:>\nPREFIX l: <urn:exp001:link:>\nSELECT ?a ?o ?e ?v ?s WHERE {\n        GRAPH g:assertions { ?a l:subject <urn:exp001:id:entities:57a1e2517ce3151fac5cdfb906ebf9aa2b8441c81b5d90107e9a40061ba22982> ; b:access_scope \"public_fixture\" ; f:at ?aK ; f:id ?aid }\n        GRAPH g:observations { ?o l:assertion ?a ; l:evidence ?e ; f:at ?oK ; f:check_id ?check }\n        GRAPH g:evidence { ?e l:version ?v }\n        GRAPH g:versions { ?v l:source ?s }\n        GRAPH g:sources { ?s f:access \"public_fixture\" }\n        FILTER(?aK <= 1 && ?oK <= 1)\n        FILTER NOT EXISTS {\n            GRAPH g:events { ?ev l:assertion ?a ; f:at ?evK ; f:access \"public_fixture\" ; f:kind ?kind ; l:effective ?effective }\n            FILTER(?evK <= 1 && (?kind = \"retracted\" || ?effective < 1796083201))\n        }\n    } ORDER BY ?aid ?check",
+    "results": 1
+  }
+}

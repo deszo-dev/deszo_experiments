@@ -1,0 +1,80 @@
+{
+  "B1": {
+    "accepted": {
+      "R01": 10,
+      "R02": 10
+    },
+    "binary_sha256": "fd6ec111197d2e5318e5badde924e2434380a45f99858a5d657cf2f0fa5a75cc",
+    "reader_after": {
+      "count": 4,
+      "private_returned": true,
+      "public_exact": true,
+      "same_as_absent": false
+    },
+    "reader_before": {
+      "count": 2,
+      "private_returned": false,
+      "public_exact": true,
+      "same_as_absent": true
+    },
+    "report_sha256": "d4a4a557c98b240d658f931638d6eedbf79ef10966002ab69cd1dde1d7124e3d"
+  },
+  "B4": {
+    "accepted": {
+      "R01": 21,
+      "R02": 30
+    },
+    "binary_sha256": "3304dbe0bf768bf15792e71b6a80d280da563370980ad5bd56d81e7a832c765f",
+    "reader_after": {
+      "count": 4,
+      "private_returned": true,
+      "public_exact": true,
+      "same_as_absent": false
+    },
+    "reader_before": {
+      "count": 2,
+      "private_returned": false,
+      "public_exact": true,
+      "same_as_absent": true
+    },
+    "report_sha256": "9d46d45a3f4968c53ffb3f364fa68e84d2410c51b102be9310f364723d34894d"
+  },
+  "base_commit": "eed82fe2e83dfb9273b757e6cce5e851a3379646",
+  "images": {
+    "builder": "rust@sha256:408fe88047cef61a2087653b0c5255fa51c0f2d6d94ddedd7a2562a9b91a46f6",
+    "postgres": "library/postgres:17.12-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7",
+    "runtime": "library/rust:1.97.1-slim-bookworm@sha256:2775a09d208ff0d7c1f50490c45b62db929e87ba1dcbc3f2132ac71a704bcdd3"
+  },
+  "independent_run": "NOT RUN",
+  "input_sha256": "da8553134bc1072c5daf4981def1241bba669a49b99ce854bbf0334d2743a37a",
+  "mode": "KG-02 review control, original storage code with integrity test entry points",
+  "run": "exp001-kg02-8c6043e894e2",
+  "sources": {
+    "Cargo.lock": "4a891c6d97d6227e9d22ac4e4c8d191365c61a19a8a68af47fe0366e642720b0",
+    "Cargo.toml": "69a859a6169f4403c29297094b54d4c9d891f4f94e30cff8f736da0fde57489b",
+    "adapters/oxigraph/Cargo.lock": "82084146e7a08a28660441b4c907ceabafd4a773367c10bfafb49843d9d61d4b",
+    "adapters/oxigraph/Cargo.toml": "de1973562d345716f9e8c895df31195b0d7c03632a66c96136384862cb7545ae",
+    "adapters/oxigraph/src/main.rs": "918819bb5ea73d696f708c7ad15caffa34856fe8bc339cc8571dd5d5817c9ff9",
+    "adapters/oxigraph/src/operations.rs": "e6243c4de67fe6743e7c7181958076feefa7901b6875b15c471937a9266032ca",
+    "adapters/oxigraph/src/ox_review.rs": "4afbc45e2a3abc1384d58f36ef82ee2f171e45b63f6164f160c83f9c92b922c3",
+    "adapters/oxigraph/src/query.rs": "eaf9d631e40e464739f91e8a41dbb01da01b2e5f51cdd22cd9563dc12401b5fd",
+    "adapters/oxigraph/src/rdf.rs": "c4a5415e9a3fe38eeb6cd230ad9cc15a74a4ecf97eb91b89527b278246a907b6",
+    "adapters/oxigraph/src/retention.rs": "aba75f99206fb1db714d8c1161fa9bcf8c268eef87ccae6876248f72aab5d3fd",
+    "adapters/postgres/observations.sql": "39e585a79ca7e0121757f291d72f8a6c56db68570e9d7d425f63f8ec5e338214",
+    "adapters/postgres/paths.sql": "d8ae46e322a587e28ef5fc7b6d406b6b8616a8ffd362a40cd68816b9463da6ee",
+    "adapters/postgres/schema.sql": "05105ef77925c0b0103d0e109afe5e3ed7c9aa72e34f31286d6d2af1d9d92a04",
+    "fixtures/integrity.py": "886262c69e11967762bcb58c5737689e6cd5be678f9337f6596408be3a4027dc",
+    "harness/src/assess.rs": "b173756727f163275db9da0764bccb9a0b44d83bdb46c8c0f5a3ac20a6f86a83",
+    "harness/src/lib.rs": "1ca74c1ac69ce96b19e95d082a1c311d2a3dba9c6fdb81912bfbdd0fe9f85c00",
+    "harness/src/main.rs": "12d274da27685fbceec0cede5a3a5645a4661caa5c077ff57a864ea485cad4c9",
+    "harness/src/model.rs": "fe72e94b536919426d62b954564a02533132cb685cb3eca8b086603cd5c78825",
+    "harness/src/operations.rs": "ab8c342871767f88b4c6da1304d37a1ec13ba4f32cd912121bad3a0dee58c5b1",
+    "harness/src/pg_review.rs": "8d6ef9e8fc9f8b45c06c3e6e197072460a0d1932de6b84394b09b14f765629b6",
+    "harness/src/probes.rs": "333004c1894fb1499f48eca14e5cebdb84ae1f21c34848ae8169cea68783e781",
+    "harness/src/proof.rs": "242bdbc23d6cff3bd6c1607afe3b7b803051a5c86c7f968e12058586e974f705",
+    "harness/src/review.rs": "417e8392256a869b57d077814c2747f2ddbf08c898efb2a1d8f7cc823423823a",
+    "harness/src/search.rs": "ac8538024020e48a92bcc05bf8b7c14a4335d9d283c92083b74ff7a077062943",
+    "harness/src/store.rs": "9c6b0e0b91eb55ed064fd1dd3cd4009d64ae8138a2f7f6f04dbe2aeb749236e9",
+    "harness/src/tests.rs": "cd51a186631eac0f41feb8345821405e2b232e6d337effc1218c42b353540b9f"
+  }
+}

@@ -2,6 +2,7 @@ pub mod assess;
 pub mod model;
 pub mod probes;
 pub mod proof;
+pub mod review;
 pub mod search;
 #[cfg(test)]
 mod tests;

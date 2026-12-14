@@ -130,7 +130,7 @@ def verify(data, gold, doc):
     pairs = [g for g in gold if g["name"].startswith("R05/")]
     require(len(erasures) == len(pairs) == 4, "erasure coverage")
     for i, (result, g) in enumerate(zip(erasures, pairs, strict=True)):
-        arm = f"B{i//2}"
+        arm = f"B{i // 2}"
         witnesses = records[g["name"], arm][0]["proof"]
         require(
             result
@@ -165,7 +165,7 @@ def run(run_id, work, out):
     raw = work / "adversarial.json"
     space = {"before": isolated.resources()}
     isolated.check_space(space["before"], space["before"])
-    isolated.execute(run_id + "-extra", raw, space, payload, adversarial=True)
+    isolated.execute(run_id + "-extra", raw, space, payload, mode="adversarial")
     space["after"] = isolated.resources()
     isolated.check_space(space["before"], space["after"])
     report, cases = verify(data, gold, json.loads(raw.read_bytes()))

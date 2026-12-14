@@ -8,10 +8,10 @@ from harness import isolated as env, oxbuild
 from harness.check import digest, require
 
 
-def phase(run, volume, suite, mode, payload, dest):
+def phase(run, volume, suite, mode, payload, dest, *, binary=None):
     require(
-        suite in {"d0", "extra", "history"}
-        and mode in {"load", "resume", "audit", "crash"},
+        (suite in {"d0", "extra", "history"} and mode in {"load", "resume", "audit"})
+        or (mode, suite) in {("crash", "d0"), ("integrity", "integrity")},
         "phase",
     )
     argv = oxbuild.base(run, mode, volume) + [
@@ -33,7 +33,9 @@ def phase(run, volume, suite, mode, payload, dest):
     ]
     try:
         oxbuild.send(
-            argv, [(oxbuild.BINARY, "kg-oxigraph"), (payload, "input.json")], dest
+            argv,
+            [(binary or oxbuild.BINARY, "kg-oxigraph"), (payload, "input.json")],
+            dest,
         )
     except subprocess.CalledProcessError as error:
         if mode == "crash" and error.returncode == 54:
@@ -65,7 +67,11 @@ def survivors(tables, sources):
     affected = {r["assertion"] for r in tables["observations"] if r["id"] in obs}
     removed = affected - {r["assertion"] for r in kept["observations"]}
     drop("assertions", "id", removed)
-    drop("events", "assertion", removed)
+    kept["events"] = [
+        row
+        for row in tables["events"]
+        if row["assertion"] not in removed and row["replacement"] not in removed
+    ]
     return kept
 
 

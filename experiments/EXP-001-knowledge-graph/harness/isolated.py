@@ -227,7 +227,7 @@ def rust(run, role, cmd, files, dest, net="none"):
             subprocess.run(argv, stdin=payload, stdout=f, check=True, cwd=ROOT)
 
 
-def build(run):
+def build(run, *, source=ROOT, dest=BINARY):
     if not VENDOR.is_dir():
         VENDOR.parent.mkdir(exist_ok=True)
         subprocess.run(
@@ -253,11 +253,12 @@ def build(run):
         )
     )
     files = [
-        (ROOT / file, file)
+        (source / file, file)
         for file in ("Cargo.toml", "Cargo.lock", "harness/src", "adapters/postgres")
     ]
-    rust(run, "build", cmd, files + [(VENDOR, "vendor")], BINARY)
-    (BINARY.parent / "build.key").write_text(build_key(), encoding="ascii")
+    rust(run, "build", cmd, files + [(VENDOR, "vendor")], dest)
+    if dest == BINARY:
+        (BINARY.parent / "build.key").write_text(build_key(), encoding="ascii")
 
 
 def build_key():
@@ -287,7 +288,11 @@ def ensure_binary(run):
         build(run)
 
 
-def execute(run, dest, space, request=None, *, adversarial=False):
+def execute(run, dest, space, request=None, *, mode=None, binary=None):
+    if mode is None:
+        mode = "verify" if request is None else "assess"
+    if mode not in {"verify", "assess", "adversarial", "history", "integrity"}:
+        raise ValueError("Unknown verification mode")
     volume = run + "-data"
     if docker("volume", "ls", "--filter", "name=^" + volume + "$", "--quiet"):
         raise RuntimeError("Volume already exists")
@@ -345,17 +350,9 @@ def execute(run, dest, space, request=None, *, adversarial=False):
         rust(
             run,
             "verify",
-            "chmod 500 kg-exp; exec ./kg-exp "
-            + (
-                "adversarial"
-                if adversarial
-                else "verify"
-                if request is None
-                else "assess"
-            )
-            + " < input.json",
+            f"chmod 500 kg-exp; exec ./kg-exp {mode} < input.json",
             [
-                (BINARY, "kg-exp"),
+                (binary or BINARY, "kg-exp"),
                 (request or ROOT / "fixtures/generated/input.json", "input.json"),
             ],
             dest,

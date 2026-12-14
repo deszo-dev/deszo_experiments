@@ -25,6 +25,15 @@ pub fn init(db: &mut Client) -> Result<()> {
     Ok(())
 }
 
+pub fn grant_reader(db: &mut Client, policy: &J) -> Result<()> {
+    ensure!(
+        policy["access_scope"] == "public_fixture",
+        "unknown reader scope"
+    );
+    db.batch_execute(include_str!("../../adapters/postgres/reader.sql"))?;
+    Ok(())
+}
+
 // Only static table names from TABLES are permitted, and a repeated ID must
 // designate precisely the same document, even across concurrent deliveries.
 pub fn insert(tx: &mut Transaction, name: &str, rows: &J) -> Result<()> {

@@ -3,10 +3,10 @@ use crate::{
     query::{decide, resource, select},
     rdf::{exists, node, put, read, remove},
 };
-use anyhow::{Result, bail, ensure};
+use anyhow::{Context, Result, bail, ensure};
 use kg_core::{J, hash, json, probes::query, sha, string};
 use oxigraph::{
-    model::NamedNode,
+    model::{Literal, NamedNode},
     store::{Store, Transaction},
 };
 use std::collections::HashSet;
@@ -24,13 +24,35 @@ enum Action<'a> {
 fn request(store: &Store, action: Action, p: &J) -> Result<J> {
     let mut tx = store.start_transaction()?;
     ensure!(!exists(&tx, "audit", &node("audit", "revoked"))?, "denied");
+    let scope = p["access_scope"]
+        .as_str()
+        .filter(|s| !s.is_empty())
+        .context("denied")?;
     match action {
         Action::Proof(q) => decide(&tx, q, p),
-        Action::Cached(id) => read(&tx, "cached", &node("cached", id)),
-        Action::Count => Ok(json!(
-            select(&tx, "SELECT ?x WHERE {GRAPH g:assertions {?x f:id ?id}}")?.len()
-        )),
+        Action::Cached(id) => {
+            let key = node("cached", id);
+            ensure!(exists(&tx, "cached", &key)?, "cache miss");
+            let answer = read(&tx, "cached", &key)?;
+            ensure!(answer["access"] == scope, "cache miss");
+            Ok(answer)
+        }
+        Action::Count => {
+            // Count each assertion once, with at least one visible chain of evidence.
+            let acl = Literal::from(scope);
+            let text = format!(
+                "SELECT DISTINCT ?a WHERE {{
+                GRAPH g:assertions {{ ?a b:access_scope {acl} }}
+                GRAPH g:observations {{ ?o l:assertion ?a ; l:evidence ?e }}
+                GRAPH g:evidence {{ ?e l:version ?v }}
+                GRAPH g:versions {{ ?v l:source ?s }}
+                GRAPH g:sources {{ ?s f:access {acl} }}
+            }}"
+            );
+            Ok(json!(select(&tx, &text)?.len()))
+        }
         Action::Write(row) => {
+            ensure!(row["access"] == scope, "denied");
             put(&mut tx, "cached", row)?;
             tx.commit()?;
             Ok(J::Null)
@@ -100,8 +122,10 @@ fn erase(store: &Store, sid: &str, expected_research: usize) -> Result<()> {
     }
     for assertion in assertions {
         if dependent(&tx, "observations", "assertion", &assertion)?.is_empty() {
-            for event in dependent(&tx, "events", "assertion", &assertion)? {
-                remove(&mut tx, "events", &event)?;
+            for field in ["assertion", "replacement"] {
+                for event in dependent(&tx, "events", field, &assertion)? {
+                    remove(&mut tx, "events", &event)?;
+                }
             }
             remove(&mut tx, "assertions", &assertion)?;
         }
@@ -135,7 +159,7 @@ pub fn cache_pairs(store: &Store, queries: &[J], answers: &[J]) -> Result<()> {
         put(
             &mut tx,
             "research",
-            &json!({"id":hash(&q["id"]),"result":a["id"],"facts":a["proof"]}),
+            &json!({"id":hash(&q["id"]),"access":a["access"],"result":a["id"],"facts":a["proof"]}),
         )?;
     }
     tx.commit()?;
@@ -230,3 +254,6 @@ pub fn audit(store: &Store, queries: &[J], p: &J, suite: &str) -> Result<J> {
     }
     Ok(json!(results)) // Roll back the rematerialization probe.
 }
+
+#[path = "ox_review.rs"]
+pub mod ox_review;

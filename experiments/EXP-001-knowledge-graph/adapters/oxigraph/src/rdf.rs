@@ -1,6 +1,7 @@
 //! Reversible D0 mapping. IDs are data, never interpolated as SPARQL syntax.
+use crate::integrity::{self, Link, links};
 use anyhow::{Context, Result, bail, ensure};
-use kg_core::{J, canonical, hash, json, model::TABLES, proof, sha, string, timestamp};
+use kg_core::{J, canonical, hash, json, model::TABLES, sha, string, timestamp};
 use oxigraph::{
     model::{Literal, NamedNode, Quad, Term, vocab::xsd},
     store::{Store, Transaction},
@@ -48,18 +49,7 @@ fn decode_value(t: &Term) -> Result<J> {
     Ok(serde_json::from_str(x.value())?)
 }
 
-fn reference(id: &str) -> NamedNode {
-    let name = if id.starts_with("class:") {
-        "concepts"
-    } else if id.contains('@') {
-        "predicates"
-    } else {
-        "entities"
-    };
-    node(name, id)
-}
-
-fn encode(table: &str, row: &J) -> Result<HashSet<Quad>> {
+fn encode(table: &str, row: &J, refs: &[Link]) -> Result<HashSet<Quad>> {
     let id = node(table, string(&row["id"]));
     let g = graph(table);
     let mut set = HashSet::new();
@@ -75,69 +65,17 @@ fn encode(table: &str, row: &J) -> Result<HashSet<Quad>> {
             put(&format!("field:{key}"), value(v).into());
         }
     }
-    match table {
-        "assertions" => {
-            let b = &row["body"];
-            put(
-                "link:subject",
-                node("entities", string(&b["subject_id"])).into(),
-            );
-            put(
-                "link:predicate",
-                node("predicates", &proof::predicate(b)).into(),
-            );
-            if let Some(obj) = b["object"]["id"].as_str() {
-                put("link:object", reference(obj).into());
-            }
-        }
-        "relations" => {
-            for key in ["src", "dst"] {
-                put(&format!("link:{key}"), reference(string(&row[key])).into());
-            }
-        }
-        "attempts" | "certificates" => put(
-            "link:subject",
-            node("entities", string(&row["subject"])).into(),
-        ),
-        "observations" | "events" => {
-            put(
-                "link:assertion",
-                node("assertions", string(&row["assertion"])).into(),
-            );
-            if table == "events" {
-                put(
-                    "link:effective",
-                    Literal::from(timestamp(&row["effective"])?).into(),
-                );
-            } else {
-                put(
-                    "link:evidence",
-                    node("evidence", string(&row["evidence"])).into(),
-                );
-            }
-        }
-        "evidence" => put(
-            "link:version",
-            node("versions", string(&row["version"])).into(),
-        ),
-        "versions" => put(
-            "link:source",
-            node("sources", string(&row["source"])).into(),
-        ),
-        "research" | "cached" => {
-            let key = if table == "research" {
-                "facts"
-            } else {
-                "proof"
-            };
-            for fact in row[key].as_array().context("stored proof")? {
-                put(
-                    "link:depends",
-                    node("sources", string(&fact["source"])).into(),
-                );
-            }
-        }
-        _ => (),
+    for link in refs {
+        put(
+            &format!("link:{}", link.predicate),
+            link.target.clone().into(),
+        );
+    }
+    if table == "events" {
+        put(
+            "link:effective",
+            Literal::from(timestamp(&row["effective"])?).into(),
+        );
     }
     Ok(set)
 }
@@ -157,7 +95,7 @@ fn decode(table: &str, quads: &HashSet<Quad>) -> Result<J> {
         object[key] = decode_value(&quad.object)?;
     }
     ensure!(
-        doc["id"].is_string() && encode(table, &doc)? == *quads,
+        doc["id"].is_string() && encode(table, &doc, &links(table, &doc)?)? == *quads,
         "invalid RDF record or link in {table}"
     );
     Ok(doc)
@@ -201,8 +139,9 @@ pub fn remove(tx: &mut Transaction, table: &str, id: &NamedNode) -> Result<()> {
 }
 
 pub fn put(tx: &mut Transaction, table: &str, row: &J) -> Result<()> {
-    let id = string(&row["id"]);
-    let encoded = encode(table, row)?;
+    let id = row["id"].as_str().context("integrity: missing id")?;
+    let refs = links(table, row)?;
+    let encoded = encode(table, row, &refs)?;
     let old = quads(tx, table, &node(table, id))?;
     if !old.is_empty() {
         ensure!(old == encoded, "immutable key collision in {table}");
@@ -214,16 +153,7 @@ pub fn put(tx: &mut Transaction, table: &str, row: &J) -> Result<()> {
             "erased source"
         );
     }
-    if matches!(table, "research" | "cached") {
-        for quad in &encoded {
-            if quad.predicate == iri("link:depends") {
-                let Term::NamedNode(ref source) = quad.object else {
-                    bail!("source expected")
-                };
-                ensure!(exists(tx, "sources", source)?, "erased dependency");
-            }
-        }
-    }
+    integrity::check(tx, table, row, &refs)?;
     for q in &encoded {
         tx.insert(q);
     }
@@ -300,7 +230,7 @@ mod tests {
     fn roundtrip_rejects_missing_or_forged_link() -> Result<()> {
         let r = json!({"id":"id:/?~", "body":{"subject_id":"дело","predicate_id":"uses","predicate_version":1,
             "object":{"id":"entity:a","kind":"entity_ref"},"event_at":null,"qualifiers":{}}, "at":1});
-        let mut set = encode("assertions", &r)?;
+        let mut set = encode("assertions", &r, &links("assertions", &r)?)?;
         assert_eq!(decode("assertions", &set)?, r);
         set.retain(|q| q.predicate != iri("link:object"));
         assert!(decode("assertions", &set).is_err());

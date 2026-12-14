@@ -225,13 +225,7 @@ fn access(db: &mut Client, queries: &[J], p: &J, out: &mut J) -> Result<()> {
     let warm = decide(db, &q, p, true)?;
     let source = string(&warm["proof"][0]["source"]);
     db.execute("INSERT INTO cached(answer) VALUES($1)", &[&warm])?;
-    db.batch_execute(
-        "CREATE ROLE fixture_reader NOLOGIN;
-        GRANT USAGE ON SCHEMA kg01 TO fixture_reader;
-        GRANT SELECT ON ALL TABLES IN SCHEMA kg01 TO fixture_reader;
-        REVOKE SELECT ON audit FROM fixture_reader;
-        GRANT INSERT ON observations TO fixture_reader",
-    )?;
+    store::grant_reader(db, p)?;
     let mut reader = store::connect()?;
     reader.batch_execute("SET ROLE fixture_reader")?;
     ensure!(decide(&mut reader, &q, p, true)? == warm);
@@ -310,7 +304,8 @@ pub fn erasure_probes(db: &mut Client, queries: &[J], answers: &[J], p: &J) -> R
         let arm = if pairs.len() < 2 { "B0" } else { "B1" };
         let answer = &row[arm];
         ensure!(answer["status"] == "SATISFIED" && answer["proof"].as_array().unwrap().len() == 2);
-        let manifest = json!({"id":hash(&q["id"]),"result":answer["id"],"facts":answer["proof"]});
+        let manifest = json!({"id":hash(&q["id"]),"access":answer["access"],
+            "result":answer["id"],"facts":answer["proof"]});
         let mut tx = db.transaction()?;
         tx.execute("INSERT INTO cached(answer) VALUES($1)", &[answer])?;
         store::insert(&mut tx, "research", &json!([manifest]))?;

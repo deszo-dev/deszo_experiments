@@ -54,6 +54,12 @@ pub fn crash(store: &Store, tables: &J) -> Result<()> {
     put(&mut prior, "audit", &json!({"id":"committed"}))?;
     prior.commit()?;
     let mut tx = store.start_transaction()?;
+    // The uncommitted package also needs its registry. All of it must roll back.
+    for table in ["entities", "concepts", "predicates"] {
+        for row in tables[table].as_array().unwrap() {
+            put(&mut tx, table, row)?;
+        }
+    }
     write(&mut tx, &package(tables, "company:C104"), None)?;
     ensure!(counts(&tx, "company:C104")? == json!([1, 1, 1, 1, 1]));
     // Bypass Drop for both the live transaction and the store.

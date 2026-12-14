@@ -165,6 +165,15 @@ pub struct Claim<'a> {
     pub links: Vec<J>,
 }
 
+// The stored proof must match the canonical records, including the descriptive fields.
+pub fn link(row: &Observation) -> J {
+    let body = &row.assertion["body"];
+    json!({"assertion":row.assertion["id"],"observation":row.obs["id"],
+        "evidence":row.evidence["id"],"source_version":row.version["id"],
+        "source":row.source["id"],"object":body["object"],"polarity":body["polarity"],
+        "quantifier":body["quantifier"],"origin":row.source["origin"]})
+}
+
 pub fn candidates<'a>(rows: &'a [Observation], q: &J, p: &J) -> Result<Vec<Claim<'a>>> {
     let mut claims = Vec::new();
     let min = q["minimum"].as_u64().unwrap() as usize;
@@ -189,12 +198,7 @@ pub fn candidates<'a>(rows: &'a [Observation], q: &J, p: &J) -> Result<Vec<Claim
             if origin.is_null() || !origins.insert(string(origin)) {
                 continue;
             }
-            links.push(
-                json!({"assertion":row.assertion["id"],"observation":row.obs["id"],
-                "evidence":row.evidence["id"],"source_version":row.version["id"],
-                "source":row.source["id"],"object":body["object"],"polarity":body["polarity"],
-                "quantifier":body["quantifier"],"origin":origin}),
-            );
+            links.push(link(row));
             if links.len() >= min {
                 break;
             }

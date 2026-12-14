@@ -1,3 +1,4 @@
+mod integrity;
 mod operations;
 mod query;
 mod rdf;
@@ -63,6 +64,7 @@ fn ingest(store: &Store, batch: &Batch, suite: &str) -> Result<J> {
     store.flush()?;
     let stats = json!({"quads":store.len()?,"named_graphs":store.named_graphs().collect::<Result<Vec<_>,_>>()?.len(),
                      "directory_bytes_after_flush":bytes(Path::new("db"))?});
+    let checked = retention::ox_review::roundtrip(store, &answers)?;
     let mut plans = J::Null;
     if suite == "d0" {
         plans = query::plans(store, &batch.queries[0])?;
@@ -72,7 +74,7 @@ fn ingest(store: &Store, batch: &Batch, suite: &str) -> Result<J> {
         retention::cache_pairs(store, &batch.queries, &answers)?;
     }
     Ok(
-        json!({"answers":{"B4":answers},"operations":ops,"roundtrip":rdf::digests(&tables),
+        json!({"answers":{"B4":answers},"operations":ops,"roundtrip":rdf::digests(&tables),"cache_roundtrips":checked,
         "replayed_per_arm":before.len(),"store":stats,"plans":plans}),
     )
 }
@@ -83,10 +85,20 @@ fn main() -> Result<()> {
         "requires isolated D0 runner"
     );
     let args = std::env::args().collect::<Vec<_>>();
-    ensure!(args.len() == 3 && matches!(args[2].as_str(), "d0" | "extra" | "history"));
+    ensure!(args.len() == 3);
     let (phase, suite) = (args[1].as_str(), args[2].as_str());
+    ensure!(matches!(
+        (phase, suite),
+        ("integrity", "integrity")
+            | ("load" | "resume" | "audit", "d0" | "extra" | "history")
+            | ("crash", "d0")
+    ));
     let mut input: J = serde_json::from_reader(stdin().lock())?;
     let store = Store::open("db")?;
+    if phase == "integrity" {
+        serde_json::to_writer(stdout().lock(), &retention::ox_review::run(&store, &input)?)?;
+        return Ok(());
+    }
     if phase == "crash" {
         ensure!(suite == "d0");
         return operations::crash(&store, &input["tables"]);

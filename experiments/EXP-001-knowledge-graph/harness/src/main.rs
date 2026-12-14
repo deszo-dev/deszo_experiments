@@ -1,4 +1,5 @@
 mod operations;
+mod pg_review;
 mod store;
 use anyhow::{Result, ensure};
 use kg_core::{Batch, J, assess, hash, json, proof, search, string, timestamp, validate};
@@ -34,9 +35,19 @@ fn run_query(db: &mut Client, q: &J, p: &J, semantic: bool) -> Result<J> {
 
 fn main() -> Result<()> {
     let mode = std::env::args().nth(1).unwrap_or_default();
+    if mode == "integrity" {
+        let mut db = store::connect()?;
+        store::init(&mut db)?;
+        let result = pg_review::run(&mut db, &serde_json::from_reader(stdin().lock())?)?;
+        serde_json::to_writer(stdout().lock(), &result)?;
+        return Ok(());
+    }
     ensure!(
-        matches!(mode.as_str(), "verify" | "assess" | "adversarial"),
-        "usage: kg-exp (verify|assess|adversarial) < input.json"
+        matches!(
+            mode.as_str(),
+            "verify" | "assess" | "adversarial" | "history"
+        ),
+        "usage: kg-exp (verify|assess|adversarial|history|integrity) < input.json"
     );
     let batch: Batch = serde_json::from_reader(stdin().lock())?;
     validate(&batch)?;
@@ -53,14 +64,20 @@ fn main() -> Result<()> {
                 json!({"B0":run_query(&mut db,q,p,false)?,"B1":run_query(&mut db,q,p,true)?}),
             );
         }
-        if mode == "adversarial" {
-            let erasures = operations::erasure_probes(&mut db, &batch.queries, &answers, p)?;
-            serde_json::to_writer(
-                stdout().lock(),
-                &json!({"answers":answers,"erasures":erasures}),
-            )?;
-        } else {
+        if mode == "assess" {
             serde_json::to_writer(stdout().lock(), &answers)?;
+        } else {
+            let checked = pg_review::roundtrip(&mut db, answers.iter().map(|a| &a["B1"]))?;
+            let mut doc = json!({"answers":answers, "cache_roundtrips":checked});
+            if mode == "adversarial" {
+                doc["erasures"] = json!(operations::erasure_probes(
+                    &mut db,
+                    &batch.queries,
+                    &answers,
+                    p
+                )?);
+            }
+            serde_json::to_writer(stdout().lock(), &doc)?;
         }
         return Ok(());
     }
@@ -92,10 +109,11 @@ fn main() -> Result<()> {
     }
     let replay = before.iter().flatten().count();
     let diagnostics = store::diagnostics(&mut db)?;
+    let checked = pg_review::roundtrip(&mut db, results["B1"].as_array().unwrap().iter())?;
     operations::verify(&mut db, &batch.queries, p, &mut operations)?;
     serde_json::to_writer(
         stdout().lock(),
-        &json!({"answers":results,"operations":operations,"roundtrip":roundtrip,
+        &json!({"answers":results,"operations":operations,"roundtrip":roundtrip,"cache_roundtrips":checked,
          "replayed_per_arm":replay,"diagnostics":diagnostics}),
     )?;
     Ok(())

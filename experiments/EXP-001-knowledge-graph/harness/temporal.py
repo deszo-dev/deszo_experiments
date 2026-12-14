@@ -53,13 +53,13 @@ def validate(data, gold, pairs, *, control=False):
     return results, {arm: metrics(rows) for arm, rows in stats.items()}
 
 
-def postgres(run, work, data):
+def postgres(run, work, data, *, control=False):
     payload = work / "history.json"
     payload.write_bytes(encode(data))
     space = {"before": isolated.resources()}
     isolated.check_space(space["before"], space["before"])
     raw = work / "answers.json"
-    isolated.execute(run, raw, space, payload)
+    isolated.execute(run, raw, space, payload, mode="assess" if control else "history")
     space["after"] = isolated.resources()
     isolated.check_space(space["before"], space["after"])
     return json.loads(raw.read_bytes()), space
@@ -111,5 +111,5 @@ if __name__ == "__main__":
     run = "exp001-kg01-" + uuid.uuid4().hex[:12]
     work = ROOT / "runs/local" / run
     work.mkdir(parents=True)
-    postgres(run, work, build()[0])
+    postgres(run, work, build()[0], control=True)
     control_report(run, work, work / "report", binary)
