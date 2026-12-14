@@ -1,0 +1,104 @@
+{
+  "attempts": [
+    {
+      "counts": {
+        "followup": {
+          "BLOCKED": 2,
+          "NOT RUN": 3,
+          "PASS": 10
+        }
+      },
+      "harness": "ac875060e7a6718a2aab150a6921b06fe0a53743",
+      "run": "iam02r-a5-cd71834007",
+      "sha256": "81126d72389da0e66d49d73aec578d0230e0439425192a783c022ecd8c0679c8",
+      "status": "EXECUTED",
+      "timeouts": 0
+    },
+    {
+      "counts": {
+        "followup": {
+          "BLOCKED": 2,
+          "FAIL": 1,
+          "NOT RUN": 3,
+          "PASS": 4
+        }
+      },
+      "harness": "ac875060e7a6718a2aab150a6921b06fe0a53743",
+      "run": "iam02r-a6-b1df10aaec",
+      "sha256": "bcd36c454af42223f501624f517ffce79a918cbaffebe2423749200d961e0956",
+      "status": "EXECUTED",
+      "timeouts": 1
+    },
+    {
+      "counts": {
+        "followup": {
+          "BLOCKED": 1,
+          "FAIL": 1,
+          "NOT RUN": 3,
+          "PASS": 5
+        }
+      },
+      "harness": "ac875060e7a6718a2aab150a6921b06fe0a53743",
+      "run": "iam02r-a6-3835164960",
+      "sha256": "2f6802ed5a96614d9e7be3f0eb0fefb3ffdd17b3b19b58bf8b59b8b1fc3d1f39",
+      "status": "EXECUTED",
+      "timeouts": 0
+    },
+    {
+      "counts": {
+        "P0": {
+          "BLOCKED": 4,
+          "FAIL": 2,
+          "NOT RUN": 8,
+          "PASS": 9
+        },
+        "P1": {
+          "BLOCKED": 4,
+          "PASS": 3
+        },
+        "followup": {
+          "BLOCKED": 1,
+          "NOT RUN": 3,
+          "PASS": 5
+        }
+      },
+      "harness": "ac875060e7a6718a2aab150a6921b06fe0a53743",
+      "run": "iam02r-a1x-58f699b4f8",
+      "sha256": "699f92c0129bf80cb959fc586e098ea80184b345346000a46c922a1d823a31c3",
+      "status": "EXECUTED",
+      "timeouts": 1
+    },
+    {
+      "counts": {
+        "P0": {
+          "BLOCKED": 4,
+          "FAIL": 2,
+          "NOT RUN": 8,
+          "PASS": 9
+        },
+        "P1": {
+          "BLOCKED": 2,
+          "PASS": 5
+        },
+        "followup": {
+          "BLOCKED": 1,
+          "NOT RUN": 3,
+          "PASS": 5
+        }
+      },
+      "harness": "ac875060e7a6718a2aab150a6921b06fe0a53743",
+      "run": "iam02r-a1x-79509b41f0",
+      "sha256": "e0ab7460135f94a9ac2f206bbbabb82605273c1f1d9a9324d8f100b522461f70",
+      "status": "EXECUTED",
+      "timeouts": 0
+    }
+  ],
+  "baseline": "d1e592f1052bc7d1d71d6f0f275cc96979f39e35",
+  "profile": "0.1.3",
+  "selected": {
+    "A1x": "iam02r-a1x-79509b41f0",
+    "A5": "iam02r-a5-cd71834007",
+    "A6": "iam02r-a6-3835164960"
+  },
+  "selection": "Complete deployments only, fewest TimeoutError cases then earliest start. No case substitution."
+}

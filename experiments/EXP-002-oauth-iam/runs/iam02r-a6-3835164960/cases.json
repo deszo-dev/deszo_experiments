@@ -1,0 +1,213 @@
+[
+  {
+    "id": "PURPOSE",
+    "profile": "followup",
+    "verdict": "PASS",
+    "utc": "2026-12-14T19:40:23+00:00",
+    "mode": "static",
+    "verified_separately": true,
+    "purpose_uses_aud": false,
+    "purpose_uses_scope": false,
+    "access_http": 200,
+    "identity_http": 401,
+    "access": {
+      "rule": "signed_bearer",
+      "typed_access": true,
+      "signed_bearer": true,
+      "signed_id": false,
+      "has_nonce": false
+    },
+    "identity": {
+      "rule": "reject",
+      "typed_access": false,
+      "signed_bearer": false,
+      "signed_id": true,
+      "has_nonce": true
+    }
+  },
+  {
+    "id": "ISOLATION",
+    "profile": "followup",
+    "verdict": "PASS",
+    "utc": "2026-12-14T19:40:28+00:00",
+    "mode": "static",
+    "same_actor_client_read": true,
+    "consent_a": false,
+    "consent_b": false,
+    "list_a": 200,
+    "own_b": 200,
+    "a_to_b": 401,
+    "b_to_a": 401,
+    "empty_rejections": true,
+    "distinct": true,
+    "a": {
+      "entries": 2,
+      "target": true,
+      "contains_client": true,
+      "other_api": false,
+      "only_target": false,
+      "exact_target_and_client": true,
+      "unexpected": false
+    },
+    "b": {
+      "entries": 2,
+      "target": true,
+      "contains_client": true,
+      "other_api": false,
+      "only_target": false,
+      "exact_target_and_client": true,
+      "unexpected": false
+    }
+  },
+  {
+    "id": "RENEW-A",
+    "profile": "followup",
+    "verdict": "PASS",
+    "utc": "2026-12-14T19:43:02+00:00",
+    "successor": {},
+    "response": "200",
+    "same_resource_request": true,
+    "same_subject_client_bounded_scope": true,
+    "rotated": true,
+    "own": 200,
+    "other": 401,
+    "empty_rejection": true,
+    "audience": {
+      "entries": 2,
+      "target": true,
+      "contains_client": true,
+      "other_api": false,
+      "only_target": false,
+      "exact_target_and_client": true,
+      "unexpected": false
+    }
+  },
+  {
+    "id": "RENEW-B",
+    "profile": "followup",
+    "verdict": "PASS",
+    "utc": "2026-12-14T19:43:02+00:00",
+    "successor": {},
+    "response": "200",
+    "same_resource_request": true,
+    "same_subject_client_bounded_scope": true,
+    "rotated": true,
+    "own": 200,
+    "other": 401,
+    "empty_rejection": true,
+    "audience": {
+      "entries": 2,
+      "target": true,
+      "contains_client": true,
+      "other_api": false,
+      "only_target": false,
+      "exact_target_and_client": true,
+      "unexpected": false
+    }
+  },
+  {
+    "id": "FAMILY",
+    "profile": "followup",
+    "verdict": "BLOCKED",
+    "utc": "2026-12-14T19:43:02+00:00",
+    "reason": "family_invalidation_unmeasured",
+    "predecessor_retries": 0
+  },
+  {
+    "id": "M04b",
+    "profile": "followup",
+    "verdict": "NOT RUN",
+    "utc": "2026-12-14T19:43:02+00:00",
+    "reason": "as_negative_not_sampled",
+    "as_requests": 0
+  },
+  {
+    "id": "M05a",
+    "profile": "followup",
+    "verdict": "NOT RUN",
+    "utc": "2026-12-14T19:43:02+00:00",
+    "reason": "as_negative_not_sampled",
+    "as_requests": 0
+  },
+  {
+    "id": "M05b",
+    "profile": "followup",
+    "verdict": "NOT RUN",
+    "utc": "2026-12-14T19:43:02+00:00",
+    "reason": "as_negative_not_sampled",
+    "as_requests": 0
+  },
+  {
+    "id": "SINGLETON",
+    "profile": "followup",
+    "verdict": "FAIL",
+    "utc": "2026-12-14T19:43:02+00:00",
+    "a": {
+      "entries": 2,
+      "target": true,
+      "contains_client": true,
+      "other_api": false,
+      "only_target": false,
+      "exact_target_and_client": true,
+      "unexpected": false
+    },
+    "b": {
+      "entries": 2,
+      "target": true,
+      "contains_client": true,
+      "other_api": false,
+      "only_target": false,
+      "exact_target_and_client": true,
+      "unexpected": false
+    },
+    "profile_rule": "M04a_exact_A"
+  },
+  {
+    "id": "SEMANTIC",
+    "profile": "followup",
+    "verdict": "PASS",
+    "utc": "2026-12-14T19:43:02+00:00",
+    "initial": {
+      "a": {
+        "entries": 2,
+        "target": true,
+        "contains_client": true,
+        "other_api": false,
+        "only_target": false,
+        "exact_target_and_client": true,
+        "unexpected": false
+      },
+      "b": {
+        "entries": 2,
+        "target": true,
+        "contains_client": true,
+        "other_api": false,
+        "only_target": false,
+        "exact_target_and_client": true,
+        "unexpected": false
+      }
+    },
+    "renewed": {
+      "a": {
+        "entries": 2,
+        "target": true,
+        "contains_client": true,
+        "other_api": false,
+        "only_target": false,
+        "exact_target_and_client": true,
+        "unexpected": false
+      },
+      "b": {
+        "entries": 2,
+        "target": true,
+        "contains_client": true,
+        "other_api": false,
+        "only_target": false,
+        "exact_target_and_client": true,
+        "unexpected": false
+      }
+    },
+    "client_confirmed_in_signed_claims": true,
+    "default_audience_absent": true
+  }
+]

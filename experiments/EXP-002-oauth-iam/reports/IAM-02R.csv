@@ -1,0 +1,65 @@
+arm,profile,review,case,owner,verdict,reason,limit,run_id,observation
+A5,followup,R11,PURPOSE,lab RS + signed controls,PASS,,Independent rule plus real tokens with their own audiences,iam02r-a5-cd71834007,../runs/iam02r-a5-cd71834007/cases.json
+A5,followup,R08,ISOLATION,AS + lab RS,PASS,,Two authorized grants. Cross-check at lab RS,iam02r-a5-cd71834007,../runs/iam02r-a5-cd71834007/cases.json
+A5,followup,R08,RENEW-A,AS + lab RS,PASS,,Authorized same-resource renewal only,iam02r-a5-cd71834007,../runs/iam02r-a5-cd71834007/cases.json
+A5,followup,R08,RENEW-B,AS + lab RS,PASS,,Authorized same-resource renewal only,iam02r-a5-cd71834007,../runs/iam02r-a5-cd71834007/cases.json
+A5,followup,R01/R02,FAMILY,AS unconfirmed,BLOCKED,family_invalidation_unmeasured,No predecessor reuse or grant-family observation,iam02r-a5-cd71834007,../runs/iam02r-a5-cd71834007/cases.json
+A5,followup,R08,M04b,AS untested,NOT RUN,as_negative_not_sampled,,iam02r-a5-cd71834007,../runs/iam02r-a5-cd71834007/cases.json
+A5,followup,R08,M05a,AS untested,NOT RUN,as_negative_not_sampled,,iam02r-a5-cd71834007,../runs/iam02r-a5-cd71834007/cases.json
+A5,followup,R08,M05b,AS untested,NOT RUN,as_negative_not_sampled,,iam02r-a5-cd71834007,../runs/iam02r-a5-cd71834007/cases.json
+A5,followup,R07,PAIR,Logto Management API,PASS,,,iam02r-a5-cd71834007,../runs/iam02r-a5-cd71834007/cases.json
+A5,followup,R07,FIRST,Logto + browser + RS,PASS,,,iam02r-a5-cd71834007,../runs/iam02r-a5-cd71834007/cases.json
+A5,followup,R07,THIRD,Logto + browser + RS,PASS,,,iam02r-a5-cd71834007,../runs/iam02r-a5-cd71834007/cases.json
+A5,followup,R07,CHOICE,Logto + browser + RS,PASS,,,iam02r-a5-cd71834007,../runs/iam02r-a5-cd71834007/cases.json
+A5,followup,R07,TENANT,Logto Management API + OIDC discovery,PASS,,"Tenant setting, permission readback and discovery only",iam02r-a5-cd71834007,../runs/iam02r-a5-cd71834007/cases.json
+A5,followup,R07,DOCUMENT,local client only,PASS,,Lab client checked the local document,iam02r-a5-cd71834007,../runs/iam02r-a5-cd71834007/cases.json
+A5,followup,R07,DYNAMIC,AS + public metadata origin,BLOCKED,no_public_metadata_origin,,iam02r-a5-cd71834007,../runs/iam02r-a5-cd71834007/cases.json
+A6,followup,R11,PURPOSE,lab RS + signed controls,PASS,,Independent rule plus real tokens with their own audiences,iam02r-a6-3835164960,../runs/iam02r-a6-3835164960/cases.json
+A6,followup,R08,ISOLATION,AS + lab RS,PASS,,Two authorized grants. Cross-check at lab RS,iam02r-a6-3835164960,../runs/iam02r-a6-3835164960/cases.json
+A6,followup,R08,RENEW-A,AS + lab RS,PASS,,Authorized same-resource renewal only,iam02r-a6-3835164960,../runs/iam02r-a6-3835164960/cases.json
+A6,followup,R08,RENEW-B,AS + lab RS,PASS,,Authorized same-resource renewal only,iam02r-a6-3835164960,../runs/iam02r-a6-3835164960/cases.json
+A6,followup,R01,FAMILY,AS unconfirmed,BLOCKED,family_invalidation_unmeasured,No predecessor reuse or grant-family observation,iam02r-a6-3835164960,../runs/iam02r-a6-3835164960/cases.json
+A6,followup,R08,M04b,AS untested,NOT RUN,as_negative_not_sampled,,iam02r-a6-3835164960,../runs/iam02r-a6-3835164960/cases.json
+A6,followup,R08,M05a,AS untested,NOT RUN,as_negative_not_sampled,,iam02r-a6-3835164960,../runs/iam02r-a6-3835164960/cases.json
+A6,followup,R08,M05b,AS untested,NOT RUN,as_negative_not_sampled,,iam02r-a6-3835164960,../runs/iam02r-a6-3835164960/cases.json
+A6,followup,R10,SINGLETON,AS + lab audience rule,FAIL,,Strict M04a set equality. No finding of cross-access,iam02r-a6-3835164960,../runs/iam02r-a6-3835164960/cases.json
+A6,followup,R10,SEMANTIC,AS + client + RS,PASS,,Two resources with one known client and no default audience,iam02r-a6-3835164960,../runs/iam02r-a6-3835164960/cases.json
+A1x,P0,R09,O01,AS + client + RS,PASS,,,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,P0,R09,O02,AS + client + RS,BLOCKED,positive_control_only,,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,P0,R09,O03a,AS + client,NOT RUN,outside_targeted_repeat,,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,P0,R09,O03b,AS + client,NOT RUN,outside_targeted_repeat,,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,P0,R09,O04,AS + client,NOT RUN,outside_targeted_repeat,,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,P0,R09,O05,AS + client,NOT RUN,outside_targeted_repeat,,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,P0,R09,O06a,AS + client,NOT RUN,outside_targeted_repeat,,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,P0,R09,O06b,AS + client,FAIL,,Applies to this exact loopback registration,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,P0,R09,O07a,client,PASS,,,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,P0,R09,O07b,client,PASS,,,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,P0,R09,O08,AS + client,NOT RUN,outside_targeted_repeat,,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,P0,R09,O09a,AS + client + RS,PASS,,,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,P0,R09,O09b,AS + client,NOT RUN,outside_targeted_repeat,,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,P0,R09,O10a,AS + client,PASS,,,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,P0,R09,O10b,AS + client,NOT RUN,outside_targeted_repeat,,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,P0,R09,O11,AS + client,BLOCKED,family_and_grant_after_reuse_unmeasured,,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,P0,R09,O12,AS + client,BLOCKED,no_concurrent_requests_to_provider,,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,P0,R09,O13a,AS + client + RS,PASS,,Sampled offline JWT acceptance before and after expiry,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,P0,R09,O13b,AS + client + RS,PASS,,Both final observations after expiry. Maximum residual window not measured,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,P1,R09,I01,AS + client,PASS,,,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,P1,R09,I02,AS + client,BLOCKED,single_identity_control_only,,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,P1,R09,I03,AS + client,PASS,,User-mediated linking and retained final method,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,P1,R09,I04,client,PASS,,,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,P1,R09,I05,AS + client,PASS,,Administrative password reset is observed separately from session termination,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,P1,R09,I06,client,PASS,,,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,P1,R09,I07,AS + client,BLOCKED,authorized_readback_only,,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,P0,R09,O14,AS + client,PASS,,Successful and error issuer fields only. No invalid redirect control,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,P0,R09,O15a,AS + client,FAIL,,Draft-18 compatibility observation,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,P0,R09,O15b,AS + client,BLOCKED,positive_control_only,,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,P0,R09,O16,AS + client + RS,PASS,,,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,followup,R11,PURPOSE,lab RS + signed controls,PASS,,Independent rule plus real tokens with their own audiences,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,followup,R08,ISOLATION,AS + lab RS,PASS,,Two authorized grants. Cross-check at lab RS,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,followup,R08,RENEW-A,AS + lab RS,PASS,,Authorized same-resource renewal only,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,followup,R08,RENEW-B,AS + lab RS,PASS,,Authorized same-resource renewal only,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,followup,R01,FAMILY,AS unconfirmed,BLOCKED,family_invalidation_unmeasured,No predecessor reuse or grant-family observation,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,followup,R08,M04b,AS untested,NOT RUN,as_negative_not_sampled,,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,followup,R08,M05a,AS untested,NOT RUN,as_negative_not_sampled,,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,followup,R08,M05b,AS untested,NOT RUN,as_negative_not_sampled,,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
+A1x,followup,R09,SETTINGS,Keycloak Admin API,PASS,,Configuration readback only,iam02r-a1x-79509b41f0,../runs/iam02r-a1x-79509b41f0/cases.json
