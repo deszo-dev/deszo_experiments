@@ -1,0 +1,118 @@
+{
+  "answers_sha256": "b54fa43ce6056cffd991df121a6977066344c938c44a5586440bf343e2334529",
+  "benchmark": "NOT RUN",
+  "binary_sha256": "99452b82cdd8645e439b6e6c43eb0754345a25260bc68e5a7f29db630071c879",
+  "commit": "750328021cadc14bef6fb5168954f50a1ffc022c",
+  "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+  "dataset": {
+    "bindings.json": "e4edd8b550e2168d2662d3d280bda99c0335996202972bb848f96ebe4c8929dd",
+    "input.json": "36fe64f1cb3d110f6ab44b0e272edb9d309ac50f9d113bc0b0798b986f36e69a"
+  },
+  "docker": {
+    "CgroupVersion": "2",
+    "Driver": "overlayfs",
+    "KernelVersion": "6.6.87.2-microsoft-standard-WSL2",
+    "MemTotal": 8221057024,
+    "NCPU": 8,
+    "ServerVersion": "29.9.3"
+  },
+  "images": {
+    "postgres": "sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7",
+    "rust": "sha256:2775a09d208ff0d7c1f50490c45b62db929e87ba1dcbc3f2132ac71a704bcdd3"
+  },
+  "jsonschema": "4.26.0",
+  "mode": "D0 correctness",
+  "os": "Windows-10-10.0.26300-SP0",
+  "postgres": {
+    "bytes": 12042767,
+    "config": {
+      "TimeZone": "UTC",
+      "fsync": "on",
+      "full_page_writes": "on",
+      "jit": "off",
+      "maintenance_work_mem": "128MB",
+      "max_connections": "24",
+      "max_parallel_workers_per_gather": "2",
+      "max_wal_size": "1GB",
+      "server_encoding": "UTF8",
+      "shared_buffers": "768MB",
+      "synchronous_commit": "on",
+      "temp_file_limit": "256MB",
+      "work_mem": "4MB"
+    },
+    "locale": "C",
+    "version": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit"
+  },
+  "python": "3.11.0",
+  "raw_sha256": "819a50eab7b6e387c3b32e8e6615405867e37a2bad2f5fcd64706fca6ddf5d24",
+  "rejected_mutations": 34,
+  "run": "exp001-kg01-4bb30359e422",
+  "sources": {
+    "Cargo.lock": "4a891c6d97d6227e9d22ac4e4c8d191365c61a19a8a68af47fe0366e642720b0",
+    "Cargo.toml": "bcd89958076c81f3a3d620ebb0bc3f961dbe9f8697bc4b40ad0094ccd52b9d47",
+    "adapters/postgres/observations.sql": "49ca14a0591755b20010ee4db77030e814e763901a327db240aafa6207222196",
+    "adapters/postgres/paths.sql": "59b73a3f8edd014b36c44be15fb05ca1b47cc5783086ccb009d294ce0a4e8134",
+    "adapters/postgres/schema.sql": "03a1928fe90666722f2cb6215972d61cde013552e80684fbbb2c650cd8f16405",
+    "fixtures/generate.py": "ef59a6bcbf3783b192f1485ace7de9c63ce581f5bd8c696a21cc52b887d2b9d2",
+    "fixtures/manifest.json": "2c66872da1a0a003a410a9a1087dfaa5d0365d898958d970feb83eec37ae0fc1",
+    "harness/ask.py": "13966a484ba722a6b8af1a5b5c61b075e68d58f12bcc45f0518010a7e1bf69a0",
+    "harness/check.py": "1e9435732c39e815c2d5274e39cfb11ff78a79cf66944d3a7501bea6ad4a1bed",
+    "harness/isolated.py": "82252afbb201c09a0d46d1ca033bb4debb920aab65e0db4d8f480e26a56e212d",
+    "harness/negative_controls.py": "fc6283e19cf765dc9339ecf300c366aa805684d1ea9a95fe9805c6613fa19904",
+    "harness/requirements.txt": "756cc9e506ae4ee1a6f6c0507088b5cfc0dc8ba350fb2d2d46f1ffa72033adb6",
+    "harness/run.py": "48e58d505e9d8e96b0c3594964a5b23f5fd69e391f4a3abb5a84af9d94ba0bc5",
+    "harness/src/assess.rs": "6730a70dd0707e61b0108e27c1e74973cebf5e595b390485cc88b8e8d1bb2d84",
+    "harness/src/main.rs": "bb70d78c951ecd9a9ed3c553e9cc992363742fd75f3fe02ee7bf296ed69b4f41",
+    "harness/src/operations.rs": "8dd7534f962dc46cfc8283d8b48dd50728ea2646c8e37bc2990b929218675fa9",
+    "harness/src/proof.rs": "0397e90a01cef0b7da67e451c6cd101e1f34afb86cb54bbf36dfdd173ce27762",
+    "harness/src/search.rs": "0d29ce1dbbbd7d7fdddff83aa4255cbc1c55d5b61fc85a8656512ead879bd33a",
+    "harness/src/store.rs": "5d23662650d4dd916a7bf6c4bd4aae5d47b2ddf5e2ac6c3d89ffd5474acdd09c",
+    "harness/src/tests.rs": "519c4d3f8da9f287754c256fa565fcaa042aac9fc469a05a84b1a3db2d18d625",
+    "schemas/assessment.schema.json": "c56c10fdc4e80ab5991bb7b83447f19b8c8cbf619c310956bfc81022a79050d7",
+    "schemas/d0.schema.json": "e722077f6232bde7cc10ca1e12bad8683e6dc91c0bcaae4e42789d61b0e15bab"
+  },
+  "space": {
+    "after": {
+      "guest_free": 918263099392,
+      "guest_ram_free": 6285221888,
+      "host_bytes": 510498508800,
+      "host_free": 81468055552,
+      "host_ram_free": 846958592,
+      "vhdx_bytes": 124486942720
+    },
+    "before": {
+      "guest_free": 918263099392,
+      "guest_ram_free": 6292631552,
+      "host_bytes": 510498508800,
+      "host_free": 81468952576,
+      "host_ram_free": 995659776,
+      "vhdx_bytes": 124486942720
+    },
+    "built": {
+      "guest_free": 918263099392,
+      "guest_ram_free": 6289092608,
+      "host_bytes": 510498508800,
+      "host_free": 81468489728,
+      "host_ram_free": 752095232,
+      "vhdx_bytes": 124486942720
+    },
+    "initialized": {
+      "guest_free": 918222508032,
+      "guest_ram_free": 6244536320,
+      "host_bytes": 510498508800,
+      "host_free": 81468289024,
+      "host_ram_free": 808050688,
+      "vhdx_bytes": 124486942720
+    },
+    "loaded": {
+      "guest_free": 918217969664,
+      "guest_ram_free": 6230437888,
+      "host_bytes": 510498508800,
+      "host_free": 81468055552,
+      "host_ram_free": 845893632,
+      "vhdx_bytes": 124486942720
+    }
+  },
+  "started_utc": "2026-12-14T09:21:19+00:00",
+  "status": "PASS"
+}

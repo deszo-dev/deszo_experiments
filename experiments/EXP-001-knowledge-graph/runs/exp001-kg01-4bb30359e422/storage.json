@@ -1,0 +1,180 @@
+{
+  "operations": {
+    "ARCHIVE_JOIN": {
+      "archive": "archive@1",
+      "assessment": "0b0087a415f0c7a59e5f07cf998594e35e3e05d847cca82dc515fa84c45a1797",
+      "candidates": [
+        "company:C1"
+      ],
+      "proof": [
+        {
+          "assertion": "2b345cad5ee6aa666d4bf74724d2fcb70179cc73ee5452d5f9dc66d47010863c",
+          "evidence": "dd12d83c905adb45af0022d749c4885612811232ec499bb90a826eeba55594e3",
+          "object": {
+            "id": "software:1c-erp",
+            "kind": "entity_ref"
+          },
+          "observation": "898d6565427e075d4137c7714efe31588481fe0c6fa74504dd97add0f1314421",
+          "origin": "src:c1",
+          "polarity": "positive",
+          "quantifier": "exact",
+          "source": "src:c1",
+          "source_version": "c8d550c38a1f06268aaa6e29cb94d2d38cb0e3768b4c5e9811023f7675fa8aa8"
+        }
+      ],
+      "snapshot": "K1"
+    },
+    "ATOMIC_REPLAY": {
+      "after": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "before": 0
+    },
+    "CONCURRENT_REPLAY": {
+      "after_check": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "after_race": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "DISTINCT_KEYS": [
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "ERASED": {
+      "audited": true,
+      "cached": 0,
+      "proofs": 0,
+      "reopened": "MISSING"
+    },
+    "IDEMPOTENT": {
+      "collision_rejected": true,
+      "delta": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "imports": 100
+    },
+    "NEW_EVIDENCE": [
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "NEW_RESEARCH": {
+      "manifests": [
+        "ce20cf54dbdd53d22cb7be49521ca2e468653c3b6f0e9861b0271aa2c742b018",
+        "a10f7490d2d8efcb9fac0da4a01ad5d57591b7f6cedb653ccb5ae00874e0c3b7"
+      ],
+      "shared_result": "0b0087a415f0c7a59e5f07cf998594e35e3e05d847cca82dc515fa84c45a1797"
+    },
+    "NEW_VERSION": [
+      1,
+      2,
+      2,
+      2,
+      1
+    ],
+    "PATH_ONLY": {
+      "direct": false,
+      "path": [
+        "c5b09db1856d67b469b7c96bfb49493c94c0a7ab9e98c4220e5ec5a1a5647c66",
+        "bd340f476cb6e34efd37c68d4f124a9f00afac9b0ef6460fe16bf7f9386250c3"
+      ]
+    },
+    "REJECT_RULE": {
+      "rejected": [
+        "cycle",
+        "unbounded"
+      ]
+    },
+    "REVOKED": {
+      "acl_equivalence_checks": 6,
+      "denied": [
+        "proof",
+        "cache",
+        "counts",
+        "write",
+        "audit"
+      ]
+    },
+    "VERSIONED": {
+      "new": "MISSING",
+      "old": "0b0087a415f0c7a59e5f07cf998594e35e3e05d847cca82dc515fa84c45a1797"
+    }
+  },
+  "roundtrip": {
+    "archive": {
+      "count": 3,
+      "sha256": "33e248a2386a7627319e118321b832a3e04b9349de284001c7036bfdb50d1098"
+    },
+    "assertions": {
+      "count": 404,
+      "sha256": "bcc2ec758f2c72dc4277761ec3d76a14bdcb85bcd6be6754b8ed47a5428b0bd6"
+    },
+    "attempts": {
+      "count": 136,
+      "sha256": "f7939bb22c8738f9005f8101b6cbb2aad1c020f9423cf0a3a93cde7bed446dd8"
+    },
+    "certificates": {
+      "count": 3,
+      "sha256": "3e9977f54d9e63f2fef7c0931dda83fa51efc3b5b6b8d3157b9cef373743a203"
+    },
+    "concepts": {
+      "count": 200,
+      "sha256": "5a5f5a5d0f35a66f8058617309bdacb567ed14c891da2a8cce6d26c694206ea7"
+    },
+    "entities": {
+      "count": 174,
+      "sha256": "acfdc95b343ed4af860e6529f926ab5a150dba9dcf577a8bad78560a94403fa5"
+    },
+    "events": {
+      "count": 2,
+      "sha256": "25d8d79e157e66865b4fd79b52a3866a45623c3a3d8efdf721961ce00f3f50ea"
+    },
+    "evidence": {
+      "count": 807,
+      "sha256": "30da583a4d5e7fc151f747c4113cda3e5bfb1b925cabbefe6b8fba2966341a4b"
+    },
+    "observations": {
+      "count": 808,
+      "sha256": "50a7ee092e2318c2cbfeb6a0bdb8c1410673233352d4046d87849d3bd7d930d7"
+    },
+    "predicates": {
+      "count": 11,
+      "sha256": "16ff18be33c4aaa4805f564573575c7653965c40d2bdd9c9de62c0b9863d2059"
+    },
+    "relations": {
+      "count": 35,
+      "sha256": "942591e5dc13e9f7294b59cf123a3287b3727922818d5ecd52f2439d2b6841e1"
+    },
+    "sources": {
+      "count": 806,
+      "sha256": "fd1648e68ec60d278c5a4d2fbc9298efb61a306948ce26d576da0c27f38065dd"
+    },
+    "versions": {
+      "count": 807,
+      "sha256": "1a83d6a14f3983a9e62a5b8b6c35e044dc1d1ddc9993e3c9324fb71420812afb"
+    }
+  }
+}
