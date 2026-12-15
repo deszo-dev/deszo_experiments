@@ -93,71 +93,14 @@ def verify_sources(manifest):
 
 
 def verify_answers(payload, gold, answers, witnesses=None):
-    # Reconstruct every witness from the input, independently of the seven readers.
-    required = ("assertions", "observations", "evidence", "versions", "sources")
-    tables = {k: {} for k in required}
-    for line in payload.splitlines():
-        data = json.loads(line)["tables"]
-        for k in required:
-            tables[k].update((r["id"], r) for r in data[k])
+    from harness.knowledge_oracle import index_chunk, verify_d2
+
+    if witnesses is None:
+        witnesses = {}
+        for line in payload.splitlines():
+            index_chunk(json.loads(line)["tables"], witnesses)
     for key, a in answers.items():
-        expect = gold[key]
-        label = expect["status"]
-        require(
-            a["requirement"] == key
-            and a["subject"] == expect["subject"]
-            and a["snapshot"] == "K2"
-            and a["id"] == sha(encode({k: v for k, v in a.items() if k != "id"})),
-            "answer identity",
-        )
-        require(
-            a["status"] == label and a["fallback"] is False,
-            f"{a['subject']} expected {label}, got {a['status']}",
-        )
-        require(
-            len(a["proof"])
-            == {"SATISFIED": 1, "CONFLICT": 2, "MISSING": 0, "STALE": 0}[label],
-            "proof count",
-        )
-        if label in ("SATISFIED", "CONFLICT"):
-            depth = expect["depth"]
-            path = [f"d2-leaf-{depth}"] + [
-                f"d2-step-{j}" for j in range(17 - depth, 16)
-            ]
-            require(
-                a["edges"] == [dict(id=x, version=1) for x in path],
-                "ordered hierarchy witness",
-            )
-        for w in a["proof"]:
-            if witnesses is not None:
-                require(
-                    witnesses.get(w["observation"]) == (a["subject"], sha(encode(w))),
-                    "broken proof chain",
-                )
-                continue
-            obs = tables["observations"][w["observation"]]
-            assertion = tables["assertions"][obs["assertion"]]
-            body = assertion["body"]
-            ev = tables["evidence"][obs["evidence"]]
-            version = tables["versions"][ev["version"]]
-            src = tables["sources"][version["source"]]
-            require(
-                body["subject_id"] == a["subject"]
-                and body["access_scope"] == src["access"] == "public_fixture"
-                and w
-                == dict(
-                    assertion=assertion["id"],
-                    observation=obs["id"],
-                    evidence=ev["id"],
-                    source_version=version["id"],
-                    source=src["id"],
-                    origin=src["origin"],
-                    object=body["object"],
-                    polarity=body["polarity"],
-                    quantifier=body["quantifier"],
-                ),
-                "broken proof chain",
-            )
+        verify_d2(key, a, gold[key], witnesses)
 
 
 def validate_load(engine, rows, meta):
@@ -323,16 +266,32 @@ def forecast(m):
 def checksums(folder):
     return "".join(
         f"{sha(p.read_bytes())}  {p.name}\n"
-        for p in sorted(folder.iterdir())
+        for p in sorted(folder.iterdir(), key=lambda p: p.name)
         if p.name != "SHA256SUMS"
     )
 
 
-def review(folder):
+def validate_checksums(folder):
+    entries = list(folder.iterdir())
     require(
-        (folder / "SHA256SUMS").read_text(encoding="ascii") == checksums(folder),
-        "artifact checksums",
+        all(
+            p.is_file()
+            and not p.is_symlink()
+            and "\n" not in p.name
+            and "\r" not in p.name
+            for p in entries
+        ),
+        "artifact type",
     )
+    actual = (folder / "SHA256SUMS").read_text(encoding="ascii").splitlines()
+    # Lists retain duplicate lines. Historical Windows manifests were case-folded.
+    require(
+        sorted(actual) == sorted(checksums(folder).splitlines()), "artifact checksums"
+    )
+
+
+def review(folder):
+    validate_checksums(folder)
     m = json.loads((folder / "run.json").read_bytes())
     require(
         m["status"] == "PASS" and not m["dirty"],

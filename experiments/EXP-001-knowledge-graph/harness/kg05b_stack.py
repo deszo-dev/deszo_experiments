@@ -82,7 +82,8 @@ def invoke(run, volume, arm, phase, source, dest, task, start, snapshots):
             cmd += f"head -c {path.stat().st_size} > {name}; "
         if sum(p.stat().st_size for p, _ in files) > 108 * 2**20:
             raise ValueError("worker does not fit stage")
-        cmd += f"chmod 500 worker; exec ./worker grouped {arm} {phase}"
+        mode = "replay" if arm == "D3" else f"grouped {arm} {phase}"
+        cmd += f"chmod 500 worker; exec ./worker {mode}"
         args.extend(
             [
                 "--user",

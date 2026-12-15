@@ -8,7 +8,6 @@ from decimal import Decimal
 from math import sqrt
 from statistics import NormalDist
 
-from jsonschema import Draft202012Validator
 from fixtures.generate import ROOT, P, encode, sha, predicate, reuse_key, fingerprint
 
 
@@ -523,6 +522,8 @@ def verify(doc, data, bindings, *, embedded=False, property_arm=None):
     require(set(doc["answers"]) == arms, "arms")
     operations(doc["operations"], ops, index, doc["answers"][single or "B1"][0])
     schema = json.loads((ROOT / "schemas/assessment.schema.json").read_bytes())
+    from jsonschema import Draft202012Validator
+
     Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(
         schema, format_checker=Draft202012Validator.FORMAT_CHECKER

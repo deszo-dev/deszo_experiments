@@ -2,6 +2,7 @@ mod operations;
 mod pg_review;
 #[path = "../../adapters/property/mod.rs"]
 mod property;
+mod replay;
 mod store;
 use anyhow::{Result, ensure};
 use kg_core::{Batch, J, assess, hash, json, proof, search, string, timestamp, validate};
@@ -37,6 +38,9 @@ fn run_query(db: &mut Client, q: &J, p: &J, semantic: bool) -> Result<J> {
 
 fn main() -> Result<()> {
     let mode = std::env::args().nth(1).unwrap_or_default();
+    if mode == "replay" {
+        return replay::run();
+    }
     if mode == "grouped" {
         return property::grouped::run();
     }

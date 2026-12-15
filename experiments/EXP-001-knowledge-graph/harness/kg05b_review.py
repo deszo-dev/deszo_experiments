@@ -161,10 +161,7 @@ def subset(spec, answers):
 
 
 def review(folder):
-    require(
-        (folder / "SHA256SUMS").read_text(encoding="ascii") == audit.checksums(folder),
-        "artifact checksums",
-    )
+    audit.validate_checksums(folder)
     m = json.loads((folder / "run.json").read_bytes())
     require(m["status"] == "PASS" and m["phase_limit_s"] == 1800, "run status")
     audit.verify_sources(m)

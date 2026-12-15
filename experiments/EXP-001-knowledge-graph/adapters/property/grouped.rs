@@ -19,14 +19,18 @@ const INDEX: &str = r#"CREATE INDEX d2_term_code ON deszo."Term"
  ANALYZE deszo."Term""#;
 
 enum Db {
-    Pg(Client, bool),
+    Pg(Client, bool, bool),
     Graph(Age),
     Neo(Neo),
 }
 impl Db {
     fn connect(arm: &str) -> Result<Self> {
         Ok(match arm {
-            "B1-TB" | "B1-C-TB" => Self::Pg(store::connect()?, arm == "B1-C-TB"),
+            "B1-TB" | "B1-C-TB" | "B1-F-TB" | "B1-FC-TB" => Self::Pg(
+                store::connect()?,
+                matches!(arm, "B1-C-TB" | "B1-FC-TB"),
+                arm.starts_with("B1-F"),
+            ),
             "B2-U" | "B2-TB" => Self::Graph(Age::connect(false)?),
             "B3-TB" => Self::Neo(Neo::connect(false)?),
             _ => bail!("unknown D2 reader"),
@@ -70,6 +74,7 @@ type Pages = BTreeMap<String, Slice>;
 fn sql_page(
     tx: &mut Transaction,
     age: bool,
+    filter: Option<&J>,
     ids: &[String],
     hi: i64,
     p: &J,
@@ -100,10 +105,28 @@ fn sql_page(
     let sql = if age {
         native::age_chain("(t:Term)", &format!(" AND {}", selector("t", ids)?), 2)?
     } else {
-        store::READ.replace("a.subject=$1", "a.subject=ANY($1::text[])")
+        let base = store::READ.replace("a.subject=$1", "a.subject=ANY($1::text[])");
+        if filter.is_some() {
+            // Select possible facts before the expensive evidence joins. Keep both
+            // polarities, uncertain dates and stale observations for the P1 guard.
+            format!("WITH eligible AS MATERIALIZED (
+              SELECT id,subject,doc FROM assertions
+              WHERE subject=ANY($1::text[]) AND doc#>>'{{body,qualifiers,scope}}'=$5
+              AND doc#>>'{{body,modality}}'=$6 AND doc#>>'{{body,access_scope}}'=$2
+              AND (doc->>'at')::int<=$3
+              AND ((doc#>>'{{body,valid_time,from,from}}')::timestamptz >= to_timestamp($4::bigint)) IS NOT TRUE
+              AND ((doc#>>'{{body,valid_time,to,to}}')::timestamptz <= to_timestamp($4::bigint)) IS NOT TRUE
+            ) {}",base.replace("FROM assertions a","FROM eligible a"))
+        } else {
+            base
+        }
     };
+    let scope = filter.map(|q| string(&q["scope"])).unwrap_or_default();
+    let modality = string(&p["default_modality"]);
     let params: &[&(dyn ToSql + Sync)] = if age {
         &[&hi]
+    } else if filter.is_some() {
+        &[&ids, &label, &2i32, &hi, &scope, &modality]
     } else {
         &[&ids, &label, &2i32, &hi]
     };
@@ -310,9 +333,10 @@ fn grouped(db: &mut Db, qs: &[J], p: &J, mut plans: Option<&mut J>) -> Result<(V
             .collect();
         let mut params = json!({"ids":subjects,"k":2,"lo":lo,"hi":hi,"acl":p["access_scope"]});
         let age = matches!(db, Db::Graph(_));
-        let cache = matches!(db, Db::Pg(_, true));
+        let cache = matches!(db, Db::Pg(_, true, _));
+        let filter = matches!(db, Db::Pg(_, _, true)).then_some(q);
         let (mut tx, mut neo) = match db {
-            Db::Pg(client, _) | Db::Graph(Age(client)) => (
+            Db::Pg(client, _, _) | Db::Graph(Age(client)) => (
                 Some(
                     client
                         .build_transaction()
@@ -325,7 +349,7 @@ fn grouped(db: &mut Db, qs: &[J], p: &J, mut plans: Option<&mut J>) -> Result<(V
             Db::Neo(d) => (None, Some(d)),
         };
         let mut page = if let Some(pg) = tx.as_mut() {
-            sql_page(pg, age, &subjects, hi, p, plans.as_deref_mut())?
+            sql_page(pg, age, filter, &subjects, hi, p, plans.as_deref_mut())?
         } else {
             let neo = neo.as_deref_mut().unwrap();
             neo_page(neo, &subjects, &params, p, plans.as_deref_mut())?
@@ -403,7 +427,7 @@ fn suppliers(db: &mut Db) -> Result<J> {
     for _ in 0..4 {
         let start = Instant::now();
         let mut rows: Vec<J> = match db {
-            Db::Pg(pg, _) => pg
+            Db::Pg(pg, _, _) => pg
                 .query(sql, &[&ids])?
                 .into_iter()
                 .map(|r| r.get(0))
@@ -430,6 +454,10 @@ pub(crate) fn run() -> Result<()> {
     let arm = args[2].as_str();
     if args[3] == "load" {
         return stream::run(arm);
+    }
+    if args[3] == "refresh" {
+        ensure!(arm == "B1-C");
+        return refresh();
     }
     ensure!(args[3] == "read");
     let spec: J = serde_json::from_reader(stdin().lock())?;
@@ -501,4 +529,61 @@ pub(crate) fn run() -> Result<()> {
         n.finish()?;
     }
     emit(json!({"event":"plans","plans":plans,"traces":traces,"supply":supplier}))
+}
+
+// Isolate each proposed ontology update in a transaction starting at the same K2.
+// Build a new snapshot, compare both directions with the live recursive query,
+// then roll back. The measured time does not include verification or commit.
+fn refresh() -> Result<()> {
+    let spec: J = serde_json::from_reader(stdin().lock())?;
+    let p = &spec["policy"];
+    let mut db = store::connect()?;
+    let old: i64 = db
+        .query_one("SELECT count(*) FROM closure WHERE snapshot=2", &[])?
+        .get(0);
+    ensure!(old > 0);
+    for changes in spec["changes"].as_array().context("updates")? {
+        for trial in 0..spec["repeats"].as_u64().context("repeats")? {
+            let mut tx = db.transaction()?;
+            let start = Instant::now();
+            store::insert(&mut tx, "relations", changes)?;
+            let result = super::bench::materialize(&mut tx, p, 3)?;
+            let total = start.elapsed().as_micros();
+            let roots: Vec<String> = tx
+                .query("SELECT DISTINCT src FROM relations", &[])?
+                .iter()
+                .map(|r| r.get(0))
+                .collect();
+            let sql = format!(
+                "WITH live AS ({}), cached AS ({}) SELECT count(*) FROM
+                 ((SELECT * FROM live EXCEPT ALL SELECT * FROM cached) UNION ALL
+                  (SELECT * FROM cached EXCEPT ALL SELECT * FROM live)) d",
+                store::PATHS,
+                CACHED
+            );
+            let n: i64 = tx
+                .query_one(
+                    &sql,
+                    &[
+                        &string(&p["access_scope"]),
+                        &3i32,
+                        &(p["max_hierarchy_edges"].as_i64().unwrap() as i32),
+                        &roots,
+                        &string(&p["as_of"]),
+                        &None::<&str>,
+                    ],
+                )?
+                .get(0);
+            ensure!(n == 0);
+            tx.rollback()?;
+            let preserved: i64 = db
+                .query_one("SELECT count(*) FROM closure WHERE snapshot>=2", &[])?
+                .get(0);
+            ensure!(preserved == old);
+            emit(
+                json!({"event":"refresh","edges":changes.as_array().unwrap().len(),"trial":trial,"before":old,"details":result,"write_build_us":total,"difference":n}),
+            )?;
+        }
+    }
+    Ok(())
 }

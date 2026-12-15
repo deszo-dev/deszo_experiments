@@ -21,11 +21,13 @@ DEPTHS = (1, 3, 5, 10, 16)
 SEED = PLAN["seed"]
 
 
-def chunks(size, branched=False):
+def chunks(size, branched=False, roots=5):
     """Emit complete proof chains per chunk and a final query manifest."""
     if size < 5000 or size % 500:
         raise ValueError("D2 requires balanced groups of 20 companies")
     count = size // 25
+    if roots < 5 or roots % 5 or roots > count:
+        raise ValueError("invalid D2 product root count")
     rng = random.Random(SEED)
     base, delta = Corpus(), Corpus()
     registry(base)
@@ -33,14 +35,26 @@ def chunks(size, branched=False):
     base.rows["relations"].clear()
     for i in range(151, count + 1):
         base.put("entities", company(i), kind="company", title=f"Завод {i}")
+        # Keep the original encoding through 1M. Larger directories are
+        # registered before any facts, with K1 still unsealed.
+        if count > 40000 and i % 20000 == 0:
+            yield 1, False, base.rows
+            base = Corpus()
     for i in range(1, max(DEPTHS)):
         base.edge(
             f"d2-step-{i}", f"class:level{i}", f"class:level{i + 1}", "subclass_of"
         )
-    for depth in DEPTHS:
-        obj = f"software:d{depth}"
+
+    def product(i):
+        depth = DEPTHS[i % len(DEPTHS)]
+        suffix = f"-{i//5}" if i >= 5 else ""
+        return f"software:d{depth}{suffix}", f"d2-leaf-{depth}{suffix}"
+
+    for i in range(roots):
+        depth = DEPTHS[i % len(DEPTHS)]
+        obj, leaf = product(i)
         base.put("entities", obj, kind="product", title=obj)
-        base.edge(f"d2-leaf-{depth}", obj, f"class:level{17 - depth}")
+        base.edge(leaf, obj, f"class:level{17 - depth}")
     if branched:
         # Add equal-length alternatives, a high-degree side hub, and multiple parents.
         # Existing d2-* edge IDs precede z-* for deterministic tie-breaking.
@@ -65,7 +79,8 @@ def chunks(size, branched=False):
         total = weights[j % 20]
         label = labels[j % 20]
         depth = DEPTHS[j % len(DEPTHS)]
-        obj = f"software:d{depth}" if label != "MISSING" else "software:x"
+        root, leaf = product(j % roots)
+        obj = root if label != "MISSING" else "software:x"
         # Append 100 new assertions and their proof chains, including real hits.
         dest = delta if j < 100 else base
         copies = (1, 3, 10)[j % 3]
@@ -133,6 +148,8 @@ def chunks(size, branched=False):
             facts=total,
             inserted=dest is delta,
         )
+        if roots != 5:
+            gold[q["id"]].update(root=root, leaf=leaf)
         queries.append(q)
         if (j + 1) % 100 == 0 or j + 1 == count:
             yield 1, j + 1 == count, base.rows

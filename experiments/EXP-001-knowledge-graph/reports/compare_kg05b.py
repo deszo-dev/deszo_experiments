@@ -14,10 +14,7 @@ CONFIRM = "exp001-kg05b-f4d2a6ed4da4"
 
 def read(name):
     folder = ROOT / "runs" / name
-    require(
-        (folder / "SHA256SUMS").read_text(encoding="ascii") == audit.checksums(folder),
-        "artifact checksums",
-    )
+    audit.validate_checksums(folder)
     return (
         json.loads((folder / "run.json").read_bytes()),
         json.loads((folder / "answers.json").read_bytes()),

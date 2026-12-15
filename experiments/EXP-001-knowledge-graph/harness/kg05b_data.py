@@ -7,9 +7,10 @@ from contextlib import nullcontext
 from fixtures import scaling
 from fixtures.generate import P, encode, sha
 from harness.check import require
+from harness.knowledge_oracle import index_chunk
 
 
-def prepare(size, branched, source=None, selected=None):
+def prepare(size, branched, source=None, selected=None, roots=5):
     policy = {k: v for k, v in P.items() if k != "time_vectors"}
     counts = Counter()
     parts = []
@@ -18,11 +19,12 @@ def prepare(size, branched, source=None, selected=None):
     witnesses = {}
     small = defaultdict(list)
     with source.open("wb") if source else nullcontext() as output:
-        for k, last, rows in scaling.chunks(size, branched):
+        for k, last, rows in scaling.chunks(size, branched, roots):
             if not k:
                 data, gold = rows
                 break
             line = encode([k, last, dict(policy=policy, tables=rows, queries=[])])
+            require(len(line) <= 32 * 1024**2, "stream chunk too large")
             if output:
                 output.write(line + b"\n")
             digest.update(line + b"\n")
@@ -39,37 +41,12 @@ def prepare(size, branched, source=None, selected=None):
             if size <= 10000:
                 for name, items in rows.items():
                     small[name].extend(items)
-            # Look up only the relevant proof chains in this chunk, independent of DB output.
-            by_id = {r["id"]: r["body"] for r in rows["assertions"]}
-            evidence = {r["id"]: r["version"] for r in rows["evidence"]}
-            versions = {r["id"]: r["source"] for r in rows["versions"]}
-            sources = {r["id"]: r for r in rows["sources"]}
-            for aid, b in by_id.items():
-                if branched and b["predicate_id"] == "supplies":
-                    supplies[b["subject_id"]].append((aid, b["object"]["id"]))
-            for obs in rows["observations"]:
-                b = by_id[obs["assertion"]]
-                if b["qualifiers"]["scope"] == "sales" or (
-                    selected is not None and b["subject_id"] not in selected
-                ):
-                    continue
-                vid = evidence[obs["evidence"]]
-                src = sources[versions[vid]]
-                require(
-                    b["access_scope"] == src["access"] == "public_fixture", "proof acl"
-                )
-                w = dict(
-                    assertion=obs["assertion"],
-                    observation=obs["id"],
-                    evidence=obs["evidence"],
-                    source_version=vid,
-                    source=src["id"],
-                    origin=src["origin"],
-                    object=b["object"],
-                    polarity=b["polarity"],
-                    quantifier=b["quantifier"],
-                )
-                witnesses[obs["id"]] = (b["subject_id"], sha(encode(w)))
+            index_chunk(rows, witnesses, selected)
+            if branched:
+                for a in rows["assertions"]:
+                    b = a["body"]
+                    if b["predicate_id"] == "supplies":
+                        supplies[b["subject_id"]].append((a["id"], b["object"]["id"]))
     require(
         counts["assertions"] == size
         and parts[-1]["assertions"] == 100

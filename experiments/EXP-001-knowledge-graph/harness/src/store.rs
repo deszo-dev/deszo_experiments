@@ -81,7 +81,7 @@ pub fn seal(tx: &mut Transaction, policy: &J, k: i32) -> Result<()> {
     Ok(())
 }
 
-pub fn roundtrip(db: &mut Client, tables: &J) -> Result<J> {
+pub fn roundtrip(db: &mut impl GenericClient, tables: &J) -> Result<J> {
     let mut report = json!({});
     for name in TABLES {
         let rows: Vec<J> = db

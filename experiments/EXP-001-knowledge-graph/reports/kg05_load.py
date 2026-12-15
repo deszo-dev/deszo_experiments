@@ -23,10 +23,7 @@ def verify_prefix(fixture, rows):
 
 
 def describe(folder, engine):
-    require(
-        (folder / "SHA256SUMS").read_text("ascii") == audit.checksums(folder),
-        "artifact checksums",
-    )
+    audit.validate_checksums(folder)
     m = json.loads((folder / "run.json").read_bytes())
     audit.verify_sources(m)
     fixture = m["fixture"]
