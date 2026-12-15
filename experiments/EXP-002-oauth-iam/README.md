@@ -30,6 +30,7 @@
 | IAM-01R | Проверка замечаний R01–R06 и единый профиль трёх кандидатов | [Разбор](reports/IAM-01R.md) · [Исходная разметка](reports/IAM-01R-baseline.csv) · [Повтор](reports/IAM-01R.csv) |
 | IAM-02 | HTTP MCP с двумя ресурсами и тремя режимами регистрации | [EXPLORATORY](reports/IAM-02.md) · [Матрица P2](reports/IAM-02.csv) · [Запуски](reports/IAM-02-runs.json) |
 | IAM-02R | Сторонний клиент и CIMD в Logto, аудитории Rauthy, отдельный профиль Keycloak и валидация токенов | [Отчёт](reports/IAM-02R.md) · [Матрица](reports/IAM-02R.csv) · [Запуски](reports/IAM-02R-runs.json) · [Воспроизведение](iam-02r/README.md) |
+| IAM-02S | Безопасность Logto, раздельный отзыв клиентов и официальный MCP SDK | [Отчёт](reports/IAM-02S.md) · [Матрица](reports/IAM-02S.csv) · [Запуски](reports/IAM-02S-runs.json) · [Воспроизведение](iam-02s/README.md) · [Макет IAM-03](iam-02s/external/README.md) · G1 и G2 открыты |
 | IAM-03 | Реальный ChatGPT / Codex / Google и прикладной smoke test | [План подключения](reports/IAM-03-plan.md) · P3 NOT RUN |
 | IAM-04 | Нагрузка, отказоустойчивость, backup/restore, обновления | NOT RUN |
 | IAM-05 | Сравнение стоимости, рисков и независимое итоговое ревью | NOT RUN |

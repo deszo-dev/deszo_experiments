@@ -1,0 +1,42 @@
+{
+  "mode": "offline",
+  "activation": false,
+  "upstream_oidc": false,
+  "publication": false,
+  "real_accounts": false,
+  "external_actions": false,
+  "cimd": false,
+  "dcr": false,
+  "registration": "pre_registered",
+  "approval_received": false,
+  "evidence_ready": false,
+  "registration_inputs": {
+    "chat": {
+      "client_id": null,
+      "callback": null,
+      "max_seconds": 3600
+    },
+    "cli": {
+      "client_id": null,
+      "callback": null,
+      "max_seconds": 1800
+    }
+  },
+  "required_checks": [
+    "G1",
+    "G2-IAM",
+    "G2-MCP",
+    "issuer_response",
+    "transport_tls",
+    "revocation_delivery",
+    "test_identity_and_cost_approval",
+    "cleanup_owner"
+  ],
+  "after_use": [
+    "disconnect_clients",
+    "revoke_test_grants",
+    "delete_disposable_tenant",
+    "stop_ingress",
+    "check_unreachable"
+  ]
+}
