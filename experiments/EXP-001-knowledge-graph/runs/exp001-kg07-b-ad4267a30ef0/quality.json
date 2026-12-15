@@ -1,0 +1,1 @@
+{"counter":{"FAILED":2,"NO_ADMISSIBLE_CLAIM":241,"PENDING":1},"human_disposition":null,"human_receipt":null,"independent_human":0,"labels":{"PENDING":1},"precision":null,"reason":"No live admission. P1 requires explicit evidence of actual use, scope and time.","recall":null,"technical_modalities":{"unknown":1},"unresolved":220,"verified_accepted":0}
