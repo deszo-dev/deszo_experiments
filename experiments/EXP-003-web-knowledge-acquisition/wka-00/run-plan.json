@@ -1,0 +1,27 @@
+{
+  "run_id": "wka00-20261215-a",
+  "protocol": "0.1.0",
+  "freeze": "8904847ef87de0272827e6d2293f27728550cb84",
+  "prepared_at": "2026-12-15T16:34:30.649Z",
+  "authorization": "Распоряжение владельца в текущей сессии от 2026-12-15 начать WKA-00 после фиксации без начальных лимитов. Область и обращение с материалами определены в PROTOCOL.md, раздел «Допуск и условия».",
+  "account": "chatgpt",
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "limits": null,
+  "limits_reason": "По решению владельца ограничения при необходимости вводятся по ходу исследования.",
+  "inputs": {
+    "matrix.json": "4e51dd25c5b00e213b893c7fb651e78a74794507dbd8d51fdeb6f8f1d25fc245",
+    "prompts.json": "3e2f7b6fac85881d3b99e87f6914e2925db9445262abe4aa10fa416c00e48add",
+    "sources.json": "14ae3cb08fe13b99e943ef1ea1c31fd9263906aad860a4bf92afea11150abce4",
+    "result.schema.json": "a8d1d100c2a017b5204a2ed91d66163a693ba4c1782c3bf5ea6f7e878ce2437f",
+    "L.txt": "9e146722b35b0206933d49c55c7345756bbc147d6ba0b25e937d389e7c86b8bb"
+  },
+  "prompts": {
+    "search": "62b9bc529ecca876b75d7e0b096c332cdca81ff2d6f9f91a09879875798cb3d8",
+    "H": "45be6333f788e035f8a978e6dada5f535ab1777f169c5efcdb4687f6c01bcb1c",
+    "P": "080be8cfc9fb7456fba4e0b9195a5b5b0d3c3a0f637246443e4f89491e5cb61b",
+    "N": "9a86db00f88c8dfdbcf1547378489729cf3809c002a01a6e20a036e244fee5bc"
+  },
+  "matrix": "matrix.json",
+  "local_first": "T0"
+}
