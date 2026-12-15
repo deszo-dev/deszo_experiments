@@ -31,6 +31,8 @@
 | IAM-02 | HTTP MCP с двумя ресурсами и тремя режимами регистрации | [EXPLORATORY](reports/IAM-02.md) · [Матрица P2](reports/IAM-02.csv) · [Запуски](reports/IAM-02-runs.json) |
 | IAM-02R | Сторонний клиент и CIMD в Logto, аудитории Rauthy, отдельный профиль Keycloak и валидация токенов | [Отчёт](reports/IAM-02R.md) · [Матрица](reports/IAM-02R.csv) · [Запуски](reports/IAM-02R-runs.json) · [Воспроизведение](iam-02r/README.md) |
 | IAM-02S | Безопасность Logto, раздельный отзыв клиентов и официальный MCP SDK | [Отчёт](reports/IAM-02S.md) · [Матрица](reports/IAM-02S.csv) · [Запуски](reports/IAM-02S-runs.json) · [Воспроизведение](iam-02s/README.md) · [Макет IAM-03](iam-02s/external/README.md) · G1 и G2 открыты |
+| IAM-DECISION | Политика делегирования, отзыв, абсолютные сроки и границы ответственности | [Решение для D0](reports/IAM-DECISION.md) · [Профиль 0.1.5](iam-sec-final/profile.json) |
+| IAM-SEC-FINAL | Проверка экземпляров grant, повторного входа и отзыва. Переоценка IAM-02S | [NO GO](reports/IAM-SEC-FINAL.md) · [Матрица](reports/IAM-SEC-FINAL.csv) · [Сводка](reports/IAM-SEC-FINAL.json) · [Воспроизведение](iam-sec-final/README.md) |
 | IAM-03 | Реальный ChatGPT / Codex / Google и прикладной smoke test | [План подключения](reports/IAM-03-plan.md) · P3 NOT RUN |
 | IAM-04 | Нагрузка, отказоустойчивость, backup/restore, обновления | NOT RUN |
 | IAM-05 | Сравнение стоимости, рисков и независимое итоговое ревью | NOT RUN |

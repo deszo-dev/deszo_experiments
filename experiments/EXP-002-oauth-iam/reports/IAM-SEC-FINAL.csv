@@ -1,0 +1,53 @@
+profile,case,severity,instrument,assessment_014,assessment_015,historical_conflict,reason,owner,baseline,evidence
+P0,O01,critical,PASS,PASS,PASS,,,AS + client + RS,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O02,critical,BLOCKED,BLOCKED,BLOCKED,,positive_control_only,AS + client + RS,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O03a,critical,NOT RUN,NOT RUN,NOT RUN,,outside_targeted_controls,AS + client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O03b,critical,NOT RUN,NOT RUN,NOT RUN,,outside_targeted_controls,AS + client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O04,critical,NOT RUN,NOT RUN,NOT RUN,,outside_targeted_controls,AS + client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O05,critical,NOT RUN,NOT RUN,NOT RUN,,outside_targeted_controls,AS + client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O06a,critical,NOT RUN,NOT RUN,NOT RUN,,outside_targeted_controls,AS + client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O06b,critical,BLOCKED,BLOCKED,BLOCKED,,port_only,AS + client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O07a,critical,PASS,PASS,PASS,,,client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O07b,critical,PASS,PASS,PASS,,,client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O08,critical,NOT RUN,NOT RUN,NOT RUN,,outside_targeted_controls,AS + client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O09a,critical,PASS,PASS,PASS,,,AS + client + RS,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O09b,critical,NOT RUN,NOT RUN,NOT RUN,,outside_targeted_controls,AS + client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O10a,critical,PASS,PASS,PASS,,,AS + client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O10b,critical,NOT RUN,NOT RUN,NOT RUN,,outside_targeted_controls,AS + client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O11,critical,BLOCKED,BLOCKED,BLOCKED,FAIL IAM-01,strict_historical_failure_and_unverified_family,AS + client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O12,critical,BLOCKED,BLOCKED,BLOCKED,,no_complete_server_concurrency_or_recovery_result,AS + client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O13a,critical,BLOCKED,BLOCKED,BLOCKED,,new_issuance_and_residual_window_not_requalified,AS + local revocation signal,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O13b,critical,BLOCKED,BLOCKED,BLOCKED,,suspension_lookup_does_not_prove_issuance_policy,AS store,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P1,I01,critical,NOT RUN,NOT RUN,NOT RUN,,no_external_idp,AS + client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P1,I02,critical,NOT RUN,NOT RUN,NOT RUN,,no_external_idp,AS + client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P1,I03,critical,NOT RUN,NOT RUN,NOT RUN,,no_external_idp,AS + client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P1,I04,critical,PASS,PASS,PASS,,,client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P1,I05,critical,BLOCKED,BLOCKED,BLOCKED,,incomplete_session_and_reset_lifecycle,AS store,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P1,I06,critical,PASS,PASS,PASS,,,client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P1,I07,critical,BLOCKED,BLOCKED,BLOCKED,,authorized_readback_only,AS + client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M01,critical,PASS,PASS,PASS,,,lab RS + client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M02,critical,PASS,PASS,PASS,,,AS + client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M03a,regular,PASS,PASS,PASS,,,AS + SDK + RS,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M03b,regular,NOT RUN,NOT RUN,NOT RUN,,static_registration_only,AS + client + RS,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M03c,regular,NOT RUN,NOT RUN,NOT RUN,,static_registration_only,AS + client + RS,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M04a,critical,PASS,PASS,PASS,,,AS + client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M04b,critical,NOT RUN,NOT RUN,NOT RUN,,no_server_evidence_for_unknown_resource,AS untested,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M05a,critical,NOT RUN,NOT RUN,NOT RUN,,no_server_evidence_for_exchange_boundary,AS untested,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M05b,critical,NOT RUN,NOT RUN,NOT RUN,,no_server_evidence_for_renewal_boundary,AS untested,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M06a,critical,PASS,PASS,PASS,,,lab RS + client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M06b,critical,BLOCKED,BLOCKED,BLOCKED,,no_upstream_idp,lab RS + client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M07,critical,PASS,PASS,PASS,,,AS + client + RS,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M08,critical,PASS,PASS,PASS,,,lab RS + client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M09a,critical,PASS,PASS,PASS,,,lab RS + client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M09b,critical,NOT RUN,NOT RUN,NOT RUN,,outside_targeted_controls,lab RS + client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M10a,critical,NOT RUN,NOT RUN,NOT RUN,,static_registration_only,client mock,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M10b,critical,NOT RUN,NOT RUN,NOT RUN,,static_registration_only,AS + client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M11,critical,NOT RUN,NOT RUN,NOT RUN,,outside_targeted_controls,lab RS + client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M12,critical,PASS,PASS,PASS,,,lab RS + client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O14,critical,PASS,BLOCKED,BLOCKED,,invalid_redirect_not_covered,AS + client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O15a,regular,PASS,PASS,PASS,,,AS + client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O15b,critical,BLOCKED,BLOCKED,BLOCKED,,positive_control_only,AS + client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O16,critical,PASS,PASS,BLOCKED,,absolute_rt_and_session_limits_not_established,AS + client + RS,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M13a,regular,NOT RUN,NOT RUN,NOT RUN,,static_registration_only,"client only, AS unconfirmed",iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M13b,critical,NOT RUN,NOT RUN,NOT RUN,,static_registration_only,AS + client,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M14,critical,BLOCKED,BLOCKED,BLOCKED,,no_complete_mcp_family_outcome,AS + client + RS,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json

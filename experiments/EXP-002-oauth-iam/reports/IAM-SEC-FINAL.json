@@ -1,0 +1,65 @@
+{
+  "assessment": {
+    "P0": {
+      "BLOCKED": 9,
+      "NOT RUN": 8,
+      "PASS": 6
+    },
+    "P1": {
+      "BLOCKED": 2,
+      "NOT RUN": 3,
+      "PASS": 2
+    },
+    "P2": {
+      "BLOCKED": 2,
+      "NOT RUN": 11,
+      "PASS": 9
+    }
+  },
+  "baseline": "iam02s-a5-80e5354298",
+  "gate": {
+    "G1": "OPEN",
+    "G2-IAM": "OPEN",
+    "G2-MCP": "OPEN",
+    "external": "NO GO",
+    "production": "NO GO"
+  },
+  "hashes": {
+    "reports/IAM-02S-runs.json": "d1573d1bf17a85f4f58d132c9b0b994456270ca5f5e96b9b20fd7506945c8e02",
+    "reports/IAM-02S.csv": "287e3f48b93d67d6b42ce0d85aaa8b786ae76e4d3f3409f9e8df310b9de71bca",
+    "runs/iam01-a5-f1f7177a8b/cases.json": "981137f35623d19c2ac9846a2fe83407190b5e39c79ebd5ce13a786a8dd6cf9c",
+    "runs/iam02s-a5-80e5354298/cases.json": "fdb0cd35d966c1ae554a8bd242c37ecd65a80603d24d8245e04414a5dc2e3624",
+    "runs/iamfinal-a5-4ed9937f3f/cases.json": "bd9e6f9f30a8d3bbfb5ebfdb113c535a825cfb1318fb310e42c92be264f9040b",
+    "runs/iamfinal-a5-4ed9937f3f/manifest.json": "ded8f205b1cdda8563d172aed55609ebeb4dcfaf2857ab2118993fafc38c8d56"
+  },
+  "history": {
+    "O11": "FAIL"
+  },
+  "measurements": {
+    "grant_claim": "PASS",
+    "independence": "PASS",
+    "lifetime": "PASS",
+    "reauthorize": "PASS",
+    "reconcile": "PASS",
+    "suspension": "PASS"
+  },
+  "review": {
+    "R16": "PASS local module",
+    "R17": "PARTIAL",
+    "R18": "NO GO, incomplete AS evidence"
+  },
+  "reviewed_commit": "a83aeafd478633e86f538f05965e903fa1a360cc",
+  "revision": "19d2a15bd71b1bb17b93f9b06c75214193b691c1",
+  "run": "iamfinal-a5-4ed9937f3f",
+  "samples_ms": {
+    "reconcile": 47,
+    "suspension": 62
+  },
+  "scope": "Reassessment of IAM-02S. No new AS gate evidence credited.",
+  "storage": {
+    "enforcement": "UNVERIFIED",
+    "rt_over_target_s": 11,
+    "session_over_target_s": 1123201
+  },
+  "version": "0.1.5"
+}

@@ -1,0 +1,87 @@
+[
+  {
+    "id": "grant_claim",
+    "verdict": "PASS",
+    "utc": "2026-12-15T06:07:56+00:00",
+    "config_http": 201,
+    "readback": true,
+    "signed": true,
+    "api_match": true,
+    "explicit_local_approval": true,
+    "read": 200,
+    "rotations": 2,
+    "rotated": true,
+    "same_instance": true,
+    "grant_lifetime_s": 15552000,
+    "refresh_rs": 200
+  },
+  {
+    "id": "lifetime",
+    "verdict": "PASS",
+    "utc": "2026-12-15T06:07:56+00:00",
+    "observed_only": true,
+    "rt_rows": 3,
+    "active_rows": 1,
+    "grant_count": 1,
+    "dated_rows": 3,
+    "first_ttl_s": 86400,
+    "expiry_shift_s": 11,
+    "span_s": 86411,
+    "session_s": 1209601
+  },
+  {
+    "id": "independence",
+    "verdict": "PASS",
+    "utc": "2026-12-15T06:07:59+00:00",
+    "same_user_client": true,
+    "different_instances": true,
+    "both_current": true
+  },
+  {
+    "id": "reconcile",
+    "verdict": "PASS",
+    "utc": "2026-12-15T06:07:59+00:00",
+    "delete": 204,
+    "missing_in_directory": true,
+    "old_denied": true,
+    "still_unexpired": true,
+    "sibling_read": true,
+    "change_ms": 47,
+    "first_check_ms": 47,
+    "source": "management_pull",
+    "old_bearer_sent": false
+  },
+  {
+    "id": "reauthorize",
+    "verdict": "PASS",
+    "utc": "2026-12-15T06:08:03+00:00",
+    "distinct_new": true,
+    "other_process": {
+      "decisions": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "only_live_lookups": true
+    },
+    "initial_and_successor_denied": true,
+    "deny_without_query": true,
+    "sibling_and_new_read": true,
+    "store_reopened": true,
+    "clocks_before_expiry": true,
+    "old_bearer_sent": false
+  },
+  {
+    "id": "suspension",
+    "verdict": "PASS",
+    "utc": "2026-12-15T06:08:03+00:00",
+    "status": 200,
+    "confirmed": true,
+    "initiator_denied": true,
+    "sibling_denied_locally": true,
+    "still_unexpired": true,
+    "first_check_ms": 62,
+    "old_bearer_sent": false
+  }
+]
