@@ -1,0 +1,165 @@
+{
+  "stage": "IAM-V1-QUALIFICATION",
+  "revision": "0.2.0-q1",
+  "owner_profile": "iam-v1/profile.json",
+  "oracle": "iam-v1/CASES.json",
+  "fixtures": "iam-00/D0.json",
+  "input_commit": "696c8cf9b109a78cfe3cd3340de6c9260aae1415",
+  "authority": "Local disposable D0 only. No external account, paid work, public route, production grant or provider modification.",
+  "edition": "Keycloak upstream Community 26.8.2",
+  "arms": {
+    "K-STABLE-V1": {
+      "flags": [],
+      "status": "INCOMPATIBLE",
+      "reason": "No AS resource binding. Stop Q0 before runtime.",
+      "lineage": "A1"
+    },
+    "K-RESOURCE-V1": {
+      "flags": [
+        "resource-indicators"
+      ],
+      "status": "NEED TEST",
+      "lineage": "A1x",
+      "delta": "No CIMD, no dynamic registration used. Agent offline scope, single target per grant, two static clients and user-client group policy."
+    }
+  },
+  "timing": "Target configuration only. No clock manipulation or diagnostic scaling. No week-long test without separate authorization.",
+  "mode": "offline agents and online BFF in one configuration. Never credit one client mode to another. Ordinary logout terminates only the DESZO web session.",
+  "selection": "Retain every attempt with its own code and configuration hashes. Use the last complete run on the frozen revision, never union observations. Incomplete run for diagnostics only. Reproducible product failure stops qualification. External and operations remain unexecuted. No N/A or qualification without independent review.",
+  "limits": {
+    "vcpu": 4,
+    "ram_mib": 4096,
+    "disk_gib": 20,
+    "host_free_min_gib": 24,
+    "max_runtime_s": 1200,
+    "container_caps": {
+      "app": [
+        1.75,
+        1792
+      ],
+      "up": [
+        1.25,
+        1440
+      ],
+      "db": [
+        0.75,
+        640
+      ],
+      "gateway": [
+        0.25,
+        192
+      ]
+    },
+    "logs": "local 2 x 1 MiB per service",
+    "pull": "never",
+    "bind": "127.0.0.1",
+    "ports": [
+      443,
+      8765,
+      8766,
+      19443,
+      19444
+    ],
+    "tls": "ephemeral CA for HTTP clients and AS trust, per-run browser SPKI pin",
+    "clock_skew_allowance_s": 0
+  },
+  "realm": {
+    "accessTokenLifespan": 300,
+    "accessCodeLifespan": 60,
+    "revokeRefreshToken": true,
+    "refreshTokenMaxReuse": 0,
+    "ssoSessionMaxLifespan": 28800,
+    "ssoSessionIdleTimeout": 1800,
+    "clientSessionIdleTimeout": 1800,
+    "clientSessionMaxLifespan": 28800,
+    "rememberMe": false,
+    "offlineSessionIdleTimeout": 604800,
+    "clientOfflineSessionIdleTimeout": 604800,
+    "offlineSessionMaxLifespanEnabled": false,
+    "clientOfflineSessionMaxLifespan": 0,
+    "eventsEnabled": true,
+    "adminEventsEnabled": true,
+    "adminEventsDetailsEnabled": false
+  },
+  "resources": {
+    "rs-a": "https://a.iam.test/mcp",
+    "rs-b": "https://b.iam.test/mcp",
+    "web-api": "https://web.iam.test:19444/api"
+  },
+  "clients": {
+    "chat": {
+      "id": "deszo-chatgpt",
+      "target": "rs-a",
+      "registered": "https://client.iam.test/cb",
+      "callback": "https://client.iam.test/cb",
+      "mode": "offline",
+      "auth": "none"
+    },
+    "codex": {
+      "id": "deszo-codex",
+      "target": "rs-a",
+      "registered": "http://127.0.0.1/cb",
+      "callback": "http://127.0.0.1:8765/cb",
+      "alternate": "http://127.0.0.1:8766/cb",
+      "mode": "offline",
+      "auth": "none"
+    },
+    "web": {
+      "id": "deszo-web",
+      "target": "web-api",
+      "registered": "https://web.iam.test:19444/cb",
+      "callback": "https://web.iam.test:19444/cb",
+      "mode": "online",
+      "auth": "client_secret_post"
+    },
+    "control": {
+      "id": "d0-b",
+      "target": "rs-b",
+      "registered": "https://b.iam.test/cb",
+      "callback": "https://b.iam.test/cb",
+      "mode": "online",
+      "auth": "none"
+    }
+  },
+  "client_policy": {
+    "pkce": "S256",
+    "grant": "authorization_code",
+    "implicit": false,
+    "password": false,
+    "service_accounts": false,
+    "scope": "research:read",
+    "consent_for": [
+      "chat",
+      "codex",
+      "control"
+    ],
+    "allow_cimd": false,
+    "dynamic_registration_used": false,
+    "issuer_parameter": true,
+    "offline_only": [
+      "chat",
+      "codex"
+    ],
+    "agent_client_idle_s": 604800,
+    "offline_risk": "Persists after browser logout, no absolute offline max selected. Use only with explicit consent and group revocation. Agents hold their own credentials, Accounts does not.",
+    "admin_roles": [
+      "view-realm",
+      "view-clients",
+      "view-users",
+      "query-users",
+      "manage-users",
+      "view-events"
+    ],
+    "admin_use": "Temporary lab operator for synthetic user administration, audit and readback only. No admin scopes on business clients."
+  },
+  "mcp": {
+    "version": "2026-07-28",
+    "sdk": "2.3.0",
+    "lock": "iam-02s/requirements.txt",
+    "read_tool": "research_list",
+    "execution": false,
+    "paid": false,
+    "passthrough": false
+  },
+  "review": "EXPLORATORY / REVIEW PENDING"
+}

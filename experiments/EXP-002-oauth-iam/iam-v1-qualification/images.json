@@ -1,0 +1,89 @@
+{
+  "stage": "IAM-V1-QUALIFICATION",
+  "date_utc": "2026-12-15",
+  "images": {
+    "A1": {
+      "tag": "quay.io/keycloak/keycloak:26.8.2",
+      "index": "sha256:8671e6d0c04be1cbad611282a4f01180c548af08a2b028686b00245e90c24406",
+      "platform": "linux/amd64",
+      "image": "quay.io/keycloak/keycloak@sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4",
+      "local_id": "sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4",
+      "local_platform": "linux/amd64",
+      "local_version": "26.8.2",
+      "oci_revision": "26018f2a4c6155cfe2c28f078996390bf5191946",
+      "created": "2026-12-14T07:52:09.427796614Z",
+      "index_digest": "sha256:8671e6d0c04be1cbad611282a4f01180c548af08a2b028686b00245e90c24406",
+      "index_amd64": [
+        "sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4"
+      ],
+      "platform_digest": "sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4",
+      "config_digest": "sha256:d72eb68fef4720057461b3f383b4a1fb56e635c6300223d950455bde0f440f2a",
+      "tag_digest": "sha256:8671e6d0c04be1cbad611282a4f01180c548af08a2b028686b00245e90c24406",
+      "tag_amd64": [
+        "sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4"
+      ]
+    },
+    "db": {
+      "tag": "docker.io/library/postgres:17.11-alpine3.23",
+      "index": "sha256:3a5d537cf82c9dc297fe985add4a7e1111b5c9ec52439073968d0fec9cf1ed08",
+      "platform": "linux/amd64",
+      "image": "docker.io/library/postgres@sha256:d680ba94a0b8e53652a59432dd9af9a84cf5029b4c8501f509bcd1e8f4587f6c",
+      "local_id": "sha256:d680ba94a0b8e53652a59432dd9af9a84cf5029b4c8501f509bcd1e8f4587f6c",
+      "local_platform": "linux/amd64",
+      "local_version": null,
+      "oci_revision": null,
+      "created": "2026-11-05T19:09:58.98075357Z",
+      "index_digest": "sha256:3a5d537cf82c9dc297fe985add4a7e1111b5c9ec52439073968d0fec9cf1ed08",
+      "index_amd64": [
+        "sha256:d680ba94a0b8e53652a59432dd9af9a84cf5029b4c8501f509bcd1e8f4587f6c"
+      ],
+      "platform_digest": "sha256:d680ba94a0b8e53652a59432dd9af9a84cf5029b4c8501f509bcd1e8f4587f6c",
+      "config_digest": "sha256:094ecc9ca4ea66931822a93f1d814e059deda57f355d9416fa72f85170871cb7",
+      "tag_digest": "sha256:3a5d537cf82c9dc297fe985add4a7e1111b5c9ec52439073968d0fec9cf1ed08",
+      "tag_amd64": [
+        "sha256:d680ba94a0b8e53652a59432dd9af9a84cf5029b4c8501f509bcd1e8f4587f6c"
+      ]
+    },
+    "proxy": {
+      "tag": "docker.io/library/caddy:2-alpine",
+      "index": "sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "platform": "linux/amd64",
+      "image": "docker.io/library/caddy@sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424",
+      "local_id": "sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424",
+      "local_platform": "linux/amd64",
+      "local_version": "v2.11.9",
+      "oci_revision": null,
+      "created": "2026-11-05T19:37:08.620385055Z",
+      "index_digest": "sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "index_amd64": [
+        "sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424"
+      ],
+      "platform_digest": "sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424",
+      "config_digest": "sha256:5813f7eb9b94fac4970f9f576695fe1ed1d53d41586fd3eaa350caf7c4627d9c",
+      "tag_digest": "sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "tag_amd64": [
+        "sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424"
+      ]
+    }
+  },
+  "source": "iam-01/images.json",
+  "binary_evidence": "iam-keycloak-final/images.json (identical manifest, prior JVM and five Maven module comparisons; no new JAR extraction)",
+  "method": "SHA-256 over raw OCI index, tag and platform manifests via buildx imagetools inspect; Engine local ID and platform. No runtime inference.",
+  "preflight": {
+    "context": "desktop-linux",
+    "driver": "docker",
+    "buildkit": "0.34.2",
+    "engine": "29.9.3",
+    "cpu": 8,
+    "ram": 8221057024,
+    "active_containers": 2,
+    "active_exp002": 0,
+    "build_cache_gb": 21.44,
+    "volumes_gb": 50.2,
+    "host_free": 38245163008,
+    "docker_disk_free_kib": 892950236,
+    "host": "Windows Docker Desktop WSL2",
+    "utc": "2026-12-15T18:34Z",
+    "build": "none"
+  }
+}
