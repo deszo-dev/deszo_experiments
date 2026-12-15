@@ -103,6 +103,11 @@ class Log:
             self.item(p["item"], t.endswith("started"))
         elif t == "thread/tokenUsage/updated":
             self.info["usage"] = p["tokenUsage"]["total"]
+        elif t == "account/rateLimits/updated":
+            snapshot = p.get("rateLimits", {})
+            windows = {name: {k: snapshot[name].get(k) for k in ("windowDurationMins", "usedPercent")}
+                       for name in ("primary", "secondary") if isinstance(snapshot.get(name), dict)}
+            self.info.setdefault("rate_windows", []).append(windows)
         elif t in {"turn.completed", "turn/finished", "turn/completed", "turn.failed"}:
             if not app:
                 self.info["usage"] = p.get("usage")
