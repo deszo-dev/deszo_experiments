@@ -43,6 +43,9 @@ class Stack(lab.Lab):
         realm = self.path / "lab-realm.json"
         d = json.loads(realm.read_bytes())
         d.update(CFG["realm"])
+        for user in d["users"]:
+            if user["username"] in CFG["offline_fixture_users"]:
+                user["realmRoles"] = [OFF]
         d["attributes"] = {"CreateDefaultClientScopes": "true"}
         d["clientScopes"] = [s for s in d["clientScopes"] if s["name"] == READ]
         read = next(s for s in d["clientScopes"] if s["name"] == READ)
@@ -118,6 +121,19 @@ class Stack(lab.Lab):
             ]
             d["clients"].append(c)
         lab.write(realm, d)
+        # Standard discovery configuration, shared by the two native metadata providers.
+        # The service must also demonstrate both advertised D0 client modes.
+        app = self.stack["services"]["app"]
+        lab.write(
+            self.path / "methods.json",
+            {"token_endpoint_auth_methods_supported": CFG["discovery_methods"]},
+        )
+        target = "/opt/keycloak/conf/methods.json"
+        app["volumes"].append(self.mount("methods.json", target))
+        for provider in ("openid-configuration", "oauth-authorization-server"):
+            app["command"].append(
+                f"--spi-well-known--{provider}--openid-configuration-override={target}"
+            )
         self.stack["services"]["app"]["command"].append(
             "--features=resource-indicators"
         )
@@ -286,6 +302,11 @@ class Browser(Suite):
             require("code" in f.callback, "callback_no_code")
             r = f.exchange(resource=uri)
             observation["exchange"] = status(r)
+            diag["exchange"] = status(r)
+            if not r.ok:
+                diag["offline_not_allowed"] = (
+                    token_json(r).get("error") == "not_allowed"
+                )
             require(r.status_code == 200, "exchange_" + status(r))
             data = token_json(r)
             identity = self.verify(data["id_token"], x["id"], f.nonce)
@@ -354,6 +375,14 @@ def readback(session, out):
     realm = query(session, "")
     out["realm"] = {k: realm.get(k) for k in CFG["realm"]}
     out["realm_match"] = out["realm"] == CFG["realm"]
+    out["offline_assigned"] = {}
+    for name in CFG["offline_fixture_users"]:
+        users = query(session, "users?username=" + name + "&exact=true")
+        require(len(users) == 1, "fixture_identity")
+        roles = query(
+            session, "users/" + users[0]["id"] + "/role-mappings/realm/composite"
+        )
+        out["offline_assigned"][name] = any(r["name"] == OFF for r in roles)
     data = {c["clientId"]: c for c in query(session, "clients")}
     out["clients"] = {}
     ids = {}
