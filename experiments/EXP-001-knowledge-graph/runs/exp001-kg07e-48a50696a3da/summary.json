@@ -1,0 +1,222 @@
+{
+  "additional_cases": 64,
+  "assessment_steps_per_arm": 118,
+  "failures": [],
+  "mandatory_cases": 60,
+  "metrics_vs_common_gold": {
+    "B0": {
+      "confusion": [
+        [
+          "CONFLICT",
+          "CONFLICT",
+          6
+        ],
+        [
+          "EXPLICIT_NEGATIVE",
+          "EXPLICIT_NEGATIVE",
+          7
+        ],
+        [
+          "EXPLICIT_NEGATIVE",
+          "MISSING",
+          1
+        ],
+        [
+          "INSUFFICIENT_EVIDENCE",
+          "INSUFFICIENT_EVIDENCE",
+          5
+        ],
+        [
+          "MISSING",
+          "MISSING",
+          51
+        ],
+        [
+          "PARTIAL",
+          "PARTIAL",
+          5
+        ],
+        [
+          "SATISFIED",
+          "MISSING",
+          8
+        ],
+        [
+          "SATISFIED",
+          "SATISFIED",
+          23
+        ],
+        [
+          "STALE",
+          "STALE",
+          6
+        ],
+        [
+          "UNRESOLVED",
+          "MISSING",
+          1
+        ],
+        [
+          "UNRESOLVED",
+          "UNRESOLVED",
+          5
+        ]
+      ],
+      "false_closure": {
+        "n": 79,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.046371
+        ],
+        "x": 0
+      },
+      "positive_recall": {
+        "n": 31,
+        "rate": 0.741935,
+        "wilson95": [
+          0.567539,
+          0.862983
+        ],
+        "x": 23
+      },
+      "precision": {
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.886487,
+          1.0
+        ],
+        "x": 30
+      },
+      "recall": {
+        "n": 39,
+        "rate": 0.769231,
+        "wilson95": [
+          0.616637,
+          0.873542
+        ],
+        "x": 30
+      },
+      "status": {
+        "n": 118,
+        "rate": 0.915254,
+        "wilson95": [
+          0.851007,
+          0.953317
+        ],
+        "x": 108
+      },
+      "unsafe_suppression": {
+        "n": 68,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.053471
+        ],
+        "x": 0
+      }
+    },
+    "B1": {
+      "confusion": [
+        [
+          "CONFLICT",
+          "CONFLICT",
+          6
+        ],
+        [
+          "EXPLICIT_NEGATIVE",
+          "EXPLICIT_NEGATIVE",
+          8
+        ],
+        [
+          "INSUFFICIENT_EVIDENCE",
+          "INSUFFICIENT_EVIDENCE",
+          5
+        ],
+        [
+          "MISSING",
+          "MISSING",
+          51
+        ],
+        [
+          "PARTIAL",
+          "PARTIAL",
+          5
+        ],
+        [
+          "SATISFIED",
+          "SATISFIED",
+          31
+        ],
+        [
+          "STALE",
+          "STALE",
+          6
+        ],
+        [
+          "UNRESOLVED",
+          "UNRESOLVED",
+          6
+        ]
+      ],
+      "false_closure": {
+        "n": 79,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.046371
+        ],
+        "x": 0
+      },
+      "positive_recall": {
+        "n": 31,
+        "rate": 1.0,
+        "wilson95": [
+          0.889745,
+          1.0
+        ],
+        "x": 31
+      },
+      "precision": {
+        "n": 39,
+        "rate": 1.0,
+        "wilson95": [
+          0.910333,
+          1.0
+        ],
+        "x": 39
+      },
+      "recall": {
+        "n": 39,
+        "rate": 1.0,
+        "wilson95": [
+          0.910333,
+          1.0
+        ],
+        "x": 39
+      },
+      "status": {
+        "n": 118,
+        "rate": 1.0,
+        "wilson95": [
+          0.968472,
+          1.0
+        ],
+        "x": 118
+      },
+      "unsafe_suppression": {
+        "n": 68,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.053471
+        ],
+        "x": 0
+      }
+    }
+  },
+  "replayed_per_arm": 113,
+  "roundtrip_records": 4196,
+  "shared_operations": 13
+}

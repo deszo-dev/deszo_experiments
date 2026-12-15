@@ -1,0 +1,630 @@
+{
+  "adversarial": {
+    "answers_sha256": "48240d35a42713c1c5aabb57196aaedc208b9e079ef478b9ee168319bf9f5a77",
+    "assessment_steps_per_arm": 34,
+    "bindings_sha256": "e16bf0c9594e0d5156ffd310b65f1868b4292b84cf532eb169a78974193a6269",
+    "dispatch_fraction_checks": 3,
+    "erasures": [
+      {
+        "arm": "B0",
+        "deleted_index": 0,
+        "remaining_sources": 1,
+        "reopened": "INSUFFICIENT_EVIDENCE",
+        "replayed_stale": 0,
+        "requirement": "4960e8f3c6f057c35f877081d93325ce28394bf9baf6ec344ef9e51367e9a8d2",
+        "stale_cache": 0,
+        "stale_research": 0,
+        "survivor": "src:pair80-B"
+      },
+      {
+        "arm": "B0",
+        "deleted_index": 1,
+        "remaining_sources": 1,
+        "reopened": "INSUFFICIENT_EVIDENCE",
+        "replayed_stale": 0,
+        "requirement": "6f2909f20b8242bbeb5b7a5610f2ced9e8567d419c4dc9a82879d68436ca29cc",
+        "stale_cache": 0,
+        "stale_research": 0,
+        "survivor": "src:pair81-A"
+      },
+      {
+        "arm": "B1",
+        "deleted_index": 0,
+        "remaining_sources": 1,
+        "reopened": "INSUFFICIENT_EVIDENCE",
+        "replayed_stale": 0,
+        "requirement": "a231d4af0a05d777d1a69c609c9aa91afdfa05d17324f82b01d7cdb6a3eef100",
+        "stale_cache": 0,
+        "stale_research": 0,
+        "survivor": "src:pair82-B"
+      },
+      {
+        "arm": "B1",
+        "deleted_index": 1,
+        "remaining_sources": 1,
+        "reopened": "INSUFFICIENT_EVIDENCE",
+        "replayed_stale": 0,
+        "requirement": "dbf551260197b69c9c766ba7293cf1122b2209be4204ddbc780318c3f3da2d9f",
+        "stale_cache": 0,
+        "stale_research": 0,
+        "survivor": "src:pair83-A"
+      }
+    ],
+    "input_sha256": "174334a79dc1c0808c3a7f2ea5bda6233eb074907289c766e9a5be8a28ae9299",
+    "raw_sha256": "12be1ae56ff773a534f5d69fe287e0d6198d7729ea1308f520bedb04f78ec2f0",
+    "rejected_premise_mutations": 7,
+    "space": {
+      "after": {
+        "guest_free": 914352697344,
+        "guest_ram_free": 6296780800,
+        "host_bytes": 510498508800,
+        "host_free": 66636128256,
+        "host_ram_free": 1778565120,
+        "vhdx_bytes": 133747965952
+      },
+      "before": {
+        "guest_free": 914352697344,
+        "guest_ram_free": 6301945856,
+        "host_bytes": 510498508800,
+        "host_free": 66636341248,
+        "host_ram_free": 1867603968,
+        "vhdx_bytes": 133747965952
+      },
+      "initialized": {
+        "guest_free": 914312105984,
+        "guest_ram_free": 6253113344,
+        "host_bytes": 510498508800,
+        "host_free": 66636320768,
+        "host_ram_free": 1852674048,
+        "vhdx_bytes": 133747965952
+      },
+      "loaded": {
+        "guest_free": 914310606848,
+        "guest_ram_free": 6256349184,
+        "host_bytes": 510498508800,
+        "host_free": 66636128256,
+        "host_ram_free": 1813749760,
+        "vhdx_bytes": 133747965952
+      }
+    }
+  },
+  "answers_sha256": "b54fa43ce6056cffd991df121a6977066344c938c44a5586440bf343e2334529",
+  "binary_sha256": "b12194a8057fbd9363d5a3d6fe7bdb555142e5e6384869bc69fabf6caaa6178d",
+  "cache_roundtrips": {
+    "d0": 118,
+    "extra": 34,
+    "history": 15
+  },
+  "commit": "8eddb2cc591a1a6444ed0f3261f94706c1ad5c42",
+  "dataset": {
+    "bindings.json": "e4edd8b550e2168d2662d3d280bda99c0335996202972bb848f96ebe4c8929dd",
+    "input.json": "36fe64f1cb3d110f6ab44b0e272edb9d309ac50f9d113bc0b0798b986f36e69a"
+  },
+  "dirty": false,
+  "ended_utc": "2026-12-15T06:59:18+00:00",
+  "environment": {
+    "allocation": {
+      "db": {
+        "memory_mib": 3072,
+        "vcpu": 3
+      },
+      "harness": {
+        "memory_mib": 1024,
+        "vcpu": 1
+      }
+    },
+    "isolated_stacks": 1,
+    "outbound_network": false,
+    "platform": "linux/amd64",
+    "postgres": {
+      "TimeZone": "UTC",
+      "encoding": "UTF8",
+      "fsync": "on",
+      "full_page_writes": "on",
+      "jit": "off",
+      "locale": "C",
+      "maintenance_work_mem": "128MB",
+      "max_connections": 24,
+      "max_parallel_workers_per_gather": 2,
+      "max_wal_size": "1GB",
+      "shared_buffers": "768MB",
+      "synchronous_commit": "on",
+      "temp_file_limit": "256MB",
+      "work_mem": "4MB"
+    },
+    "public_ports": false,
+    "stack_limits": {
+      "memory_mib": 4096,
+      "swap_mib": 0,
+      "vcpu": 4
+    },
+    "storage": {
+      "guest_reserve_gib": 10,
+      "host_reserve_gib": 20,
+      "host_reserve_percent": 10,
+      "max_log_files_per_container": 3,
+      "max_log_mib_per_file": 10,
+      "max_run_growth_gib": 16,
+      "max_tmpfs_mib_per_container": 128,
+      "preflight": [
+        "host_free_memory",
+        "host_free_disk",
+        "guest_free_disk",
+        "docker_vhdx_growth_on_wsl2"
+      ]
+    }
+  },
+  "generator": {
+    "cli": "FAIL: D0 differs from fixtures/manifest.json",
+    "current_sha256": "50af805049c6126a4c49c7b7fb9f746b8811ef365428241eedabd2049a7f5096",
+    "frozen_commit": "750328021cadc14bef6fb5168954f50a1ffc022c",
+    "frozen_sha256": "ef59a6bcbf3783b192f1485ace7de9c63ce581f5bd8c696a21cc52b887d2b9d2",
+    "identical_bytes": true
+  },
+  "history": {
+    "answers_sha256": "6e4e2180a0675b5e54c655d7f423d2ca51da02916e6fd6baad72d29677daf4de",
+    "bindings_sha256": "8923ab98fe06a855b9ee7461a2756bd9e16ff6cc4bfc9a8f6decf9f7f3f5bfa9",
+    "input_sha256": "df6d70213f766112b8b0d18f4a5f46ba654b9d9b25d0fc8a08fc0055b223bab6",
+    "metrics": {
+      "B0": {
+        "confusion": [
+          [
+            "MISSING",
+            "MISSING",
+            7
+          ],
+          [
+            "SATISFIED",
+            "SATISFIED",
+            5
+          ],
+          [
+            "UNRESOLVED",
+            "UNRESOLVED",
+            3
+          ]
+        ],
+        "false_closure": {
+          "n": 10,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.277533
+          ],
+          "x": 0
+        },
+        "positive_recall": {
+          "n": 5,
+          "rate": 1.0,
+          "wilson95": [
+            0.565518,
+            1.0
+          ],
+          "x": 5
+        },
+        "precision": {
+          "n": 5,
+          "rate": 1.0,
+          "wilson95": [
+            0.565518,
+            1.0
+          ],
+          "x": 5
+        },
+        "recall": {
+          "n": 5,
+          "rate": 1.0,
+          "wilson95": [
+            0.565518,
+            1.0
+          ],
+          "x": 5
+        },
+        "status": {
+          "n": 15,
+          "rate": 1.0,
+          "wilson95": [
+            0.796117,
+            1.0
+          ],
+          "x": 15
+        },
+        "unsafe_suppression": {
+          "n": 10,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.277533
+          ],
+          "x": 0
+        }
+      },
+      "B1": {
+        "confusion": [
+          [
+            "MISSING",
+            "MISSING",
+            6
+          ],
+          [
+            "SATISFIED",
+            "SATISFIED",
+            6
+          ],
+          [
+            "UNRESOLVED",
+            "UNRESOLVED",
+            3
+          ]
+        ],
+        "false_closure": {
+          "n": 9,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.299145
+          ],
+          "x": 0
+        },
+        "positive_recall": {
+          "n": 6,
+          "rate": 1.0,
+          "wilson95": [
+            0.609666,
+            1.0
+          ],
+          "x": 6
+        },
+        "precision": {
+          "n": 6,
+          "rate": 1.0,
+          "wilson95": [
+            0.609666,
+            1.0
+          ],
+          "x": 6
+        },
+        "recall": {
+          "n": 6,
+          "rate": 1.0,
+          "wilson95": [
+            0.609666,
+            1.0
+          ],
+          "x": 6
+        },
+        "status": {
+          "n": 15,
+          "rate": 1.0,
+          "wilson95": [
+            0.796117,
+            1.0
+          ],
+          "x": 15
+        },
+        "unsafe_suppression": {
+          "n": 9,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.299145
+          ],
+          "x": 0
+        }
+      }
+    },
+    "space": {
+      "after": {
+        "guest_free": 914352697344,
+        "guest_ram_free": 6278111232,
+        "host_bytes": 510498508800,
+        "host_free": 66636918784,
+        "host_ram_free": 1831907328,
+        "vhdx_bytes": 133747965952
+      },
+      "before": {
+        "guest_free": 914352697344,
+        "guest_ram_free": 6304772096,
+        "host_bytes": 510498508800,
+        "host_free": 66635857920,
+        "host_ram_free": 1842511872,
+        "vhdx_bytes": 133747965952
+      },
+      "initialized": {
+        "guest_free": 914312105984,
+        "guest_ram_free": 6250840064,
+        "host_bytes": 510498508800,
+        "host_free": 66635853824,
+        "host_ram_free": 1835966464,
+        "vhdx_bytes": 133747965952
+      },
+      "loaded": {
+        "guest_free": 914310852608,
+        "guest_ram_free": 6245113856,
+        "host_bytes": 510498508800,
+        "host_free": 66635816960,
+        "host_ram_free": 1833820160,
+        "vhdx_bytes": 133747965952
+      }
+    }
+  },
+  "host": {
+    "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "docker": {
+      "CgroupVersion": "2",
+      "Driver": "overlayfs",
+      "KernelVersion": "6.6.87.2-microsoft-standard-WSL2",
+      "MemTotal": 8221057024,
+      "NCPU": 8,
+      "ServerVersion": "29.9.3"
+    },
+    "images": {
+      "postgres": "sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7",
+      "rust": "sha256:2775a09d208ff0d7c1f50490c45b62db929e87ba1dcbc3f2132ac71a704bcdd3"
+    },
+    "os": "Windows-10-10.0.26300-SP0"
+  },
+  "integrity": {
+    "after": {
+      "count": 2,
+      "private_returned": false,
+      "public_exact": true,
+      "same_as_absent": true
+    },
+    "before": {
+      "count": 2,
+      "private_returned": false,
+      "public_exact": true,
+      "same_as_absent": true
+    },
+    "input_sha256": "da8553134bc1072c5daf4981def1241bba669a49b99ce854bbf0334d2743a37a",
+    "private_write_denied": true,
+    "rejected": {
+      "R01": 21,
+      "R02": 32,
+      "cache": 6
+    },
+    "response_sha256": "9ebbdc03f6068475f8e9e066cf78f56a574f8bae7e6be38fa1de8319326f5013",
+    "space": {
+      "before": {
+        "guest_free": 914352697344,
+        "guest_ram_free": 6275624960,
+        "host_bytes": 510498508800,
+        "host_free": 66636816384,
+        "host_ram_free": 1823592448,
+        "vhdx_bytes": 133747965952
+      },
+      "initialized": {
+        "guest_free": 914312105984,
+        "guest_ram_free": 6219657216,
+        "host_bytes": 510498508800,
+        "host_free": 66636767232,
+        "host_ram_free": 1833394176,
+        "vhdx_bytes": 133747965952
+      },
+      "loaded": {
+        "guest_free": 914310664192,
+        "guest_ram_free": 6216769536,
+        "host_bytes": 510498508800,
+        "host_free": 66636713984,
+        "host_ram_free": 1829715968,
+        "vhdx_bytes": 133747965952
+      }
+    }
+  },
+  "jsonschema": "4.26.0",
+  "kg01_bytes": {
+    "adversarial.jsonl": true,
+    "cases.jsonl": true,
+    "crates.tsv": true,
+    "examples.json": true,
+    "storage.json": true,
+    "summary.json": true
+  },
+  "mode": "independent technical reproduction, PostgreSQL",
+  "phase": "KG-07E",
+  "postgres": {
+    "bytes": 12198415,
+    "config": {
+      "TimeZone": "UTC",
+      "fsync": "on",
+      "full_page_writes": "on",
+      "jit": "off",
+      "maintenance_work_mem": "128MB",
+      "max_connections": "24",
+      "max_parallel_workers_per_gather": "2",
+      "max_wal_size": "1GB",
+      "server_encoding": "UTF8",
+      "shared_buffers": "768MB",
+      "synchronous_commit": "on",
+      "temp_file_limit": "256MB",
+      "work_mem": "4MB"
+    },
+    "locale": "C",
+    "version": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit"
+  },
+  "python": "3.11.0",
+  "raw_sha256": "da17de9078bd2b13e2eae59a47686ad69e265d51e3af9ec14b9276f78718a1a9",
+  "rejected_historical_proofs": 12,
+  "rejected_mutations": 34,
+  "run": "exp001-kg07e-48a50696a3da",
+  "scope": "D0, adversarial, history and integrity under frozen generator. Unmodified CLI failed before database start.",
+  "sources": {
+    "Cargo.lock": "4a891c6d97d6227e9d22ac4e4c8d191365c61a19a8a68af47fe0366e642720b0",
+    "Cargo.toml": "69a859a6169f4403c29297094b54d4c9d891f4f94e30cff8f736da0fde57489b",
+    "PROTOCOL.md": "6b79f75b63714a85fc2ee9f9e11a86fd3b0e7d4e87366ee2bef6734919634f63",
+    "adapters/oxigraph/Cargo.lock": "82084146e7a08a28660441b4c907ceabafd4a773367c10bfafb49843d9d61d4b",
+    "adapters/oxigraph/Cargo.toml": "de1973562d345716f9e8c895df31195b0d7c03632a66c96136384862cb7545ae",
+    "adapters/oxigraph/src/integrity.rs": "a88f0b762737b8a71e782ff6a56cac40cded06c7e52299f5c970f2260b606076",
+    "adapters/oxigraph/src/main.rs": "89bb88bdef5d3a50bd314dad6513dabc1b658ecd2dd04ed9b48715bc2b05e07c",
+    "adapters/oxigraph/src/operations.rs": "66e009f185b15347fc6e8d2eb0bd1071ce6c77f07803eb546dbebd02cf34c181",
+    "adapters/oxigraph/src/ox_review.rs": "928fd4408d5771b1da4b5fa1e4ee00c837c5a94195fa6b4e0d0dbd332033f7ec",
+    "adapters/oxigraph/src/query.rs": "eaf9d631e40e464739f91e8a41dbb01da01b2e5f51cdd22cd9563dc12401b5fd",
+    "adapters/oxigraph/src/rdf.rs": "85a08320ec59add8b852e921649c917ab82a0ff55470671054213b18c0b490cc",
+    "adapters/oxigraph/src/retention.rs": "3932d258d85471971faa4e4c99c56050cb091fc1374c2be6fc6d3cad2eedfca2",
+    "adapters/postgres/observations.sql": "39e585a79ca7e0121757f291d72f8a6c56db68570e9d7d425f63f8ec5e338214",
+    "adapters/postgres/paths.sql": "d8ae46e322a587e28ef5fc7b6d406b6b8616a8ffd362a40cd68816b9463da6ee",
+    "adapters/postgres/reader.sql": "6303be228606ac2e0ed964ac0e6c4475732a2c820d370f1d712238eed980d5c9",
+    "adapters/postgres/schema.sql": "41d60fa849f433403551673f39807e24acc9d4acffa4840cbedbc65d4ccc2a82",
+    "adapters/property/Embedded.java": "08642f32c0c33f85ad323bd923084eb8475e2f0bbda9adcba74d1074de5a08e7",
+    "adapters/property/age.rs": "ea978edd2dcda782885faf559a7ee1ff8af78e6261c8164dc7e15f668ef80709",
+    "adapters/property/bench.rs": "27cb237bb6547e7c6eb63072a78c11628f250962914c36c3367cb037a3857bd4",
+    "adapters/property/grouped.rs": "58273c5def2aa1a34df12b202f4d93a7f0194c5c9f4808b8e47dbfc3aba74f3d",
+    "adapters/property/mod.rs": "39ae9f4a75c2a7745c0cf5d98f62d4b287434dbf489006c6b85470c06cd9df59",
+    "adapters/property/native.rs": "9140a78e6175f3b624313077840370515825ebe5169c5f10656bfcddf22f70c3",
+    "adapters/property/neo.rs": "a5869ed724c5ad88b9768671cb6d8b1251c0c2f13801de5765a27809e6021750",
+    "adapters/property/operations.rs": "20579dbd9241705627449aac6d1f5724e14a85ee319ec35880a15337917f1883",
+    "adapters/property/projection.rs": "96df431a825ba41728be6677e896cddc1fb3aeab3de9a8a5e0564afd24fb3bfd",
+    "adapters/property/read.rs": "fe0c2bce57bee6ef037843f291aa9f6ec9c9ca4d0e7fb721ede9eab8b11caada",
+    "adapters/property/review.rs": "d8cc78182b5efc60bfabe37daf83224e529bb247290edc233f996a9fcbaf7b3d",
+    "adapters/property/stream.rs": "5b46cb1077c9c65004264b6109bde329d2e26b2383f08b878485ba58bbce9116",
+    "fixtures/adversarial.py": "eb93b732bb35bd28520de5cf5f6ad7cbfd1327b6b69816f11e7207770737480f",
+    "fixtures/generate.py": "50af805049c6126a4c49c7b7fb9f746b8811ef365428241eedabd2049a7f5096",
+    "fixtures/history.py": "3a28196223506abf658167b67bbeb52f311c5ece52ec701a36822bbb665b4456",
+    "fixtures/integrity.py": "886262c69e11967762bcb58c5737689e6cd5be678f9337f6596408be3a4027dc",
+    "fixtures/kg06_plan.json": "386f752d64d0e0849946a2c0c5c76c4f1f47503837be62e0c4969bbbaeed99e6",
+    "fixtures/manifest.json": "2c66872da1a0a003a410a9a1087dfaa5d0365d898958d970feb83eec37ae0fc1",
+    "fixtures/replay.py": "240449c8e7e06ffeb6aa1152b9d5e12b3cec0640f190f7d8f98f2dae2b52a4df",
+    "fixtures/scaling.py": "c3714d1e2b10ea7bbccc76248fdb573e55380d88be0f8b42bd4da83f3465c8d9",
+    "harness/adversarial.py": "04f4db3b7d8a8afce3c7fce0e7a36ff5866a1603084e21063297474e4334eab5",
+    "harness/agebuild.py": "31382b8ebdd50f9c461a0b4918854acca70895e83d006f48641aeedb75db33e6",
+    "harness/ask.py": "13966a484ba722a6b8af1a5b5c61b075e68d58f12bcc45f0518010a7e1bf69a0",
+    "harness/check.py": "9eb824533395a005491e0deff2db3d31c6e590332f75ac866136b8fe163b756c",
+    "harness/experiment.py": "f89c269ac4773ff2057b6481e457284beab213ada5221d694deaeaa1f1492757",
+    "harness/integrity.py": "a77747d3b10664fb42a59698ebd1e17a06d3806e5e7ae02faf9e2d3ab74f8bde",
+    "harness/isolated.py": "56f9d816308d1cbe83e408b738e84c46997cba384785cabfce35d8e1f56a5d7b",
+    "harness/kg02.py": "87b0e4121301f57a398e5a9bcec2d74175c1c13a19e2441245b7b62e77cc4940",
+    "harness/kg03.py": "8ce324ebf60b502ebc5c34c148216fd7e06db9b4677e677825fa37d0329055d0",
+    "harness/kg03_checks.py": "1c54c673d2f6a6219b11c2bbd8d10839438ba925e65f2fc31f4b65bf32f7321f",
+    "harness/kg03_review.py": "986ad3f682479a44c9d2cd940735fc1466097e10c281085e90aec3adfc27f257",
+    "harness/kg05.py": "21d2e9e19baed876f9b9b55a7e920dd908e55adf901f3d58cff6e2425f2ced43",
+    "harness/kg05_build.py": "009374b9270ae1be02096b7da45e042cc78c5795d8cb6bf3991c49b2c3a8c0fe",
+    "harness/kg05_review.py": "e6887864ef46d3d7ed9cc8fc11bc42e3fd6063c517623abbd6ac46d8505c9160",
+    "harness/kg05_stack.py": "f56876564432a2289cda65c215355e434769f4310bcc5d21682541b460600099",
+    "harness/kg05b.py": "bde93cd89e02a14cf2d882b56675c7febc6e404fe90d101b3ab3fe88062f8ca2",
+    "harness/kg05b_data.py": "8031e3b545aff6f5b353df3a2c5286750312e09ba2e06a3c03908c074b494141",
+    "harness/kg05b_review.py": "80d29d89b8f1e90c36ad763faf9e8da9a27deea5c11b22aea0d828157b69f222",
+    "harness/kg05b_stack.py": "55377b06531b59cc2cbbc553d3ca7c3858fe6e74f6101bda047bc624bfb83565",
+    "harness/kg05r.py": "e50c0e5348de789c2be0fbf8d4a93de4fca19b47deda08c566c63970facadcdc",
+    "harness/kg06.py": "d400c60cbe752930fef67f0218ad1146aae94e71436a5034d02936d0328c3b82",
+    "harness/kg06_candidates.py": "f6171501f20918bb6a2664b31b226c930a467c32d3afe2fcc125782f7f7d2ac2",
+    "harness/kg06_metrics.py": "8b33b4fe908ac250ec59dc11de430048f4077139611dd11b76dfb9019b0c8584",
+    "harness/kg06_oracle.py": "34d5963e92a20791e0cc33eebfe532582432f9c87ce528a5018fef9fe2f14339",
+    "harness/knowledge_oracle.py": "af776eee6c5623bf305f32171bc2122e2d6af7c53f128ad2d2d290e8aa336154",
+    "harness/negative_controls.py": "783c2e98410dab88dcede3cc9b18a0f32dc46d36736595e53755b140556a9a3e",
+    "harness/oxbuild.py": "a8c74a27afb18febbabcb6e822eeee18fefbb2fe27c3b9ac844a29ea41513ee3",
+    "harness/oxigraph.py": "ab7085f0010c4d5dbdce244a040b18b59d8b8a7bb8f96e2884d505fdf30024ca",
+    "harness/property_stack.py": "a0b1f946db5c3c371d2f5528a0d29d63e97c4a2850773995aa69b4fa4311e866",
+    "harness/requirements.txt": "756cc9e506ae4ee1a6f6c0507088b5cfc0dc8ba350fb2d2d46f1ffa72033adb6",
+    "harness/run.py": "9524177aeb76d6ae2b28301e15f28b74df23c08af3c15af9613e1eb98acc1a0f",
+    "harness/src/assess.rs": "b173756727f163275db9da0764bccb9a0b44d83bdb46c8c0f5a3ac20a6f86a83",
+    "harness/src/bench.rs": "25de25a99266fc91d422ed1c9890a7cc223b65efa45f147a87cd3b1550d8d1b4",
+    "harness/src/lib.rs": "2ecfb7b95919e9fc3febcbbb5da01ac62a5e741863f82009b43db26858f4cdc0",
+    "harness/src/main.rs": "8cbb74696ebbc20d7a0d13797cf456b93a8b9f84fca89598fcf90b36d9414868",
+    "harness/src/model.rs": "fe72e94b536919426d62b954564a02533132cb685cb3eca8b086603cd5c78825",
+    "harness/src/operations.rs": "0051c10d1f6aeb3d554dbb94f5cae7cd9e0cd4a827a78bbd48bdd6193d59e999",
+    "harness/src/pg_review.rs": "2476219ad4d1932019b9f112e11fd2ecc77079f2cccccc33c05b10bbe274d171",
+    "harness/src/probes.rs": "333004c1894fb1499f48eca14e5cebdb84ae1f21c34848ae8169cea68783e781",
+    "harness/src/proof.rs": "be0df6e55080628b56cbac141e8053ab5d8ad4849013c0eaaaded8ef1325d2dd",
+    "harness/src/replay.rs": "875da7511ddb79482e538cc6acfbde852a13d6ecbdcbcbac28edf0221f90bbc1",
+    "harness/src/review.rs": "afcb34f3da9860f056893775cabba5322d2721f8b0a343f575195ee9f0280ff8",
+    "harness/src/search.rs": "ac8538024020e48a92bcc05bf8b7c14a4335d9d283c92083b74ff7a077062943",
+    "harness/src/store.rs": "0316e3b999047cf259f2e48a8cb88383aa75abf1435a4b6c54f19afbd0d68a67",
+    "harness/src/tests.rs": "cd51a186631eac0f41feb8345821405e2b232e6d337effc1218c42b353540b9f",
+    "harness/temporal.py": "b8b22b01a7fddc976076320bdc9f25feef61d9b6750f3d205d7406a22100cd2f",
+    "harness/test_kg05.py": "97e8f1fea14ec1a2c6e6197e7a1cc675b12eae96a9257e5807930fcfbba30c78",
+    "harness/test_kg05b.py": "70ab7f5d54ef1fef678b2f03be29e04fe707733db9d8bedb30b20d96cd28b9ad",
+    "harness/test_kg05r.py": "3130c13cbf226452b492fb78cc92a1b344af7a81a0b6d0be3b59b7b477e895ea",
+    "harness/test_kg06.py": "58baf5e4781e060352fac369746c6115ae267bf9ac0c4c02340551edadd6a888",
+    "kg-00/plan.json": "c9ca12fa79c8e8e555ddc232a4b2971fc741b6845696106098ab5a9544cecc64",
+    "kg-00/policy.json": "98eb068317586dabdb41d4fa7242b7d5be17f19a907008dcdbc18207ea8e451f",
+    "kg-00/probe.py": "ab4863a79ccf8060b59686e39acd97f51eb5ffd60d8c783c95dc2c4545183380",
+    "kg-00/test_verify.py": "f56780e41b60705af71ec903f8ca0b82b3797289c3c8aa2bdafffc82a13ec6ca",
+    "kg-00/verify.py": "e867a79406af6abe7e721c0baab9316d68ff5ac580c13410928b5bb960eddb67",
+    "kg-00/versions.json": "e2e11d2c739fcfa1ff87973bfac7f2cd4e4510558e7083dae68b882266c224db"
+  },
+  "space": {
+    "after": {
+      "guest_free": 914352697344,
+      "guest_ram_free": 6269878272,
+      "host_bytes": 510498508800,
+      "host_free": 66636685312,
+      "host_ram_free": 1827377152,
+      "vhdx_bytes": 133747965952
+    },
+    "before": {
+      "guest_free": 914352697344,
+      "guest_ram_free": 6293065728,
+      "host_bytes": 510498508800,
+      "host_free": 66640949248,
+      "host_ram_free": 2492731392,
+      "vhdx_bytes": 133747965952
+    },
+    "built": {
+      "guest_free": 914352697344,
+      "guest_ram_free": 6302433280,
+      "host_bytes": 510498508800,
+      "host_free": 66637197312,
+      "host_ram_free": 1800605696,
+      "vhdx_bytes": 133747965952
+    },
+    "d0": {
+      "guest_free": 914352697344,
+      "guest_ram_free": 6301896704,
+      "host_bytes": 510498508800,
+      "host_free": 66636644352,
+      "host_ram_free": 1844109312,
+      "vhdx_bytes": 133747965952
+    },
+    "extra": {
+      "guest_free": 914352697344,
+      "guest_ram_free": 6295203840,
+      "host_bytes": 510498508800,
+      "host_free": 66636091392,
+      "host_ram_free": 1776508928,
+      "vhdx_bytes": 133747965952
+    },
+    "history": {
+      "guest_free": 914352697344,
+      "guest_ram_free": 6276673536,
+      "host_bytes": 510498508800,
+      "host_free": 66636910592,
+      "host_ram_free": 1831026688,
+      "vhdx_bytes": 133747965952
+    },
+    "initialized": {
+      "guest_free": 914312105984,
+      "guest_ram_free": 6257324032,
+      "host_bytes": 510498508800,
+      "host_free": 66637180928,
+      "host_ram_free": 1886253056,
+      "vhdx_bytes": 133747965952
+    },
+    "integrity": {
+      "guest_free": 914352697344,
+      "guest_ram_free": 6271442944,
+      "host_bytes": 510498508800,
+      "host_free": 66636705792,
+      "host_ram_free": 1823354880,
+      "vhdx_bytes": 133747965952
+    },
+    "loaded": {
+      "guest_free": 914307076096,
+      "guest_ram_free": 6251012096,
+      "host_bytes": 510498508800,
+      "host_free": 66636767232,
+      "host_ram_free": 1876873216,
+      "vhdx_bytes": 133747965952
+    },
+    "preflight": {
+      "guest_free": 914352697344,
+      "guest_ram_free": 6292017152,
+      "host_bytes": 510498508800,
+      "host_free": 66640949248,
+      "host_ram_free": 2492878848,
+      "vhdx_bytes": 133747965952
+    }
+  },
+  "started_utc": "2026-12-15T06:57:45+00:00",
+  "status": "PASS"
+}
