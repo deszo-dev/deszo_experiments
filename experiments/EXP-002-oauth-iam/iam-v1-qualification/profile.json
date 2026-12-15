@@ -1,6 +1,6 @@
 {
   "stage": "IAM-V1-QUALIFICATION",
-  "revision": "0.2.0-q1",
+  "revision": "0.2.0-q2",
   "owner_profile": "iam-v1/profile.json",
   "oracle": "iam-v1/CASES.json",
   "fixtures": "iam-00/D0.json",
@@ -150,7 +150,13 @@
       "manage-users",
       "view-events"
     ],
-    "admin_use": "Temporary lab operator for synthetic user administration, audit and readback only. No admin scopes on business clients."
+    "admin_use": "Temporary lab operator for synthetic user administration, audit and readback only. No admin scopes on business clients.",
+    "operator_default_scopes": [
+      "basic",
+      "roles",
+      "kc-admin-api"
+    ],
+    "createDefaultClientScopes": true
   },
   "mcp": {
     "version": "2026-07-28",
@@ -161,5 +167,6 @@
     "paid": false,
     "passthrough": false
   },
-  "review": "EXPLORATORY / REVIEW PENDING"
+  "review": "EXPLORATORY / REVIEW PENDING",
+  "jvm_strategy": "TieredStopAtLevel=1 for both local Keycloak containers (previous D0 setting)"
 }

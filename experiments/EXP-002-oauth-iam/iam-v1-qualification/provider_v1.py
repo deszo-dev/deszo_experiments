@@ -42,9 +42,8 @@ class Stack(lab.Lab):
         realm = self.path / "lab-realm.json"
         d = json.loads(realm.read_bytes())
         d.update(CFG["realm"])
-        d["clientScopes"] = [
-            s for s in d["clientScopes"] if s["name"] in (READ, "basic")
-        ]
+        d["attributes"] = {"CreateDefaultClientScopes": "true"}
+        d["clientScopes"] = [s for s in d["clientScopes"] if s["name"] == READ]
         read = next(s for s in d["clientScopes"] if s["name"] == READ)
         read["attributes"].update(
             {"display.on.consent.screen": "true", "consent.screen.text": READ}
@@ -53,6 +52,20 @@ class Stack(lab.Lab):
             "admin_roles"
         ]
         d["clients"] = [c for c in d["clients"] if c["clientId"] == "lab-admin"]
+        for path in (None, *sorted((self.path / "idp").glob("*-realm.json"))):
+            realm_data = d if path is None else json.loads(path.read_bytes())
+            operator = next(
+                c for c in realm_data["clients"] if c["clientId"] == "lab-admin"
+            )
+            operator["defaultClientScopes"] = ["basic", "roles", "kc-admin-api"]
+            operator["optionalClientScopes"] = []
+            operator.pop("protocolMappers", None)
+            if path is not None:
+                lab.write(path, realm_data)
+        for name in ("app", "up"):
+            self.stack["services"][name]["environment"] = {
+                "JAVA_OPTS_APPEND": "-XX:TieredStopAtLevel=1"
+            }
         for key, url in CFG["resources"].items():
             d["clients"].append(
                 dict(
