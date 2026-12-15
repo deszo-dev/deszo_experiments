@@ -45,6 +45,8 @@
     "D_live": "exp001-kg07-d-d07aa12d2b4f",
     "D_episodes_control": "exp001-kg07-d-ece0d4c807b1",
     "D_episodes_live": "exp001-kg07-d-0da03800edaf",
+    "D_quality_control": "exp001-kg07-d-f4375c39c294",
+    "D_quality_live": "exp001-kg07-d-f246f0b982af",
     "E_curated": "exp001-kg07e-48a50696a3da",
     "E_100k": "exp001-kg05b-c0cc628d1ea2",
     "E_initial": "exp001-kg07e-475b54333e8c",

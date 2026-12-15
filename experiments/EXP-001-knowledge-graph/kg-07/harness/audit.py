@@ -8,6 +8,7 @@ from economics import ratio
 from live import approve, stamp, COHORT
 from episodes import verify_aggregate
 from review import check_public
+from quality import verify_supplement
 
 RUNS = ROOT / "runs"
 
@@ -191,6 +192,12 @@ def audit(status):
         "D1",
     )
     for scope in ("control", "live"):
+        corrected = "D_quality_" + scope
+        verify_supplement(
+            RUNS / status["runs"]["D_" + scope],
+            row(corrected),
+            row(corrected, "quality"),
+        )
         key = "D_episodes_" + scope
         verify_aggregate(
             row(key, "episodes"),
