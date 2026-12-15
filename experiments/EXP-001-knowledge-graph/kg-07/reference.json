@@ -1,0 +1,135 @@
+{
+  "schema": "reference/1",
+  "filter": {
+    "population": "AllCompanies",
+    "okved_kind": "Effective",
+    "okved_prefix": "25",
+    "revenue_year": 2025,
+    "min_revenue_krub": 100000,
+    "region": null
+  },
+  "tasks": [
+    [
+      {
+        "predicate": "uses_software",
+        "target": "class:ERP",
+        "scope": "production_department",
+        "minimum": 1,
+        "age_days": 90,
+        "coverage": "exists",
+        "modality": "asserted_actual",
+        "polarity": "positive"
+      }
+    ],
+    [
+      {
+        "predicate": "uses_software",
+        "target": "software:1c-erp",
+        "scope": "production_department",
+        "minimum": 1,
+        "age_days": 90,
+        "coverage": "exists",
+        "modality": "asserted_actual",
+        "polarity": "positive"
+      }
+    ],
+    [
+      {
+        "predicate": "uses_software",
+        "target": "class:enterprise_software",
+        "scope": "production_department",
+        "minimum": 1,
+        "age_days": 90,
+        "coverage": "exists",
+        "modality": "asserted_actual",
+        "polarity": "positive"
+      },
+      {
+        "predicate": "uses_machine",
+        "target": "class:metalworking_equipment",
+        "scope": "production_department",
+        "minimum": 1,
+        "age_days": 90,
+        "coverage": "exists",
+        "modality": "asserted_actual",
+        "polarity": "positive"
+      }
+    ],
+    [
+      {
+        "predicate": "uses_software",
+        "target": "class:MES",
+        "scope": "production_department",
+        "minimum": 1,
+        "age_days": 90,
+        "coverage": "exists",
+        "modality": "asserted_actual",
+        "polarity": "positive"
+      },
+      {
+        "predicate": "has_production",
+        "target": "activity:own_production",
+        "scope": "production_department",
+        "minimum": 1,
+        "age_days": 90,
+        "coverage": "exists",
+        "modality": "asserted_actual",
+        "polarity": "positive"
+      },
+      {
+        "predicate": "uses_machine",
+        "target": "class:cnc",
+        "scope": "production_department",
+        "minimum": 1,
+        "age_days": 90,
+        "coverage": "exists",
+        "modality": "asserted_actual",
+        "polarity": "positive"
+      },
+      {
+        "predicate": "uses_machine",
+        "target": "class:five_axis_milling_machine",
+        "scope": "production_department",
+        "minimum": 1,
+        "age_days": 90,
+        "coverage": "exists",
+        "modality": "asserted_actual",
+        "polarity": "positive"
+      }
+    ],
+    [
+      {
+        "predicate": "uses_software",
+        "target": "software:1c-erp",
+        "scope": "production_department",
+        "minimum": 2,
+        "age_days": 90,
+        "coverage": "exists",
+        "modality": "asserted_actual",
+        "polarity": "positive"
+      }
+    ],
+    [
+      {
+        "predicate": "uses_software",
+        "target": "class:ERP",
+        "scope": "production_department",
+        "minimum": 1,
+        "age_days": 90,
+        "coverage": "exists",
+        "modality": "asserted_actual",
+        "polarity": "positive"
+      },
+      {
+        "predicate": "uses_software",
+        "target": "class:ERP",
+        "scope": "sales_department",
+        "minimum": 1,
+        "age_days": 90,
+        "coverage": "exists",
+        "modality": "asserted_actual",
+        "polarity": "positive"
+      }
+    ]
+  ]
+}

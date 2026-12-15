@@ -1,0 +1,62 @@
+{
+  "revision": "A/1",
+  "seed": 1729,
+  "project": "KG-07",
+  "scope": "У всех заданий одинаковая совокупность. Все компании EXP v4, основной код ОКВЭД Effective с префиксом 25, выручка в 2025 г. не меньше 100 миллионов рублей, любой регион. Для пилота 20 юрлиц из этой совокупности.",
+  "policy": "Положительное требование к текущему использованию в производственном подразделении, P1 на 2026-12-15T00:00:00Z, до 90 суток включительно, достаточно одного независимого прямого источника, охват exists, если в тексте нет иного. Каждое перечисление проверять отдельно. Внешние источники только утверждённые. Без домыслов об отсутствии и принадлежности.",
+  "tasks": [
+    "Есть ли на производстве ERP? Записывай название конкретной системы, только если оно подтверждено.",
+    "Проверь, используют ли в производстве именно 1С:ERP.",
+    "Для новой цели установи, применяются ли корпоративное ПО и металлообрабатывающее оборудование.",
+    "Расширь исследование отдельными проверками использования MES, наличия собственного производства, использования станков с ЧПУ и пятиосевого оборудования.",
+    "Требуются два независимых подтверждения использования 1С:ERP за последние 90 дней.",
+    "Повтори первую проверку ERP в производстве. Отдельно проверь ERP в отделе продаж и не переноси факты между подразделениями."
+  ],
+  "format": "reference/1",
+  "vocabulary": {
+    "predicate": [
+      "uses_software",
+      "uses_machine",
+      "has_production"
+    ],
+    "target": [
+      "class:enterprise_software",
+      "class:ERP",
+      "software:1c-erp",
+      "class:MES",
+      "class:metalworking_equipment",
+      "class:cnc",
+      "class:five_axis_milling_machine",
+      "activity:own_production"
+    ],
+    "scope": [
+      "production_department",
+      "sales_department"
+    ],
+    "fields": [
+      "predicate",
+      "target",
+      "scope",
+      "minimum",
+      "age_days",
+      "coverage",
+      "modality",
+      "polarity"
+    ],
+    "filter": [
+      "population",
+      "okved_kind",
+      "okved_prefix",
+      "revenue_year",
+      "min_revenue_krub",
+      "region"
+    ]
+  },
+  "strata": {
+    "region": "01–39, 40–69, 70–99, unknown",
+    "revenue": "100000–499999, 500000–1999999, 2000000+ krub",
+    "allocation": "round robin over nonempty strata in ascending (region_band, revenue_band), within stratum ascending SHA256(1729:INN), ties by INN",
+    "eligible": "unique 10-digit legal INN with valid check digit; keep missing names as unresolved; never refill after selection",
+    "split": "sort legal entity clusters by SHA256(1729:split:group), first 30% calibration, remainder held-out. Branch and paraphrase reuse disclosed separately. No development on held-out."
+  }
+}

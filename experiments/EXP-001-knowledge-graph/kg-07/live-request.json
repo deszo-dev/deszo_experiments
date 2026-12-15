@@ -1,0 +1,58 @@
+{
+  "schema": "LiveRequest/1",
+  "revision": 1,
+  "plan": "KG-07/0.1.0",
+  "status": "PROPOSED_BLOCKED",
+  "activated": false,
+  "scope": "technical pilot only, 20 legal entities, six tasks, no expansion",
+  "max_selected": 20,
+  "protocol": "P1/0.1.0",
+  "send_archive_rows": false,
+  "query_fields": [
+    "public legal name after clearance",
+    "public technology term"
+  ],
+  "allow_paid_calls": false,
+  "currency": "RUB",
+  "max_total_cost": 0,
+  "shadow_budget": 0,
+  "limits": {
+    "max_search_calls": 480,
+    "max_fetch_calls": 960,
+    "max_llm_calls": 0,
+    "max_input_tokens": 0,
+    "max_output_tokens": 0,
+    "max_concurrency": 1,
+    "max_wall_seconds": 7200
+  },
+  "shadow_reserve": {
+    "search": 240,
+    "fetch": 480,
+    "required_fraction": 1
+  },
+  "search_providers": null,
+  "fetch_providers": null,
+  "llm_models": [],
+  "allowed_sources": null,
+  "retention_policy": "licensed/public excerpts only, no personal contacts, local private receipts, owner to confirm duration and licences",
+  "price_manifest": null,
+  "reviewers": {
+    "h9_h10": null,
+    "h11_and_shadow_human": null,
+    "registry": null,
+    "d1_pass_1": null,
+    "d1_pass_2": null,
+    "adjudication": null,
+    "independent_rerun": null
+  },
+  "approved_by": null,
+  "approved_at": null,
+  "stop": [
+    "unapproved source, transmission, retention or price",
+    "access, proof or identity failure",
+    "false closure",
+    "missing shadow reserve",
+    "time or quota exceeded",
+    "unknown external cost"
+  ]
+}

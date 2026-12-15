@@ -1,0 +1,208 @@
+{
+  "experiment": "EXP-001",
+  "phase": "KG-07",
+  "revision": "0.1.0",
+  "status": "PREFLIGHT",
+  "created": "2026-12-15",
+  "base": {
+    "commit": "9e6072648ac3e90ad4cf37d3b92cd8851e249178",
+    "protocol_revision": "0.1.0",
+    "protocol_sha256": "6b79f75b63714a85fc2ee9f9e11a86fd3b0e7d4e87366ee2bef6734919634f63",
+    "semantics": "P1",
+    "agent_search_path": "agent-search-exec-program",
+    "kg06_run": "exp001-kg06-4f5ec23e6fa1"
+  },
+  "protocol_extension": "reports/KG-07-plan.md",
+  "stages": {
+    "KG-07A": "NOT_RUN",
+    "KG-07B": "OFFLINE_GO_LIVE_BLOCKED",
+    "KG-07C": "NOT_RUN",
+    "KG-07D": "NOT_RUN",
+    "KG-07E": "NOT_RUN"
+  },
+  "scope": {
+    "backend": "PostgreSQL",
+    "assessment": "Rust",
+    "orchestrator": "experimental_host",
+    "production": false,
+    "external_network_default": false,
+    "agent_compile": "reviewed_trusted_source_only_unless_validated_sandbox",
+    "archive_read_only": true
+  },
+  "cohort": {
+    "status": "PREREGISTERED",
+    "seed": 1729,
+    "population": "AllCompanies",
+    "okved_kind": "Effective",
+    "okved_prefix": "25",
+    "revenue_year": 2025,
+    "min_revenue_krub": 100000,
+    "smoke": {
+      "min_companies": 20,
+      "max_companies": 30
+    },
+    "expanded": {
+      "min_companies": 100,
+      "max_companies": 300
+    },
+    "sampling": "seeded_hash_of_seed_and_inn_within_preregistered_strata",
+    "strata": {
+      "region": "01–39, 40–69, 70–99, unknown",
+      "revenue": "100000–499999, 500000–1999999, 2000000+ krub",
+      "allocation": "round robin over nonempty strata in ascending (region_band, revenue_band), within stratum ascending SHA256(1729:INN), ties by INN",
+      "eligible": "unique 10-digit legal INN with valid check digit; keep missing names as unresolved; never refill after selection",
+      "split": "sort legal entity clusters by SHA256(1729:split:group), first 30% calibration, remainder held-out. Branch and paraphrase reuse disclosed separately. No development on held-out."
+    },
+    "allocation": 20,
+    "held_out_fraction_proposed": 0.7,
+    "archive_epoch": "7411e3bb-261b-4024-939e-0d7134e5339e",
+    "archive_revision": "a02e815d-9b54-448f-b54f-dc4c084e6e45"
+  },
+  "d1": {
+    "min_pairs": 300,
+    "min_unsafe": 100,
+    "min_valid_nonliteral": 75,
+    "review_passes": 2,
+    "precision_min": 0.99,
+    "recall_min": 0.9,
+    "status_accuracy_min": 0.95,
+    "h1_paired_recall_gain_pp_min": 10,
+    "split_unit": "entity_groups_paraphrase_families_ontology_branches",
+    "include_other_protocol_domains": true
+  },
+  "d3": {
+    "min_research_episodes": 100,
+    "min_per_group": {
+      "repeat": 20,
+      "extend": 20,
+      "stricter": 20,
+      "overlap": 20,
+      "disjoint_or_freshness": 20
+    },
+    "cold_setup_report_separately": true,
+    "replays": 2,
+    "unknown_version_sensitivity": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "unknown_version_default": true
+  },
+  "comparison": {
+    "arms": [
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4"
+    ],
+    "baseline": "A1",
+    "candidate": "A4",
+    "strong_control": "A2",
+    "fixed_ontology": "A3",
+    "optional_ablation": "A3-no-attempts",
+    "common_guard": true,
+    "independent_histories": true,
+    "causal_receipts": true,
+    "shadow_all_proposed_none_hold": true,
+    "missing_response": "INCONCLUSIVE"
+  },
+  "gates": {
+    "false_closures": 0,
+    "unsafe_suppressions": 0,
+    "invalid_proofs_accepted": 0,
+    "access_leaks": 0,
+    "critical_cases_pass_fraction": 1,
+    "roundtrip_fraction": 1,
+    "replay_match_fraction": 1,
+    "dispatch_saving_fraction_reference": 0.2,
+    "dispatch_saving_scope": "new_pilot_target_not_proven_live_rate",
+    "cost_net_saving_target": "positive_vs_A1_and_A2_with_quality_gates",
+    "budget_defer_is_saving": false,
+    "independent_common_workload_assertions": 100000
+  },
+  "limits": {
+    "inherit_lab_environment": "kg-00/plan.json",
+    "full_10m_run": "NOT_RUN_DISK_BUDGET",
+    "max_growth_gib": 16,
+    "require_preflight": true
+  },
+  "live_approval": {
+    "status": "OWNER_APPROVED_CONDITIONAL",
+    "approved_by": "experiment owner via explicit approval in this session",
+    "approved_at": "2026-12-15T06:57:05Z",
+    "approved_scope": "technical pilot only, 20 legal entities, six tasks, no expansion",
+    "search_providers": [
+      "ChatGPT built-in web.run search_query / host contract v1"
+    ],
+    "fetch_providers": [
+      "web.run open / host contract v1"
+    ],
+    "llm_models": [],
+    "allowed_sources": [
+      "official public corporate site with independently established identity and permitted retention"
+    ],
+    "retention_policy": "local excerpts and permitted receipts only, max 30 days, no contact data, no archive rows, no public company lists",
+    "currency": "RUB",
+    "max_total_cost": 0,
+    "shadow_budget": 0,
+    "max_search_calls": 480,
+    "max_fetch_calls": 960,
+    "max_llm_calls": 0,
+    "max_input_tokens": 0,
+    "max_output_tokens": 0,
+    "max_concurrency": 1,
+    "max_wall_seconds": 7200,
+    "price_manifest": {
+      "source": "owner approval 2026-12-15, included tools only",
+      "incremental_paid_api_RUB": 0,
+      "provider_price": "unknown",
+      "internal_labour": "unknown",
+      "provider_build": "unexposed",
+      "admission": "no metered external APIs"
+    },
+    "allow_paid_calls": false,
+    "shadow_reserve": {
+      "search": 240,
+      "fetch": 480,
+      "required_fraction": 1
+    },
+    "query_fields": [
+      "public legal name after clearance",
+      "public technology term"
+    ],
+    "stop": [
+      "unapproved source, transmission, retention or price",
+      "access, proof or identity failure",
+      "false closure",
+      "missing shadow reserve",
+      "time or quota exceeded",
+      "unknown external cost"
+    ],
+    "reviewer_status": "technical review approved, independent human verification pending",
+    "active_until": "PT2H after first outbound operation"
+  },
+  "artifacts": {
+    "local": "runs/local/kg-07/",
+    "published": "runs/exp001-kg07-<id>/",
+    "reports": [
+      "reports/KG-07A.md",
+      "reports/KG-07B.md",
+      "reports/KG-07C.md",
+      "reports/KG-07D.md",
+      "reports/KG-07E.md",
+      "reports/KG-07.md",
+      "REPORT.md"
+    ],
+    "publish_raw_company_data": false,
+    "publish_unlicensed_source_bytes": false
+  },
+  "decisions": {
+    "frozen_protocol_unchanged": true,
+    "production_approval": false,
+    "final_review_preserved": true
+  },
+  "owner_scope_revision": 1
+}
