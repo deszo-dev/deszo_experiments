@@ -1,6 +1,6 @@
 {
   "stage": "IAM-V1-QUALIFICATION",
-  "revision": "0.2.0-q3",
+  "revision": "0.2.0-q4-online",
   "owner_profile": "iam-v1/profile.json",
   "oracle": "iam-v1/CASES.json",
   "fixtures": "iam-00/D0.json",
@@ -20,12 +20,12 @@
       ],
       "status": "NEED TEST",
       "lineage": "A1x",
-      "delta": "No CIMD, no dynamic registration used. Agent offline scope, single target per grant, two static clients and user-client group policy."
+      "delta": "Online SSO and agent sessions, 604800 s idle and 2592000 s maximum. Only resource-indicators. Static registration, one resource per grant. No CIMD or DCR used."
     }
   },
   "timing": "Target configuration only. No clock manipulation or diagnostic scaling. No week-long test without separate authorization.",
-  "mode": "offline agents and online BFF in one configuration. Never credit one client mode to another. Ordinary logout terminates only the DESZO web session.",
-  "selection": "Retain every attempt with its own code and configuration hashes. Use the last complete run on the frozen revision, never union observations. Incomplete run for diagnostics only. Reproducible product failure stops qualification. External and operations remain unexecuted. No N/A or qualification without independent review.",
+  "mode": "online agents / online web. End the local DESZO App session only. No agent offline scope or use of offline credentials.",
+  "selection": "Use only the last complete run of this online configuration, never combine revisions. Save every attempt. Reproducible mandatory failure stops this configuration. Offline q3 excluded, its refresh lost the target URL. No local qualification without independent review.",
   "limits": {
     "vcpu": 4,
     "ram_mib": 4096,
@@ -68,10 +68,10 @@
     "accessCodeLifespan": 60,
     "revokeRefreshToken": true,
     "refreshTokenMaxReuse": 0,
-    "ssoSessionMaxLifespan": 28800,
-    "ssoSessionIdleTimeout": 1800,
-    "clientSessionIdleTimeout": 1800,
-    "clientSessionMaxLifespan": 28800,
+    "ssoSessionMaxLifespan": 2592000,
+    "ssoSessionIdleTimeout": 604800,
+    "clientSessionIdleTimeout": 604800,
+    "clientSessionMaxLifespan": 2592000,
     "rememberMe": false,
     "offlineSessionIdleTimeout": 604800,
     "clientOfflineSessionIdleTimeout": 604800,
@@ -92,8 +92,10 @@
       "target": "rs-a",
       "registered": "https://client.iam.test/cb",
       "callback": "https://client.iam.test/cb",
-      "mode": "offline",
-      "auth": "none"
+      "mode": "online",
+      "auth": "none",
+      "idle_s": 604800,
+      "max_s": 2592000
     },
     "codex": {
       "id": "deszo-codex",
@@ -101,8 +103,10 @@
       "registered": "http://127.0.0.1/cb",
       "callback": "http://127.0.0.1:8765/cb",
       "alternate": "http://127.0.0.1:8766/cb",
-      "mode": "offline",
-      "auth": "none"
+      "mode": "online",
+      "auth": "none",
+      "idle_s": 604800,
+      "max_s": 2592000
     },
     "web": {
       "id": "deszo-web",
@@ -110,7 +114,9 @@
       "registered": "https://web.iam.test:19444/cb",
       "callback": "https://web.iam.test:19444/cb",
       "mode": "online",
-      "auth": "client_secret_post"
+      "auth": "client_secret_post",
+      "idle_s": 1800,
+      "max_s": 28800
     },
     "control": {
       "id": "d0-b",
@@ -118,7 +124,9 @@
       "registered": "https://b.iam.test/cb",
       "callback": "https://b.iam.test/cb",
       "mode": "online",
-      "auth": "none"
+      "auth": "none",
+      "idle_s": 1800,
+      "max_s": 28800
     }
   },
   "client_policy": {
@@ -136,12 +144,9 @@
     "allow_cimd": false,
     "dynamic_registration_used": false,
     "issuer_parameter": true,
-    "offline_only": [
-      "chat",
-      "codex"
-    ],
+    "offline_only": [],
     "agent_client_idle_s": 604800,
-    "offline_risk": "Persists after browser logout, no absolute offline max selected. Use only with explicit consent and group revocation. Agents hold their own credentials, Accounts does not.",
+    "offline_risk": "offline profile retired after canonical audience mismatch, no offline scope on any v1 client here.",
     "admin_roles": [
       "view-realm",
       "view-clients",
@@ -156,7 +161,8 @@
       "roles",
       "kc-admin-api"
     ],
-    "createDefaultClientScopes": true
+    "createDefaultClientScopes": true,
+    "online_risk": "Shared AS SSO up to 30 days, 7 days idle. Global provider logout may close agents. BFF app local logout only. Re-consent at documented caps as applicable."
   },
   "mcp": {
     "version": "2026-07-28",
@@ -169,11 +175,7 @@
   },
   "review": "EXPLORATORY / REVIEW PENDING",
   "jvm_strategy": "TieredStopAtLevel=1 for both local Keycloak containers (previous D0 setting)",
-  "offline_fixture_users": [
-    "u1",
-    "u2",
-    "u3"
-  ],
+  "offline_fixture_users": [],
   "discovery_methods": [
     "client_secret_basic",
     "client_secret_jwt",

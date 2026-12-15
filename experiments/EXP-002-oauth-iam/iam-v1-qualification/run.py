@@ -39,7 +39,9 @@ def verify():
             key, v = line.split("==")
             check(version(key) == v, "dependency_drift")
     check(
-        CFG["realm"]["offlineSessionIdleTimeout"] == 604800
+        CFG["realm"]["clientSessionIdleTimeout"] == 604800
+        and CFG["realm"]["ssoSessionIdleTimeout"] == 604800
+        and all(c["mode"] == "online" for c in CFG["clients"].values())
         and CFG["realm"]["accessTokenLifespan"] == 300,
         "policy",
     )
@@ -105,6 +107,7 @@ def run():
         "profile.json",
         "historical-map.csv",
         "SCREENING.md",
+        "ONLINE.md",
         "run.py",
         "provider_v1.py",
         "controls_v1.py",
@@ -116,7 +119,7 @@ def run():
         run_id=run_id,
         stage=CFG["stage"],
         arm="K-RESOURCE-V1",
-        mode="offline agents / online web",
+        mode=CFG["mode"],
         start=lab.now(),
         base=CFG["input_commit"],
         profile=CFG["revision"],

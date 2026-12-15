@@ -100,6 +100,8 @@ class Stack(lab.Lab):
                     "exclude.issuer.from.auth.response": "false",
                     "use.refresh.tokens": "true",
                     "access.token.lifespan": "300",
+                    "client.session.idle.timeout": str(v["idle_s"]),
+                    "client.session.max.lifespan": str(v["max_s"]),
                 }
             )
             if v["mode"] == "offline":
@@ -406,8 +408,18 @@ def readback(session, out):
             consent=info.get("consentRequired", False),
             optional=optional,
             ttl=attrs.get("access.token.lifespan"),
+            online_idle=attrs.get("client.session.idle.timeout"),
+            online_max=attrs.get("client.session.max.lifespan"),
             offline_idle=attrs.get("client.offline.session.idle.timeout"),
             resource_url=data[v["target"]].get("attributes", {}).get("resource_url")
             == resource(name),
         )
+        require(
+            attrs.get("client.session.idle.timeout") == str(v["idle_s"])
+            and attrs.get("client.session.max.lifespan") == str(v["max_s"])
+            and OFF not in optional
+            and info.get("publicClient") == (v["auth"] == "none"),
+            "online_client_readback",
+        )
+    require(out["realm_match"], "realm_readback")
     return ids

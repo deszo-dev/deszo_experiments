@@ -172,7 +172,7 @@ async def authorize(s, obs):
         token_endpoint_auth_method="none",
         grant_types=["authorization_code", "refresh_token"],
         response_types=["code"],
-        scope=READ + " offline_access",
+        scope=READ,
     )
     store = Memory(meta, s.lab.clients["chat"], s.lab.issuer)
     cb = Callback(s, obs)

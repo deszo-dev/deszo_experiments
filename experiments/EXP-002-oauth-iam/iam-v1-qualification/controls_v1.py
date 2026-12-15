@@ -333,6 +333,8 @@ class Controls:
         o.update(
             unchanged=before == (self.server.reads, self.accounts.items),
             other_member=self.read(second_user),
+            admin_without_scope_same_tenant=self.read(second_user, "a1"),
+            admin_other_tenant=self.read(second_user, "b1"),
         )
         sdk = self.note("sdk")
         try:
@@ -344,6 +346,23 @@ class Controls:
             sdk_login.run(self.s, oauth)
         except Exception as exc:
             oauth["error_class"] = type(exc).__name__
+            import traceback
+            from pathlib import Path
+
+            for _ in range(6):
+                causes = getattr(exc, "exceptions", ())
+                exc = causes[0] if causes else exc.__cause__ or exc.__context__
+                if exc is None:
+                    break
+                oauth.setdefault("causes", []).append(
+                    [
+                        type(exc).__name__,
+                        [
+                            Path(f.filename).name + ":" + str(f.lineno)
+                            for f in traceback.extract_tb(exc.__traceback__)[-3:]
+                        ],
+                    ]
+                )
         try:
             self.federation()
         except Exception as exc:
