@@ -4,3 +4,6 @@ reports/WKA-00*.json* text eol=lf
 reports/WKA-00*.csv text eol=lf
 reports/WKA-00.md text eol=lf
 reports/WKA-00.sha256 text eol=lf
+wka-00b/** text eol=lf
+wka-00b/corpus/original/* -text
+reports/WKA-00B* text eol=lf
