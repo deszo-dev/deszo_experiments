@@ -264,9 +264,7 @@ def timeline(items, receipts, *, unknown=None, old=False, live=False):
             t = datetime.fromisoformat(src["start"])
             finish = src["finish"]
         else:
-            t = datetime.fromisoformat(DAY) + timedelta(
-                minutes=10 * i, days=100 if old else 0
-            )
+            t = datetime.fromisoformat(DAY) + timedelta(minutes=10 * i)
             finish = iso(t + timedelta(seconds=5))
         start = iso(t)
         policy["snapshots"][f"K{i+1}"] = start

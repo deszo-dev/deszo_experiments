@@ -36,11 +36,41 @@ def validate(row):
 
 
 def sources(commit, paths):
-    names = git("ls-tree", "-r", "--name-only", commit, "--", *paths).splitlines()
-    return {
-        n: sha(subprocess.check_output(["git", "show", commit + ":./" + n], cwd=ROOT))
-        for n in names
-    }
+    # Batch the object reads. Hash file content at the run's revision, not at HEAD.
+    rows = git("ls-tree", "-r", commit, "--", *paths).splitlines()
+    refs = {}
+    for row in rows:
+        header, name = row.split("\t", 1)
+        mode, kind, oid = header.split()
+        require(kind == "blob" and mode in ("100644", "100755"), "unexpected input")
+        refs[name] = oid
+    raw = subprocess.check_output(
+        ["git", "cat-file", "--batch"],
+        input="".join(x + "\n" for x in refs.values()).encode(),
+        cwd=ROOT,
+    )
+    results = {}
+    offset = 0
+    for name, oid in refs.items():
+        end = raw.index(b"\n", offset)
+        obj, kind, length = raw[offset:end].decode().split()
+        require(obj == oid and kind == "blob", "bad git object")
+        offset = end + 1 + int(length)
+        require(raw[offset : offset + 1] == b"\n", "truncated git object")
+        results[name] = sha(raw[end + 1 : offset])
+        offset += 1
+    require(offset == len(raw), "trailing bytes")
+    return results
+
+
+def checked_revision(paths, revision=None):
+    actual = revision or git("rev-parse", "HEAD")
+    require(
+        not git("status", "--porcelain", "--untracked-files=all", "--", *paths),
+        "uncommitted input",
+    )
+    require(not git("diff", "--name-only", actual, "--", *paths), "run source drift")
+    return actual
 
 
 def protocol():
@@ -84,6 +114,7 @@ def publish(
         "kg-07/controls.rs",
         "agent-search-exec-program",
     ]
+    checked_revision(paths, revision)
     files = sources(revision, paths)
     require(files and not dest.exists(), "no sources or reused run")
     live_plan = PLAN["live_approval"]
