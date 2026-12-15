@@ -74,10 +74,11 @@ def process(args, cwd):
 
 
 class RPC:
-    def __init__(self, p):
+    def __init__(self, p, experimental=False):
         self.proc, self.seq = p, 0
         self.event = lambda msg: None
-        self.call("initialize", {"clientInfo": {"name": "wka_lab", "title": "WKA", "version": "0.1"}})
+        self.call("initialize", {"clientInfo": {"name": "wka_lab", "title": "WKA", "version": "0.1"},
+                                 "capabilities": {"experimentalApi": experimental}})
         self.send({"method": "initialized", "params": {}})
 
     def send(self, message):
