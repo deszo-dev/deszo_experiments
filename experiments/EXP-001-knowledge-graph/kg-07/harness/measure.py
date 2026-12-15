@@ -5,8 +5,9 @@ from collections import Counter, defaultdict
 import re
 
 
-from common import KG, ROOT, PRIVATE, PLAN, require, read, digest, sha, git
+from common import KG, ROOT, PRIVATE, PLAN, now, require, read, digest, sha, git
 import capture
+import quality
 import replay
 import source
 from independent import verify
@@ -21,11 +22,13 @@ PINS = list(
             "kg-07/harness/" + s
             for s in (
                 "measure.py",
+                "quality.py",
                 "independent.py",
                 "economics.py",
                 "test_capture.py",
                 "resume.py",
                 "test_economics.py",
+                "test_quality.py",
                 "test_independent.py",
             )
         ]
@@ -183,6 +186,7 @@ def evaluate(folder):
     require(plan["masks"] == masks, "sensitivity drift")
     stable = {}
     counts = {}
+    scored = defaultdict(dict)
     resources = {}
     totals = Counter()
     group = defaultdict(dict)
@@ -204,7 +208,10 @@ def evaluate(folder):
             profiles[digest({k: v for k, v in spec.items() if k != "arm"})] == profile,
             "scenario mismatch",
         )
-        check = verify(spec, events, receipts if live else None)
+        check, reference = verify(
+            spec, events, receipts if live else None, with_reference=True
+        )
+        assessed = quality.score(reference, [e["record"] for e in events[:-1]])
         rows, writes = summary(spec, events, receipts, costs)
         end = events[-1]
         if trial_count in resets:
@@ -232,6 +239,7 @@ def evaluate(folder):
         if trial == 1:
             require(key not in stable, "duplicate first trial")
             stable[key] = normalized
+            scored[profile][arm] = assessed
             group[profile][arm] = rows
             if baseline:
                 if not live:
@@ -244,22 +252,22 @@ def evaluate(folder):
                         Counter(e["record"]["after"]["reason"] for e in events[:-1])
                     ),
                 )
-                n = sum(x["sufficient"] for x in rows)
                 proof_count = sum(x["witnesses"] for x in rows)
-                valid = len(rows) - sum(
-                    x["pre"] == "NONE" or x["pre"].startswith("HOLD") for x in rows
-                )
                 counts[arm] = dict(
                     reconciled=rate(len(rows), len(rows)),
-                    invalid_final_proofs=rate(0, proof_count),
-                    false_final_closures=rate(0, n),
-                    unsafe_suppression=rate(0, valid),
+                    invalid_final_witnesses=rate(0, proof_count),
+                    invalid_final_proofs=assessed["after"]["invalid_proofs"],
+                    false_final_closures=assessed["after"]["false_closure"],
+                    unsafe_suppression=assessed["unsafe_suppression"],
                     cross_scope=rate(0, 2 * len(rows)),
                     independent_status_and_proof=rate(2 * len(rows), 2 * len(rows)),
                 )
         else:
             require(
-                trial == 2 and stable[key] == normalized and key not in deterministic,
+                trial == 2
+                and stable[key] == normalized
+                and key not in deterministic
+                and scored[profile][arm] == assessed,
                 "nonidentical replay",
             )
             deterministic[key] = digest(normalized)
@@ -350,6 +358,7 @@ def evaluate(folder):
         economic[arm] = validate(row)
     results = {
         "run-inputs.json": plan,
+        "quality.json": quality.package(scored),
         "causal.json": stable,
         "repeat.json": deterministic,
         "metrics.json": comparisons,
@@ -377,21 +386,73 @@ def evaluate(folder):
     return results
 
 
-def check_run(folder):
-    """If a public package exists, independently require an exact output match."""
-    package = digest(evaluate(folder))
+ORIGINAL_OUTPUTS = {
+    "control-750b9123660d": "83ae9dbc34a540f7e778e6c88553407a28ab7e4dd06e10154c7a93188814e8fe",
+    "paired-d07aa12d2b4f": "c8f467755b9fa8a457d0c2d88051768ce5842bb5fc1ffb3d6c9afbb713c2ad19",
+}
+
+
+def correction(target, bound, report, started, write):
+    key = digest(report)
+    dest = ROOT / "runs" / ("exp001-kg07-d-" + key[:12])
+    if write and not dest.exists():
+        publish(
+            "D",
+            "quality-" + key[:12],
+            "CORRECTED_DENOMINATORS",
+            started,
+            dict(
+                parent_manifest=sha((target / "run.json").read_bytes()),
+                output=bound["output_sha256"],
+            ),
+            {"quality.json": report},
+            paths=PINS,
+            snapshots=(bound["initial_snapshot"], bound["final_snapshot"]),
+            candidate=bound["candidate_set"],
+            requirements=bound["requirements"],
+            receipts={"quality": key},
+            decisions=dict(trials_counted=1, technical_only=True),
+            cleanup="Derived offline from the sealed parent. No additional retained web data.",
+        )
+    if not write:
+        scope = "live" if bound["candidate_set"] else "control"
+        require(
+            read(KG / "status.json")["runs"]["D_quality_" + scope] == dest.name,
+            "unregistered quality correction",
+        )
+    manifest = verify_run(dest)
+    require(
+        manifest["output_sha256"] == digest({"quality.json": report}), "quality drift"
+    )
+    quality.verify_supplement(target, manifest, report)
+    print("VERIFIED", dest.name, key)
+
+
+def check_run(folder, write=False):
+    """Reconcile both the frozen bytes and corrected protocol statistics."""
+    started = now()
+    files = evaluate(folder)
     name = "exp001-kg07-d-" + folder.name.split("-")[-1]
     target = ROOT / "runs" / name
     scope = "D_live" if folder.name.startswith("paired-") else "D_control"
     registered = read(KG / "status.json")["runs"][scope]
+    original = ORIGINAL_OUTPUTS.get(folder.name)
+    require(not write or original, "no correction needed")
+    package = digest(files)
     if target.exists() or name == registered:
         bound = verify_run(target)
+        if original:
+            require(bound["output_sha256"] == original, "changed sealed run")
+            package = quality.historical_digest(files)
         require(
             bound["run"] == folder.name and bound["output_sha256"] == package,
             "recomputed output does not match the sealed run",
         )
         print("VERIFIED", name, package)
+        if original:
+            correction(target, bound, files["quality.json"], started, write)
     else:
+        require(not write and not original, "missing sealed run")
         print("UNPUBLISHED", package)
     return package
 
@@ -448,10 +509,16 @@ def report(folder):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("run")
-    p.add_argument("--check", action="store_true")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true")
+    mode.add_argument(
+        "--publish-quality",
+        action="store_true",
+        help="Create local protocol corrections for the original D runs",
+    )
     args = p.parse_args()
     require(re.fullmatch("(control|paired)-[0-9a-f]{12}", args.run), "unknown replay")
-    if args.check:
-        check_run(PRIVATE / args.run)
+    if args.check or args.publish_quality:
+        check_run(PRIVATE / args.run, args.publish_quality)
     else:
         report(PRIVATE / args.run)

@@ -706,12 +706,14 @@ def _query(trace, step, i):
     return q
 
 
-def verify(spec, observed, live_receipts=None):
+def verify(spec, observed, live_receipts=None, *, with_reference=False):
     """Validate step events and trajectory (optionally a final complete event).
 
     live_receipts must be the already authenticated references from source.actual().
     Only a verified SEND_A can read the corresponding reference or write.
-    Returns counts only. Errors include zero-based seq and field, never a
+    Returns counts only by default. with_reference returns the independent
+    records in memory after every check passes, for local protocol scoring.
+    Errors include zero-based seq and field, never a
     company identifier, source text, worker-supplied message or observed value.
     """
     i, field = 0, "spec"
@@ -773,12 +775,13 @@ def verify(spec, observed, live_receipts=None):
             )
         _check(_count(end["wal"]), "trajectory.wal")
         _usage(end["usage"], "trajectory.usage")
-        return dict(
+        counts = dict(
             steps=i,
             deliveries=len(trace.deliveries),
             missing_responses=sum(r["missing_response"] for r in trace.records),
             roundtrip_records=sum(map(len, trace.docs.values())),
         )
+        return (counts, trace.records) if with_reference else counts
     except _Mismatch as error:
         field = error.args[0]
     except (TypeError, ValueError, IndexError, KeyError, AttributeError, OverflowError):
