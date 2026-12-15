@@ -42,6 +42,14 @@ def error_kind(msg):
     return "unclassified"
 
 
+def error_note(msg):
+    # Never persist paths, API data or profile values from diagnostics.
+    line = str(msg).splitlines()[0] if msg else ""
+    if re.search(r"secret|bearer|token|authorization|sk-|key=|@|[/\\]|https?:|config\.toml", line, re.I):
+        return error_kind(line)
+    return re.sub(r"[A-Za-z0-9_-]{30,}", "<id>", line[:200])
+
+
 class Log:
     def __init__(self, job, directory):
         self.job, self.directory = job, directory
@@ -69,6 +77,8 @@ class Log:
             url = a.get("url")
             if url and url.startswith(("https://", "http://")):
                 ensure(urlsplit(url).hostname == SITES[self.job["doc"]], "out_of_scope_url")
+        elif k == "error":
+            self.info["errors"].append(error_note(item.get("message")))
         elif k in ("agent_message", "agentMessage") and not begin:
             self.last = item.get("text")
         elif k not in {"agent_message", "agentMessage", "reasoning", "plan", "userMessage",
@@ -95,7 +105,7 @@ class Log:
             if not ok:
                 self.info["errors"].append(error_kind(p))
         elif t == "error":
-            self.info["errors"].append(error_kind(p))
+            self.info["errors"].append(error_note(p.get("message")))
         elif t == "model/rerouted":
             raise RuntimeError("model_rerouted")
 
