@@ -1,0 +1,106 @@
+{
+  "revision": 1,
+  "seed": 1729,
+  "cohorts": 24,
+  "groups": [
+    "setup",
+    "repeat",
+    "extend",
+    "stricter",
+    "overlap",
+    "disjoint_or_freshness"
+  ],
+  "episodes": 144,
+  "requirements": 264,
+  "arms": [
+    "none",
+    "exact",
+    "literal",
+    "alias",
+    "graph",
+    "graph_attempts"
+  ],
+  "unknown_fractions": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "primary_unknown": 0.5,
+  "threshold": 0.2,
+  "baseline": "exact",
+  "candidate": "graph_attempts",
+  "replays": 2,
+  "cost": {
+    "dispatch": 1,
+    "fetch": 0.25,
+    "extract": 0.5,
+    "llm": 1,
+    "lookup": 0.02,
+    "stored_kib": 0.002
+  },
+  "dispatch_factors": [
+    0.25,
+    1,
+    4
+  ],
+  "mix_weights": {
+    "primary": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "repeat_heavy": [
+      1,
+      3,
+      1,
+      1,
+      1,
+      1
+    ],
+    "overlap_heavy": [
+      1,
+      1,
+      1,
+      1,
+      3,
+      1
+    ],
+    "freshness_heavy": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      3
+    ]
+  },
+  "kg05r": {
+    "assertions": 10000,
+    "roots": [
+      5,
+      50,
+      400
+    ],
+    "widths": [
+      1,
+      10,
+      100
+    ],
+    "arms": [
+      "B1-TB",
+      "B1-F-TB",
+      "B1-C-TB",
+      "B1-FC-TB"
+    ],
+    "closure_changes": [
+      1,
+      5
+    ],
+    "change_repeats": 3
+  }
+}
