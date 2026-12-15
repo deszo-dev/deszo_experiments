@@ -1,0 +1,114 @@
+{
+  "run_id": "iamv1q-resource-a3d2708634",
+  "stage": "IAM-V1-QUALIFICATION",
+  "arm": "K-RESOURCE-V1",
+  "mode": "offline agents / online web",
+  "start": "2026-12-15T18:50:39+00:00",
+  "base": "696c8cf9b109a78cfe3cd3340de6c9260aae1415",
+  "profile": "0.2.0-q2",
+  "python": "3.11.0",
+  "freeze": {
+    "sources.json": "6ab80791617f78bbd8627bfc8e58549451c7886313bd3157295fda487dcc2c10",
+    "images.json": "6b0ea80d312d038a09ee38bc029d55e27c441b989f3741cc7d4ca11f6766ac6a",
+    "profile.json": "496590cc3b8e6f8f2f5b92836763681d93e6305c32611c62458b37c98682d93c",
+    "historical-map.csv": "3be2ea3b2b96e6c4ff24d29ca692f6d3a36fbcb58a1887083c76c8b0ff1a3bc3",
+    "SCREENING.md": "6b9785e3ec50f57cfff45aa40782a44e74419c8869f01c08142439e37f966475",
+    "run.py": "ab5414a288116630bd19738f56b6fc33237b2afdbeb619033d7e7ecd0b2b591e",
+    "provider_v1.py": "7ad1bb945369e0b8607a0a0169f2c93a5e1aa8c63326a98c4d1a36dee99cc68f",
+    "controls_v1.py": "7c914c898af5d104af6f88e2cb0c9f24bc87cc65892e6b22d8c3d1a0e0174923",
+    "read_gateway.py": "9520881536f459300f3305a1749a8e1f1050f1e1fbbe749c93dbdc4d1048d7ed",
+    "accounts.py": "5dd813f3e4f88a2700c2cac4279b0705a6d3a64a704fe05e227f08ea1d8d6d86"
+  },
+  "selection": "Retain every attempt with its own code and configuration hashes. Use the last complete run on the frozen revision, never union observations. Incomplete run for diagnostics only. Reproducible product failure stops qualification. External and operations remain unexecuted. No N/A or qualification without independent review.",
+  "budget": {
+    "vcpu": 4,
+    "ram_mib": 4096,
+    "disk_gib": 20,
+    "host_free_min_gib": 24,
+    "max_runtime_s": 1200,
+    "container_caps": {
+      "app": [
+        1.75,
+        1792
+      ],
+      "up": [
+        1.25,
+        1440
+      ],
+      "db": [
+        0.75,
+        640
+      ],
+      "gateway": [
+        0.25,
+        192
+      ]
+    },
+    "logs": "local 2 x 1 MiB per service",
+    "pull": "never",
+    "bind": "127.0.0.1",
+    "ports": [
+      443,
+      8765,
+      8766,
+      19443,
+      19444
+    ],
+    "tls": "ephemeral CA for HTTP clients and AS trust, per-run browser SPKI pin",
+    "clock_skew_allowance_s": 0
+  },
+  "state": "BLOCKED",
+  "cleanup": "own project, labeled volumes and temporary files removed",
+  "host": {
+    "context": "desktop-linux",
+    "engine": "29.9.3",
+    "platform": "linux/amd64",
+    "cpu": 8,
+    "ram": 8221057024,
+    "host": "Windows Docker Desktop WSL2",
+    "host_free": 38242918400,
+    "vhdx_length": 144082731008,
+    "compose": "5.7.0",
+    "guest_disk_free_kib": 892950236
+  },
+  "images": {
+    "up": "quay.io/keycloak/keycloak@sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4",
+    "db": "docker.io/library/postgres@sha256:d680ba94a0b8e53652a59432dd9af9a84cf5029b4c8501f509bcd1e8f4587f6c",
+    "app": "quay.io/keycloak/keycloak@sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4",
+    "gateway": "docker.io/library/caddy@sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424"
+  },
+  "actual_caps": {
+    "app": [
+      1.75,
+      1792
+    ],
+    "gateway": [
+      0.25,
+      192
+    ],
+    "up": [
+      1.25,
+      1440
+    ],
+    "db": [
+      0.75,
+      640
+    ]
+  },
+  "ready_s": 86.2,
+  "http_date_delta_s": 0.12,
+  "browser": "160.0.8195.19",
+  "phase": "web",
+  "error": {
+    "kind": "InvalidTokenError",
+    "location": [
+      "run.py:173",
+      "controls_v1.py:259",
+      "controls_v1.py:67",
+      "read_gateway.py:60"
+    ]
+  },
+  "cases_sha256": "37848f2543fd02faa519acc7cfb95d38d371cd073516c9bd48d28340a176b400",
+  "end": "2026-12-15T18:52:14+00:00",
+  "elapsed_s": 94.58
+}

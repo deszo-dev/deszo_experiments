@@ -1,0 +1,107 @@
+{
+  "commit": "e514445f9dcdabc5bdcf67cab56c1e49655de067",
+  "observed_utc": "2026-12-15",
+  "scope": "Supplemental source review. Upstream tests were not executed and do not qualify as D0 results.",
+  "files": {
+    "ResourceIndicatorsTest.java": {
+      "path": "tests/base/src/test/java/org/keycloak/tests/oauth/ResourceIndicatorsTest.java",
+      "lines": [
+        [
+          80,
+          102
+        ],
+        [
+          124,
+          157
+        ]
+      ],
+      "sha256": "ee479e82d047d4b269c5c35d6d6048d69c70c9be18297c5363b0c2a5ed92c297",
+      "git_blob": "1cb0715edc49ce3c44c4ff57f23600f26adfea8a",
+      "url": "https://github.com/keycloak/keycloak/blob/e514445f9dcdabc5bdcf67cab56c1e49655de067/tests/base/src/test/java/org/keycloak/tests/oauth/ResourceIndicatorsTest.java"
+    },
+    "OfflineTokenSessionManagementTest.java": {
+      "path": "tests/base/src/test/java/org/keycloak/tests/oauth/OfflineTokenSessionManagementTest.java",
+      "lines": [
+        [
+          144,
+          195
+        ],
+        [
+          282,
+          310
+        ],
+        [
+          454,
+          504
+        ]
+      ],
+      "sha256": "22d50e5c68e983a6877ca7880b4690553d9445315cb1841af140b40d116fa283",
+      "git_blob": "d5b1aca6cd09d84c5aa869b1140aef349b57f2fe",
+      "url": "https://github.com/keycloak/keycloak/blob/e514445f9dcdabc5bdcf67cab56c1e49655de067/tests/base/src/test/java/org/keycloak/tests/oauth/OfflineTokenSessionManagementTest.java"
+    },
+    "OIDCWellKnownProviderFactory.java": {
+      "path": "services/src/main/java/org/keycloak/protocol/oidc/OIDCWellKnownProviderFactory.java",
+      "lines": [
+        [
+          55,
+          77
+        ],
+        [
+          96,
+          109
+        ]
+      ],
+      "sha256": "e1d05f2c5f9db993dc811df66fd764357c1da96fb496c7a6e4f47a83116048d5",
+      "git_blob": "bcfc8a5637866443373c175fd0e5d35386a27bf0",
+      "url": "https://github.com/keycloak/keycloak/blob/e514445f9dcdabc5bdcf67cab56c1e49655de067/services/src/main/java/org/keycloak/protocol/oidc/OIDCWellKnownProviderFactory.java"
+    },
+    "OIDCWellKnownProvider.java": {
+      "path": "services/src/main/java/org/keycloak/protocol/oidc/OIDCWellKnownProvider.java",
+      "lines": [
+        [
+          228,
+          244
+        ],
+        [
+          364,
+          373
+        ]
+      ],
+      "sha256": "e8031eed22af05f7cfe73b2ca34db7e2ab066a2583e5358e4397e24a53bc1039",
+      "git_blob": "0e15673b1a68716a883fb9fd3cedf034a4f015aa",
+      "url": "https://github.com/keycloak/keycloak/blob/e514445f9dcdabc5bdcf67cab56c1e49655de067/services/src/main/java/org/keycloak/protocol/oidc/OIDCWellKnownProvider.java"
+    },
+    "RealmManager.java": {
+      "path": "services/src/main/java/org/keycloak/services/managers/RealmManager.java",
+      "lines": [
+        [
+          260,
+          274
+        ],
+        [
+          776,
+          780
+        ]
+      ],
+      "sha256": "1cbe943e322547c3983ba9ded785b56247de63de2a096f213bddc80be0d28649",
+      "git_blob": "cc84e065e1b5e83f5a4f7524e36c538c4ff1982d",
+      "url": "https://github.com/keycloak/keycloak/blob/e514445f9dcdabc5bdcf67cab56c1e49655de067/services/src/main/java/org/keycloak/services/managers/RealmManager.java"
+    },
+    "models/Constants.java": {
+      "path": "server-spi-private/src/main/java/org/keycloak/models/Constants.java",
+      "lines": [
+        [
+          42,
+          42
+        ],
+        [
+          266,
+          266
+        ]
+      ],
+      "sha256": "4dde83141ebe7e2c5c27f20efad3ff2551dc96ac0600eeead76bdb281622d678",
+      "git_blob": "b9ba344c92d054abb09fc26dc623b6cd55355e2c",
+      "url": "https://github.com/keycloak/keycloak/blob/e514445f9dcdabc5bdcf67cab56c1e49655de067/server-spi-private/src/main/java/org/keycloak/models/Constants.java"
+    }
+  }
+}

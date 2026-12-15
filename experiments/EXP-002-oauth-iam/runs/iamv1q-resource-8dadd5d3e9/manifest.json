@@ -1,0 +1,106 @@
+{
+  "run_id": "iamv1q-resource-8dadd5d3e9",
+  "stage": "IAM-V1-QUALIFICATION",
+  "arm": "K-RESOURCE-V1",
+  "mode": "online agents / online web. End the local DESZO App session only. No agent offline scope or use of offline credentials.",
+  "start": "2026-12-15T19:12:33+00:00",
+  "base": "696c8cf9b109a78cfe3cd3340de6c9260aae1415",
+  "profile": "0.2.0-q5-online",
+  "python": "3.11.0",
+  "freeze": {
+    "sources.json": "6ab80791617f78bbd8627bfc8e58549451c7886313bd3157295fda487dcc2c10",
+    "images.json": "6b0ea80d312d038a09ee38bc029d55e27c441b989f3741cc7d4ca11f6766ac6a",
+    "profile.json": "a375c173bc0da8fb3f930686b2e6c044dbb4cf7e1cc21a167a3a8c9502c8fd26",
+    "historical-map.csv": "3be2ea3b2b96e6c4ff24d29ca692f6d3a36fbcb58a1887083c76c8b0ff1a3bc3",
+    "SCREENING.md": "6b9785e3ec50f57cfff45aa40782a44e74419c8869f01c08142439e37f966475",
+    "ONLINE.md": "524bbf28509b41dcd1228d99b1dd046cb4c342d72d594d42927a0f23ad087ed6",
+    "run.py": "ce6c5bbd89a94a35906426c384c157aa81acfe494dbd18bb752d965aef54a5e5",
+    "provider_v1.py": "80609333bbc03b0738ff1571816c918ff3815babd656f5d09843ccc57af9d48e",
+    "controls_v1.py": "1d6cecaa12d323a3cab69693133abde0e56a25562c88e712b4614a9f52351f15",
+    "read_gateway.py": "f70a843691159850e97fd77003219cffdf4c94c3e3c92f09088d7b2b58f12296",
+    "sdk_login.py": "8e91be5f11ac5c0923f91071bec48afff69b135d66dce314066d1612c8c13773",
+    "accounts.py": "5dd813f3e4f88a2700c2cac4279b0705a6d3a64a704fe05e227f08ea1d8d6d86"
+  },
+  "selection": "Use only the last complete run of this online configuration, never combine revisions. Save every attempt. Reproducible mandatory failure stops this configuration. Offline q3 excluded, its refresh lost the target URL. No local qualification without independent review.",
+  "budget": {
+    "vcpu": 4,
+    "ram_mib": 4096,
+    "disk_gib": 20,
+    "host_free_min_gib": 24,
+    "max_runtime_s": 1200,
+    "container_caps": {
+      "app": [
+        1.75,
+        1792
+      ],
+      "up": [
+        1.25,
+        1440
+      ],
+      "db": [
+        0.75,
+        640
+      ],
+      "gateway": [
+        0.25,
+        192
+      ]
+    },
+    "logs": "local 2 x 1 MiB per service",
+    "pull": "never",
+    "bind": "127.0.0.1",
+    "ports": [
+      443,
+      8765,
+      8766,
+      19443,
+      19444
+    ],
+    "tls": "ephemeral CA for HTTP clients and AS trust, per-run browser SPKI pin",
+    "clock_skew_allowance_s": 0
+  },
+  "state": "EXECUTED",
+  "cleanup": "own project, labeled volumes and temporary files removed",
+  "host": {
+    "context": "desktop-linux",
+    "engine": "29.9.3",
+    "platform": "linux/amd64",
+    "cpu": 8,
+    "ram": 8221057024,
+    "host": "Windows Docker Desktop WSL2",
+    "host_free": 38261452800,
+    "vhdx_length": 144082731008,
+    "compose": "5.7.0",
+    "guest_disk_free_kib": 892950228
+  },
+  "images": {
+    "up": "quay.io/keycloak/keycloak@sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4",
+    "db": "docker.io/library/postgres@sha256:d680ba94a0b8e53652a59432dd9af9a84cf5029b4c8501f509bcd1e8f4587f6c",
+    "app": "quay.io/keycloak/keycloak@sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4",
+    "gateway": "docker.io/library/caddy@sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424"
+  },
+  "actual_caps": {
+    "app": [
+      1.75,
+      1792
+    ],
+    "gateway": [
+      0.25,
+      192
+    ],
+    "db": [
+      0.75,
+      640
+    ],
+    "up": [
+      1.25,
+      1440
+    ]
+  },
+  "ready_s": 78.41,
+  "http_date_delta_s": 0.14,
+  "browser": "160.0.8195.19",
+  "cases_sha256": "5314165e8a0bae014e995437fca6b153c416800eceac19c5108a4d30f14e9b94",
+  "end": "2026-12-15T19:14:22+00:00",
+  "elapsed_s": 109.11
+}

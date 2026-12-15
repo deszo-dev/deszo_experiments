@@ -1,0 +1,289 @@
+{
+  "settings": {
+    "metadata": {
+      "issuer": true,
+      "s256": true,
+      "iss_response": true,
+      "methods": [
+        "client_secret_basic",
+        "client_secret_jwt",
+        "client_secret_post",
+        "none",
+        "private_key_jwt",
+        "tls_client_auth"
+      ],
+      "cimd": false,
+      "registration_endpoint": true
+    },
+    "realm": {
+      "accessTokenLifespan": 300,
+      "accessCodeLifespan": 60,
+      "revokeRefreshToken": true,
+      "refreshTokenMaxReuse": 0,
+      "ssoSessionMaxLifespan": 28800,
+      "ssoSessionIdleTimeout": 1800,
+      "clientSessionIdleTimeout": 1800,
+      "clientSessionMaxLifespan": 28800,
+      "rememberMe": false,
+      "offlineSessionIdleTimeout": 604800,
+      "clientOfflineSessionIdleTimeout": 604800,
+      "offlineSessionMaxLifespanEnabled": false,
+      "clientOfflineSessionMaxLifespan": 0,
+      "eventsEnabled": true,
+      "adminEventsEnabled": true,
+      "adminEventsDetailsEnabled": false
+    },
+    "realm_match": true,
+    "offline_assigned": {
+      "u1": true,
+      "u2": true,
+      "u3": true
+    },
+    "clients": {
+      "chat": {
+        "public": true,
+        "exact": true,
+        "code": true,
+        "implicit": false,
+        "password": false,
+        "service": false,
+        "pkce": "S256",
+        "consent": true,
+        "optional": [
+          "offline_access",
+          "research:read"
+        ],
+        "ttl": "300",
+        "offline_idle": "604800",
+        "resource_url": true
+      },
+      "codex": {
+        "public": true,
+        "exact": true,
+        "code": true,
+        "implicit": false,
+        "password": false,
+        "service": false,
+        "pkce": "S256",
+        "consent": true,
+        "optional": [
+          "offline_access",
+          "research:read"
+        ],
+        "ttl": "300",
+        "offline_idle": "604800",
+        "resource_url": true
+      },
+      "web": {
+        "public": false,
+        "exact": true,
+        "code": true,
+        "implicit": false,
+        "password": false,
+        "service": false,
+        "pkce": "S256",
+        "consent": false,
+        "optional": [
+          "research:read"
+        ],
+        "ttl": "300",
+        "offline_idle": null,
+        "resource_url": true
+      },
+      "control": {
+        "public": true,
+        "exact": true,
+        "code": true,
+        "implicit": false,
+        "password": false,
+        "service": false,
+        "pkce": "S256",
+        "consent": true,
+        "optional": [
+          "research:read"
+        ],
+        "ttl": "300",
+        "offline_idle": null,
+        "resource_url": true
+      }
+    }
+  },
+  "discovery": {
+    "challenge": 401,
+    "metadata_link": true,
+    "prm": 200,
+    "canonical": true,
+    "issuer": true,
+    "issuer_matches": true
+  },
+  "decline_chat": {
+    "consent": true,
+    "issuer": true,
+    "state": true,
+    "storage_empty": true,
+    "clean_redirect": true,
+    "s256": true,
+    "actual_port": 443,
+    "auth": "none",
+    "mode": "offline",
+    "denied": true
+  },
+  "decline_codex": {
+    "consent": true,
+    "issuer": true,
+    "state": true,
+    "storage_empty": true,
+    "clean_redirect": true,
+    "s256": true,
+    "actual_port": 8765,
+    "auth": "none",
+    "mode": "offline",
+    "denied": true
+  },
+  "web": {
+    "consent": false,
+    "issuer": true,
+    "state": true,
+    "storage_empty": true,
+    "clean_redirect": true,
+    "s256": true,
+    "actual_port": 19444,
+    "auth": "client_secret_post",
+    "mode": "online",
+    "exchange": "200",
+    "id_nonce": true,
+    "app_session": 200,
+    "protected_cookie": true,
+    "same_subject": true,
+    "at_s": 300,
+    "refresh_available": true,
+    "rt_remaining_s": 1800,
+    "target_exact": true,
+    "read": true,
+    "offline_scope": false
+  },
+  "chat": {
+    "consent": true,
+    "issuer": true,
+    "state": true,
+    "storage_empty": true,
+    "clean_redirect": true,
+    "s256": true,
+    "actual_port": 443,
+    "auth": "none",
+    "mode": "offline",
+    "exchange": "200",
+    "id_nonce": true,
+    "same_subject": true,
+    "at_s": 300,
+    "refresh_available": true,
+    "rt_remaining_s": 604800,
+    "target_exact": true,
+    "read": true,
+    "offline_scope": true
+  },
+  "codex": {
+    "consent": true,
+    "issuer": true,
+    "state": true,
+    "storage_empty": true,
+    "clean_redirect": true,
+    "s256": true,
+    "actual_port": 8765,
+    "auth": "none",
+    "mode": "offline",
+    "exchange": "200",
+    "id_nonce": true,
+    "same_subject": true,
+    "at_s": 300,
+    "refresh_available": true,
+    "rt_remaining_s": 604800,
+    "target_exact": true,
+    "read": true,
+    "offline_scope": true
+  },
+  "initial_reads": {
+    "chat": 200,
+    "codex": 200
+  },
+  "rotate_chat": {
+    "http": "200"
+  },
+  "ui": [
+    {
+      "client": "chat",
+      "deny": true,
+      "upstream": false,
+      "landing": "AS",
+      "http": 200,
+      "login": true,
+      "after_login": "AS",
+      "consent_form": true,
+      "callback_ok": true,
+      "callback_code": false,
+      "returned_issuer": true,
+      "returned_state": true,
+      "callback_denial": true
+    },
+    {
+      "client": "codex",
+      "deny": true,
+      "upstream": false,
+      "landing": "AS",
+      "http": 200,
+      "login": true,
+      "after_login": "AS",
+      "consent_form": true,
+      "callback_ok": true,
+      "callback_code": false,
+      "returned_issuer": true,
+      "returned_state": true,
+      "callback_denial": true
+    },
+    {
+      "client": "web",
+      "deny": false,
+      "upstream": false,
+      "landing": "AS",
+      "http": 200,
+      "login": true,
+      "callback_ok": true,
+      "callback_code": true,
+      "returned_issuer": true,
+      "returned_state": true,
+      "callback_denial": false,
+      "after_login": "web",
+      "exchange": "200"
+    },
+    {
+      "client": "chat",
+      "deny": false,
+      "upstream": false,
+      "landing": "AS",
+      "http": 200,
+      "after_login": "AS",
+      "consent_form": true,
+      "callback_ok": true,
+      "callback_code": true,
+      "returned_issuer": true,
+      "returned_state": true,
+      "callback_denial": false,
+      "exchange": "200"
+    },
+    {
+      "client": "codex",
+      "deny": false,
+      "upstream": false,
+      "landing": "AS",
+      "http": 200,
+      "after_login": "AS",
+      "consent_form": true,
+      "callback_ok": true,
+      "callback_code": true,
+      "returned_issuer": true,
+      "returned_state": true,
+      "callback_denial": false,
+      "exchange": "200"
+    }
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "stage": "IAM-V1-QUALIFICATION",
+  "date": "2026-12-15",
+  "profile": "0.2.0",
+  "input_commit": "696c8cf9b109a78cfe3cd3340de6c9260aae1415",
+  "provider": "Keycloak upstream Community 26.8.2",
+  "status": "BLOCKED",
+  "review": "EXPLORATORY / REVIEW PENDING",
+  "independent_repeat": false,
+  "selected": "iamv1q-resource-8dadd5d3e9",
+  "selection": "Use only the last complete run of this online configuration, never combine revisions. Save every attempt. Reproducible mandatory failure stops this configuration. Offline q3 excluded, its refresh lost the target URL. No local qualification without independent review.",
+  "active": "0.2.0-q5-online",
+  "attempts": [
+    {
+      "run_id": "iamv1q-resource-7caabb0e72",
+      "start": "2026-12-15T18:44:26+00:00",
+      "state": "BLOCKED",
+      "code_commit": "06a886d9656bcd8bc3bac01c95f8cd4c978f372d",
+      "phase": "settings",
+      "profile": "0.2.0-q1",
+      "manifest_sha256": "edf54e3a0b8adfd1bdb7d9f591867671cffd69ffcc580f94d74764bb2a034b33",
+      "cases_sha256": "6fc935ebe83e9d7f95de7dbcc9d1805fa99b1953ea1d7ef687409ea895a87b31",
+      "elapsed_s": 114.22,
+      "manifest": "runs/iamv1q-resource-7caabb0e72/manifest.json",
+      "cases": "runs/iamv1q-resource-7caabb0e72/cases.json",
+      "selected": false
+    },
+    {
+      "run_id": "iamv1q-resource-2a2ac72ac1",
+      "start": "2026-12-15T18:47:44+00:00",
+      "state": "BLOCKED",
+      "code_commit": "bdbbc5a5d4766d60f5f73ea2de661818b158a0c6",
+      "phase": "decline_chat",
+      "profile": "0.2.0-q2",
+      "manifest_sha256": "168b426ccdccbed0e02883d0b0568d51d5494bcb33bda719ba949afc4af68a7f",
+      "cases_sha256": "6edafcce7f4f0d9f627bb524f0e342aabb57d610bd4900fac52f28eec9589c63",
+      "elapsed_s": 101.77,
+      "manifest": "runs/iamv1q-resource-2a2ac72ac1/manifest.json",
+      "cases": "runs/iamv1q-resource-2a2ac72ac1/cases.json",
+      "selected": false
+    },
+    {
+      "run_id": "iamv1q-resource-a3d2708634",
+      "start": "2026-12-15T18:50:39+00:00",
+      "state": "BLOCKED",
+      "code_commit": "ef1592cc5d0c58f30cf753d935a474821614992b",
+      "phase": "web",
+      "profile": "0.2.0-q2",
+      "manifest_sha256": "68c93348ce99af0d5b4f50d4070aa935daa1cfbf45a326f1687556b40e93c8ee",
+      "cases_sha256": "37848f2543fd02faa519acc7cfb95d38d371cd073516c9bd48d28340a176b400",
+      "elapsed_s": 94.58,
+      "manifest": "runs/iamv1q-resource-a3d2708634/manifest.json",
+      "cases": "runs/iamv1q-resource-a3d2708634/cases.json",
+      "selected": false
+    },
+    {
+      "run_id": "iamv1q-resource-7747996667",
+      "start": "2026-12-15T18:53:34+00:00",
+      "state": "BLOCKED",
+      "code_commit": "5953e0a6e33763903f55f03a3b355f46eeff9e44",
+      "phase": "chat",
+      "profile": "0.2.0-q2",
+      "manifest_sha256": "284edd01b3cf679c87672c8f7d91022475976c78ea6fe60da2e90af664ec785d",
+      "cases_sha256": "5c895a64bc0ec0560a0dc50b816fbc5ce4326f969f79f253a334e03979b8bb9c",
+      "elapsed_s": 89.55,
+      "manifest": "runs/iamv1q-resource-7747996667/manifest.json",
+      "cases": "runs/iamv1q-resource-7747996667/cases.json",
+      "selected": false
+    },
+    {
+      "run_id": "iamv1q-resource-c2527f9433",
+      "start": "2026-12-15T18:56:12+00:00",
+      "state": "BLOCKED",
+      "code_commit": "64b5beddca087a72c9e588dc145aea62e5ba70b2",
+      "phase": "rotate_chat",
+      "profile": "0.2.0-q3",
+      "manifest_sha256": "1c4735e6fa66424be0ec8b08e8e1835fd027ab39002218613882e6d33252eb03",
+      "cases_sha256": "7043934649e7742ade823c84548ebd23c264a909c2e99313fbd904904c3f3cae",
+      "elapsed_s": 102.66,
+      "manifest": "runs/iamv1q-resource-c2527f9433/manifest.json",
+      "cases": "runs/iamv1q-resource-c2527f9433/cases.json",
+      "selected": false
+    },
+    {
+      "run_id": "iamv1q-resource-c365036ce3",
+      "start": "2026-12-15T19:02:38+00:00",
+      "state": "BLOCKED",
+      "code_commit": "7390dcf9791fcda9ab10a88c61c98c7b68df4e25",
+      "phase": "rotate_chat",
+      "profile": "0.2.0-q3",
+      "manifest_sha256": "0bbef8f1a2070c820c7402b974fb2be4f10abebd25cf4fc0537ded8177302b07",
+      "cases_sha256": "603e0f5be9607423fb1af1df3710c6b7cf895a2d6b99573434f767b7653dd98c",
+      "elapsed_s": 91.3,
+      "manifest": "runs/iamv1q-resource-c365036ce3/manifest.json",
+      "cases": "runs/iamv1q-resource-c365036ce3/cases.json",
+      "selected": false
+    },
+    {
+      "run_id": "iamv1q-resource-5f48338d1a",
+      "start": "2026-12-15T19:06:03+00:00",
+      "state": "EXECUTED",
+      "code_commit": "84a4b49960173e461944273742cdc11c71e26310",
+      "phase": "completed",
+      "profile": "0.2.0-q4-online",
+      "manifest_sha256": "afdc7f3a55858608df3c021111e914db0d2622f338750ef13bc1c6449459ddef",
+      "cases_sha256": "89e52928b3bb541375039c6e564ae18f695edefd028a2fda57988628d1e1361b",
+      "elapsed_s": 114.23,
+      "manifest": "runs/iamv1q-resource-5f48338d1a/manifest.json",
+      "cases": "runs/iamv1q-resource-5f48338d1a/cases.json",
+      "selected": false
+    },
+    {
+      "run_id": "iamv1q-resource-53cab1440a",
+      "start": "2026-12-15T19:09:51+00:00",
+      "state": "EXECUTED",
+      "code_commit": "6ec2a4dd04d81ebae1abd30262afaff99a0b3447",
+      "phase": "completed",
+      "profile": "0.2.0-q5-online",
+      "manifest_sha256": "34a39d7141b389367f882823d34f3e0214317fe3ec9461a93a34ce36bcbbe1fd",
+      "cases_sha256": "3c31e1ef2c540b9bf6630d0942db439590a39358703b99f64dcb39c2a621c166",
+      "elapsed_s": 123.97,
+      "manifest": "runs/iamv1q-resource-53cab1440a/manifest.json",
+      "cases": "runs/iamv1q-resource-53cab1440a/cases.json",
+      "selected": false
+    },
+    {
+      "run_id": "iamv1q-resource-8dadd5d3e9",
+      "start": "2026-12-15T19:12:33+00:00",
+      "state": "EXECUTED",
+      "code_commit": "312429cfde15d858c33e534e402370d26cfd96b4",
+      "phase": "completed",
+      "profile": "0.2.0-q5-online",
+      "manifest_sha256": "cc58eb601fcf07c7afc3357a48488094b6abea060d9140ed6ee0f0a31cc961b6",
+      "cases_sha256": "5314165e8a0bae014e995437fca6b153c416800eceac19c5108a4d30f14e9b94",
+      "elapsed_s": 109.11,
+      "manifest": "runs/iamv1q-resource-8dadd5d3e9/manifest.json",
+      "cases": "runs/iamv1q-resource-8dadd5d3e9/cases.json",
+      "selected": true
+    }
+  ],
+  "arms": {
+    "K-STABLE-V1": {
+      "decision": "NO GO",
+      "mode": "stable, documentary only",
+      "counts": {
+        "BLOCKED": 2,
+        "NOT RUN": 17,
+        "FAIL": 1
+      },
+      "legacy_counts": {
+        "NOT RUN": 58,
+        "BLOCKED": 5
+      },
+      "gates": {
+        "G0": "PASS",
+        "G1": "NOT RUN",
+        "G2-IAM": "NOT RUN",
+        "G2-MCP": "FAIL",
+        "G3": "BLOCKED",
+        "G4": "NOT RUN"
+      }
+    },
+    "K-RESOURCE-V1": {
+      "decision": "BLOCKED",
+      "mode": "online",
+      "counts": {
+        "BLOCKED": 16,
+        "PASS": 4
+      },
+      "legacy_counts": {
+        "PASS": 11,
+        "BLOCKED": 41,
+        "NOT RUN": 11
+      },
+      "gates": {
+        "G0": "PASS",
+        "G1": "BLOCKED",
+        "G2-IAM": "BLOCKED",
+        "G2-MCP": "BLOCKED",
+        "G3": "BLOCKED",
+        "G4": "NOT RUN"
+      }
+    }
+  },
+  "offline": {
+    "arm": "K-RESOURCE-V1",
+    "revision": "0.2.0-q3",
+    "config": "iam-v1-qualification/profile-offline.json",
+    "decision": "NO GO for exact D0 target configuration",
+    "diagnostic": "iamv1q-resource-c365036ce3",
+    "earlier": "iamv1q-resource-c2527f9433",
+    "reason": "Canonical URI required by D0 gateway. Signed aud changed to its internal resource client ID after normal same-target renewal. No demonstrated cross-resource access."
+  },
+  "actual": {
+    "refresh_events": [
+      "rotate_chat",
+      "rotate_codex",
+      "rotate_web",
+      "rotate_chat_again",
+      "rotate_codex_again",
+      "fresh_before_disconnect_chat",
+      "other_client_after_chat",
+      "other_user_after_chat",
+      "reconnected_renew_chat",
+      "fresh_before_disconnect_codex",
+      "other_client_after_codex",
+      "other_user_after_codex",
+      "reconnected_renew_codex",
+      "chat_after_logout",
+      "codex_after_logout",
+      "legal_b_refresh"
+    ],
+    "at_s": 300,
+    "max_s": 2592000,
+    "idle_s": 604800,
+    "group_controls": {
+      "disconnect_chat": {
+        "before": {
+          "offline": 0,
+          "online": 2,
+          "consent": true
+        },
+        "before_reads": [
+          200,
+          200
+        ],
+        "fresh_remaining_s": 299,
+        "pending_reads": [
+          403,
+          403
+        ],
+        "request_to_response_ms": 78,
+        "response": 204,
+        "after": {
+          "offline": 0,
+          "online": 0,
+          "consent": false
+        },
+        "request_to_readback_ms": 172,
+        "intent_to_readback_ms": 188,
+        "administrative_ack": true,
+        "old_rt_retested": false,
+        "post_ack_reads": [
+          403,
+          403
+        ],
+        "readback_to_denial_ms": 15,
+        "app_status": 200,
+        "new_read": 200,
+        "original_at_still_denied": [
+          403,
+          403
+        ]
+      },
+      "disconnect_codex": {
+        "before": {
+          "offline": 0,
+          "online": 2,
+          "consent": true
+        },
+        "before_reads": [
+          200,
+          200
+        ],
+        "fresh_remaining_s": 300,
+        "pending_reads": [
+          403,
+          403
+        ],
+        "request_to_response_ms": 62,
+        "response": 204,
+        "after": {
+          "offline": 0,
+          "online": 0,
+          "consent": false
+        },
+        "request_to_readback_ms": 156,
+        "intent_to_readback_ms": 188,
+        "administrative_ack": true,
+        "old_rt_retested": false,
+        "post_ack_reads": [
+          403,
+          403
+        ],
+        "readback_to_denial_ms": 62,
+        "app_status": 200,
+        "new_read": 200,
+        "original_at_still_denied": [
+          403,
+          403
+        ]
+      }
+    },
+    "app_logout": {
+      "before": 200,
+      "after": 403
+    },
+    "sdk_preauthorized": true,
+    "sdk_static_oauth": true,
+    "model_tests": 11
+  },
+  "gaps": [
+    "O11/O12/M14 direct AS reuse, concurrent renewal and lost response",
+    "M04b/M05a/M05b direct AS resource decisions",
+    "P0 negative coverage, O06b, issuer, purpose and key matrix",
+    "604800 idle and active beyond 24h",
+    "Old RT chains after administrative group removal and account disable",
+    "Identity linking, permissions and scoped admin lifecycle",
+    "Independent reproduction and applicability review",
+    "Owner production decision for experimental feature"
+  ],
+  "external": {
+    "IAM-03": "BLOCKED",
+    "V01": "NOT RUN",
+    "V20": "NOT RUN",
+    "real_accounts": false,
+    "operations": "IAM-04/05 NOT RUN"
+  },
+  "references": {
+    "screening": "iam-v1-qualification/SCREENING.md",
+    "mode": "iam-v1-qualification/ONLINE.md",
+    "inputs": "iam-v1-qualification/sources.json",
+    "overview": "reports/IAM-V1-QUALIFICATION.md",
+    "matrix": "reports/IAM-V1-QUALIFICATION.csv",
+    "legacy": "iam-v1-qualification/legacy-coverage.csv",
+    "review": "reports/IAM-V1-QUALIFICATION-review.md",
+    "verification": "iam-v1-qualification/verify.py"
+  }
+}

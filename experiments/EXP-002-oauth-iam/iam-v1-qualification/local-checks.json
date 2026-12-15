@@ -1,0 +1,26 @@
+{
+  "type": "LOCAL MODEL ONLY, without AS or real credentials",
+  "timestamp": "2026-12-15T19:03:35+00:00",
+  "python": "3.11.0",
+  "files": {
+    "test_local.py": "bd0e86674c1888db2559823a233266f033082f27e8d65d626cd5a78320c6b30a",
+    "test_client.py": "f77f4cd6bdf7f76638f06aaef82f1f94ddfb882fc367b90377026bb1de56ec5e",
+    "accounts.py": "5dd813f3e4f88a2700c2cac4279b0705a6d3a64a704fe05e227f08ea1d8d6d86",
+    "model_checks.py": "fcf5fe9f3063b59da1bdda8bb5fdd54418e23a919efb4c07440e6a335a7177c3",
+    "../harness/checks.py": "c439645c151d61bd76b8e106fa77a1d2b914da11f757429f8b5a1712ebfd3f3f",
+    "../iam-02/transport.py": "086ec3d72355ef3060c654c1076845f1b9849811f3f26116a1c1ae40c4f4ef06"
+  },
+  "passed": [
+    "test_client.ClientContract.test_cache_unknown_rotation_outage",
+    "test_client.ClientContract.test_issuer_and_ambiguity",
+    "test_client.ClientContract.test_state_and_session",
+    "test_local.LocalPolicy.test_account_and_rights",
+    "test_local.LocalPolicy.test_decision_serializes_against_pending_commit",
+    "test_local.LocalPolicy.test_exact_expiry",
+    "test_local.LocalPolicy.test_missing_authority_fails_closed",
+    "test_local.LocalPolicy.test_owner_tenant_and_no_machine_fallback",
+    "test_local.LocalPolicy.test_pending_failure_and_restart",
+    "test_local.LocalPolicy.test_reconnect_and_delayed_ack",
+    "test_local.LocalPolicy.test_subject_binding"
+  ]
+}
