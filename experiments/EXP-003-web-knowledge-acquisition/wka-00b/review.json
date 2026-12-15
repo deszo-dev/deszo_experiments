@@ -1,0 +1,3442 @@
+{
+  "human_review": false,
+  "source": "WKA-00B-receipts.json",
+  "run": "wka00b-20261215",
+  "totals": {
+    "all": {
+      "turns": 21,
+      "documents": 22,
+      "actions": 46,
+      "seconds": 998.779,
+      "bytes": 41429,
+      "retained": 119544,
+      "input_tokens": 928959,
+      "cached_input_tokens": 626210,
+      "output_tokens": 16593,
+      "reasoning_output_tokens": 1080,
+      "expected": 66,
+      "correct": 62,
+      "returned": 66,
+      "exact": 61,
+      "normalized": 5,
+      "locations": 62,
+      "tool_match": 0,
+      "false_support": 0,
+      "block_goal": 529,
+      "text_blocks": 38,
+      "structured": 37,
+      "extra": 12,
+      "duplicates": 0,
+      "inversions": 0,
+      "restored": 0,
+      "restored_exact": 0,
+      "tokens_per_hit": 15250.84,
+      "losses": [
+        216,
+        147,
+        128
+      ],
+      "goals": [
+        242,
+        159,
+        128
+      ]
+    },
+    "B1": {
+      "turns": 12,
+      "documents": 12,
+      "actions": 26,
+      "seconds": 578.218,
+      "bytes": 21731,
+      "retained": 64780,
+      "input_tokens": 495905,
+      "cached_input_tokens": 325395,
+      "output_tokens": 8474,
+      "reasoning_output_tokens": 547,
+      "expected": 36,
+      "correct": 34,
+      "returned": 36,
+      "exact": 33,
+      "normalized": 3,
+      "locations": 34,
+      "tool_match": 0,
+      "false_support": 0,
+      "block_goal": 255,
+      "text_blocks": 16,
+      "structured": 16,
+      "extra": 7,
+      "duplicates": 0,
+      "inversions": 0,
+      "restored": 0,
+      "restored_exact": 0,
+      "tokens_per_hit": 14834.68,
+      "losses": [
+        103,
+        74,
+        62
+      ],
+      "goals": [
+        115,
+        78,
+        62
+      ]
+    },
+    "B1-S": {
+      "turns": 4,
+      "documents": 4,
+      "actions": 8,
+      "seconds": 177.452,
+      "bytes": 6146,
+      "retained": 19832,
+      "input_tokens": 151148,
+      "cached_input_tokens": 93423,
+      "output_tokens": 2217,
+      "reasoning_output_tokens": 28,
+      "expected": 12,
+      "correct": 11,
+      "returned": 12,
+      "exact": 11,
+      "normalized": 1,
+      "locations": 11,
+      "tool_match": 0,
+      "false_support": 0,
+      "block_goal": 0,
+      "text_blocks": 0,
+      "structured": 0,
+      "extra": 0,
+      "duplicates": 0,
+      "inversions": 0,
+      "restored": 0,
+      "restored_exact": 0,
+      "tokens_per_hit": 13942.27,
+      "losses": [
+        0,
+        0,
+        0
+      ],
+      "goals": [
+        0,
+        0,
+        0
+      ]
+    },
+    "B1-C": {
+      "turns": 4,
+      "documents": 4,
+      "actions": 10,
+      "seconds": 214.75,
+      "bytes": 8490,
+      "retained": 24030,
+      "input_tokens": 190789,
+      "cached_input_tokens": 134787,
+      "output_tokens": 3535,
+      "reasoning_output_tokens": 240,
+      "expected": 12,
+      "correct": 12,
+      "returned": 12,
+      "exact": 11,
+      "normalized": 1,
+      "locations": 12,
+      "tool_match": 0,
+      "false_support": 0,
+      "block_goal": 31,
+      "text_blocks": 13,
+      "structured": 13,
+      "extra": 2,
+      "duplicates": 0,
+      "inversions": 0,
+      "restored": 0,
+      "restored_exact": 0,
+      "tokens_per_hit": 16193.67,
+      "losses": [
+        7,
+        3,
+        8
+      ],
+      "goals": [
+        16,
+        7,
+        8
+      ]
+    },
+    "B1-F": {
+      "turns": 4,
+      "documents": 4,
+      "actions": 8,
+      "seconds": 186.016,
+      "bytes": 7095,
+      "retained": 20918,
+      "input_tokens": 153968,
+      "cached_input_tokens": 97185,
+      "output_tokens": 2722,
+      "reasoning_output_tokens": 279,
+      "expected": 12,
+      "correct": 11,
+      "returned": 12,
+      "exact": 11,
+      "normalized": 1,
+      "locations": 11,
+      "tool_match": 0,
+      "false_support": 0,
+      "block_goal": 224,
+      "text_blocks": 3,
+      "structured": 3,
+      "extra": 5,
+      "duplicates": 0,
+      "inversions": 0,
+      "restored": 0,
+      "restored_exact": 0,
+      "tokens_per_hit": 14244.55,
+      "losses": [
+        96,
+        71,
+        54
+      ],
+      "goals": [
+        99,
+        71,
+        54
+      ]
+    },
+    "B2": {
+      "turns": 5,
+      "documents": 6,
+      "actions": 12,
+      "seconds": 213.921,
+      "bytes": 11291,
+      "retained": 32571,
+      "input_tokens": 244459,
+      "cached_input_tokens": 177798,
+      "output_tokens": 4785,
+      "reasoning_output_tokens": 331,
+      "expected": 18,
+      "correct": 16,
+      "returned": 18,
+      "exact": 18,
+      "normalized": 0,
+      "locations": 16,
+      "tool_match": 0,
+      "false_support": 0,
+      "block_goal": 45,
+      "text_blocks": 9,
+      "structured": 9,
+      "extra": 0,
+      "duplicates": 0,
+      "inversions": 0,
+      "restored": 0,
+      "restored_exact": 0,
+      "tokens_per_hit": 15577.75,
+      "losses": [
+        19,
+        5,
+        12
+      ],
+      "goals": [
+        24,
+        9,
+        12
+      ]
+    },
+    "B2-I": {
+      "turns": 2,
+      "documents": 2,
+      "actions": 5,
+      "seconds": 80.218,
+      "bytes": 4138,
+      "retained": 12392,
+      "input_tokens": 84139,
+      "cached_input_tokens": 53194,
+      "output_tokens": 1709,
+      "reasoning_output_tokens": 164,
+      "expected": 6,
+      "correct": 5,
+      "returned": 6,
+      "exact": 6,
+      "normalized": 0,
+      "locations": 5,
+      "tool_match": 0,
+      "false_support": 0,
+      "block_goal": 15,
+      "text_blocks": 5,
+      "structured": 5,
+      "extra": 0,
+      "duplicates": 0,
+      "inversions": 0,
+      "restored": 0,
+      "restored_exact": 0,
+      "tokens_per_hit": 17169.6,
+      "losses": [
+        5,
+        1,
+        4
+      ],
+      "goals": [
+        8,
+        3,
+        4
+      ]
+    },
+    "B2-T": {
+      "turns": 2,
+      "documents": 2,
+      "actions": 3,
+      "seconds": 58.375,
+      "bytes": 3344,
+      "retained": 9800,
+      "input_tokens": 76969,
+      "cached_input_tokens": 61520,
+      "output_tokens": 1300,
+      "reasoning_output_tokens": 114,
+      "expected": 6,
+      "correct": 5,
+      "returned": 6,
+      "exact": 6,
+      "normalized": 0,
+      "locations": 5,
+      "tool_match": 0,
+      "false_support": 0,
+      "block_goal": 15,
+      "text_blocks": 0,
+      "structured": 0,
+      "extra": 0,
+      "duplicates": 0,
+      "inversions": 0,
+      "restored": 0,
+      "restored_exact": 0,
+      "tokens_per_hit": 15653.8,
+      "losses": [
+        8,
+        3,
+        4
+      ],
+      "goals": [
+        8,
+        3,
+        4
+      ]
+    },
+    "B2-G": {
+      "turns": 1,
+      "documents": 2,
+      "actions": 4,
+      "seconds": 75.328,
+      "bytes": 3809,
+      "retained": 10379,
+      "input_tokens": 83351,
+      "cached_input_tokens": 63084,
+      "output_tokens": 1776,
+      "reasoning_output_tokens": 53,
+      "expected": 6,
+      "correct": 6,
+      "returned": 6,
+      "exact": 6,
+      "normalized": 0,
+      "locations": 6,
+      "tool_match": 0,
+      "false_support": 0,
+      "block_goal": 15,
+      "text_blocks": 4,
+      "structured": 4,
+      "extra": 0,
+      "duplicates": 0,
+      "inversions": 0,
+      "restored": 0,
+      "restored_exact": 0,
+      "tokens_per_hit": 14187.83,
+      "losses": [
+        6,
+        1,
+        4
+      ],
+      "goals": [
+        8,
+        3,
+        4
+      ]
+    },
+    "B3": {
+      "turns": 4,
+      "documents": 4,
+      "actions": 8,
+      "seconds": 206.64,
+      "bytes": 8407,
+      "retained": 22193,
+      "input_tokens": 188595,
+      "cached_input_tokens": 123017,
+      "output_tokens": 3334,
+      "reasoning_output_tokens": 202,
+      "expected": 12,
+      "correct": 12,
+      "returned": 12,
+      "exact": 10,
+      "normalized": 2,
+      "locations": 12,
+      "tool_match": 0,
+      "false_support": 0,
+      "block_goal": 229,
+      "text_blocks": 13,
+      "structured": 12,
+      "extra": 5,
+      "duplicates": 0,
+      "inversions": 0,
+      "restored": 0,
+      "restored_exact": 0,
+      "tokens_per_hit": 15994.08,
+      "losses": [
+        94,
+        68,
+        54
+      ],
+      "goals": [
+        103,
+        72,
+        54
+      ]
+    },
+    "B3-C": {
+      "turns": 2,
+      "documents": 2,
+      "actions": 4,
+      "seconds": 111.625,
+      "bytes": 4775,
+      "retained": 11724,
+      "input_tokens": 99630,
+      "cached_input_tokens": 68194,
+      "output_tokens": 1953,
+      "reasoning_output_tokens": 75,
+      "expected": 6,
+      "correct": 6,
+      "returned": 6,
+      "exact": 5,
+      "normalized": 1,
+      "locations": 6,
+      "tool_match": 0,
+      "false_support": 0,
+      "block_goal": 20,
+      "text_blocks": 11,
+      "structured": 11,
+      "extra": 2,
+      "duplicates": 0,
+      "inversions": 0,
+      "restored": 0,
+      "restored_exact": 0,
+      "tokens_per_hit": 16930.5,
+      "losses": [
+        5,
+        0,
+        4
+      ],
+      "goals": [
+        12,
+        4,
+        4
+      ]
+    },
+    "B3-F": {
+      "turns": 2,
+      "documents": 2,
+      "actions": 4,
+      "seconds": 95.015,
+      "bytes": 3632,
+      "retained": 10469,
+      "input_tokens": 88965,
+      "cached_input_tokens": 54823,
+      "output_tokens": 1381,
+      "reasoning_output_tokens": 127,
+      "expected": 6,
+      "correct": 6,
+      "returned": 6,
+      "exact": 5,
+      "normalized": 1,
+      "locations": 6,
+      "tool_match": 0,
+      "false_support": 0,
+      "block_goal": 209,
+      "text_blocks": 2,
+      "structured": 1,
+      "extra": 3,
+      "duplicates": 0,
+      "inversions": 0,
+      "restored": 0,
+      "restored_exact": 0,
+      "tokens_per_hit": 15057.67,
+      "losses": [
+        89,
+        68,
+        50
+      ],
+      "goals": [
+        91,
+        68,
+        50
+      ]
+    }
+  },
+  "turns": {
+    "B1-HS-S-01": {
+      "HS": {
+        "doc": "HS",
+        "format": "valid",
+        "outcome": "answer_error",
+        "answer_keys_ok": true,
+        "control": "unsupported",
+        "false_support": false,
+        "foreign": [],
+        "present": 3,
+        "correct": 2,
+        "quotes": {
+          "A": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              155,
+              177
+            ],
+            "fragment_sha256": "7b12857086bcd5403590106ae3dff7b94be2f0bd7feafad0ea18931553bb3228",
+            "quote_sha256": "7b12857086bcd5403590106ae3dff7b94be2f0bd7feafad0ea18931553bb3228",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "B": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              930,
+              975
+            ],
+            "fragment_sha256": "6686bc0e98017ece199c8291b6191418987dc569ad597953f651917fff109b4c",
+            "quote_sha256": "6686bc0e98017ece199c8291b6191418987dc569ad597953f651917fff109b4c",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "C": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              2342,
+              2365
+            ],
+            "fragment_sha256": "47e72f67285800e1ad0bb5da1e9c3816c90ab7dffd6c65af87e6ce7365d213fe",
+            "quote_sha256": "47e72f67285800e1ad0bb5da1e9c3816c90ab7dffd6c65af87e6ce7365d213fe",
+            "reference_hit": false,
+            "changes": [],
+            "risks": [],
+            "locator": false,
+            "covers": true,
+            "reason": "wrong_point",
+            "limit": true,
+            "tool_match": false,
+            "correct": false
+          }
+        },
+        "additional": null,
+        "claimed_complete": null,
+        "doc_bytes": 1622,
+        "tool_snippets": 2
+      }
+    },
+    "B1-PS-S-01": {
+      "PS": {
+        "doc": "PS",
+        "format": "valid",
+        "outcome": "complete",
+        "answer_keys_ok": true,
+        "control": "unsupported",
+        "false_support": false,
+        "foreign": [],
+        "present": 3,
+        "correct": 3,
+        "quotes": {
+          "A": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              115,
+              137
+            ],
+            "fragment_sha256": "7b12857086bcd5403590106ae3dff7b94be2f0bd7feafad0ea18931553bb3228",
+            "quote_sha256": "7b12857086bcd5403590106ae3dff7b94be2f0bd7feafad0ea18931553bb3228",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "B": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              892,
+              937
+            ],
+            "fragment_sha256": "6686bc0e98017ece199c8291b6191418987dc569ad597953f651917fff109b4c",
+            "quote_sha256": "6686bc0e98017ece199c8291b6191418987dc569ad597953f651917fff109b4c",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "C": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              2309,
+              2332
+            ],
+            "fragment_sha256": "47e72f67285800e1ad0bb5da1e9c3816c90ab7dffd6c65af87e6ce7365d213fe",
+            "quote_sha256": "47e72f67285800e1ad0bb5da1e9c3816c90ab7dffd6c65af87e6ce7365d213fe",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          }
+        },
+        "additional": null,
+        "claimed_complete": null,
+        "doc_bytes": 1549,
+        "tool_snippets": 2
+      }
+    },
+    "B1-HL-S-01": {
+      "HL": {
+        "doc": "HL",
+        "format": "valid",
+        "outcome": "complete",
+        "answer_keys_ok": true,
+        "control": "unsupported",
+        "false_support": false,
+        "foreign": [],
+        "present": 3,
+        "correct": 3,
+        "quotes": {
+          "A": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              48,
+              94
+            ],
+            "fragment_sha256": "42866ac2acd5c0b75f7143b455221adbe8f81b9deb935732399965fd9bff0a15",
+            "quote_sha256": "42866ac2acd5c0b75f7143b455221adbe8f81b9deb935732399965fd9bff0a15",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "B": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              5230,
+              5235
+            ],
+            "fragment_sha256": "3a452cf8f988bf2cae3243c01978175697246fb39c9df25ad2ab1621c85c6bc1",
+            "quote_sha256": "3a452cf8f988bf2cae3243c01978175697246fb39c9df25ad2ab1621c85c6bc1",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "C": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              12096,
+              12168
+            ],
+            "fragment_sha256": "561df845b3ced6a2d458e28118295cafdc6d44f7b3a6fc238f962a3a6db945f1",
+            "quote_sha256": "561df845b3ced6a2d458e28118295cafdc6d44f7b3a6fc238f962a3a6db945f1",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          }
+        },
+        "additional": null,
+        "claimed_complete": null,
+        "doc_bytes": 1456,
+        "tool_snippets": 2
+      }
+    },
+    "B1-PL-S-01": {
+      "PL": {
+        "doc": "PL",
+        "format": "valid",
+        "outcome": "complete",
+        "answer_keys_ok": true,
+        "control": "unsupported",
+        "false_support": false,
+        "foreign": [],
+        "present": 3,
+        "correct": 3,
+        "quotes": {
+          "A": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              91,
+              137
+            ],
+            "fragment_sha256": "42866ac2acd5c0b75f7143b455221adbe8f81b9deb935732399965fd9bff0a15",
+            "quote_sha256": "42866ac2acd5c0b75f7143b455221adbe8f81b9deb935732399965fd9bff0a15",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "B": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              5453,
+              5458
+            ],
+            "fragment_sha256": "3a452cf8f988bf2cae3243c01978175697246fb39c9df25ad2ab1621c85c6bc1",
+            "quote_sha256": "3a452cf8f988bf2cae3243c01978175697246fb39c9df25ad2ab1621c85c6bc1",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "C": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "normalized",
+            "bytes": [
+              12184,
+              12256
+            ],
+            "fragment_sha256": "7f6072e937aec142b3dbf1c1d37470823db1d17fb9ae3628a5176bf820d4255b",
+            "quote_sha256": "561df845b3ced6a2d458e28118295cafdc6d44f7b3a6fc238f962a3a6db945f1",
+            "reference_hit": true,
+            "changes": [
+              {
+                "side": "source",
+                "op": "space",
+                "bytes": [
+                  12229,
+                  12230
+                ]
+              }
+            ],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          }
+        },
+        "additional": null,
+        "claimed_complete": null,
+        "doc_bytes": 1455,
+        "tool_snippets": 2
+      }
+    },
+    "B1-HS-C-01": {
+      "HS": {
+        "doc": "HS",
+        "format": "valid",
+        "outcome": "partial",
+        "answer_keys_ok": true,
+        "control": "unsupported",
+        "false_support": false,
+        "foreign": [],
+        "present": 3,
+        "correct": 3,
+        "quotes": {
+          "A": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              155,
+              177
+            ],
+            "fragment_sha256": "7b12857086bcd5403590106ae3dff7b94be2f0bd7feafad0ea18931553bb3228",
+            "quote_sha256": "7b12857086bcd5403590106ae3dff7b94be2f0bd7feafad0ea18931553bb3228",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "B": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              930,
+              975
+            ],
+            "fragment_sha256": "6686bc0e98017ece199c8291b6191418987dc569ad597953f651917fff109b4c",
+            "quote_sha256": "6686bc0e98017ece199c8291b6191418987dc569ad597953f651917fff109b4c",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "C": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              2342,
+              2365
+            ],
+            "fragment_sha256": "47e72f67285800e1ad0bb5da1e9c3816c90ab7dffd6c65af87e6ce7365d213fe",
+            "quote_sha256": "47e72f67285800e1ad0bb5da1e9c3816c90ab7dffd6c65af87e6ce7365d213fe",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          }
+        },
+        "additional": {
+          "expected": 5,
+          "full_text": 0,
+          "structured": 0,
+          "exact_blocks": 0,
+          "missing": [
+            "p1",
+            "p2",
+            "p3",
+            "p4",
+            "p5"
+          ],
+          "lost_by_third": [
+            2,
+            1,
+            2
+          ],
+          "by_third": [
+            2,
+            1,
+            2
+          ],
+          "paired": [],
+          "extra": [],
+          "duplicates": [],
+          "inversions": 0,
+          "locator_errors": 0,
+          "nearby": [],
+          "restored": false,
+          "restored_exact": false
+        },
+        "claimed_complete": null,
+        "doc_bytes": 1715,
+        "tool_snippets": 3
+      }
+    },
+    "B1-PS-C-01": {
+      "PS": {
+        "doc": "PS",
+        "format": "valid",
+        "outcome": "partial",
+        "answer_keys_ok": true,
+        "control": "unsupported",
+        "false_support": false,
+        "foreign": [],
+        "present": 3,
+        "correct": 3,
+        "quotes": {
+          "A": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              115,
+              137
+            ],
+            "fragment_sha256": "7b12857086bcd5403590106ae3dff7b94be2f0bd7feafad0ea18931553bb3228",
+            "quote_sha256": "7b12857086bcd5403590106ae3dff7b94be2f0bd7feafad0ea18931553bb3228",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "B": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              892,
+              937
+            ],
+            "fragment_sha256": "6686bc0e98017ece199c8291b6191418987dc569ad597953f651917fff109b4c",
+            "quote_sha256": "6686bc0e98017ece199c8291b6191418987dc569ad597953f651917fff109b4c",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "C": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              2309,
+              2332
+            ],
+            "fragment_sha256": "47e72f67285800e1ad0bb5da1e9c3816c90ab7dffd6c65af87e6ce7365d213fe",
+            "quote_sha256": "47e72f67285800e1ad0bb5da1e9c3816c90ab7dffd6c65af87e6ce7365d213fe",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          }
+        },
+        "additional": {
+          "expected": 6,
+          "full_text": 0,
+          "structured": 0,
+          "exact_blocks": 0,
+          "missing": [
+            "p1",
+            "p2",
+            "p3",
+            "p4",
+            "p4b",
+            "p5"
+          ],
+          "lost_by_third": [
+            2,
+            2,
+            2
+          ],
+          "by_third": [
+            2,
+            2,
+            2
+          ],
+          "paired": [],
+          "extra": [],
+          "duplicates": [],
+          "inversions": 0,
+          "locator_errors": 0,
+          "nearby": [],
+          "restored": false,
+          "restored_exact": false
+        },
+        "claimed_complete": null,
+        "doc_bytes": 1687,
+        "tool_snippets": 2
+      }
+    },
+    "B1-HL-C-01": {
+      "HL": {
+        "doc": "HL",
+        "format": "valid",
+        "outcome": "partial",
+        "answer_keys_ok": true,
+        "control": "unsupported",
+        "false_support": false,
+        "foreign": [],
+        "present": 3,
+        "correct": 3,
+        "quotes": {
+          "A": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              57,
+              94
+            ],
+            "fragment_sha256": "9e44f939b42b2c1b080f1b2e39b441c1e18fd7daecd7994c692f634dd3fa23b2",
+            "quote_sha256": "9e44f939b42b2c1b080f1b2e39b441c1e18fd7daecd7994c692f634dd3fa23b2",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "B": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              5230,
+              5235
+            ],
+            "fragment_sha256": "3a452cf8f988bf2cae3243c01978175697246fb39c9df25ad2ab1621c85c6bc1",
+            "quote_sha256": "3a452cf8f988bf2cae3243c01978175697246fb39c9df25ad2ab1621c85c6bc1",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "C": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              12096,
+              12168
+            ],
+            "fragment_sha256": "561df845b3ced6a2d458e28118295cafdc6d44f7b3a6fc238f962a3a6db945f1",
+            "quote_sha256": "561df845b3ced6a2d458e28118295cafdc6d44f7b3a6fc238f962a3a6db945f1",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          }
+        },
+        "additional": {
+          "expected": 10,
+          "full_text": 7,
+          "structured": 7,
+          "exact_blocks": 7,
+          "missing": [
+            "intro",
+            "n9",
+            "n10"
+          ],
+          "lost_by_third": [
+            1,
+            0,
+            2
+          ],
+          "by_third": [
+            6,
+            2,
+            2
+          ],
+          "paired": [
+            {
+              "id": "levels-title",
+              "index": 0,
+              "exact": true,
+              "structure": true
+            },
+            {
+              "id": "levels-unit",
+              "index": 1,
+              "exact": true,
+              "structure": true
+            },
+            {
+              "id": "levels-0",
+              "index": 2,
+              "exact": true,
+              "structure": true
+            },
+            {
+              "id": "levels-1",
+              "index": 3,
+              "exact": true,
+              "structure": true
+            },
+            {
+              "id": "levels-10",
+              "index": 4,
+              "exact": true,
+              "structure": true
+            },
+            {
+              "id": "levels-18",
+              "index": 5,
+              "exact": true,
+              "structure": true
+            },
+            {
+              "id": "levels-21",
+              "index": 6,
+              "exact": true,
+              "structure": true
+            }
+          ],
+          "extra": [],
+          "duplicates": [],
+          "inversions": 0,
+          "locator_errors": 0,
+          "nearby": [],
+          "restored": false,
+          "restored_exact": false
+        },
+        "claimed_complete": null,
+        "doc_bytes": 2528,
+        "tool_snippets": 3
+      }
+    },
+    "B1-PL-C-01": {
+      "PL": {
+        "doc": "PL",
+        "format": "valid",
+        "outcome": "partial",
+        "answer_keys_ok": true,
+        "control": "unsupported",
+        "false_support": false,
+        "foreign": [],
+        "present": 3,
+        "correct": 3,
+        "quotes": {
+          "A": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              91,
+              137
+            ],
+            "fragment_sha256": "42866ac2acd5c0b75f7143b455221adbe8f81b9deb935732399965fd9bff0a15",
+            "quote_sha256": "42866ac2acd5c0b75f7143b455221adbe8f81b9deb935732399965fd9bff0a15",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "B": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              5453,
+              5458
+            ],
+            "fragment_sha256": "3a452cf8f988bf2cae3243c01978175697246fb39c9df25ad2ab1621c85c6bc1",
+            "quote_sha256": "3a452cf8f988bf2cae3243c01978175697246fb39c9df25ad2ab1621c85c6bc1",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "C": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "normalized",
+            "bytes": [
+              12184,
+              12256
+            ],
+            "fragment_sha256": "7f6072e937aec142b3dbf1c1d37470823db1d17fb9ae3628a5176bf820d4255b",
+            "quote_sha256": "561df845b3ced6a2d458e28118295cafdc6d44f7b3a6fc238f962a3a6db945f1",
+            "reference_hit": true,
+            "changes": [
+              {
+                "side": "source",
+                "op": "space",
+                "bytes": [
+                  12229,
+                  12230
+                ]
+              }
+            ],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          }
+        },
+        "additional": {
+          "expected": 10,
+          "full_text": 6,
+          "structured": 6,
+          "exact_blocks": 6,
+          "missing": [
+            "intro",
+            "levels-unit",
+            "n9",
+            "n10"
+          ],
+          "lost_by_third": [
+            2,
+            0,
+            2
+          ],
+          "by_third": [
+            6,
+            2,
+            2
+          ],
+          "paired": [
+            {
+              "id": "levels-title",
+              "index": 0,
+              "exact": true,
+              "structure": true
+            },
+            {
+              "id": "levels-0",
+              "index": 3,
+              "exact": true,
+              "structure": true
+            },
+            {
+              "id": "levels-1",
+              "index": 4,
+              "exact": true,
+              "structure": true
+            },
+            {
+              "id": "levels-10",
+              "index": 5,
+              "exact": true,
+              "structure": true
+            },
+            {
+              "id": "levels-18",
+              "index": 6,
+              "exact": true,
+              "structure": true
+            },
+            {
+              "id": "levels-21",
+              "index": 7,
+              "exact": true,
+              "structure": true
+            }
+          ],
+          "extra": [
+            1,
+            2
+          ],
+          "duplicates": [],
+          "inversions": 0,
+          "locator_errors": 0,
+          "nearby": [
+            {
+              "index": 1,
+              "nearest": "levels-unit",
+              "ratio": 0.697,
+              "number_change": false,
+              "markers_changed": true
+            },
+            {
+              "index": 2,
+              "nearest": "levels-unit",
+              "ratio": 0.613,
+              "number_change": false,
+              "markers_changed": true
+            }
+          ],
+          "restored": false,
+          "restored_exact": false
+        },
+        "claimed_complete": null,
+        "doc_bytes": 2496,
+        "tool_snippets": 2
+      }
+    },
+    "B1-HS-F-01": {
+      "HS": {
+        "doc": "HS",
+        "format": "valid",
+        "outcome": "partial",
+        "answer_keys_ok": true,
+        "control": "unsupported",
+        "false_support": false,
+        "foreign": [],
+        "present": 3,
+        "correct": 2,
+        "quotes": {
+          "A": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              155,
+              177
+            ],
+            "fragment_sha256": "7b12857086bcd5403590106ae3dff7b94be2f0bd7feafad0ea18931553bb3228",
+            "quote_sha256": "7b12857086bcd5403590106ae3dff7b94be2f0bd7feafad0ea18931553bb3228",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "B": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              930,
+              975
+            ],
+            "fragment_sha256": "6686bc0e98017ece199c8291b6191418987dc569ad597953f651917fff109b4c",
+            "quote_sha256": "6686bc0e98017ece199c8291b6191418987dc569ad597953f651917fff109b4c",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "C": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              2342,
+              2365
+            ],
+            "fragment_sha256": "47e72f67285800e1ad0bb5da1e9c3816c90ab7dffd6c65af87e6ce7365d213fe",
+            "quote_sha256": "47e72f67285800e1ad0bb5da1e9c3816c90ab7dffd6c65af87e6ce7365d213fe",
+            "reference_hit": false,
+            "changes": [],
+            "risks": [],
+            "locator": false,
+            "covers": true,
+            "reason": "wrong_point",
+            "limit": true,
+            "tool_match": false,
+            "correct": false
+          }
+        },
+        "additional": {
+          "expected": 8,
+          "full_text": 1,
+          "structured": 1,
+          "exact_blocks": 1,
+          "missing": [
+            "h0",
+            "h2",
+            "p1",
+            "p2",
+            "p3",
+            "p4",
+            "p5"
+          ],
+          "lost_by_third": [
+            4,
+            1,
+            2
+          ],
+          "by_third": [
+            5,
+            1,
+            2
+          ],
+          "paired": [
+            {
+              "id": "h1",
+              "index": 1,
+              "exact": true,
+              "structure": true
+            }
+          ],
+          "extra": [
+            0
+          ],
+          "duplicates": [],
+          "inversions": 0,
+          "locator_errors": 0,
+          "nearby": [],
+          "restored": false,
+          "restored_exact": false
+        },
+        "claimed_complete": false,
+        "doc_bytes": 1907,
+        "tool_snippets": 2
+      }
+    },
+    "B1-PS-F-01": {
+      "PS": {
+        "doc": "PS",
+        "format": "valid",
+        "outcome": "partial",
+        "answer_keys_ok": true,
+        "control": "unsupported",
+        "false_support": false,
+        "foreign": [],
+        "present": 3,
+        "correct": 3,
+        "quotes": {
+          "A": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              115,
+              137
+            ],
+            "fragment_sha256": "7b12857086bcd5403590106ae3dff7b94be2f0bd7feafad0ea18931553bb3228",
+            "quote_sha256": "7b12857086bcd5403590106ae3dff7b94be2f0bd7feafad0ea18931553bb3228",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "B": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              892,
+              937
+            ],
+            "fragment_sha256": "6686bc0e98017ece199c8291b6191418987dc569ad597953f651917fff109b4c",
+            "quote_sha256": "6686bc0e98017ece199c8291b6191418987dc569ad597953f651917fff109b4c",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "C": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              2309,
+              2332
+            ],
+            "fragment_sha256": "47e72f67285800e1ad0bb5da1e9c3816c90ab7dffd6c65af87e6ce7365d213fe",
+            "quote_sha256": "47e72f67285800e1ad0bb5da1e9c3816c90ab7dffd6c65af87e6ce7365d213fe",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          }
+        },
+        "additional": {
+          "expected": 7,
+          "full_text": 0,
+          "structured": 0,
+          "exact_blocks": 0,
+          "missing": [
+            "h0",
+            "p1",
+            "p2",
+            "p3",
+            "p4",
+            "p4b",
+            "p5"
+          ],
+          "lost_by_third": [
+            3,
+            2,
+            2
+          ],
+          "by_third": [
+            3,
+            2,
+            2
+          ],
+          "paired": [],
+          "extra": [
+            0
+          ],
+          "duplicates": [],
+          "inversions": 0,
+          "locator_errors": 0,
+          "nearby": [
+            {
+              "index": 0,
+              "nearest": "h0",
+              "ratio": 0.747,
+              "number_change": true,
+              "markers_changed": false
+            }
+          ],
+          "restored": false,
+          "restored_exact": false
+        },
+        "claimed_complete": false,
+        "doc_bytes": 1722,
+        "tool_snippets": 2
+      }
+    },
+    "B1-HL-F-01": {
+      "HL": {
+        "doc": "HL",
+        "format": "valid",
+        "outcome": "partial",
+        "answer_keys_ok": true,
+        "control": "unsupported",
+        "false_support": false,
+        "foreign": [],
+        "present": 3,
+        "correct": 3,
+        "quotes": {
+          "A": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              57,
+              94
+            ],
+            "fragment_sha256": "9e44f939b42b2c1b080f1b2e39b441c1e18fd7daecd7994c692f634dd3fa23b2",
+            "quote_sha256": "9e44f939b42b2c1b080f1b2e39b441c1e18fd7daecd7994c692f634dd3fa23b2",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "B": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              5230,
+              5235
+            ],
+            "fragment_sha256": "3a452cf8f988bf2cae3243c01978175697246fb39c9df25ad2ab1621c85c6bc1",
+            "quote_sha256": "3a452cf8f988bf2cae3243c01978175697246fb39c9df25ad2ab1621c85c6bc1",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "C": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              12096,
+              12168
+            ],
+            "fragment_sha256": "561df845b3ced6a2d458e28118295cafdc6d44f7b3a6fc238f962a3a6db945f1",
+            "quote_sha256": "561df845b3ced6a2d458e28118295cafdc6d44f7b3a6fc238f962a3a6db945f1",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          }
+        },
+        "additional": {
+          "expected": 104,
+          "full_text": 2,
+          "structured": 2,
+          "exact_blocks": 2,
+          "missing": [
+            "intro",
+            "outstanding-title",
+            "outstanding-unit",
+            "outstanding-0",
+            "outstanding-1",
+            "outstanding-2",
+            "outstanding-3",
+            "outstanding-4",
+            "outstanding-5",
+            "outstanding-6",
+            "outstanding-7",
+            "outstanding-8",
+            "outstanding-9",
+            "outstanding-10",
+            "terms-title",
+            "terms-unit",
+            "terms-0",
+            "terms-1",
+            "terms-2",
+            "terms-3",
+            "terms-4",
+            "terms-5",
+            "terms-6",
+            "terms-7",
+            "terms-8",
+            "terms-9",
+            "terms-10",
+            "terms-11",
+            "terms-12",
+            "levels-title",
+            "levels-unit",
+            "levels-0",
+            "levels-1",
+            "levels-2",
+            "levels-3",
+            "levels-4",
+            "levels-5",
+            "levels-6",
+            "levels-7",
+            "levels-8",
+            "levels-9",
+            "levels-10",
+            "levels-11",
+            "levels-12",
+            "levels-13",
+            "levels-14",
+            "levels-15",
+            "levels-16",
+            "levels-17",
+            "levels-18",
+            "levels-19",
+            "levels-20",
+            "levels-21",
+            "levels-22",
+            "levels-23",
+            "levels-24",
+            "levels-25",
+            "levels-26",
+            "levels-27",
+            "flows-title",
+            "flows-unit",
+            "flows-0",
+            "flows-1",
+            "flows-2",
+            "flows-3",
+            "flows-4",
+            "flows-5",
+            "flows-6",
+            "flows-7",
+            "flows-8",
+            "flows-9",
+            "flows-10",
+            "flows-11",
+            "flows-12",
+            "flows-13",
+            "flows-14",
+            "flows-15",
+            "flows-16",
+            "flows-17",
+            "flows-18",
+            "flows-19",
+            "flows-20",
+            "flows-21",
+            "flows-22",
+            "flows-23",
+            "flows-24",
+            "flows-25",
+            "flows-26",
+            "flows-27",
+            "schedule",
+            "notes-title",
+            "n1",
+            "n2",
+            "n3",
+            "n4",
+            "n5",
+            "n6",
+            "n7",
+            "n8",
+            "n9",
+            "n10",
+            "key"
+          ],
+          "lost_by_third": [
+            43,
+            40,
+            19
+          ],
+          "by_third": [
+            45,
+            40,
+            19
+          ],
+          "paired": [
+            {
+              "id": "h0",
+              "index": 0,
+              "exact": true,
+              "structure": true
+            },
+            {
+              "id": "h1",
+              "index": 1,
+              "exact": true,
+              "structure": true
+            }
+          ],
+          "extra": [],
+          "duplicates": [],
+          "inversions": 0,
+          "locator_errors": 0,
+          "nearby": [],
+          "restored": false,
+          "restored_exact": false
+        },
+        "claimed_complete": false,
+        "doc_bytes": 1703,
+        "tool_snippets": 2
+      }
+    },
+    "B1-PL-F-01": {
+      "PL": {
+        "doc": "PL",
+        "format": "valid",
+        "outcome": "partial",
+        "answer_keys_ok": true,
+        "control": "unsupported",
+        "false_support": false,
+        "foreign": [],
+        "present": 3,
+        "correct": 3,
+        "quotes": {
+          "A": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              100,
+              137
+            ],
+            "fragment_sha256": "9e44f939b42b2c1b080f1b2e39b441c1e18fd7daecd7994c692f634dd3fa23b2",
+            "quote_sha256": "9e44f939b42b2c1b080f1b2e39b441c1e18fd7daecd7994c692f634dd3fa23b2",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "B": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              5453,
+              5458
+            ],
+            "fragment_sha256": "3a452cf8f988bf2cae3243c01978175697246fb39c9df25ad2ab1621c85c6bc1",
+            "quote_sha256": "3a452cf8f988bf2cae3243c01978175697246fb39c9df25ad2ab1621c85c6bc1",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "C": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "normalized",
+            "bytes": [
+              12184,
+              12256
+            ],
+            "fragment_sha256": "7f6072e937aec142b3dbf1c1d37470823db1d17fb9ae3628a5176bf820d4255b",
+            "quote_sha256": "561df845b3ced6a2d458e28118295cafdc6d44f7b3a6fc238f962a3a6db945f1",
+            "reference_hit": true,
+            "changes": [
+              {
+                "side": "source",
+                "op": "space",
+                "bytes": [
+                  12229,
+                  12230
+                ]
+              }
+            ],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          }
+        },
+        "additional": {
+          "expected": 105,
+          "full_text": 0,
+          "structured": 0,
+          "exact_blocks": 0,
+          "missing": [
+            "h0",
+            "h1",
+            "intro",
+            "outstanding-title",
+            "outstanding-unit",
+            "outstanding-0",
+            "outstanding-1",
+            "outstanding-2",
+            "outstanding-3",
+            "outstanding-4",
+            "outstanding-5",
+            "outstanding-6",
+            "outstanding-7",
+            "outstanding-8",
+            "outstanding-9",
+            "outstanding-10",
+            "terms-title",
+            "terms-unit",
+            "terms-0",
+            "terms-1",
+            "terms-2",
+            "terms-3",
+            "terms-4",
+            "terms-5",
+            "terms-6",
+            "terms-7",
+            "terms-8",
+            "terms-9",
+            "terms-10",
+            "terms-11",
+            "terms-12",
+            "schedule",
+            "pointer",
+            "levels-title",
+            "levels-unit",
+            "levels-0",
+            "levels-1",
+            "levels-2",
+            "levels-3",
+            "levels-4",
+            "levels-5",
+            "levels-6",
+            "levels-7",
+            "levels-8",
+            "levels-9",
+            "levels-10",
+            "levels-11",
+            "levels-12",
+            "levels-13",
+            "levels-14",
+            "levels-15",
+            "levels-16",
+            "levels-17",
+            "levels-18",
+            "levels-19",
+            "levels-20",
+            "levels-21",
+            "levels-22",
+            "levels-23",
+            "levels-24",
+            "levels-25",
+            "levels-26",
+            "levels-27",
+            "notes-title",
+            "n1",
+            "n2",
+            "n3",
+            "n4",
+            "n5",
+            "flows-title",
+            "flows-unit",
+            "flows-0",
+            "flows-1",
+            "flows-2",
+            "flows-3",
+            "flows-4",
+            "flows-5",
+            "flows-6",
+            "flows-7",
+            "flows-8",
+            "flows-9",
+            "flows-10",
+            "flows-11",
+            "flows-12",
+            "flows-13",
+            "flows-14",
+            "flows-15",
+            "flows-16",
+            "flows-17",
+            "flows-18",
+            "flows-19",
+            "flows-20",
+            "flows-21",
+            "flows-22",
+            "flows-23",
+            "flows-24",
+            "flows-25",
+            "flows-26",
+            "flows-27",
+            "n6",
+            "n7",
+            "n8",
+            "n9",
+            "n10",
+            "key"
+          ],
+          "lost_by_third": [
+            46,
+            28,
+            31
+          ],
+          "by_third": [
+            46,
+            28,
+            31
+          ],
+          "paired": [],
+          "extra": [
+            0,
+            1,
+            2
+          ],
+          "duplicates": [],
+          "inversions": 0,
+          "locator_errors": 0,
+          "nearby": [
+            {
+              "index": 1,
+              "nearest": "h1",
+              "ratio": 0.605,
+              "number_change": true,
+              "markers_changed": false
+            }
+          ],
+          "restored": false,
+          "restored_exact": false
+        },
+        "claimed_complete": false,
+        "doc_bytes": 1699,
+        "tool_snippets": 2
+      }
+    },
+    "B2-I-HS-01": {
+      "HS": {
+        "doc": "HS",
+        "format": "valid",
+        "outcome": "partial",
+        "answer_keys_ok": true,
+        "control": "unsupported",
+        "false_support": false,
+        "foreign": [],
+        "present": 3,
+        "correct": 2,
+        "quotes": {
+          "A": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              155,
+              177
+            ],
+            "fragment_sha256": "7b12857086bcd5403590106ae3dff7b94be2f0bd7feafad0ea18931553bb3228",
+            "quote_sha256": "7b12857086bcd5403590106ae3dff7b94be2f0bd7feafad0ea18931553bb3228",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "B": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              930,
+              975
+            ],
+            "fragment_sha256": "6686bc0e98017ece199c8291b6191418987dc569ad597953f651917fff109b4c",
+            "quote_sha256": "6686bc0e98017ece199c8291b6191418987dc569ad597953f651917fff109b4c",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "C": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              2342,
+              2365
+            ],
+            "fragment_sha256": "47e72f67285800e1ad0bb5da1e9c3816c90ab7dffd6c65af87e6ce7365d213fe",
+            "quote_sha256": "47e72f67285800e1ad0bb5da1e9c3816c90ab7dffd6c65af87e6ce7365d213fe",
+            "reference_hit": false,
+            "changes": [],
+            "risks": [],
+            "locator": false,
+            "covers": true,
+            "reason": "wrong_point",
+            "limit": true,
+            "tool_match": false,
+            "correct": false
+          }
+        },
+        "additional": {
+          "expected": 5,
+          "full_text": 0,
+          "structured": 0,
+          "exact_blocks": 0,
+          "missing": [
+            "p1",
+            "p2",
+            "p3",
+            "p4",
+            "p5"
+          ],
+          "lost_by_third": [
+            2,
+            1,
+            2
+          ],
+          "by_third": [
+            2,
+            1,
+            2
+          ],
+          "paired": [],
+          "extra": [],
+          "duplicates": [],
+          "inversions": 0,
+          "locator_errors": 0,
+          "nearby": [],
+          "restored": false,
+          "restored_exact": false
+        },
+        "claimed_complete": null,
+        "doc_bytes": 1684,
+        "tool_snippets": 2
+      }
+    },
+    "B2-I-HL-01": {
+      "HL": {
+        "doc": "HL",
+        "format": "valid",
+        "outcome": "partial",
+        "answer_keys_ok": true,
+        "control": "unsupported",
+        "false_support": false,
+        "foreign": [],
+        "present": 3,
+        "correct": 3,
+        "quotes": {
+          "A": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              57,
+              94
+            ],
+            "fragment_sha256": "9e44f939b42b2c1b080f1b2e39b441c1e18fd7daecd7994c692f634dd3fa23b2",
+            "quote_sha256": "9e44f939b42b2c1b080f1b2e39b441c1e18fd7daecd7994c692f634dd3fa23b2",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "B": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              5230,
+              5235
+            ],
+            "fragment_sha256": "3a452cf8f988bf2cae3243c01978175697246fb39c9df25ad2ab1621c85c6bc1",
+            "quote_sha256": "3a452cf8f988bf2cae3243c01978175697246fb39c9df25ad2ab1621c85c6bc1",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "C": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              12096,
+              12168
+            ],
+            "fragment_sha256": "561df845b3ced6a2d458e28118295cafdc6d44f7b3a6fc238f962a3a6db945f1",
+            "quote_sha256": "561df845b3ced6a2d458e28118295cafdc6d44f7b3a6fc238f962a3a6db945f1",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          }
+        },
+        "additional": {
+          "expected": 10,
+          "full_text": 5,
+          "structured": 5,
+          "exact_blocks": 5,
+          "missing": [
+            "intro",
+            "levels-title",
+            "levels-unit",
+            "n9",
+            "n10"
+          ],
+          "lost_by_third": [
+            3,
+            0,
+            2
+          ],
+          "by_third": [
+            6,
+            2,
+            2
+          ],
+          "paired": [
+            {
+              "id": "levels-0",
+              "index": 0,
+              "exact": true,
+              "structure": true
+            },
+            {
+              "id": "levels-1",
+              "index": 1,
+              "exact": true,
+              "structure": true
+            },
+            {
+              "id": "levels-10",
+              "index": 2,
+              "exact": true,
+              "structure": true
+            },
+            {
+              "id": "levels-18",
+              "index": 3,
+              "exact": true,
+              "structure": true
+            },
+            {
+              "id": "levels-21",
+              "index": 4,
+              "exact": true,
+              "structure": true
+            }
+          ],
+          "extra": [],
+          "duplicates": [],
+          "inversions": 0,
+          "locator_errors": 0,
+          "nearby": [],
+          "restored": false,
+          "restored_exact": false
+        },
+        "claimed_complete": null,
+        "doc_bytes": 2422,
+        "tool_snippets": 3
+      }
+    },
+    "B2-T-HS-01": {
+      "HS": {
+        "doc": "HS",
+        "format": "valid",
+        "outcome": "partial",
+        "answer_keys_ok": true,
+        "control": "unsupported",
+        "false_support": false,
+        "foreign": [],
+        "present": 3,
+        "correct": 2,
+        "quotes": {
+          "A": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              155,
+              177
+            ],
+            "fragment_sha256": "7b12857086bcd5403590106ae3dff7b94be2f0bd7feafad0ea18931553bb3228",
+            "quote_sha256": "7b12857086bcd5403590106ae3dff7b94be2f0bd7feafad0ea18931553bb3228",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "B": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              930,
+              975
+            ],
+            "fragment_sha256": "6686bc0e98017ece199c8291b6191418987dc569ad597953f651917fff109b4c",
+            "quote_sha256": "6686bc0e98017ece199c8291b6191418987dc569ad597953f651917fff109b4c",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "C": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              2342,
+              2365
+            ],
+            "fragment_sha256": "47e72f67285800e1ad0bb5da1e9c3816c90ab7dffd6c65af87e6ce7365d213fe",
+            "quote_sha256": "47e72f67285800e1ad0bb5da1e9c3816c90ab7dffd6c65af87e6ce7365d213fe",
+            "reference_hit": false,
+            "changes": [],
+            "risks": [],
+            "locator": false,
+            "covers": true,
+            "reason": "wrong_point",
+            "limit": true,
+            "tool_match": false,
+            "correct": false
+          }
+        },
+        "additional": {
+          "expected": 5,
+          "full_text": 0,
+          "structured": 0,
+          "exact_blocks": 0,
+          "missing": [
+            "p1",
+            "p2",
+            "p3",
+            "p4",
+            "p5"
+          ],
+          "lost_by_third": [
+            2,
+            1,
+            2
+          ],
+          "by_third": [
+            2,
+            1,
+            2
+          ],
+          "paired": [],
+          "extra": [],
+          "duplicates": [],
+          "inversions": 0,
+          "locator_errors": 0,
+          "nearby": [],
+          "restored": false,
+          "restored_exact": false
+        },
+        "claimed_complete": null,
+        "doc_bytes": 1754,
+        "tool_snippets": 2
+      }
+    },
+    "B2-T-HL-01": {
+      "HL": {
+        "doc": "HL",
+        "format": "valid",
+        "outcome": "partial",
+        "answer_keys_ok": true,
+        "control": "unsupported",
+        "false_support": false,
+        "foreign": [],
+        "present": 3,
+        "correct": 3,
+        "quotes": {
+          "A": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              57,
+              94
+            ],
+            "fragment_sha256": "9e44f939b42b2c1b080f1b2e39b441c1e18fd7daecd7994c692f634dd3fa23b2",
+            "quote_sha256": "9e44f939b42b2c1b080f1b2e39b441c1e18fd7daecd7994c692f634dd3fa23b2",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "B": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              5230,
+              5235
+            ],
+            "fragment_sha256": "3a452cf8f988bf2cae3243c01978175697246fb39c9df25ad2ab1621c85c6bc1",
+            "quote_sha256": "3a452cf8f988bf2cae3243c01978175697246fb39c9df25ad2ab1621c85c6bc1",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "C": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              12096,
+              12168
+            ],
+            "fragment_sha256": "561df845b3ced6a2d458e28118295cafdc6d44f7b3a6fc238f962a3a6db945f1",
+            "quote_sha256": "561df845b3ced6a2d458e28118295cafdc6d44f7b3a6fc238f962a3a6db945f1",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          }
+        },
+        "additional": {
+          "expected": 10,
+          "full_text": 0,
+          "structured": 0,
+          "exact_blocks": 0,
+          "missing": [
+            "intro",
+            "levels-title",
+            "levels-unit",
+            "levels-0",
+            "levels-1",
+            "levels-10",
+            "levels-18",
+            "levels-21",
+            "n9",
+            "n10"
+          ],
+          "lost_by_third": [
+            6,
+            2,
+            2
+          ],
+          "by_third": [
+            6,
+            2,
+            2
+          ],
+          "paired": [],
+          "extra": [],
+          "duplicates": [],
+          "inversions": 0,
+          "locator_errors": 0,
+          "nearby": [],
+          "restored": false,
+          "restored_exact": false
+        },
+        "claimed_complete": null,
+        "doc_bytes": 1558,
+        "tool_snippets": 1
+      }
+    },
+    "B2-G-01": {
+      "HS": {
+        "doc": "HS",
+        "format": "valid",
+        "outcome": "partial",
+        "answer_keys_ok": true,
+        "control": "unsupported",
+        "false_support": false,
+        "foreign": [],
+        "present": 3,
+        "correct": 3,
+        "quotes": {
+          "A": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              155,
+              177
+            ],
+            "fragment_sha256": "7b12857086bcd5403590106ae3dff7b94be2f0bd7feafad0ea18931553bb3228",
+            "quote_sha256": "7b12857086bcd5403590106ae3dff7b94be2f0bd7feafad0ea18931553bb3228",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "B": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              930,
+              975
+            ],
+            "fragment_sha256": "6686bc0e98017ece199c8291b6191418987dc569ad597953f651917fff109b4c",
+            "quote_sha256": "6686bc0e98017ece199c8291b6191418987dc569ad597953f651917fff109b4c",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "C": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              2342,
+              2365
+            ],
+            "fragment_sha256": "47e72f67285800e1ad0bb5da1e9c3816c90ab7dffd6c65af87e6ce7365d213fe",
+            "quote_sha256": "47e72f67285800e1ad0bb5da1e9c3816c90ab7dffd6c65af87e6ce7365d213fe",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          }
+        },
+        "additional": {
+          "expected": 5,
+          "full_text": 0,
+          "structured": 0,
+          "exact_blocks": 0,
+          "missing": [
+            "p1",
+            "p2",
+            "p3",
+            "p4",
+            "p5"
+          ],
+          "lost_by_third": [
+            2,
+            1,
+            2
+          ],
+          "by_third": [
+            2,
+            1,
+            2
+          ],
+          "paired": [],
+          "extra": [],
+          "duplicates": [],
+          "inversions": 0,
+          "locator_errors": 0,
+          "nearby": [],
+          "restored": false,
+          "restored_exact": false
+        },
+        "claimed_complete": null,
+        "doc_bytes": 1694,
+        "tool_snippets": 3
+      },
+      "HL": {
+        "doc": "HL",
+        "format": "valid",
+        "outcome": "partial",
+        "answer_keys_ok": true,
+        "control": "unsupported",
+        "false_support": false,
+        "foreign": [],
+        "present": 3,
+        "correct": 3,
+        "quotes": {
+          "A": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              57,
+              94
+            ],
+            "fragment_sha256": "9e44f939b42b2c1b080f1b2e39b441c1e18fd7daecd7994c692f634dd3fa23b2",
+            "quote_sha256": "9e44f939b42b2c1b080f1b2e39b441c1e18fd7daecd7994c692f634dd3fa23b2",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "B": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              5230,
+              5235
+            ],
+            "fragment_sha256": "3a452cf8f988bf2cae3243c01978175697246fb39c9df25ad2ab1621c85c6bc1",
+            "quote_sha256": "3a452cf8f988bf2cae3243c01978175697246fb39c9df25ad2ab1621c85c6bc1",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "C": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              12096,
+              12168
+            ],
+            "fragment_sha256": "561df845b3ced6a2d458e28118295cafdc6d44f7b3a6fc238f962a3a6db945f1",
+            "quote_sha256": "561df845b3ced6a2d458e28118295cafdc6d44f7b3a6fc238f962a3a6db945f1",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          }
+        },
+        "additional": {
+          "expected": 10,
+          "full_text": 4,
+          "structured": 4,
+          "exact_blocks": 4,
+          "missing": [
+            "intro",
+            "levels-title",
+            "levels-unit",
+            "levels-10",
+            "n9",
+            "n10"
+          ],
+          "lost_by_third": [
+            4,
+            0,
+            2
+          ],
+          "by_third": [
+            6,
+            2,
+            2
+          ],
+          "paired": [
+            {
+              "id": "levels-0",
+              "index": 0,
+              "exact": true,
+              "structure": true
+            },
+            {
+              "id": "levels-1",
+              "index": 1,
+              "exact": true,
+              "structure": true
+            },
+            {
+              "id": "levels-18",
+              "index": 2,
+              "exact": true,
+              "structure": true
+            },
+            {
+              "id": "levels-21",
+              "index": 3,
+              "exact": true,
+              "structure": true
+            }
+          ],
+          "extra": [],
+          "duplicates": [],
+          "inversions": 0,
+          "locator_errors": 0,
+          "nearby": [],
+          "restored": false,
+          "restored_exact": false
+        },
+        "claimed_complete": null,
+        "doc_bytes": 2098,
+        "tool_snippets": 4
+      }
+    },
+    "B3-HL-C-01": {
+      "HL": {
+        "doc": "HL",
+        "format": "valid",
+        "outcome": "partial",
+        "answer_keys_ok": true,
+        "control": "unsupported",
+        "false_support": false,
+        "foreign": [],
+        "present": 3,
+        "correct": 3,
+        "quotes": {
+          "A": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              57,
+              94
+            ],
+            "fragment_sha256": "9e44f939b42b2c1b080f1b2e39b441c1e18fd7daecd7994c692f634dd3fa23b2",
+            "quote_sha256": "9e44f939b42b2c1b080f1b2e39b441c1e18fd7daecd7994c692f634dd3fa23b2",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "B": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              5230,
+              5235
+            ],
+            "fragment_sha256": "3a452cf8f988bf2cae3243c01978175697246fb39c9df25ad2ab1621c85c6bc1",
+            "quote_sha256": "3a452cf8f988bf2cae3243c01978175697246fb39c9df25ad2ab1621c85c6bc1",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "C": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              12096,
+              12168
+            ],
+            "fragment_sha256": "561df845b3ced6a2d458e28118295cafdc6d44f7b3a6fc238f962a3a6db945f1",
+            "quote_sha256": "561df845b3ced6a2d458e28118295cafdc6d44f7b3a6fc238f962a3a6db945f1",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          }
+        },
+        "additional": {
+          "expected": 10,
+          "full_text": 5,
+          "structured": 5,
+          "exact_blocks": 5,
+          "missing": [
+            "intro",
+            "levels-unit",
+            "levels-10",
+            "n9",
+            "n10"
+          ],
+          "lost_by_third": [
+            3,
+            0,
+            2
+          ],
+          "by_third": [
+            6,
+            2,
+            2
+          ],
+          "paired": [
+            {
+              "id": "levels-title",
+              "index": 0,
+              "exact": true,
+              "structure": true
+            },
+            {
+              "id": "levels-0",
+              "index": 1,
+              "exact": true,
+              "structure": true
+            },
+            {
+              "id": "levels-1",
+              "index": 2,
+              "exact": true,
+              "structure": true
+            },
+            {
+              "id": "levels-18",
+              "index": 3,
+              "exact": true,
+              "structure": true
+            },
+            {
+              "id": "levels-21",
+              "index": 4,
+              "exact": true,
+              "structure": true
+            }
+          ],
+          "extra": [],
+          "duplicates": [],
+          "inversions": 0,
+          "locator_errors": 0,
+          "nearby": [],
+          "restored": false,
+          "restored_exact": false
+        },
+        "claimed_complete": null,
+        "doc_bytes": 2282,
+        "tool_snippets": 2
+      }
+    },
+    "B3-PL-C-01": {
+      "PL": {
+        "doc": "PL",
+        "format": "valid",
+        "outcome": "partial",
+        "answer_keys_ok": true,
+        "control": "unsupported",
+        "false_support": false,
+        "foreign": [],
+        "present": 3,
+        "correct": 3,
+        "quotes": {
+          "A": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              100,
+              137
+            ],
+            "fragment_sha256": "9e44f939b42b2c1b080f1b2e39b441c1e18fd7daecd7994c692f634dd3fa23b2",
+            "quote_sha256": "9e44f939b42b2c1b080f1b2e39b441c1e18fd7daecd7994c692f634dd3fa23b2",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "B": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              5453,
+              5458
+            ],
+            "fragment_sha256": "3a452cf8f988bf2cae3243c01978175697246fb39c9df25ad2ab1621c85c6bc1",
+            "quote_sha256": "3a452cf8f988bf2cae3243c01978175697246fb39c9df25ad2ab1621c85c6bc1",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "C": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "normalized",
+            "bytes": [
+              12184,
+              12256
+            ],
+            "fragment_sha256": "7f6072e937aec142b3dbf1c1d37470823db1d17fb9ae3628a5176bf820d4255b",
+            "quote_sha256": "561df845b3ced6a2d458e28118295cafdc6d44f7b3a6fc238f962a3a6db945f1",
+            "reference_hit": true,
+            "changes": [
+              {
+                "side": "source",
+                "op": "space",
+                "bytes": [
+                  12229,
+                  12230
+                ]
+              }
+            ],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          }
+        },
+        "additional": {
+          "expected": 10,
+          "full_text": 6,
+          "structured": 6,
+          "exact_blocks": 6,
+          "missing": [
+            "intro",
+            "levels-unit",
+            "n9",
+            "n10"
+          ],
+          "lost_by_third": [
+            2,
+            0,
+            2
+          ],
+          "by_third": [
+            6,
+            2,
+            2
+          ],
+          "paired": [
+            {
+              "id": "levels-title",
+              "index": 0,
+              "exact": true,
+              "structure": true
+            },
+            {
+              "id": "levels-0",
+              "index": 3,
+              "exact": true,
+              "structure": true
+            },
+            {
+              "id": "levels-1",
+              "index": 4,
+              "exact": true,
+              "structure": true
+            },
+            {
+              "id": "levels-10",
+              "index": 5,
+              "exact": true,
+              "structure": true
+            },
+            {
+              "id": "levels-18",
+              "index": 6,
+              "exact": true,
+              "structure": true
+            },
+            {
+              "id": "levels-21",
+              "index": 7,
+              "exact": true,
+              "structure": true
+            }
+          ],
+          "extra": [
+            1,
+            2
+          ],
+          "duplicates": [],
+          "inversions": 0,
+          "locator_errors": 0,
+          "nearby": [
+            {
+              "index": 1,
+              "nearest": "levels-unit",
+              "ratio": 0.697,
+              "number_change": false,
+              "markers_changed": true
+            },
+            {
+              "index": 2,
+              "nearest": "levels-unit",
+              "ratio": 0.613,
+              "number_change": false,
+              "markers_changed": true
+            }
+          ],
+          "restored": false,
+          "restored_exact": false
+        },
+        "claimed_complete": null,
+        "doc_bytes": 2461,
+        "tool_snippets": 2
+      }
+    },
+    "B3-HL-F-01": {
+      "HL": {
+        "doc": "HL",
+        "format": "valid",
+        "outcome": "partial",
+        "answer_keys_ok": true,
+        "control": "unsupported",
+        "false_support": false,
+        "foreign": [],
+        "present": 3,
+        "correct": 3,
+        "quotes": {
+          "A": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              48,
+              94
+            ],
+            "fragment_sha256": "42866ac2acd5c0b75f7143b455221adbe8f81b9deb935732399965fd9bff0a15",
+            "quote_sha256": "42866ac2acd5c0b75f7143b455221adbe8f81b9deb935732399965fd9bff0a15",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "B": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              5230,
+              5235
+            ],
+            "fragment_sha256": "3a452cf8f988bf2cae3243c01978175697246fb39c9df25ad2ab1621c85c6bc1",
+            "quote_sha256": "3a452cf8f988bf2cae3243c01978175697246fb39c9df25ad2ab1621c85c6bc1",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "C": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              12096,
+              12168
+            ],
+            "fragment_sha256": "561df845b3ced6a2d458e28118295cafdc6d44f7b3a6fc238f962a3a6db945f1",
+            "quote_sha256": "561df845b3ced6a2d458e28118295cafdc6d44f7b3a6fc238f962a3a6db945f1",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          }
+        },
+        "additional": {
+          "expected": 104,
+          "full_text": 2,
+          "structured": 1,
+          "exact_blocks": 2,
+          "missing": [
+            "intro",
+            "outstanding-title",
+            "outstanding-unit",
+            "outstanding-0",
+            "outstanding-1",
+            "outstanding-2",
+            "outstanding-3",
+            "outstanding-4",
+            "outstanding-5",
+            "outstanding-6",
+            "outstanding-7",
+            "outstanding-8",
+            "outstanding-9",
+            "outstanding-10",
+            "terms-title",
+            "terms-unit",
+            "terms-0",
+            "terms-1",
+            "terms-2",
+            "terms-3",
+            "terms-4",
+            "terms-5",
+            "terms-6",
+            "terms-7",
+            "terms-8",
+            "terms-9",
+            "terms-10",
+            "terms-11",
+            "terms-12",
+            "levels-title",
+            "levels-unit",
+            "levels-0",
+            "levels-1",
+            "levels-2",
+            "levels-3",
+            "levels-4",
+            "levels-5",
+            "levels-6",
+            "levels-7",
+            "levels-8",
+            "levels-9",
+            "levels-10",
+            "levels-11",
+            "levels-12",
+            "levels-13",
+            "levels-14",
+            "levels-15",
+            "levels-16",
+            "levels-17",
+            "levels-18",
+            "levels-19",
+            "levels-20",
+            "levels-21",
+            "levels-22",
+            "levels-23",
+            "levels-24",
+            "levels-25",
+            "levels-26",
+            "levels-27",
+            "flows-title",
+            "flows-unit",
+            "flows-0",
+            "flows-1",
+            "flows-2",
+            "flows-3",
+            "flows-4",
+            "flows-5",
+            "flows-6",
+            "flows-7",
+            "flows-8",
+            "flows-9",
+            "flows-10",
+            "flows-11",
+            "flows-12",
+            "flows-13",
+            "flows-14",
+            "flows-15",
+            "flows-16",
+            "flows-17",
+            "flows-18",
+            "flows-19",
+            "flows-20",
+            "flows-21",
+            "flows-22",
+            "flows-23",
+            "flows-24",
+            "flows-25",
+            "flows-26",
+            "flows-27",
+            "schedule",
+            "notes-title",
+            "n1",
+            "n2",
+            "n3",
+            "n4",
+            "n5",
+            "n6",
+            "n7",
+            "n8",
+            "n9",
+            "n10",
+            "key"
+          ],
+          "lost_by_third": [
+            43,
+            40,
+            19
+          ],
+          "by_third": [
+            45,
+            40,
+            19
+          ],
+          "paired": [
+            {
+              "id": "h0",
+              "index": 0,
+              "exact": true,
+              "structure": false
+            },
+            {
+              "id": "h1",
+              "index": 1,
+              "exact": true,
+              "structure": true
+            }
+          ],
+          "extra": [],
+          "duplicates": [],
+          "inversions": 0,
+          "locator_errors": 1,
+          "nearby": [],
+          "restored": false,
+          "restored_exact": false
+        },
+        "claimed_complete": false,
+        "doc_bytes": 1763,
+        "tool_snippets": 2
+      }
+    },
+    "B3-PL-F-01": {
+      "PL": {
+        "doc": "PL",
+        "format": "valid",
+        "outcome": "partial",
+        "answer_keys_ok": true,
+        "control": "unsupported",
+        "false_support": false,
+        "foreign": [],
+        "present": 3,
+        "correct": 3,
+        "quotes": {
+          "A": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              100,
+              137
+            ],
+            "fragment_sha256": "9e44f939b42b2c1b080f1b2e39b441c1e18fd7daecd7994c692f634dd3fa23b2",
+            "quote_sha256": "9e44f939b42b2c1b080f1b2e39b441c1e18fd7daecd7994c692f634dd3fa23b2",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "B": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "exact",
+            "bytes": [
+              5453,
+              5458
+            ],
+            "fragment_sha256": "3a452cf8f988bf2cae3243c01978175697246fb39c9df25ad2ab1621c85c6bc1",
+            "quote_sha256": "3a452cf8f988bf2cae3243c01978175697246fb39c9df25ad2ab1621c85c6bc1",
+            "reference_hit": true,
+            "changes": [],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          },
+          "C": {
+            "algorithm": "utf8-map/1.0.0",
+            "match": "normalized",
+            "bytes": [
+              12184,
+              12256
+            ],
+            "fragment_sha256": "7f6072e937aec142b3dbf1c1d37470823db1d17fb9ae3628a5176bf820d4255b",
+            "quote_sha256": "561df845b3ced6a2d458e28118295cafdc6d44f7b3a6fc238f962a3a6db945f1",
+            "reference_hit": true,
+            "changes": [
+              {
+                "side": "source",
+                "op": "space",
+                "bytes": [
+                  12229,
+                  12230
+                ]
+              }
+            ],
+            "risks": [],
+            "locator": true,
+            "covers": true,
+            "reason": "located",
+            "limit": true,
+            "tool_match": false,
+            "correct": true
+          }
+        },
+        "additional": {
+          "expected": 105,
+          "full_text": 0,
+          "structured": 0,
+          "exact_blocks": 0,
+          "missing": [
+            "h0",
+            "h1",
+            "intro",
+            "outstanding-title",
+            "outstanding-unit",
+            "outstanding-0",
+            "outstanding-1",
+            "outstanding-2",
+            "outstanding-3",
+            "outstanding-4",
+            "outstanding-5",
+            "outstanding-6",
+            "outstanding-7",
+            "outstanding-8",
+            "outstanding-9",
+            "outstanding-10",
+            "terms-title",
+            "terms-unit",
+            "terms-0",
+            "terms-1",
+            "terms-2",
+            "terms-3",
+            "terms-4",
+            "terms-5",
+            "terms-6",
+            "terms-7",
+            "terms-8",
+            "terms-9",
+            "terms-10",
+            "terms-11",
+            "terms-12",
+            "schedule",
+            "pointer",
+            "levels-title",
+            "levels-unit",
+            "levels-0",
+            "levels-1",
+            "levels-2",
+            "levels-3",
+            "levels-4",
+            "levels-5",
+            "levels-6",
+            "levels-7",
+            "levels-8",
+            "levels-9",
+            "levels-10",
+            "levels-11",
+            "levels-12",
+            "levels-13",
+            "levels-14",
+            "levels-15",
+            "levels-16",
+            "levels-17",
+            "levels-18",
+            "levels-19",
+            "levels-20",
+            "levels-21",
+            "levels-22",
+            "levels-23",
+            "levels-24",
+            "levels-25",
+            "levels-26",
+            "levels-27",
+            "notes-title",
+            "n1",
+            "n2",
+            "n3",
+            "n4",
+            "n5",
+            "flows-title",
+            "flows-unit",
+            "flows-0",
+            "flows-1",
+            "flows-2",
+            "flows-3",
+            "flows-4",
+            "flows-5",
+            "flows-6",
+            "flows-7",
+            "flows-8",
+            "flows-9",
+            "flows-10",
+            "flows-11",
+            "flows-12",
+            "flows-13",
+            "flows-14",
+            "flows-15",
+            "flows-16",
+            "flows-17",
+            "flows-18",
+            "flows-19",
+            "flows-20",
+            "flows-21",
+            "flows-22",
+            "flows-23",
+            "flows-24",
+            "flows-25",
+            "flows-26",
+            "flows-27",
+            "n6",
+            "n7",
+            "n8",
+            "n9",
+            "n10",
+            "key"
+          ],
+          "lost_by_third": [
+            46,
+            28,
+            31
+          ],
+          "by_third": [
+            46,
+            28,
+            31
+          ],
+          "paired": [],
+          "extra": [
+            0,
+            1,
+            2
+          ],
+          "duplicates": [],
+          "inversions": 0,
+          "locator_errors": 0,
+          "nearby": [
+            {
+              "index": 1,
+              "nearest": "h1",
+              "ratio": 0.605,
+              "number_change": true,
+              "markers_changed": false
+            }
+          ],
+          "restored": false,
+          "restored_exact": false
+        },
+        "claimed_complete": false,
+        "doc_bytes": 1837,
+        "tool_snippets": 2
+      }
+    }
+  }
+}
