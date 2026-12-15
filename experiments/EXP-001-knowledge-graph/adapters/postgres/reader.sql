@@ -24,6 +24,8 @@ SET search_path = pg_catalog, pg_temp AS $$
     SELECT has_table_privilege('fixture_reader','kg01.observations','SELECT')
        AND has_table_privilege('fixture_reader','kg01.assertions','SELECT')
        AND has_table_privilege('fixture_reader','kg01.sources','SELECT')
+       AND has_table_privilege('fixture_reader','kg01.versions','SELECT')
+       AND has_table_privilege('fixture_reader','kg01.evidence','SELECT')
        AND EXISTS (
            SELECT 1 FROM kg01.observations o
            JOIN kg01.assertions a ON a.id=o.assertion

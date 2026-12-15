@@ -88,7 +88,7 @@ END $$;
 DO $$
 DECLARE bucket text;
 BEGIN
-    FOREACH bucket IN ARRAY ARRAY['assertions','observations','events','attempts','certificates','relations']
+    FOREACH bucket IN ARRAY ARRAY['entities','assertions','observations','events','attempts','certificates','relations']
     LOOP
         EXECUTE format('CREATE TRIGGER seal_guard AFTER INSERT ON kg01.%I
                        REFERENCING NEW TABLE AS incoming FOR EACH STATEMENT EXECUTE FUNCTION kg01.guard_publication()',bucket);

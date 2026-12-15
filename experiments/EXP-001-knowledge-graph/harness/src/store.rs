@@ -124,8 +124,9 @@ pub(crate) fn read_paths(
     );
     let known = db
         .query_opt(
-            "SELECT 1 FROM entities WHERE id=$1 AND doc->>'kind'='company'",
-            &[&id],
+            "SELECT 1 FROM entities WHERE id=$1 AND doc->>'kind'='company'
+              AND coalesce((doc->>'at')::integer,1)<=$2",
+            &[&id, &k],
         )?
         .is_some();
     let when = q["historical"][0]

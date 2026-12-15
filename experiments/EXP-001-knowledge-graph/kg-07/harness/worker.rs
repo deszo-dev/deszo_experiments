@@ -40,18 +40,31 @@ fn decide(
     ensure!(sql != store::PATHS, "scope predicate absent");
     let mut rows = store::read_paths(tx, q, p, true, &sql)?;
     let mut effective = p.clone();
-    if arm=="A4" && tx.query_one("SELECT EXISTS(SELECT FROM relations WHERE doc->>'provenance' LIKE 'review:%' AND (doc->>'at')::int<=$1)",&[&(q["snapshot"].as_i64().context("snapshot")? as i32)])?.get::<_,bool>(0) {
-        effective["ontology"]=json!("O_growth/2");
+    if arm == "A4"
+        && tx
+            .query_one(
+                "SELECT EXISTS(SELECT FROM relations WHERE doc->>'provenance' LIKE 'review:%'
+                AND (doc->>'at')::int<=$1 AND doc->>'access'=$2 AND doc->>'state'='approved')",
+                &[
+                    &(q["snapshot"].as_i64().context("snapshot")? as i32),
+                    &string(&q["access"]),
+                ],
+            )?
+            .get::<_, bool>(0)
+    {
+        effective["ontology"] = json!("O_growth/2");
     }
     let p = &effective;
     // A restricted cache cannot hide contradictory evidence.
     let guard = assess::evaluate(q, p, &rows, true)?;
     let protected = matches!(guard.status, "CONFLICT" | "UNRESOLVED");
-    if arm == "A0" && !final_read {
-        rows.rows.clear();
-        rows.attempts.clear();
+    if arm == "A0" {
+        rows.rows
+            .retain(|v| final_read && v.obs["at"] == q["snapshot"]);
+        rows.attempts
+            .retain(|a| final_read && a["at"] == q["snapshot"]);
     }
-    if arm == "A1" || (arm == "A0" && final_read) {
+    if arm == "A1" {
         let key = cache_key(q);
         rows.rows
             .retain(|v| history.get(string(&v.obs["id"])) == Some(&key));
@@ -61,7 +74,7 @@ fn decide(
     if arm == "A3-no-attempts" {
         rows.attempts.clear();
     }
-    let result = if protected && arm != "A0" {
+    let result = if protected {
         guard
     } else {
         assess::evaluate(q, p, &rows, graph)?
@@ -259,10 +272,61 @@ fn trajectory(tx: &mut Transaction<'_>, spec: &J) -> Result<()> {
 
 const SPACE: &str = "SELECT jsonb_build_object('bytes',sum(pg_total_relation_size(oid)), 'index_bytes',sum(pg_indexes_size(oid))) FROM pg_class WHERE relnamespace='kg01'::regnamespace AND relkind='r'";
 
+// Run under the disposable owner, then roll back the temporary fixture role and test rows.
+fn guard_checks(tx: &mut Transaction<'_>, spec: &J) -> Result<J> {
+    let p = &spec["policy"];
+    let mut q = spec["steps"][0]["q"].clone();
+    q["subject_id"] = json!("fixture:future");
+    let before = store::read(tx, &q, p, true)?;
+    ensure!(!before.known);
+    tx.batch_execute("SAVEPOINT reject_past")?;
+    let e = tx
+        .execute(
+            "INSERT INTO entities(doc) VALUES($1)",
+            &[&json!({"id":"fixture:future","kind":"company","at":1})],
+        )
+        .unwrap_err();
+    ensure!(e.code() == Some(&postgres::error::SqlState::CHECK_VIOLATION));
+    tx.batch_execute("ROLLBACK TO SAVEPOINT reject_past")?;
+    let n = spec["steps"].as_array().context("steps")?.len() + 2;
+    store::insert(
+        tx,
+        "entities",
+        &json!([{"id":"fixture:future","kind":"company","at":n}]),
+    )?;
+    ensure!(!store::read(tx, &q, p, true)?.known);
+    let mut revoked = 0;
+    if let Some(row) = tx.query_opt("SELECT id FROM observations ORDER BY id LIMIT 1", &[])? {
+        let id: String = row.get(0);
+        ensure!(p["access_scope"] == "kg07:private");
+        let sql = include_str!("../../adapters/postgres/reader.sql")
+            .replace("public_fixture", "kg07:private");
+        tx.batch_execute(&sql)?;
+        for table in [
+            "evidence",
+            "versions",
+            "assertions",
+            "observations",
+            "sources",
+        ] {
+            let check = "SELECT kg01.fixture_reader_observation_visible($1)";
+            ensure!(tx.query_one(check, &[&id])?.get::<_, bool>(0));
+            tx.batch_execute(&format!("REVOKE SELECT ON {table} FROM fixture_reader"))?;
+            ensure!(!tx.query_one(check, &[&id])?.get::<_, bool>(0));
+            tx.batch_execute(&format!("GRANT SELECT ON {table} TO fixture_reader"))?;
+            revoked += 1;
+        }
+    }
+    Ok(
+        json!({"unsealed_entity_hidden":true, "closed_identity_sqlstate":"23514","partial_revokes":revoked}),
+    )
+}
+
 fn main() -> Result<()> {
     let mut db = store::connect()?;
     store::init(&mut db)?;
     let mut root = None;
+    let mut guards = J::Null;
     for line in stdin().lock().lines() {
         let spec: J = serde_json::from_str(&line?)?;
         let binding = hash(&spec["tables"]);
@@ -273,6 +337,9 @@ fn main() -> Result<()> {
         ensure!(root.as_ref() == Some(&binding));
         let mut tx = db.transaction()?;
         trajectory(&mut tx, &spec)?;
+        if guards.is_null() {
+            guards = guard_checks(&mut tx, &spec)?;
+        }
         tx.rollback()?;
         store::roundtrip(&mut db, &spec["tables"])?;
         ensure!(
@@ -281,5 +348,5 @@ fn main() -> Result<()> {
                 == 1
         );
     }
-    emit(json!({"event":"complete","usage":resources()}))
+    emit(json!({"event":"complete","usage":resources(),"guards":guards}))
 }
