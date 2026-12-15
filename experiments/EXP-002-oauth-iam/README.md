@@ -1,6 +1,6 @@
 # EXP-002 — OAuth 2.1 & IAM: готовые решения
 
-**Статус** — [IAM-SEC-FINAL](reports/IAM-SEC-FINAL.md): Logto 1.47.0 NO GO по строгому профилю 0.1.5. [IAM-KEYCLOAK-FINAL](reports/IAM-KEYCLOAK-FINAL-plan.md) — PLANNED / NOT RUN; G1/G2 открыты, IAM-03 с внешними клиентами BLOCKED.
+**Статус** — [IAM-KEYCLOAK-FINAL](reports/IAM-KEYCLOAK-FINAL.md) · Keycloak 26.8.2 NO GO на K0 для обеих конфигураций. [Проверка 0.1.6](iam-keycloak-final/SCREENING.md) ожидает независимого ревью. [Logto 1.47.0](reports/IAM-SEC-FINAL.md) сохраняет NO GO по профилю 0.1.5. G1 и G2 открыты, IAM-03 BLOCKED.
 
 **Редакция протокола:** 0.1.0  
 **Дата:** 2026-12-14  
@@ -33,7 +33,7 @@
 | IAM-02S | Безопасность Logto, раздельный отзыв клиентов и официальный MCP SDK | [Отчёт](reports/IAM-02S.md) · [Матрица](reports/IAM-02S.csv) · [Запуски](reports/IAM-02S-runs.json) · [Воспроизведение](iam-02s/README.md) · [Макет IAM-03](iam-02s/external/README.md) · G1 и G2 открыты |
 | IAM-DECISION | Политика делегирования, отзыв, абсолютные сроки и границы ответственности | [Решение для D0](reports/IAM-DECISION.md) · [Профиль 0.1.5](iam-sec-final/profile.json) |
 | IAM-SEC-FINAL | Проверка экземпляров grant, повторного входа и отзыва. Переоценка IAM-02S | [NO GO](reports/IAM-SEC-FINAL.md) · [Матрица](reports/IAM-SEC-FINAL.csv) · [Сводка](reports/IAM-SEC-FINAL.json) · [Воспроизведение](iam-sec-final/README.md) |
-| IAM-KEYCLOAK-FINAL | Финальная проверка готового Keycloak: достижимость строгого профиля, решающие AS-проверки и переносимый контракт делегирования | [Задание](reports/IAM-KEYCLOAK-FINAL-plan.md) · PLANNED / NOT RUN. IAM-03 BLOCKED |
+| IAM-KEYCLOAK-FINAL | Проверка готового Keycloak 26.8.2 по строгому профилю DESZO | [Задание](reports/IAM-KEYCLOAK-FINAL-plan.md) · [NO GO на K0](reports/IAM-KEYCLOAK-FINAL.md) · [Матрица](reports/IAM-KEYCLOAK-FINAL.csv) · [Воспроизведение](iam-keycloak-final/README.md). K1–K5 NOT RUN. IAM-03 BLOCKED |
 | IAM-03 | Реальный ChatGPT / Codex / Google и прикладной smoke test | [План подключения](reports/IAM-03-plan.md) · P3 NOT RUN |
 | IAM-04 | Нагрузка, отказоустойчивость, backup/restore, обновления | NOT RUN |
 | IAM-05 | Сравнение стоимости, рисков и независимое итоговое ревью | NOT RUN |

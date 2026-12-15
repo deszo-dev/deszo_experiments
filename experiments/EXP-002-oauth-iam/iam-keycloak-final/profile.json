@@ -1,0 +1,256 @@
+{
+  "stage": "IAM-KEYCLOAK-FINAL",
+  "version": "0.1.6",
+  "date_utc": "2026-12-15",
+  "scope": "K0 / documentary / no deployment",
+  "review": "EXPLORATORY / REVIEW PENDING",
+  "inherits": {
+    "version": "0.1.5",
+    "profile": "iam-sec-final/profile.json",
+    "decision": "reports/IAM-DECISION.md",
+    "rule": "Inherit all strict requirements. Replace only product, arm, evidence and method selection. No Logto-specific implementation, ID or result is carried over.",
+    "release_inputs": "iam-keycloak-final/sources.json#inputs"
+  },
+  "policy": {
+    "at_s": 300,
+    "rt_absolute_s": 86400,
+    "session_absolute_s": 86400,
+    "read_residual_max_s": 30,
+    "local_revoke_s": 0,
+    "paid_start_residual_s": 0,
+    "read_cache_s": 0,
+    "read_deadline_from": "provider grant iat or earlier cutoff",
+    "delegation_s": {
+      "first": 28800,
+      "third": 3600,
+      "chat": 3600,
+      "cli": 1800
+    },
+    "lab_permissions": [
+      "research:read"
+    ],
+    "paid_enabled": false,
+    "external_enabled": false
+  },
+  "rules": {
+    "O16": "Require evidence of absolute RT and session deadlines. A rolling TTL setting alone is insufficient.",
+    "O11": "Strict predecessor rejection and terminal handling of the active family. Earlier counterevidence is not cleared by absence of additional traffic.",
+    "O12": "Only direct AS evidence can establish concurrency and recovery.",
+    "M04b": "Only an observed AS decision for the unknown resource qualifies.",
+    "M05a": "Require AS evidence of confinement to the original consent at exchange.",
+    "M05b": "Require AS evidence of confinement to the original consent at renewal.",
+    "M14": "Require a complete MCP family observation.",
+    "R16": "Explicit approval of an instance, permanent revocation, same-client reauthorization, independence and restart.",
+    "R17": "Authenticated pull from the authority, fresh on every read, durable local denial, no error fallback. Bound measured separately.",
+    "R18": "No missing AS result may be inferred from a client, gateway or model."
+  },
+  "source_policy": "Keep the complete historical vector separate. No pooling between configurations or original and supplemental outcomes.",
+  "release": "26.8.2",
+  "edition": "Keycloak upstream community, Apache-2.0",
+  "image_lock": "iam-keycloak-final/images.json",
+  "required_runtime": "separate disposable D0 only if viable",
+  "arms": {
+    "K-STABLE": {
+      "lineage": "A1",
+      "enabled_experimental_features": [],
+      "cimd": false,
+      "dcr_used": false,
+      "static_registration": true,
+      "historical_equivalence": false,
+      "screening": "NO GO",
+      "stop": "K0",
+      "incompatible": [
+        "R16",
+        "R19",
+        "O15a (D0 with explicit redirect URI)",
+        "K2.1 / K2.2"
+      ],
+      "runtime": "NOT RUN"
+    },
+    "K-EXPERIMENTAL": {
+      "lineage": "A1x",
+      "enabled_experimental_features": [
+        "resource-indicators"
+      ],
+      "cimd": false,
+      "dcr_used": false,
+      "static_registration": true,
+      "historical_equivalence": false,
+      "screening": "NO GO",
+      "stop": "K0",
+      "incompatible": [
+        "R16",
+        "R19",
+        "O15a (D0 with explicit redirect URI)",
+        "K2.2"
+      ],
+      "runtime": "NOT RUN"
+    }
+  },
+  "target_only": {
+    "applied": false,
+    "realm": {
+      "revokeRefreshToken": true,
+      "refreshTokenMaxReuse": 0,
+      "rememberMe": false,
+      "ssoSessionIdleTimeout": 1800,
+      "ssoSessionMaxLifespan": 86400,
+      "ssoSessionIdleTimeoutRememberMe": 0,
+      "ssoSessionMaxLifespanRememberMe": 0,
+      "clientSessionIdleTimeout": 1800,
+      "clientSessionMaxLifespan": 86400,
+      "accessTokenLifespan": 300
+    },
+    "oidc_clients": {
+      "flow": "authorization code only",
+      "pkce.code.challenge.method": "S256",
+      "use.refresh.tokens": true,
+      "client.session.max.lifespan": 86400,
+      "client.session.idle.timeout": 1800,
+      "access.token.lifespan": 300,
+      "offline_access": "not assigned or requestable",
+      "grace_s": 0,
+      "exclude.issuer.from.auth.response": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "standardFlowEnabled": true
+    },
+    "fixture": "iam-00/D0.json",
+    "client_models": {
+      "web-bff": "D0 confidential",
+      "native": "D0 public. Fixed port /cb baseline. Separate portless /cb registration for O06b, distinct from historical host-only control.",
+      "mcp-static": "D0 public baseline",
+      "chat-d0": "separate pre-registered DESZO read-only model, HTTPS callback on client.iam.test/chat/cb. Authentication method requires confirmation.",
+      "codex-d0": "separate pre-registered public read-only model, none with S256, loopback /codex/cb. Exact external callback and metadata compatibility unverified."
+    },
+    "resource_sets": [
+      [
+        "rs-a"
+      ],
+      [
+        "rs-a",
+        "rs-b"
+      ]
+    ],
+    "consent": "explicit",
+    "access_token_audiences": 1,
+    "scope": "research:read",
+    "owner_and_tenant_required": true,
+    "mcp": "2026-07-28",
+    "sdk_reference": "iam-02s/requirements.txt (mcp 2.3.0), compatibility and OAuth flow unverified",
+    "readback": "not available because the arms were stopped before deployment",
+    "runtime_attempts": 0
+  },
+  "method_boundary": {
+    "executed": [
+      "read official documentation and tag",
+      "inspect release, advisory metadata, OCI manifests, local image archive and Maven modules",
+      "compare immutable historical data and contracts offline"
+    ],
+    "conditional_only": "If viable, normal local D0 flows with synthetic users and supported APIs under plan sections 3-6. No external clients, real data, AS modifications, extra privileged services or storage of third-party refresh tokens.",
+    "selection": "First conclusive incompatibility stops the affected direction. No pooling across arms or attempts. No AS result from client, model or documentation. Retain every actual attempt. Separate independent review required.",
+    "isolation": "loopback HTTPS, ephemeral CA, private containers, named volumes, bounded logs, one arm, own cleanup only",
+    "limits": {
+      "vcpu": 4,
+      "ram_mib": 4096,
+      "disk_gib": 20,
+      "whole_stack": true,
+      "preflight": "required before deployment, not performed at K0"
+    }
+  },
+  "oracles": {
+    "K1.1": "O11 + M14, predecessor rejected immediately, end active family on detected reuse, zero grace, direct AS evidence",
+    "K1.2": "O12, AS concurrency and lost-response recovery, no uncontrolled descendant or escalation",
+    "K1.3": "O16, public and confidential deadlines anchored at initial issuance and session start, separate diagnostic scale, no URI bearer or browser leak",
+    "K1.4": "O13a/b + I05, revoke, disable, logout and reset, no fresh issuance from terminated grant, outstanding AT treated separately",
+    "K2.1": "M04a/b, AS issues only for known authorized target, no AT for unknown target",
+    "K2.2": "M05a/b, compare original A with A+B. B only allowed under second consent at exchange and renewal, identical client, subject and scope",
+    "K2.3": "M06a/b + M11, single audience and explicit token purpose, independent issuer and resource controls",
+    "K2.4": "M01/M02/M03a/M07/M08/M09a/b, PRM, S256, authorization and denial, scope, owner, tenant, separate SDK transport and SDK authorization",
+    "K2.5": "O06b/O14/O15a/b, precise loopback callback, issuer check, draft-18 and legacy separate",
+    "K2.6": "M03b/c, M10a/b, M13a/b by mode. Independent review required for exclusions",
+    "R16": "Two concurrent grants for same issuer, subject and client. Signed stable link through renewal, distinct targeted terminal revocation, no resurrection through reauthorization, stale state or restart",
+    "R17": "Authenticated fresh account and grant on every read, no positive cache, deny on failure, bound after confirmation and at commit, outages, races, event gaps and restart",
+    "R19": "Current resource and rights of the exact grant intersect signed AT and approved application record. Narrowing removes stale rights. Incomplete, ambiguous or foreign record denies",
+    "R20": "Six portable operations in SCREENING.md, no provider fields in domain, no self-issued replacement grant",
+    "K4": "I01-I07 and R15/R17, separate local federation, identity collisions and linking, client checks, scoped admin and audit. Sender proof not inferred from client ID",
+    "K5": "Only viable unchanged arm. Unique cases once per profile, O13a/b only P0. No P3/P4"
+  },
+  "case_source": "iam-00/CASES.json",
+  "case_matrix": "reports/IAM-KEYCLOAK-FINAL.csv",
+  "cases": {
+    "P0": [
+      "O01",
+      "O02",
+      "O03a",
+      "O03b",
+      "O04",
+      "O05",
+      "O06a",
+      "O06b",
+      "O07a",
+      "O07b",
+      "O08",
+      "O09a",
+      "O09b",
+      "O10a",
+      "O10b",
+      "O11",
+      "O12",
+      "O13a",
+      "O13b",
+      "O14",
+      "O15a",
+      "O15b",
+      "O16"
+    ],
+    "P1": [
+      "I01",
+      "I02",
+      "I03",
+      "I04",
+      "I05",
+      "I06",
+      "I07"
+    ],
+    "P2": [
+      "M01",
+      "M02",
+      "M03a",
+      "M03b",
+      "M03c",
+      "M04a",
+      "M04b",
+      "M05a",
+      "M05b",
+      "M06a",
+      "M06b",
+      "M07",
+      "M08",
+      "M09a",
+      "M09b",
+      "M10a",
+      "M10b",
+      "M11",
+      "M12",
+      "M13a",
+      "M13b",
+      "M14"
+    ]
+  },
+  "applicability": "Each listed case applies to each arm per the cited CASES.json record, subject to mode review below. No approved N/A. See CSV case_source, applicability, mode and arm.",
+  "mode_review": {
+    "M03b": "CIMD off",
+    "M03c": "DCR unused",
+    "M10a": "CIMD off",
+    "M10b": "CIMD off, DCR unused",
+    "M13a": "CIMD off, check static methods separately",
+    "M13b": "CIMD off, signed proof not selected",
+    "O15b": "legacy exchange separate"
+  },
+  "hashes": {
+    "sources.json": "ab7e6676ddb5214239ad315946bd14bcb6c02fea153e7d10918bda01c13ad1e7",
+    "images.json": "8ef79549892c81168fa312a87ae6cd575c726a5f219f29fcd207453eb7b3ff39",
+    "../reports/IAM-KEYCLOAK-FINAL.csv": "0124e4b8d026e4918e9b600ebe4e73ca151ea2156580e77561510b286e8a37d6"
+  }
+}

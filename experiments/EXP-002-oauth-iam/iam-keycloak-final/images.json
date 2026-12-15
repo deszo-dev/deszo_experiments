@@ -1,0 +1,182 @@
+{
+  "stage": "IAM-KEYCLOAK-FINAL",
+  "date_utc": "2026-12-15",
+  "scope": "K0. Registry and local metadata, image archive and Maven packages only. No containers started.",
+  "source": "iam-01/images.json",
+  "images": {
+    "A1": {
+      "tag": "quay.io/keycloak/keycloak:26.8.2",
+      "index": "sha256:8671e6d0c04be1cbad611282a4f01180c548af08a2b028686b00245e90c24406",
+      "platform": "linux/amd64",
+      "image": "quay.io/keycloak/keycloak@sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4",
+      "local_id": "sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4",
+      "local_platform": "linux/amd64",
+      "local_version": "26.8.2",
+      "oci_revision": "26018f2a4c6155cfe2c28f078996390bf5191946",
+      "created": "2026-12-14T07:52:09.427796614Z",
+      "index_digest": "sha256:8671e6d0c04be1cbad611282a4f01180c548af08a2b028686b00245e90c24406",
+      "index_amd64": [
+        "sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4"
+      ],
+      "platform_digest": "sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4",
+      "config_digest": "sha256:d72eb68fef4720057461b3f383b4a1fb56e635c6300223d950455bde0f440f2a",
+      "tag_digest": "sha256:8671e6d0c04be1cbad611282a4f01180c548af08a2b028686b00245e90c24406",
+      "tag_amd64": [
+        "sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4"
+      ],
+      "oci_source": "https://github.com/keycloak-rel/keycloak-rel"
+    },
+    "db": {
+      "tag": "docker.io/library/postgres:17.11-alpine3.23",
+      "index": "sha256:3a5d537cf82c9dc297fe985add4a7e1111b5c9ec52439073968d0fec9cf1ed08",
+      "platform": "linux/amd64",
+      "image": "docker.io/library/postgres@sha256:d680ba94a0b8e53652a59432dd9af9a84cf5029b4c8501f509bcd1e8f4587f6c",
+      "local_id": "sha256:d680ba94a0b8e53652a59432dd9af9a84cf5029b4c8501f509bcd1e8f4587f6c",
+      "local_platform": "linux/amd64",
+      "created": "2026-11-05T19:09:58.98075357Z",
+      "index_digest": "sha256:3a5d537cf82c9dc297fe985add4a7e1111b5c9ec52439073968d0fec9cf1ed08",
+      "index_amd64": [
+        "sha256:d680ba94a0b8e53652a59432dd9af9a84cf5029b4c8501f509bcd1e8f4587f6c"
+      ],
+      "platform_digest": "sha256:d680ba94a0b8e53652a59432dd9af9a84cf5029b4c8501f509bcd1e8f4587f6c",
+      "config_digest": "sha256:094ecc9ca4ea66931822a93f1d814e059deda57f355d9416fa72f85170871cb7",
+      "tag_digest": "sha256:3a5d537cf82c9dc297fe985add4a7e1111b5c9ec52439073968d0fec9cf1ed08",
+      "tag_amd64": [
+        "sha256:d680ba94a0b8e53652a59432dd9af9a84cf5029b4c8501f509bcd1e8f4587f6c"
+      ]
+    },
+    "proxy": {
+      "tag": "docker.io/library/caddy:2-alpine",
+      "index": "sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "platform": "linux/amd64",
+      "image": "docker.io/library/caddy@sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424",
+      "local_id": "sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424",
+      "local_platform": "linux/amd64",
+      "local_version": "v2.11.9",
+      "created": "2026-11-05T19:37:08.620385055Z",
+      "index_digest": "sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "index_amd64": [
+        "sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424"
+      ],
+      "platform_digest": "sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424",
+      "config_digest": "sha256:5813f7eb9b94fac4970f9f576695fe1ed1d53d41586fd3eaa350caf7c4627d9c",
+      "tag_digest": "sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "tag_amd64": [
+        "sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424"
+      ]
+    }
+  },
+  "jdk": {
+    "usr/lib/jvm/java-21-openjdk-21.0.13.1.2-1.2.el9.x86_64/release": {
+      "sha256": "373e8911264b421c07c778b05bb86d3199da7df376fc5aa878a52f08feaca3a9",
+      "info": {
+        "IMPLEMENTOR": "Red Hat, Inc.",
+        "IMPLEMENTOR_VERSION": "(Red_Hat-21.0.13.1.2-1)",
+        "JAVA_RUNTIME_VERSION": "21.0.13.1+2-LTS",
+        "JAVA_VERSION": "21.0.13.1",
+        "OS_ARCH": "x86_64"
+      }
+    }
+  },
+  "modules": {
+    "keycloak-common": {
+      "path": "opt/keycloak/lib/lib/main/org.keycloak.keycloak-common-26.8.2.jar",
+      "image_sha256": "9f7d2c8ad5a1be36e9d3c099cd77a98bdb7826c438e6d37e4118eb9bde8d8e97",
+      "url": "https://repo.maven.apache.org/maven2/org/keycloak/keycloak-common/26.8.2/keycloak-common-26.8.2.jar",
+      "maven_sha256": "9f7d2c8ad5a1be36e9d3c099cd77a98bdb7826c438e6d37e4118eb9bde8d8e97",
+      "sources": {
+        "url": "https://repo.maven.apache.org/maven2/org/keycloak/keycloak-common/26.8.2/keycloak-common-26.8.2-sources.jar",
+        "sha256": "ac9c276cd16ab6acac0183306443081316acd62ee1352504d3bf4dd97708c5c2",
+        "git_module": "common/src/main/java/",
+        "jar_java": 76,
+        "git_java": 76,
+        "common_paths": 76,
+        "identical": 76,
+        "different": 0
+      }
+    },
+    "keycloak-core": {
+      "path": "opt/keycloak/lib/lib/main/org.keycloak.keycloak-core-26.8.2.jar",
+      "image_sha256": "bcbf5f3403a516313a3c9e33d6dc704087d30e20c9c544133e67bc6afb5e9e36",
+      "url": "https://repo.maven.apache.org/maven2/org/keycloak/keycloak-core/26.8.2/keycloak-core-26.8.2.jar",
+      "maven_sha256": "bcbf5f3403a516313a3c9e33d6dc704087d30e20c9c544133e67bc6afb5e9e36",
+      "sources": {
+        "url": "https://repo.maven.apache.org/maven2/org/keycloak/keycloak-core/26.8.2/keycloak-core-26.8.2-sources.jar",
+        "sha256": "011afcd785761a5a0b090bf6883779e74e2a987f3079dbc2fa4670e05831cdff",
+        "git_module": "core/src/main/java/",
+        "jar_java": 355,
+        "git_java": 355,
+        "common_paths": 355,
+        "identical": 355,
+        "different": 0
+      }
+    },
+    "keycloak-server-spi": {
+      "path": "opt/keycloak/lib/lib/main/org.keycloak.keycloak-server-spi-26.8.2.jar",
+      "image_sha256": "21b3081b426a4e6f35568d2466bf8a6859bea6a4e7ec978531199ddd0dbede13",
+      "url": "https://repo.maven.apache.org/maven2/org/keycloak/keycloak-server-spi/26.8.2/keycloak-server-spi-26.8.2.jar",
+      "maven_sha256": "21b3081b426a4e6f35568d2466bf8a6859bea6a4e7ec978531199ddd0dbede13",
+      "sources": {
+        "url": "https://repo.maven.apache.org/maven2/org/keycloak/keycloak-server-spi/26.8.2/keycloak-server-spi-26.8.2-sources.jar",
+        "sha256": "e8cf38a828faabddc17c8f0774b444214ed08f1a0e6117608582e69ef54b989c",
+        "git_module": "server-spi/src/main/java/",
+        "jar_java": 227,
+        "git_java": 227,
+        "common_paths": 227,
+        "identical": 227,
+        "different": 0
+      }
+    },
+    "keycloak-server-spi-private": {
+      "path": "opt/keycloak/lib/lib/main/org.keycloak.keycloak-server-spi-private-26.8.2.jar",
+      "image_sha256": "6c71f18d5775fa66c5ca835b3c417ad5acade2b9fd779b409515f32c5b9e39b3",
+      "url": "https://repo.maven.apache.org/maven2/org/keycloak/keycloak-server-spi-private/26.8.2/keycloak-server-spi-private-26.8.2.jar",
+      "maven_sha256": "6c71f18d5775fa66c5ca835b3c417ad5acade2b9fd779b409515f32c5b9e39b3",
+      "sources": {
+        "url": "https://repo.maven.apache.org/maven2/org/keycloak/keycloak-server-spi-private/26.8.2/keycloak-server-spi-private-26.8.2-sources.jar",
+        "sha256": "cdb66be907633be2228f0b23bd58ae79b4f7a34923f8517765f884ed57e5dd2e",
+        "git_module": "server-spi-private/src/main/java/",
+        "jar_java": 651,
+        "git_java": 651,
+        "common_paths": 651,
+        "identical": 651,
+        "different": 0
+      }
+    },
+    "keycloak-services": {
+      "path": "opt/keycloak/lib/lib/main/org.keycloak.keycloak-services-26.8.2.jar",
+      "image_sha256": "8097749be279692d30ee02faca581a49be34298b0b59095a9c65ee3b2314d8ca",
+      "url": "https://repo.maven.apache.org/maven2/org/keycloak/keycloak-services/26.8.2/keycloak-services-26.8.2.jar",
+      "maven_sha256": "8097749be279692d30ee02faca581a49be34298b0b59095a9c65ee3b2314d8ca",
+      "sources": {
+        "url": "https://repo.maven.apache.org/maven2/org/keycloak/keycloak-services/26.8.2/keycloak-services-26.8.2-sources.jar",
+        "sha256": "f4aa3710148ed4ea47dd20f9f5f8be71bc237751fbf62cbd953667bc20ec1d17",
+        "git_module": "services/src/main/java/",
+        "jar_java": 1624,
+        "git_java": 1623,
+        "common_paths": 1623,
+        "identical": 1623,
+        "different": 0
+      }
+    }
+  },
+  "only_in_sources_jar": [
+    "keycloak-services:org/keycloak/services/ServicesLogger_$logger.java"
+  ],
+  "environment": {
+    "host": "Windows 11 Home 10.0.26300",
+    "context": "desktop-linux",
+    "docker_desktop_wsl": 2,
+    "engine": "29.9.3",
+    "buildx": "0.38.1",
+    "buildkit": "0.34.2",
+    "compose": "5.7.0",
+    "engine_platform": "linux/amd64",
+    "engine_cpu": 8,
+    "engine_ram_bytes": 8221057024,
+    "host_volume_free_bytes": 60200304640,
+    "host_sample_utc": "2026-12-15T07:17:19Z",
+    "clock": "UTC host, no D0 or AS clocks sampled",
+    "preflight": "K0 only. No runtime allocation, guest disk headroom, skew or resource measurements."
+  }
+}

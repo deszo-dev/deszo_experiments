@@ -1,0 +1,1102 @@
+{
+  "stage": "IAM-KEYCLOAK-FINAL",
+  "scope": "K0 only",
+  "date_utc": "2026-12-15",
+  "baseline": "8eddb2cc591a1a6444ed0f3261f94706c1ad5c42",
+  "plan_commit": "6ba95eb83c7e6eeb6d9ec2f41924b634762021a8",
+  "hash_policy": "Git blob and SHA-256 of repository bytes. HTTP hashes cover retrieved bytes only, including mutable HTML. No response bodies retained.",
+  "inputs": {
+    "PROTOCOL.md": {
+      "git_blob": "a91bd28b16b3340a15fdc110e2aa6ce0c59f63ea",
+      "sha256": "c1202fff5e4db146982629052a684e207d3107f77ba4ae3ef8cfb47be3e0d407"
+    },
+    "iam-00/PROFILE.md": {
+      "git_blob": "6f5c381c09f8f373d2a12f58fa9803794d8706d8",
+      "sha256": "3a68b0441235eb0781d9fa789e46d3abf8394f10275be0c0a5ee209b2130accd"
+    },
+    "iam-00/CASES.json": {
+      "git_blob": "503bfd9bb81c9cad90d1d7703862ffdee6ee60f7",
+      "sha256": "4207dccc527f501a906d738014adb4555b2b099e1da3bc4e8b7b05eeb7d16c4c"
+    },
+    "iam-00/D0.json": {
+      "git_blob": "97c64fda3b5cbb978626bd177582cf69cd391289",
+      "sha256": "45bf45f0a389eedf68403305f4fa0623fbd0a181080254cf2ff6d62425913ee3"
+    },
+    "iam-01/images.json": {
+      "git_blob": "3788961b5e72510139bca9a880658cd634c7b346",
+      "sha256": "40617ed2e7d95f2942224385976e1f3287f64837a2df0b5febcc1cc3533d28db"
+    },
+    "harness/README.md": {
+      "git_blob": "c10c387252b705effc9609c2f351e7b7d2c3d14c",
+      "sha256": "2d078db1ea6d0b3c1b98a21f041ce4b5df3bb347487537d023d74a6561f7cdff"
+    },
+    "harness/requirements.txt": {
+      "git_blob": "d32b02ad0c6acb762a5709b98e347c16e10b68d0",
+      "sha256": "2289bea3491faec15f8b842142d9a9fd55bf1a10ea7154ced508485cc7027be2"
+    },
+    "iam-02/stack.py": {
+      "git_blob": "04e136c6b44c6b6886f4341b6d457bbe97b4e771",
+      "sha256": "ca1fba6497c65e9b71c504b0afd51424483c5ebbfcd76da690a9b7b4a104cc52"
+    },
+    "iam-02s/requirements.txt": {
+      "git_blob": "001ebf2452b14b338ce727679549fede3feb2d26",
+      "sha256": "e8b3bfb7dce797706dfddd96aba249d646e3e924ff49534c8159daf6424f6155"
+    },
+    "iam-sec-final/profile.json": {
+      "git_blob": "76c414a8a23e81d26baaeff1dd599c897b0690f8",
+      "sha256": "8281515c739619e260bca77b35186f3fd6bbd4c1b8cb02ba00a4fef84ca4167e"
+    },
+    "iam-sec-final/delegation.py": {
+      "git_blob": "c4fc76d3667b236d80486e0b14b19809f550a90c",
+      "sha256": "ff4a8075ea316d9778f48e63bb1168ff05edb1921b79056d2def954f18568a6c"
+    },
+    "iam-sec-final/contract.py": {
+      "git_blob": "389adf158a7f0ab2f6dc51652a4db1d98470b233",
+      "sha256": "39b9b2630e14afa306ce6bbc947a7efde25e87446dd60291fa8723b52c7823f3"
+    },
+    "iam-sec-final/qa/test_delegation.py": {
+      "git_blob": "66ad70e1d6bb6afeb836ae8f80014db1b5bd7ef6",
+      "sha256": "b2bcb346fe3986755a012830b6c9a09432da3a189029c2982deea4949dff90a2"
+    },
+    "reports/IAM-DECISION.md": {
+      "git_blob": "4adef216f7869f0782bbe645d849d20c9739eeb3",
+      "sha256": "b86ca4c05f61b607f0a7ad779af76c6480f4597ec3a3bfd4a02c6fea20326654"
+    },
+    "reports/IAM-SEC-FINAL.md": {
+      "git_blob": "8e29c439be97043eae8080975569ef66df880032",
+      "sha256": "ac4f2facd09fe0a329581af51e2389819da9724e57cb043e342a5da48e4c7838"
+    },
+    "reports/IAM-SEC-FINAL.json": {
+      "git_blob": "0d6333401ac6f6157cb22cc3400a32f262f3eea6",
+      "sha256": "7995b572e960e27f08233214a644d7554723196a66347d9d5328dbb32db30b8e"
+    },
+    "reports/IAM-01.md": {
+      "git_blob": "49b6ee965316e975dc9c536a2e32473e54dcd1e1",
+      "sha256": "ed5a4c28f1f01addbffbe367d25df8183ed5e9ff4963ce251ecb1b305bd5d680"
+    },
+    "reports/IAM-01R.md": {
+      "git_blob": "ac2500d8e4c66f6f739cd4dc5c63514258855b19",
+      "sha256": "1716d562c1b0990b05ecab2ce48dcd3d2515ce76b6d82e629c24a66a21b1438e"
+    },
+    "reports/IAM-01R.csv": {
+      "git_blob": "7d2c1609bf915381059bd79556a734d87f39ee81",
+      "sha256": "8fdf4bbe899ac70239d16ace78c2904540bdd72f9cd8dcdf3fd185aac092172b"
+    },
+    "reports/IAM-02.md": {
+      "git_blob": "d0a7df3d146ade2482c1ae7612f0697aa277fa55",
+      "sha256": "e3771cdd3b988e68fcc0721855f94972a289a34cba5f092b9646745f121db9b3"
+    },
+    "reports/IAM-02.csv": {
+      "git_blob": "a8748d4af72a4805a081b786328f8fb71dc4fd4a",
+      "sha256": "6819cb7c22916768b701496a19ada86161bdc0d30f1a84b98cb6c18e9a949064"
+    },
+    "reports/IAM-02R.md": {
+      "git_blob": "36704c11e693b48439d6674cfe43ec4e4b25ff01",
+      "sha256": "b739647f809b82d2dcc0cd52870fb3e7af91a2cfbdf68b7a3657659985e5f284"
+    },
+    "reports/IAM-02R.csv": {
+      "git_blob": "e8cf442c1ad4548c8ca1dfece400c7e3ebb440a4",
+      "sha256": "0f8f7da9305b103338949d4ff02c6013098b0f53cee3a972599b34cfa0b4a28c"
+    },
+    "reports/IAM-02S.md": {
+      "git_blob": "e0201874453a15a3c4ea7724341f2b5e4f38a12e",
+      "sha256": "c5642d39fad0aa81232e1d0e906e466e272b09a26037b60bf188cc5a29773a5d"
+    },
+    "reports/IAM-03-plan.md": {
+      "git_blob": "693fb6bde057e6d2a9667f8e31e7790b9a111a56",
+      "sha256": "fb5cac1fd95e5a9679e075c86d0011efa96d88186f448ec84e0792d087fe7e72"
+    },
+    "reports/IAM-KEYCLOAK-FINAL-plan.md": {
+      "git_blob": "903228520712241e0e83b42c840ab9ab3b8402b2",
+      "sha256": "0930ee97cb2216953f02784118989b4dd318dc923e7f74c7284ea933697d6eb3"
+    },
+    "runs/iamr-a1-80b8c99cbc/cases.json": {
+      "git_blob": "af97bb429108d3afae282c920f3f72be8f680548",
+      "sha256": "ec8a669d22c83d39e151a4ab9633e16e7f3f1a589c74ac88a3d92ccda4710739"
+    },
+    "runs/iamr-a1x-0f304fa7bc/cases.json": {
+      "git_blob": "550a734a9af16209bb88baa74e4505f6dd2e6214",
+      "sha256": "6bce3a1949c60de7c6d7f277caefce21001a7aa0535c8a7d5df71d994e4e0f9f"
+    },
+    "runs/iam02r-a1x-79509b41f0/cases.json": {
+      "git_blob": "2acbe0ee292ebf624e08d79597ed31fb0104ce2c",
+      "sha256": "0b710f46722f182de334730bcba48db23c14dd73c8f05fad4877e83cc03d6cac"
+    }
+  },
+  "upstream": {
+    "url": "https://github.com/keycloak/keycloak",
+    "tag": "26.8.2",
+    "commit": "e514445f9dcdabc5bdcf67cab56c1e49655de067",
+    "tree": "6f439a9bda71c39bf725150cea5d50f149e423f6",
+    "license": "Apache-2.0",
+    "files": {
+      "LICENSE": {
+        "path": "LICENSE.txt",
+        "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "lines": [
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      "FLAGS": {
+        "path": "common/src/main/java/org/keycloak/common/Profile.java",
+        "git_blob": "02d60d6a78bbbe0ae41d6deef9350419226f2e10",
+        "sha256": "93df273bd9b57b16d68baf26493f995e732d523bb34f18bd6b85162f7884ac68",
+        "lines": [
+          [
+            181,
+            181
+          ],
+          [
+            190,
+            190
+          ],
+          [
+            208,
+            208
+          ]
+        ],
+        "maven_source": "keycloak-common"
+      },
+      "MCP": {
+        "path": "docs/guides/securing-apps/mcp-authz-server.adoc",
+        "git_blob": "f734864f598ffe2811500193c946ec832d05740a",
+        "sha256": "e41321b2dc1f87731c8b2f7edc16f96328bcc7c3637c485872f8a00dc6ff28ce",
+        "lines": [
+          [
+            8,
+            15
+          ],
+          [
+            78,
+            85
+          ],
+          [
+            117,
+            135
+          ],
+          [
+            164,
+            174
+          ],
+          [
+            186,
+            197
+          ]
+        ]
+      },
+      "TIME": {
+        "path": "docs/documentation/server_admin/topics/sessions/timeouts.adoc",
+        "git_blob": "31b630450edd848654f1c02e6a9287accabc5166",
+        "sha256": "ae5848e4bc2d6e092f0702c95106a551511518e9565b8af383354478f3f07783",
+        "lines": [
+          [
+            14,
+            46
+          ],
+          [
+            62,
+            76
+          ]
+        ]
+      },
+      "EXP": {
+        "path": "server-spi-private/src/main/java/org/keycloak/models/utils/SessionExpirationUtils.java",
+        "git_blob": "9e063b48966341c037b5687bc49dcbf33c0ea2e9",
+        "sha256": "f6851b4699f3ad13fe1185db15f90ceb90148305eb40e5224823378b443787ab",
+        "lines": [
+          [
+            43,
+            74
+          ],
+          [
+            77,
+            114
+          ],
+          [
+            127,
+            155
+          ]
+        ],
+        "maven_source": "keycloak-server-spi-private"
+      },
+      "CFG": {
+        "path": "server-spi-private/src/main/java/org/keycloak/protocol/oidc/OIDCConfigAttributes.java",
+        "git_blob": "3bdb799cb27d1fbc21c50e10467f414766279299",
+        "sha256": "e4d79405134e159f835233d2b9d8e07e7c84759334b74e2eb8a9d66784ce5081",
+        "lines": [
+          [
+            45,
+            45
+          ],
+          [
+            57,
+            66
+          ],
+          [
+            79,
+            79
+          ]
+        ],
+        "maven_source": "keycloak-server-spi-private"
+      },
+      "RT": {
+        "path": "services/src/main/java/org/keycloak/protocol/oidc/refresh/DefaultRefreshTokenProvider.java",
+        "git_blob": "63c9eeb0f669b82b66abba23256dbed4e38eedad",
+        "sha256": "5295b437586412c0f0287d9a1e229029e9bfa1c9052983766a2e0a850c9182de",
+        "lines": [
+          [
+            49,
+            76
+          ],
+          [
+            99,
+            136
+          ],
+          [
+            153,
+            173
+          ]
+        ],
+        "maven_source": "keycloak-services"
+      },
+      "ROT": {
+        "path": "services/src/main/java/org/keycloak/protocol/oidc/refresh/AbstractRefreshTokenProvider.java",
+        "git_blob": "2d00cc5f88e65fb2349da4387b206a3bfaed8e6b",
+        "sha256": "d967b02014c2d718c6f5ffd2f5466155afefc521ad95ac19d6e5821da070558c",
+        "lines": [
+          [
+            65,
+            102
+          ],
+          [
+            145,
+            176
+          ],
+          [
+            234,
+            259
+          ],
+          [
+            298,
+            319
+          ]
+        ],
+        "maven_source": "keycloak-services"
+      },
+      "TOK": {
+        "path": "services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java",
+        "git_blob": "f7c8e3244b583272df6d16018fa23e9efea4bfe8",
+        "sha256": "ee8cc0bbb4e40acdb4eb401661542d8df9afffbee0efc2364a6e8284e35b929d",
+        "lines": [
+          [
+            219,
+            237
+          ],
+          [
+            278,
+            290
+          ],
+          [
+            338,
+            373
+          ],
+          [
+            528,
+            548
+          ],
+          [
+            1124,
+            1148
+          ],
+          [
+            1187,
+            1220
+          ],
+          [
+            1324,
+            1355
+          ],
+          [
+            1754,
+            1758
+          ]
+        ],
+        "maven_source": "keycloak-services"
+      },
+      "URI": {
+        "path": "services/src/main/java/org/keycloak/protocol/oidc/utils/RedirectUtils.java",
+        "git_blob": "cbeb8ed1b368cff7155c1e0b4ef2e5a0e0fd2f23",
+        "sha256": "64c2d2ada30a6563e22f816d7b6172c824df304a434981dc31f23094cfb1a548",
+        "lines": [
+          [
+            91,
+            115
+          ],
+          [
+            126,
+            141
+          ]
+        ],
+        "maven_source": "keycloak-services"
+      },
+      "REQUEST": {
+        "path": "services/src/main/java/org/keycloak/protocol/oidc/endpoints/request/AuthorizationEndpointRequest.java",
+        "git_blob": "72ea72180574085d26b05024261d9ff73bb5b14b",
+        "sha256": "03917d98e68a49a38bfe34361b57bc02a999a85edc3653bd7e204b0f4436ee63",
+        "lines": [
+          [
+            37,
+            40
+          ],
+          [
+            97,
+            99
+          ]
+        ],
+        "maven_source": "keycloak-services"
+      },
+      "PARSE": {
+        "path": "services/src/main/java/org/keycloak/protocol/oidc/endpoints/request/AuthzEndpointRequestParser.java",
+        "git_blob": "f1c95afc6500f281295ea92b490d14f5b87bed4d",
+        "sha256": "ea7f4895dd13f177a9cde3c3b516aa40d5b7471a1890790432c38de5ca03b1ff",
+        "lines": [
+          [
+            133,
+            138
+          ]
+        ],
+        "maven_source": "keycloak-services"
+      },
+      "QUERY": {
+        "path": "services/src/main/java/org/keycloak/protocol/oidc/endpoints/request/AuthzEndpointQueryStringParser.java",
+        "git_blob": "1d60d11fad6ed4547018afd0da691331d4af87be",
+        "sha256": "49c94db268356ea5d84c3f184076a900927f605539eadcbbc0c01aacf76e1a20",
+        "lines": [
+          [
+            61,
+            64
+          ],
+          [
+            82,
+            90
+          ]
+        ],
+        "maven_source": "keycloak-services"
+      },
+      "PROC": {
+        "path": "services/src/main/java/org/keycloak/protocol/oidc/endpoints/request/AuthorizationEndpointRequestParserProcessor.java",
+        "git_blob": "ac4ad3cbc18474d187232a37759955e8c59d2cee",
+        "sha256": "65d545bd4ae2c29064e2ea5fb85d85ca1cee8b43718ac9382ace95051148c440",
+        "lines": [
+          [
+            54,
+            69
+          ]
+        ],
+        "maven_source": "keycloak-services"
+      },
+      "CHECK": {
+        "path": "services/src/main/java/org/keycloak/protocol/oidc/endpoints/AuthorizationEndpointChecker.java",
+        "git_blob": "a492d298388a6791c0e0f70a5c1ed629b56560fd",
+        "sha256": "27f4a87f45fff86118dbb4928870d7c45883695b94c2ccf0a06258269fe1f34a",
+        "lines": [
+          [
+            152,
+            175
+          ],
+          [
+            272,
+            277
+          ]
+        ],
+        "maven_source": "keycloak-services"
+      },
+      "AUTH": {
+        "path": "services/src/main/java/org/keycloak/protocol/oidc/endpoints/AuthorizationEndpoint.java",
+        "git_blob": "530aa5e24db2a8b0de78fefc479ddd2385a3e68f",
+        "sha256": "67f2fec4bca939ca420d6d342df46154fed0a9d9c8c686414c94fbe35512a359",
+        "lines": [
+          [
+            187,
+            195
+          ],
+          [
+            349,
+            357
+          ],
+          [
+            484,
+            492
+          ]
+        ],
+        "maven_source": "keycloak-services"
+      },
+      "LOGIN": {
+        "path": "services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocol.java",
+        "git_blob": "9a60a0396b287fcf8ac25c00fd198eea60cd5e55",
+        "sha256": "f7ab9d5679a778e377ace47ebe97077fe0feb789da3ba765b1c2fcfb6c36e0ca",
+        "lines": [
+          [
+            262,
+            271
+          ],
+          [
+            288,
+            298
+          ],
+          [
+            335,
+            342
+          ]
+        ],
+        "maven_source": "keycloak-services"
+      },
+      "EXCHANGE": {
+        "path": "services/src/main/java/org/keycloak/protocol/oidc/grants/AuthorizationCodeGrantType.java",
+        "git_blob": "0ce6dd8236f63b9f1380322a4d8d597b3c5187bc",
+        "sha256": "fce5e6da02159381bf8e53f784447518adabfdf86f864573effb5030f0ef2946",
+        "lines": [
+          [
+            135,
+            155
+          ]
+        ],
+        "maven_source": "keycloak-services"
+      },
+      "GRANT": {
+        "path": "services/src/main/java/org/keycloak/protocol/oidc/grants/OAuth2GrantTypeBase.java",
+        "git_blob": "b3cbe43eeaef43d388c7392a4d232645db13535e",
+        "sha256": "d1f26ce8b2fdd85b7fab3fbc4dea75ec89c53c777b18bd3542a4a48c6f648b4c",
+        "lines": [
+          [
+            119,
+            125
+          ]
+        ],
+        "maven_source": "keycloak-services"
+      },
+      "RENEW": {
+        "path": "services/src/main/java/org/keycloak/protocol/oidc/grants/RefreshTokenGrantType.java",
+        "git_blob": "60c561631243b91b562756239092991195520371",
+        "sha256": "1457bff97450aa345773aeaa46374e6bbffc462a21589f49f4606ba12e2723e3",
+        "lines": [
+          [
+            61,
+            92
+          ]
+        ],
+        "maven_source": "keycloak-services"
+      },
+      "FEATURE": {
+        "path": "services/src/main/java/org/keycloak/protocol/oidc/resourceindicators/ResourceIndicatorsPostProcessorFactory.java",
+        "git_blob": "455d3ee6527924d643cd13601458408e880116f2",
+        "sha256": "5f6dca0a5b9cfef072b2eb62bc86e350310015f9506857472730fd3cda35c2c6",
+        "lines": [
+          [
+            22,
+            28
+          ]
+        ],
+        "maven_source": "keycloak-services"
+      },
+      "RESOURCE": {
+        "path": "services/src/main/java/org/keycloak/protocol/oidc/resourceindicators/ResourceIndicatorsPostProcessor.java",
+        "git_blob": "bbb882e36354cf54bd1151e4cd92053bfadb2696",
+        "sha256": "743ddc9ce3145fbc3dbd40b380e1bcdfad4d7449d4fb43940c01a19570124703",
+        "lines": [
+          [
+            21,
+            53
+          ],
+          [
+            55,
+            74
+          ],
+          [
+            76,
+            111
+          ]
+        ],
+        "maven_source": "keycloak-services"
+      },
+      "SSO": {
+        "path": "server-spi/src/main/java/org/keycloak/models/UserSessionModel.java",
+        "git_blob": "f2f8e313acd9e73c017fed6dc1fa7496b5cd344d",
+        "sha256": "67b597ad3df8601a813904daad8ca8d3c4b967da7020ae6912770ce1c05c63fa",
+        "lines": [
+          [
+            79,
+            98
+          ]
+        ],
+        "maven_source": "keycloak-server-spi"
+      },
+      "CLIENT": {
+        "path": "server-spi/src/main/java/org/keycloak/models/AuthenticatedClientSessionModel.java",
+        "git_blob": "dffa4c5181b282774f89f3ac6b86c859efb14ec5",
+        "sha256": "98284f4c915abfd4d8072b5682c84a0679e087e207d3bb9bf926da52ed204c75",
+        "lines": [
+          [
+            36,
+            55
+          ],
+          [
+            74,
+            80
+          ]
+        ],
+        "maven_source": "keycloak-server-spi"
+      },
+      "CONSENT": {
+        "path": "server-spi/src/main/java/org/keycloak/models/UserConsentModel.java",
+        "git_blob": "f4539a272b3c9b524a92c09a4405f20ee54cb0a1",
+        "sha256": "b5877c3e4494a51419986c2a91a178aacee077e5e8fc3b61bcb5c8241a9e9253",
+        "lines": [
+          [
+            32,
+            79
+          ]
+        ],
+        "maven_source": "keycloak-server-spi"
+      },
+      "SESSION": {
+        "path": "services/src/main/java/org/keycloak/protocol/oidc/mappers/SessionStateMapper.java",
+        "git_blob": "ca0714968cde541132a30dfc78eabc16f65e4235",
+        "sha256": "21e680c83e3a965f6f70ca717fcdbec7ee99506285abd46b58d4fe0d39d089a5",
+        "lines": [
+          [
+            75,
+            82
+          ]
+        ],
+        "maven_source": "keycloak-services"
+      },
+      "NOTE": {
+        "path": "services/src/main/java/org/keycloak/protocol/oidc/mappers/UserSessionNoteMapper.java",
+        "git_blob": "97c9255aeb7732f3df9997e99a953cf17d976c69",
+        "sha256": "7e7fd82609cf5382e595bce2f5ae30d78ebfac7c9a26d06b85c1343fa50de96e",
+        "lines": [
+          [
+            84,
+            99
+          ]
+        ],
+        "maven_source": "keycloak-services"
+      },
+      "DTO": {
+        "path": "core/src/main/java/org/keycloak/representations/idm/UserSessionRepresentation.java",
+        "git_blob": "a9f8679bd9fcfeee9e2fd0d7f59e15e8567ca051",
+        "sha256": "7b16d5964772f372f0ed9c0e3bbc7db5754638fdba8802c23d5bd276d4558074",
+        "lines": [
+          [
+            28,
+            36
+          ],
+          [
+            99,
+            103
+          ]
+        ],
+        "maven_source": "keycloak-core"
+      },
+      "USER": {
+        "path": "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java",
+        "git_blob": "959bae561a025bdf773f90984764eac9d84c750c",
+        "sha256": "f104c327d28a0e48ed11f1860edb7e3a5053acb26ab66e7181f5821d3f747002",
+        "lines": [
+          [
+            197,
+            203
+          ],
+          [
+            245,
+            253
+          ],
+          [
+            310,
+            313
+          ],
+          [
+            356,
+            365
+          ],
+          [
+            460,
+            466
+          ],
+          [
+            578,
+            611
+          ],
+          [
+            630,
+            679
+          ],
+          [
+            693,
+            714
+          ],
+          [
+            795,
+            823
+          ]
+        ],
+        "maven_source": "keycloak-services"
+      },
+      "APP": {
+        "path": "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java",
+        "git_blob": "5532565d235b9c17236627269a60f85422c6e283",
+        "sha256": "9de8b6b74983dd2f6a15eb540e2dc2e901f61f7d143025e49a9372147b109ebb",
+        "lines": [
+          [
+            598,
+            622
+          ],
+          [
+            954,
+            968
+          ]
+        ],
+        "maven_source": "keycloak-services"
+      },
+      "REVOKE": {
+        "path": "services/src/main/java/org/keycloak/services/managers/UserConsentManager.java",
+        "git_blob": "6216135673651935e04df5725d45aea19fd2e4c2",
+        "sha256": "94f6652d19df9d4a8dc1d14e537ba72cbe741bb058f82d8ecf651869f6033ed4",
+        "lines": [
+          [
+            48,
+            59
+          ],
+          [
+            94,
+            101
+          ],
+          [
+            147,
+            153
+          ]
+        ],
+        "maven_source": "keycloak-services"
+      },
+      "REALM": {
+        "path": "services/src/main/java/org/keycloak/services/resources/admin/RealmAdminResource.java",
+        "git_blob": "fccbb3d6889d263d01c192826d8adec671d04c09",
+        "sha256": "88a4d04a071945759348d1cf87097d2383efd16e95cb76ec538ce67738b5fe3a",
+        "lines": [
+          [
+            742,
+            764
+          ],
+          [
+            900,
+            923
+          ],
+          [
+            1005,
+            1031
+          ]
+        ],
+        "maven_source": "keycloak-services"
+      },
+      "ACCOUNT": {
+        "path": "services/src/main/java/org/keycloak/services/resources/account/AccountRestService.java",
+        "git_blob": "109bcb52a5400f950b3745edac846cb35f85dd10",
+        "sha256": "3c2c4a9200e3b2757745bea4f751b33b14715511933d5dfd4bbf5316b213707d",
+        "lines": [
+          [
+            369,
+            392
+          ],
+          [
+            400,
+            433
+          ]
+        ],
+        "maven_source": "keycloak-services"
+      },
+      "RFC7009": {
+        "path": "services/src/main/java/org/keycloak/protocol/oidc/endpoints/TokenRevocationEndpoint.java",
+        "git_blob": "ff03bf421091c612cfee760b1e9537d413dd2800",
+        "sha256": "bb27224e3ea9e4db90614c0ce41da5600eba7c5e3a4ec8d30944a301f0b71862",
+        "lines": [
+          [
+            119,
+            146
+          ],
+          [
+            184,
+            194
+          ],
+          [
+            278,
+            284
+          ]
+        ],
+        "maven_source": "keycloak-services"
+      },
+      "ACTIVE": {
+        "path": "services/src/main/java/org/keycloak/protocol/oidc/AccessTokenIntrospectionProvider.java",
+        "git_blob": "77b4a00e57b10cedd74137561bcd178cc69dbcd5",
+        "sha256": "65a60627c10cc1ee8a9706edbb1a80147f0d2cd3b43dae53daaac0d4741d2992",
+        "lines": [
+          [
+            104,
+            142
+          ],
+          [
+            203,
+            248
+          ],
+          [
+            326,
+            366
+          ]
+        ],
+        "maven_source": "keycloak-services"
+      },
+      "INTROSPECT": {
+        "path": "services/src/main/java/org/keycloak/protocol/oidc/endpoints/TokenIntrospectionEndpoint.java",
+        "git_blob": "4fd683e86826ca7fbf00c8e84dac4ea06a208308",
+        "sha256": "a4c35ab48128a4380d4c4b1eefedbcb75b39906f1668a021182114339add2046",
+        "lines": [
+          [
+            161,
+            174
+          ]
+        ],
+        "maven_source": "keycloak-services"
+      },
+      "EVENTS": {
+        "path": "server-spi-private/src/main/java/org/keycloak/events/EventType.java",
+        "git_blob": "bb605f5aa00293f9f30f2d5afcd6d1a661d43702",
+        "sha256": "147c52fad100a0620a5aee2abc0f3370635dc93bf5698ac0e67d7a9c03bb109e",
+        "lines": [
+          [
+            30,
+            36
+          ],
+          [
+            65,
+            90
+          ]
+        ],
+        "maven_source": "keycloak-server-spi-private"
+      },
+      "META": {
+        "path": "services/src/main/java/org/keycloak/protocol/oidc/OIDCWellKnownProvider.java",
+        "git_blob": "0e15673b1a68716a883fb9fd3cedf034a4f015aa",
+        "sha256": "e8031eed22af05f7cfe73b2ca34db7e2ab066a2583e5358e4397e24a53bc1039",
+        "lines": [
+          [
+            93,
+            93
+          ],
+          [
+            157,
+            164
+          ],
+          [
+            194,
+            197
+          ],
+          [
+            211,
+            241
+          ],
+          [
+            263,
+            269
+          ]
+        ],
+        "maven_source": "keycloak-services"
+      },
+      "SECRET": {
+        "path": "services/src/main/java/org/keycloak/authentication/authenticators/client/ClientIdAndSecretAuthenticator.java",
+        "git_blob": "398a88fcdeaa10d34a05653f82eaa25bd932c8b9",
+        "sha256": "af9e89c3970900e0f7bf6dabd63b5329ed5eba80f1a299c51367010dfee59cab",
+        "lines": [
+          [
+            50,
+            52
+          ],
+          [
+            75,
+            90
+          ],
+          [
+            129,
+            144
+          ],
+          [
+            218,
+            227
+          ]
+        ],
+        "maven_source": "keycloak-services"
+      }
+    }
+  },
+  "references": {
+    "release": {
+      "url": "https://github.com/keycloak/keycloak/releases/tag/26.8.2",
+      "section": "Release notes / Fixed issues / Security",
+      "type": "text/html; charset=utf-8",
+      "raw_sha256": "1186f5043e4cb06d51b18227b8357a4539ea337ea7d2a5295c17ff6d6290193d",
+      "bytes": 180187,
+      "utc": "2026-12-15T07:13:13+00:00"
+    },
+    "java": {
+      "url": "https://www.keycloak.org/2026/11/java4shell-vulnerability-cve-2026-114938",
+      "section": "Update for 26.8 images",
+      "type": "text/html; charset=utf-8",
+      "raw_sha256": "9081ae4e57561ca8c87e34d0834f26ef78407d1828aea004e9d56d74e9c1ed62",
+      "bytes": 22260,
+      "utc": "2026-12-15T07:13:12+00:00"
+    },
+    "ghsa": {
+      "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-6qm4-x97f-55fh",
+      "section": "Affected versions",
+      "type": "text/html; charset=utf-8",
+      "raw_sha256": "def565f5e12ba337b7e56c93a9a09edc6ac2323d7c885e3bea0b729a76de8c17",
+      "bytes": 152331,
+      "utc": "2026-12-15T07:13:14+00:00"
+    },
+    "admin": {
+      "url": "https://www.keycloak.org/docs/26.8.2/server_admin/",
+      "section": "Sessions and tokens / timeouts, Managing events, Password policies",
+      "type": "text/html; charset=utf-8",
+      "raw_sha256": "82796891b5bf7f2a9e24987acf22c84b2fb92e52c4a2f0b4dfa9f66f1b19751e",
+      "bytes": 2075369,
+      "utc": "2026-12-15T07:13:15+00:00"
+    },
+    "rest": {
+      "url": "https://www.keycloak.org/docs-api/26.8.2/rest-api/index.html",
+      "section": "Users, Realms Admin",
+      "type": "text/html; charset=utf-8",
+      "raw_sha256": "3a7c67b88403393d119dd802a0009c6dcac90ef2949fdc26a676f5dc5cad431c",
+      "bytes": 2002273,
+      "utc": "2026-12-15T07:13:26+00:00"
+    },
+    "upgrade": {
+      "url": "https://www.keycloak.org/docs/26.8.2/upgrading/",
+      "section": "Migrating to 26.8.2",
+      "type": "text/html; charset=utf-8",
+      "raw_sha256": "62ff671a47e84b5a7074f38391e2e2961486a5c154008d81f9f455420a067cbd",
+      "bytes": 1015984,
+      "utc": "2026-12-15T07:14:06+00:00"
+    },
+    "layers": {
+      "url": "https://www.keycloak.org/securing-apps/oidc-layers",
+      "section": "Introspection endpoint / Token revocation endpoint",
+      "type": "text/html; charset=utf-8",
+      "raw_sha256": "d5a3aadb551523e6c24b441111fb19159dee7fdee352555e4b23929af315e789",
+      "bytes": 44743,
+      "utc": "2026-12-15T07:13:51+00:00"
+    },
+    "mcp-guide": {
+      "url": "https://www.keycloak.org/securing-apps/mcp-authz-server",
+      "section": "Standards compliance / Resource Indicators",
+      "type": "text/html; charset=utf-8",
+      "raw_sha256": "862ff30b7076054b896b0c8050f595ce756c1b963981ffe88a2f1f6d90ce4460",
+      "bytes": 61141,
+      "utc": "2026-12-15T07:13:26+00:00"
+    },
+    "chat": {
+      "url": "https://developers.openai.com/plugins/build/auth",
+      "section": "Authentication / Issuer identification, Redirect URL",
+      "type": "text/html; charset=utf-8",
+      "raw_sha256": "b16c5a19e0e43834a55b33816b4a2320bfb041889a0c7b3a310d20648d9c9fae",
+      "bytes": 747100,
+      "utc": "2026-12-15T07:13:32+00:00"
+    },
+    "codex": {
+      "url": "https://learn.chatgpt.com/docs/config-file/config-reference",
+      "section": "mcp_servers.<id>.oauth.*, oauth_resource",
+      "type": "text/html; charset=utf-8",
+      "raw_sha256": "9a9076ebd2e3f978106f6ea940051fe67e1103f60fe1293918df8dfd7d930b83",
+      "bytes": 1660607,
+      "utc": "2026-12-15T07:13:37+00:00"
+    },
+    "mcp": {
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization",
+      "section": "Authorization / Server discovery, Client registration, Resource parameter, Authorization response validation",
+      "type": "text/html; charset=utf-8",
+      "raw_sha256": "9861da1f4f914377c8a009ef33251fba5e959f0679cf75b794cd2a31547b779e",
+      "bytes": 270507,
+      "utc": "2026-12-15T07:13:48+00:00"
+    },
+    "draft": {
+      "url": "https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-18",
+      "section": "§§4.1, 10.2",
+      "type": "text/html; charset=utf-8",
+      "raw_sha256": "df7b791b3f7ea11da86c235e12575cd51e49f9a3c9f1e7ca7a1f86675315037e",
+      "bytes": 547844,
+      "utc": "2026-12-15T07:13:40+00:00"
+    },
+    "rfc7009": {
+      "url": "https://www.rfc-editor.org/rfc/rfc7009.html",
+      "section": "§2.1, 2.2",
+      "type": "text/html",
+      "raw_sha256": "af01723527d58beb02d56c236d4cec1e9b702da239e9a91920e9ecc839c01d8f",
+      "bytes": 29785,
+      "utc": "2026-12-15T07:13:41+00:00"
+    },
+    "rfc8252": {
+      "url": "https://www.rfc-editor.org/rfc/rfc8252.html",
+      "section": "§7.3, 8.4",
+      "type": "text/html",
+      "raw_sha256": "fdda8f9e27f3bb4bb119742f4752df5bdfa9f8d9d3a6595ea0c3f581e13bfc79",
+      "bytes": 62914,
+      "utc": "2026-12-15T07:13:43+00:00"
+    },
+    "rfc8707": {
+      "url": "https://www.rfc-editor.org/rfc/rfc8707.html",
+      "section": "§2.1, 2.2, 3",
+      "type": "text/html",
+      "raw_sha256": "d085d9b8e5665995a3c9702ffb1458ac93c51855624f1109e2c81e467f3e82dd",
+      "bytes": 71302,
+      "utc": "2026-12-15T07:13:44+00:00"
+    },
+    "rfc8725": {
+      "url": "https://www.rfc-editor.org/rfc/rfc8725.html",
+      "section": "§3.8–3.12",
+      "type": "text/html",
+      "raw_sha256": "7f93df8a106c14e2c9394bd3fc12a488266477c89a1fe2f9182cf0bdb02d7ce0",
+      "bytes": 89311,
+      "utc": "2026-12-15T07:13:46+00:00"
+    },
+    "rfc9207": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9207.html",
+      "section": "§2",
+      "type": "text/html",
+      "raw_sha256": "482fca2e2591ac8b30566f952112bfb19887f186c5140251ccd4948a64a3be85",
+      "bytes": 69044,
+      "utc": "2026-12-15T07:13:47+00:00"
+    },
+    "rfc9700": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9700.html",
+      "section": "§4.14.2",
+      "type": "text/html",
+      "raw_sha256": "c00e2234fcd79581bc29669c60d693afaa42f67d9205bddee848f757ae975419",
+      "bytes": 261599,
+      "utc": "2026-12-15T07:13:49+00:00"
+    },
+    "rfc9728": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9728.html",
+      "section": "§3, 5",
+      "type": "text/html",
+      "raw_sha256": "e395d326c517f89bd926930defb1b4bbd2ea2d5203b692ab582ae457846f700e",
+      "bytes": 168505,
+      "utc": "2026-12-15T07:13:49+00:00"
+    },
+    "codex-mcp": {
+      "url": "https://developers.openai.com/codex/mcp/",
+      "section": "Pre-registered OAuth clients and callback selection",
+      "type": "text/html; charset=utf-8",
+      "raw_sha256": "9276427f8576212993845e6d34153af750ebef2b2009fab3c9621dceeb2a5be5",
+      "bytes": 585250,
+      "utc": "2026-12-15T07:24:54+00:00"
+    }
+  },
+  "advisories": {
+    "keycloak-common": {
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "url": "https://api.github.com/advisories",
+      "date": "Tue, 15 Dec 2026 07:11:36 GMT",
+      "more": false,
+      "count": 0,
+      "filters": {
+        "ecosystem": "maven",
+        "affects": "org.keycloak:keycloak-common@26.8.2",
+        "per_page": "100"
+      }
+    },
+    "keycloak-core": {
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "url": "https://api.github.com/advisories",
+      "date": "Tue, 15 Dec 2026 07:11:38 GMT",
+      "more": false,
+      "count": 0,
+      "filters": {
+        "ecosystem": "maven",
+        "affects": "org.keycloak:keycloak-core@26.8.2",
+        "per_page": "100"
+      }
+    },
+    "keycloak-server-spi-private": {
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "url": "https://api.github.com/advisories",
+      "date": "Tue, 15 Dec 2026 07:11:40 GMT",
+      "more": false,
+      "count": 0,
+      "filters": {
+        "ecosystem": "maven",
+        "affects": "org.keycloak:keycloak-server-spi-private@26.8.2",
+        "per_page": "100"
+      }
+    },
+    "keycloak-server-spi": {
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "url": "https://api.github.com/advisories",
+      "date": "Tue, 15 Dec 2026 07:11:39 GMT",
+      "more": false,
+      "count": 0,
+      "filters": {
+        "ecosystem": "maven",
+        "affects": "org.keycloak:keycloak-server-spi@26.8.2",
+        "per_page": "100"
+      }
+    },
+    "keycloak-services": {
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "url": "https://api.github.com/advisories",
+      "date": "Tue, 15 Dec 2026 07:11:42 GMT",
+      "more": false,
+      "count": 0,
+      "filters": {
+        "ecosystem": "maven",
+        "affects": "org.keycloak:keycloak-services@26.8.2",
+        "per_page": "100"
+      }
+    },
+    "project": {
+      "sha256": "8a7187064c12529063f02f867c13250e552556f21b6986c9e66fdaaf8621208b",
+      "url": "https://api.github.com/repos/keycloak/keycloak/security-advisories",
+      "date": "Tue, 15 Dec 2026 07:11:33 GMT",
+      "more": false,
+      "count": 84,
+      "latest_published": {
+        "id": "GHSA-6qm4-x97f-55fh",
+        "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-6qm4-x97f-55fh",
+        "cve": "CVE-2026-18963",
+        "published_at": "2026-11-19T19:08:46Z",
+        "withdrawn_at": null,
+        "packages": [
+          [
+            "org.keycloak:keycloak-services",
+            ">= 26.0.0, < 26.4.15",
+            "26.4.15"
+          ],
+          [
+            "org.keycloak:keycloak-services",
+            ">= 26.5.0, < 26.6.6",
+            "26.6.6"
+          ],
+          [
+            "org.keycloak:keycloak-services",
+            ">= 26.7.0, < 26.7.2",
+            "26.7.2"
+          ]
+        ]
+      },
+      "filters": {
+        "per_page": "100"
+      }
+    }
+  }
+}
