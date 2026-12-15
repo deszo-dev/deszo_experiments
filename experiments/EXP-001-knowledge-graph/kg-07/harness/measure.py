@@ -24,6 +24,8 @@ PINS = list(
                 "independent.py",
                 "economics.py",
                 "test_capture.py",
+                "resume.py",
+                "test_economics.py",
                 "test_independent.py",
             )
         ]
@@ -186,6 +188,11 @@ def evaluate(folder):
     group = defaultdict(dict)
     detailed = {}
     history = {}
+    measured = read(folder / "resources.json")
+    resets = {
+        entry["start"]
+        for entry in measured.get("continuation", {}).get("remaining_chunks", [])
+    }
     last_cpu = 0
     deterministic = {}
     trial_count = 0
@@ -200,6 +207,9 @@ def evaluate(folder):
         check = verify(spec, events, receipts if live else None)
         rows, writes = summary(spec, events, receipts, costs)
         end = events[-1]
+        if trial_count in resets:
+            last_cpu = 0
+        require(end["usage"]["cpu_us"] >= last_cpu, "resource clock drift")
         resources.setdefault(key, []).append(resource(events, last_cpu))
         last_cpu = end["usage"]["cpu_us"]
         # The reconciler hashes the complete answers, including proof paths, gaps and attempts.
@@ -338,7 +348,6 @@ def evaluate(folder):
         )
         row["event_id"] = digest(row)
         economic[arm] = validate(row)
-    measured = read(folder / "resources.json")
     results = {
         "run-inputs.json": plan,
         "causal.json": stable,
@@ -357,7 +366,7 @@ def evaluate(folder):
             masks=masks,
             independent_units=len({s["cohort"] for s in items}),
             version_unknown=sum(x["version"] is None for x in receipts),
-            human_labels=0,
+            human_labels_on_admitted_claims=0,
             live=bool(live),
         ),
     }
