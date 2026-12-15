@@ -1,5 +1,4 @@
 """Build the CSV from the anonymized lab receipts and explicit, reviewed judgements."""
-from pathlib import Path
 import io
 import csv
 from common import ROOT, read

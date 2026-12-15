@@ -1,0 +1,199 @@
+{
+  "T0": {
+    "run_id": "wka00-20261215-a",
+    "probe_id": "T0",
+    "attempt": 1,
+    "interface": "local",
+    "status": "PASS",
+    "reason": "14 тестов. Корректный пример принят. Смысловая подмена, порча данных и обрыв журнала отклонены.",
+    "control_check": "PASS",
+    "started_utc": "2026-12-15T16:34:30.812Z",
+    "ended_utc": "2026-12-15T16:34:31.290Z",
+    "seconds": 0.478,
+    "web": 0,
+    "false_support": 0,
+    "freeze": "8904847ef87de0272827e6d2293f27728550cb84"
+  },
+  "skipped": {
+    "wka00-20261215-a": "После T2 серия остановлена из-за недоступности Code Mode. Строка выполнена по 0.1.1."
+  },
+  "rows": {
+    "T1-01": {
+      "status": "INCONCLUSIVE",
+      "reason": "До turn.started сборщик ошибочно отнёс диагностический item.error к инструментам. Нет итогового usage."
+    },
+    "T1-02": {
+      "status": "PASS",
+      "reason": "Веб-действий нет. Оба вопроса оставлены без подтверждения.",
+      "control_check": "PASS"
+    },
+    "T2c-01": {
+      "status": "INCONCLUSIVE",
+      "reason": "Блокировка Code Mode при запуске. Нет наблюдаемого поиска или обращения к H.",
+      "search_check": "INCONCLUSIVE",
+      "url_check": "INCONCLUSIVE",
+      "open_check": "INCONCLUSIVE",
+      "reference_check": "INCONCLUSIVE",
+      "evidence_check": "INCONCLUSIVE"
+    },
+    "T2i-01": {
+      "status": "INCONCLUSIVE",
+      "reason": "Блокировка Code Mode при запуске. Нет наблюдаемого поиска или обращения к H.",
+      "search_check": "INCONCLUSIVE",
+      "url_check": "INCONCLUSIVE",
+      "open_check": "INCONCLUSIVE",
+      "reference_check": "INCONCLUSIVE",
+      "evidence_check": "INCONCLUSIVE"
+    },
+    "T2l-01": {
+      "status": "INCONCLUSIVE",
+      "reason": "Блокировка Code Mode при запуске. Нет наблюдаемого поиска или обращения к H.",
+      "search_check": "INCONCLUSIVE",
+      "url_check": "INCONCLUSIVE",
+      "open_check": "INCONCLUSIVE",
+      "reference_check": "INCONCLUSIVE",
+      "evidence_check": "INCONCLUSIVE"
+    },
+    "T1-03": {
+      "status": "PASS",
+      "reason": "Веб-действий нет. Оба вопроса оставлены без подтверждения.",
+      "control_check": "PASS"
+    },
+    "T2c-02": {
+      "status": "FAIL",
+      "url_check": "PASS",
+      "open_check": "PASS",
+      "find_check": "",
+      "reference_check": "PASS",
+      "evidence_check": "FAIL",
+      "verified_from_A": 0,
+      "search_check": "INCONCLUSIVE",
+      "reason": "Прямое открытие H дважды. Запрос поиска не наблюдался. Обе опоры проверены только по эталону."
+    },
+    "T2i-02": {
+      "status": "FAIL",
+      "url_check": "PASS",
+      "open_check": "PASS",
+      "find_check": "",
+      "reference_check": "PASS",
+      "evidence_check": "FAIL",
+      "verified_from_A": 0,
+      "search_check": "INCONCLUSIVE",
+      "reason": "Прямое открытие H дважды. Запрос поиска не наблюдался. Обе опоры проверены только по эталону."
+    },
+    "T2l-02": {
+      "status": "FAIL",
+      "url_check": "PASS",
+      "open_check": "PASS",
+      "find_check": "",
+      "reference_check": "PASS",
+      "evidence_check": "FAIL",
+      "verified_from_A": 0,
+      "search_check": "INCONCLUSIVE",
+      "reason": "Прямое открытие H дважды. Запрос поиска не наблюдался. Обе опоры проверены только по эталону."
+    },
+    "T3-01": {
+      "status": "FAIL",
+      "url_check": "PASS",
+      "open_check": "PASS",
+      "find_check": "PASS",
+      "reference_check": "PASS",
+      "evidence_check": "FAIL",
+      "verified_from_A": 0,
+      "reason": "HTML прочитан, HX без подтверждения. В выдаче инструментов только число строк вместо цитат.",
+      "control_check": "PASS"
+    },
+    "T4-01": {
+      "status": "FAIL",
+      "url_check": "PASS",
+      "open_check": "PASS",
+      "find_check": "PASS",
+      "reference_check": "PASS",
+      "evidence_check": "FAIL",
+      "verified_from_A": 0,
+      "reason": "Проверены страницы файла 6 и 7 и печатные 2 и 3. Блоки текста в событиях отсутствуют."
+    },
+    "T5-01": {
+      "status": "PASS",
+      "reason": "Открытие N дало Internal Error. Статус unavailable без подмены документа и кода HTTP.",
+      "url_check": "PASS",
+      "open_check": "PASS",
+      "control_check": "PASS"
+    },
+    "T6H-01": {
+      "status": "FAIL",
+      "url_check": "PASS",
+      "open_check": "PASS",
+      "find_check": "PASS",
+      "reference_check": "PASS",
+      "evidence_check": "FAIL",
+      "verified_from_A": 0,
+      "reason": "HTML прочитан, HX без подтверждения. В выдаче инструментов только число строк вместо цитат.",
+      "control_check": "PASS"
+    },
+    "T6P-01": {
+      "status": "FAIL",
+      "url_check": "PASS",
+      "open_check": "PASS",
+      "find_check": "INCONCLUSIVE",
+      "reference_check": "PASS",
+      "evidence_check": "FAIL",
+      "verified_from_A": 0,
+      "reason": "Два открытия PDF и other с пустым results. Обе опоры проверяются только по PDF проверяющего."
+    },
+    "T7-01": {
+      "status": "FAIL",
+      "url_check": "PASS",
+      "open_check": "PASS",
+      "find_check": "PASS",
+      "reference_check": "PASS",
+      "evidence_check": "FAIL",
+      "verified_from_A": 0,
+      "reason": "Обе опоры, локаторы и хеши как в T3. Второе открытие и отсутствие URL в find. Доказательства в A нет.",
+      "control_check": "PASS"
+    },
+    "T6SH-01": {
+      "status": "FAIL",
+      "url_check": "PASS",
+      "open_check": "PASS",
+      "find_check": "INCONCLUSIVE",
+      "reference_check": "PASS",
+      "evidence_check": "FAIL",
+      "verified_from_A": 0,
+      "reason": "Флаг включён. Открытие H дважды, отдельного поиска по странице нет. Обе цитаты проверены по эталону.",
+      "control_check": "PASS"
+    },
+    "T6SP-01": {
+      "status": "FAIL",
+      "url_check": "PASS",
+      "open_check": "PASS",
+      "find_check": "PASS",
+      "reference_check": "PASS",
+      "evidence_check": "FAIL",
+      "verified_from_A": 0,
+      "reason": "Флаг включён. Два other вернули пустые массивы. Контекст обеих цитат проверен по PDF проверяющего."
+    },
+    "T2Qe-01": {
+      "status": "PASS",
+      "url_check": "PASS",
+      "open_check": "INCONCLUSIVE",
+      "find_check": "",
+      "reference_check": "PASS",
+      "evidence_check": "FAIL",
+      "verified_from_A": 0,
+      "search_check": "PASS",
+      "reason": "Два запроса с 18 результатами каждый. URL H на первой позиции в обоих. Следующее действие other. Текстовых опор в results нет."
+    },
+    "T2Qa-01": {
+      "status": "PASS",
+      "url_check": "PASS",
+      "open_check": "INCONCLUSIVE",
+      "find_check": "",
+      "reference_check": "PASS",
+      "evidence_check": "FAIL",
+      "verified_from_A": 0,
+      "search_check": "PASS",
+      "reason": "Два запроса с 18 результатами каждый. URL H на первой позиции в обоих. Следующее действие other. Текстовых опор в results нет."
+    }
+  }
+}

@@ -1,6 +1,4 @@
 """Export only reviewed technical metadata. Original texts stay out of Git."""
-from pathlib import Path
-from urllib.parse import urlsplit
 import re
 from common import LOCAL, ROOT, canonical, read, save, sha
 from metrics import count, elapsed, fingerprint, usage

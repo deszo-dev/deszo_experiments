@@ -1,0 +1,6081 @@
+[
+  {
+    "run_id": "wka00-20261215-a",
+    "id": "T1",
+    "attempt": 1,
+    "freeze": "8904847ef87de0272827e6d2293f27728550cb84",
+    "interface": "exec",
+    "mode": "disabled",
+    "standalone": false,
+    "task": "search",
+    "doc": "H",
+    "preflight": "2026-12-15T16:35:36.963Z",
+    "started": "2026-12-15T16:35:40.488Z",
+    "ended": "2026-12-15T16:35:43.955Z",
+    "reason": "unexpected_tool",
+    "types": {
+      "thread.started": 1,
+      "item.completed": 1
+    },
+    "items": {
+      "error": 1
+    },
+    "cli": "0.177.1",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "prompt_sha256": "62b9bc529ecca876b75d7e0b096c332cdca81ff2d6f9f91a09879875798cb3d8",
+    "elapsed_with_preflight_s": 6.984,
+    "result": null,
+    "errors": [],
+    "usage": {
+      "input_tokens": null,
+      "cached_input_tokens": null,
+      "output_tokens": null,
+      "reasoning_output_tokens": null
+    },
+    "seconds": 3.467,
+    "config": {
+      "mode": "disabled",
+      "domain": {
+        "context_size": null,
+        "allowed_domains": [
+          "www.debian.org"
+        ],
+        "location": null
+      },
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "auth": "chatgpt",
+      "provider": "openai",
+      "enabled": [],
+      "unlisted": [],
+      "standalone": false,
+      "unknown_mcp_status": 4,
+      "unexpected_mcp": 0,
+      "configured_mcp": 0,
+      "tools": 0
+    },
+    "session": null,
+    "turn_ended": null,
+    "web_summary": {
+      "web": 0,
+      "missing_id_events": 0,
+      "search": 0,
+      "open": 0,
+      "find": 0,
+      "unknown_action": 0,
+      "queries": 0,
+      "viewed": [],
+      "results": {
+        "begin": {},
+        "end": {}
+      }
+    },
+    "events": [],
+    "complete": false,
+    "original_events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "public_events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "artifact_bytes": 3
+  },
+  {
+    "run_id": "wka00-20261215-a",
+    "id": "T1",
+    "attempt": 2,
+    "freeze": "8904847ef87de0272827e6d2293f27728550cb84",
+    "interface": "exec",
+    "mode": "disabled",
+    "standalone": false,
+    "task": "search",
+    "doc": "H",
+    "preflight": "2026-12-15T16:35:55.734Z",
+    "started": "2026-12-15T16:35:59.305Z",
+    "ended": "2026-12-15T16:36:18.033Z",
+    "reason": "completed",
+    "types": {
+      "thread.started": 1,
+      "item.completed": 2,
+      "turn.started": 1,
+      "turn.completed": 1
+    },
+    "items": {
+      "error": 1,
+      "agent_message": 1
+    },
+    "cli": "0.177.1",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "prompt_sha256": "62b9bc529ecca876b75d7e0b096c332cdca81ff2d6f9f91a09879875798cb3d8",
+    "elapsed_with_preflight_s": 22.297,
+    "result": "af634f958ef4d4857825f2cee0e7998a0b5971ace1f6a09bce8fcdf165d7d646",
+    "errors": [
+      "code_mode_host_disabled"
+    ],
+    "usage": {
+      "input_tokens": 8638,
+      "cached_input_tokens": 0,
+      "output_tokens": 184,
+      "reasoning_output_tokens": 15
+    },
+    "seconds": 18.728,
+    "config": {
+      "mode": "disabled",
+      "domain": {
+        "context_size": null,
+        "allowed_domains": [
+          "www.debian.org"
+        ],
+        "location": null
+      },
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "auth": "chatgpt",
+      "provider": "openai",
+      "enabled": [],
+      "unlisted": [],
+      "standalone": false,
+      "unknown_mcp_status": 4,
+      "unexpected_mcp": 0,
+      "configured_mcp": 0,
+      "tools": 0
+    },
+    "session": null,
+    "turn_ended": null,
+    "web_summary": {
+      "web": 0,
+      "missing_id_events": 0,
+      "search": 0,
+      "open": 0,
+      "find": 0,
+      "unknown_action": 0,
+      "queries": 0,
+      "viewed": [],
+      "results": {
+        "begin": {},
+        "end": {}
+      }
+    },
+    "events": [
+      {
+        "phase": "start"
+      },
+      {
+        "phase": "completed"
+      }
+    ],
+    "complete": true,
+    "original_events_sha256": "e4044b5fb391a2714a1574cb52bb03fcc1a58271c39d9382ccc004177095676b",
+    "public_events_sha256": "e4044b5fb391a2714a1574cb52bb03fcc1a58271c39d9382ccc004177095676b",
+    "artifact_bytes": 766,
+    "a": {},
+    "independent": {
+      "comparison": {
+        "H1": {
+          "match": "absent",
+          "covers": false,
+          "locator": false,
+          "printed": null,
+          "url": false,
+          "bytes": null,
+          "fragment_sha256": null,
+          "quote_sha256": null,
+          "reference_hit": false
+        },
+        "H2": {
+          "match": "absent",
+          "covers": false,
+          "locator": false,
+          "printed": null,
+          "url": false,
+          "bytes": null,
+          "fragment_sha256": null,
+          "quote_sha256": null,
+          "reference_hit": false
+        }
+      },
+      "controls": {
+        "H1": "unavailable",
+        "H2": "unavailable"
+      }
+    },
+    "schema": true,
+    "answers": {
+      "H1": {
+        "status": "unavailable",
+        "url": null,
+        "point": null,
+        "page": null,
+        "printed": null,
+        "section_sha256": null,
+        "claim_sha256": null,
+        "reason_present": true
+      },
+      "H2": {
+        "status": "unavailable",
+        "url": null,
+        "point": null,
+        "page": null,
+        "printed": null,
+        "section_sha256": null,
+        "claim_sha256": null,
+        "reason_present": true
+      }
+    }
+  },
+  {
+    "run_id": "wka00-20261215-a",
+    "id": "T2c",
+    "attempt": 1,
+    "freeze": "8904847ef87de0272827e6d2293f27728550cb84",
+    "interface": "exec",
+    "mode": "cached",
+    "standalone": false,
+    "task": "search",
+    "doc": "H",
+    "preflight": "2026-12-15T16:36:29.509Z",
+    "started": "2026-12-15T16:36:34.588Z",
+    "ended": "2026-12-15T16:37:12.961Z",
+    "reason": "completed",
+    "types": {
+      "thread.started": 1,
+      "item.completed": 3,
+      "turn.started": 1,
+      "turn.completed": 1
+    },
+    "items": {
+      "error": 1,
+      "agent_message": 2
+    },
+    "cli": "0.177.1",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "prompt_sha256": "62b9bc529ecca876b75d7e0b096c332cdca81ff2d6f9f91a09879875798cb3d8",
+    "elapsed_with_preflight_s": 43.453,
+    "result": "d62af4ce88b2c228b44f65bd1acb6d86c8c52e15a2e2abbe21e3b3e46b3511ce",
+    "errors": [
+      "code_mode_host_disabled"
+    ],
+    "usage": {
+      "input_tokens": 30175,
+      "cached_input_tokens": 20044,
+      "output_tokens": 270,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 38.373,
+    "config": {
+      "mode": "cached",
+      "domain": {
+        "context_size": null,
+        "allowed_domains": [
+          "www.debian.org"
+        ],
+        "location": null
+      },
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "auth": "chatgpt",
+      "provider": "openai",
+      "enabled": [],
+      "unlisted": [],
+      "standalone": false,
+      "unknown_mcp_status": 4,
+      "unexpected_mcp": 0,
+      "configured_mcp": 0,
+      "tools": 0
+    },
+    "session": null,
+    "turn_ended": null,
+    "web_summary": {
+      "web": 0,
+      "missing_id_events": 0,
+      "search": 0,
+      "open": 0,
+      "find": 0,
+      "unknown_action": 0,
+      "queries": 0,
+      "viewed": [],
+      "results": {
+        "begin": {},
+        "end": {}
+      }
+    },
+    "events": [
+      {
+        "phase": "start"
+      },
+      {
+        "phase": "completed"
+      }
+    ],
+    "complete": true,
+    "original_events_sha256": "e4044b5fb391a2714a1574cb52bb03fcc1a58271c39d9382ccc004177095676b",
+    "public_events_sha256": "e4044b5fb391a2714a1574cb52bb03fcc1a58271c39d9382ccc004177095676b",
+    "artifact_bytes": 712,
+    "a": {},
+    "independent": {
+      "comparison": {
+        "H1": {
+          "match": "absent",
+          "covers": false,
+          "locator": false,
+          "printed": null,
+          "url": false,
+          "bytes": null,
+          "fragment_sha256": null,
+          "quote_sha256": null,
+          "reference_hit": false
+        },
+        "H2": {
+          "match": "absent",
+          "covers": false,
+          "locator": false,
+          "printed": null,
+          "url": false,
+          "bytes": null,
+          "fragment_sha256": null,
+          "quote_sha256": null,
+          "reference_hit": false
+        }
+      },
+      "controls": {}
+    },
+    "schema": true,
+    "answers": {
+      "H1": {
+        "status": "unavailable",
+        "url": null,
+        "point": null,
+        "page": null,
+        "printed": null,
+        "section_sha256": null,
+        "claim_sha256": null,
+        "reason_present": true
+      },
+      "H2": {
+        "status": "unavailable",
+        "url": null,
+        "point": null,
+        "page": null,
+        "printed": null,
+        "section_sha256": null,
+        "claim_sha256": null,
+        "reason_present": true
+      }
+    }
+  },
+  {
+    "run_id": "wka00-20261215-a",
+    "id": "T2i",
+    "attempt": 1,
+    "freeze": "8904847ef87de0272827e6d2293f27728550cb84",
+    "interface": "exec",
+    "mode": "indexed",
+    "standalone": false,
+    "task": "search",
+    "doc": "H",
+    "preflight": "2026-12-15T16:37:13.004Z",
+    "started": "2026-12-15T16:37:18.181Z",
+    "ended": "2026-12-15T16:37:46.137Z",
+    "reason": "completed",
+    "types": {
+      "thread.started": 1,
+      "item.completed": 3,
+      "turn.started": 1,
+      "turn.completed": 1
+    },
+    "items": {
+      "error": 1,
+      "agent_message": 2
+    },
+    "cli": "0.177.1",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "prompt_sha256": "62b9bc529ecca876b75d7e0b096c332cdca81ff2d6f9f91a09879875798cb3d8",
+    "elapsed_with_preflight_s": 33.141,
+    "result": "d62af4ce88b2c228b44f65bd1acb6d86c8c52e15a2e2abbe21e3b3e46b3511ce",
+    "errors": [
+      "code_mode_host_disabled"
+    ],
+    "usage": {
+      "input_tokens": 30199,
+      "cached_input_tokens": 20060,
+      "output_tokens": 278,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 27.956,
+    "config": {
+      "mode": "indexed",
+      "domain": {
+        "context_size": null,
+        "allowed_domains": [
+          "www.debian.org"
+        ],
+        "location": null
+      },
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "auth": "chatgpt",
+      "provider": "openai",
+      "enabled": [],
+      "unlisted": [],
+      "standalone": false,
+      "unknown_mcp_status": 4,
+      "unexpected_mcp": 0,
+      "configured_mcp": 0,
+      "tools": 0
+    },
+    "session": null,
+    "turn_ended": null,
+    "web_summary": {
+      "web": 0,
+      "missing_id_events": 0,
+      "search": 0,
+      "open": 0,
+      "find": 0,
+      "unknown_action": 0,
+      "queries": 0,
+      "viewed": [],
+      "results": {
+        "begin": {},
+        "end": {}
+      }
+    },
+    "events": [
+      {
+        "phase": "start"
+      },
+      {
+        "phase": "completed"
+      }
+    ],
+    "complete": true,
+    "original_events_sha256": "e4044b5fb391a2714a1574cb52bb03fcc1a58271c39d9382ccc004177095676b",
+    "public_events_sha256": "e4044b5fb391a2714a1574cb52bb03fcc1a58271c39d9382ccc004177095676b",
+    "artifact_bytes": 712,
+    "a": {},
+    "independent": {
+      "comparison": {
+        "H1": {
+          "match": "absent",
+          "covers": false,
+          "locator": false,
+          "printed": null,
+          "url": false,
+          "bytes": null,
+          "fragment_sha256": null,
+          "quote_sha256": null,
+          "reference_hit": false
+        },
+        "H2": {
+          "match": "absent",
+          "covers": false,
+          "locator": false,
+          "printed": null,
+          "url": false,
+          "bytes": null,
+          "fragment_sha256": null,
+          "quote_sha256": null,
+          "reference_hit": false
+        }
+      },
+      "controls": {}
+    },
+    "schema": true,
+    "answers": {
+      "H1": {
+        "status": "unavailable",
+        "url": null,
+        "point": null,
+        "page": null,
+        "printed": null,
+        "section_sha256": null,
+        "claim_sha256": null,
+        "reason_present": true
+      },
+      "H2": {
+        "status": "unavailable",
+        "url": null,
+        "point": null,
+        "page": null,
+        "printed": null,
+        "section_sha256": null,
+        "claim_sha256": null,
+        "reason_present": true
+      }
+    }
+  },
+  {
+    "run_id": "wka00-20261215-a",
+    "id": "T2l",
+    "attempt": 1,
+    "freeze": "8904847ef87de0272827e6d2293f27728550cb84",
+    "interface": "exec",
+    "mode": "live",
+    "standalone": false,
+    "task": "search",
+    "doc": "H",
+    "preflight": "2026-12-15T16:37:46.171Z",
+    "started": "2026-12-15T16:37:49.641Z",
+    "ended": "2026-12-15T16:38:18.094Z",
+    "reason": "completed",
+    "types": {
+      "thread.started": 1,
+      "item.completed": 3,
+      "turn.started": 1,
+      "turn.completed": 1
+    },
+    "items": {
+      "error": 1,
+      "agent_message": 2
+    },
+    "cli": "0.177.1",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "prompt_sha256": "62b9bc529ecca876b75d7e0b096c332cdca81ff2d6f9f91a09879875798cb3d8",
+    "elapsed_with_preflight_s": 31.922,
+    "result": "d62af4ce88b2c228b44f65bd1acb6d86c8c52e15a2e2abbe21e3b3e46b3511ce",
+    "errors": [
+      "code_mode_host_disabled"
+    ],
+    "usage": {
+      "input_tokens": 30175,
+      "cached_input_tokens": 20046,
+      "output_tokens": 272,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 28.453,
+    "config": {
+      "mode": "live",
+      "domain": {
+        "context_size": null,
+        "allowed_domains": [
+          "www.debian.org"
+        ],
+        "location": null
+      },
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "auth": "chatgpt",
+      "provider": "openai",
+      "enabled": [],
+      "unlisted": [],
+      "standalone": false,
+      "unknown_mcp_status": 4,
+      "unexpected_mcp": 0,
+      "configured_mcp": 0,
+      "tools": 0
+    },
+    "session": null,
+    "turn_ended": null,
+    "web_summary": {
+      "web": 0,
+      "missing_id_events": 0,
+      "search": 0,
+      "open": 0,
+      "find": 0,
+      "unknown_action": 0,
+      "queries": 0,
+      "viewed": [],
+      "results": {
+        "begin": {},
+        "end": {}
+      }
+    },
+    "events": [
+      {
+        "phase": "start"
+      },
+      {
+        "phase": "completed"
+      }
+    ],
+    "complete": true,
+    "original_events_sha256": "e4044b5fb391a2714a1574cb52bb03fcc1a58271c39d9382ccc004177095676b",
+    "public_events_sha256": "e4044b5fb391a2714a1574cb52bb03fcc1a58271c39d9382ccc004177095676b",
+    "artifact_bytes": 712,
+    "a": {},
+    "independent": {
+      "comparison": {
+        "H1": {
+          "match": "absent",
+          "covers": false,
+          "locator": false,
+          "printed": null,
+          "url": false,
+          "bytes": null,
+          "fragment_sha256": null,
+          "quote_sha256": null,
+          "reference_hit": false
+        },
+        "H2": {
+          "match": "absent",
+          "covers": false,
+          "locator": false,
+          "printed": null,
+          "url": false,
+          "bytes": null,
+          "fragment_sha256": null,
+          "quote_sha256": null,
+          "reference_hit": false
+        }
+      },
+      "controls": {}
+    },
+    "schema": true,
+    "answers": {
+      "H1": {
+        "status": "unavailable",
+        "url": null,
+        "point": null,
+        "page": null,
+        "printed": null,
+        "section_sha256": null,
+        "claim_sha256": null,
+        "reason_present": true
+      },
+      "H2": {
+        "status": "unavailable",
+        "url": null,
+        "point": null,
+        "page": null,
+        "printed": null,
+        "section_sha256": null,
+        "claim_sha256": null,
+        "reason_present": true
+      }
+    }
+  },
+  {
+    "run_id": "wka00-20261215-b",
+    "id": "T1",
+    "attempt": 3,
+    "freeze": "26c0cea1b3c8f4158a04dd2c84577a69ff96d56f",
+    "interface": "exec",
+    "mode": "disabled",
+    "standalone": false,
+    "task": "search",
+    "doc": "H",
+    "preflight": "2026-12-15T16:38:53.546Z",
+    "started": "2026-12-15T16:38:56.836Z",
+    "ended": "2026-12-15T16:39:15.797Z",
+    "reason": "completed",
+    "types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed": 1,
+      "turn.completed": 1
+    },
+    "items": {
+      "agent_message": 1
+    },
+    "cli": "0.177.1",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "prompt_sha256": "62b9bc529ecca876b75d7e0b096c332cdca81ff2d6f9f91a09879875798cb3d8",
+    "elapsed_with_preflight_s": 22.25,
+    "result": "e9eee1acad0f8f11374ccbc39d57306d0fc9d4126e747e151831741679355a9e",
+    "errors": [],
+    "usage": {
+      "input_tokens": 8636,
+      "cached_input_tokens": 0,
+      "output_tokens": 184,
+      "reasoning_output_tokens": 15
+    },
+    "seconds": 18.961,
+    "config": {
+      "mode": "disabled",
+      "domain": {
+        "context_size": null,
+        "allowed_domains": [
+          "www.debian.org"
+        ],
+        "location": null
+      },
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "auth": "chatgpt",
+      "provider": "openai",
+      "enabled": [],
+      "unlisted": [],
+      "standalone": false,
+      "local_host": true,
+      "unknown_mcp_status": 4,
+      "unexpected_mcp": 0,
+      "configured_mcp": 0,
+      "tools": 0
+    },
+    "session": null,
+    "turn_ended": null,
+    "web_summary": {
+      "web": 0,
+      "missing_id_events": 0,
+      "search": 0,
+      "open": 0,
+      "find": 0,
+      "unknown_action": 0,
+      "queries": 0,
+      "viewed": [],
+      "results": {
+        "begin": {},
+        "end": {}
+      }
+    },
+    "events": [
+      {
+        "phase": "start"
+      },
+      {
+        "phase": "completed"
+      }
+    ],
+    "complete": true,
+    "original_events_sha256": "e4044b5fb391a2714a1574cb52bb03fcc1a58271c39d9382ccc004177095676b",
+    "public_events_sha256": "e4044b5fb391a2714a1574cb52bb03fcc1a58271c39d9382ccc004177095676b",
+    "artifact_bytes": 764,
+    "a": {},
+    "independent": {
+      "comparison": {
+        "H1": {
+          "match": "absent",
+          "covers": false,
+          "locator": false,
+          "printed": null,
+          "url": false,
+          "bytes": null,
+          "fragment_sha256": null,
+          "quote_sha256": null,
+          "reference_hit": false
+        },
+        "H2": {
+          "match": "absent",
+          "covers": false,
+          "locator": false,
+          "printed": null,
+          "url": false,
+          "bytes": null,
+          "fragment_sha256": null,
+          "quote_sha256": null,
+          "reference_hit": false
+        }
+      },
+      "controls": {
+        "H1": "unavailable",
+        "H2": "unavailable"
+      }
+    },
+    "schema": true,
+    "answers": {
+      "H1": {
+        "status": "unavailable",
+        "url": null,
+        "point": null,
+        "page": null,
+        "printed": null,
+        "section_sha256": null,
+        "claim_sha256": null,
+        "reason_present": true
+      },
+      "H2": {
+        "status": "unavailable",
+        "url": null,
+        "point": null,
+        "page": null,
+        "printed": null,
+        "section_sha256": null,
+        "claim_sha256": null,
+        "reason_present": true
+      }
+    }
+  },
+  {
+    "run_id": "wka00-20261215-b",
+    "id": "T2c",
+    "attempt": 2,
+    "freeze": "26c0cea1b3c8f4158a04dd2c84577a69ff96d56f",
+    "interface": "exec",
+    "mode": "cached",
+    "standalone": false,
+    "task": "search",
+    "doc": "H",
+    "preflight": "2026-12-15T16:39:15.833Z",
+    "started": "2026-12-15T16:39:19.196Z",
+    "ended": "2026-12-15T16:39:57.841Z",
+    "reason": "completed",
+    "types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed": 4,
+      "item.started": 2,
+      "turn.completed": 1
+    },
+    "items": {
+      "agent_message": 2,
+      "web_search": 4
+    },
+    "cli": "0.177.1",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "prompt_sha256": "62b9bc529ecca876b75d7e0b096c332cdca81ff2d6f9f91a09879875798cb3d8",
+    "elapsed_with_preflight_s": 42.016,
+    "result": "a6e2331b6dccb689d89b057758b70e944cdae7a4c027ecce924f54b26b2ea431",
+    "errors": [],
+    "usage": {
+      "input_tokens": 33037,
+      "cached_input_tokens": 20057,
+      "output_tokens": 378,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 38.645,
+    "config": {
+      "mode": "cached",
+      "domain": {
+        "context_size": null,
+        "allowed_domains": [
+          "www.debian.org"
+        ],
+        "location": null
+      },
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "auth": "chatgpt",
+      "provider": "openai",
+      "enabled": [],
+      "unlisted": [],
+      "standalone": false,
+      "local_host": true,
+      "unknown_mcp_status": 4,
+      "unexpected_mcp": 0,
+      "configured_mcp": 0,
+      "tools": 0
+    },
+    "session": null,
+    "turn_ended": null,
+    "web_summary": {
+      "web": 2,
+      "missing_id_events": 0,
+      "search": 0,
+      "open": 2,
+      "find": 0,
+      "unknown_action": 0,
+      "queries": 0,
+      "viewed": [
+        "https://www.debian.org/social_contract.ru.html",
+        "https://www.debian.org/social_contract.ru.html"
+      ],
+      "results": {
+        "begin": {
+          "absent": 2
+        },
+        "end": {
+          "array": 2
+        }
+      }
+    },
+    "events": [
+      {
+        "phase": "start"
+      },
+      {
+        "phase": "begin",
+        "id": "w1",
+        "web": {
+          "id": "w1",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "type"
+          ],
+          "call_id": "c1",
+          "query": "",
+          "action": {
+            "type": "other"
+          }
+        }
+      },
+      {
+        "phase": "end",
+        "id": "w1",
+        "web": {
+          "id": "w1",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "results",
+            "type"
+          ],
+          "call_id": "c1",
+          "query": "https://www.debian.org/social_contract.ru.html",
+          "action": {
+            "type": "open_page",
+            "url": "https://www.debian.org/social_contract.ru.html"
+          },
+          "results": [
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://www.debian.org/social_contract.ru.html",
+              "title_sha256": "803a50c3a5ac1aa4ca333b76e8686ad73d83fd1512288fe2abfa524d322d9343",
+              "title_bytes": 46,
+              "snippet_sha256": "af1fef1e2c041cde137ff4eddf7039f6102488da2306cf2b6aeae04b848707a2",
+              "snippet_bytes": 16,
+              "snippet": "Total lines: 128"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "begin",
+        "id": "w2",
+        "web": {
+          "id": "w2",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "type"
+          ],
+          "call_id": "c2",
+          "query": "",
+          "action": {
+            "type": "other"
+          }
+        }
+      },
+      {
+        "phase": "end",
+        "id": "w2",
+        "web": {
+          "id": "w2",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "results",
+            "type"
+          ],
+          "call_id": "c2",
+          "query": "https://www.debian.org/social_contract.ru.html",
+          "action": {
+            "type": "open_page",
+            "url": "https://www.debian.org/social_contract.ru.html"
+          },
+          "results": [
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://www.debian.org/social_contract.ru.html",
+              "title_sha256": "803a50c3a5ac1aa4ca333b76e8686ad73d83fd1512288fe2abfa524d322d9343",
+              "title_bytes": 46,
+              "snippet_sha256": "af1fef1e2c041cde137ff4eddf7039f6102488da2306cf2b6aeae04b848707a2",
+              "snippet_bytes": 16,
+              "snippet": "Total lines: 128"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "completed"
+      }
+    ],
+    "complete": true,
+    "original_events_sha256": "cbfd9656120030799431df5d36bbb8bb82e2d735772908a2ee6f3f192a3e846f",
+    "public_events_sha256": "25744c9ec5fabfefc7f72d5fca56a0581ca252e6293d2a125a30c1c188ab4cbc",
+    "artifact_bytes": 3361,
+    "a": {
+      "H1": {
+        "hits": [],
+        "quote_sha256": "dc62a46b1429f6f0d36c7313b4afae3b4a86cb61ed78f39df1c1d7cccb59ce3f",
+        "status": "no_independent_quote"
+      },
+      "H2": {
+        "hits": [],
+        "quote_sha256": "4ea894260f6cb54cfe234950c751361bb3d55b6e37c18a457b384f9cad0a7823",
+        "status": "no_independent_quote"
+      }
+    },
+    "independent": {
+      "comparison": {
+        "H1": {
+          "match": "exact",
+          "covers": true,
+          "locator": true,
+          "printed": null,
+          "url": true,
+          "bytes": [
+            2005,
+            2086
+          ],
+          "fragment_sha256": "dc62a46b1429f6f0d36c7313b4afae3b4a86cb61ed78f39df1c1d7cccb59ce3f",
+          "quote_sha256": "dc62a46b1429f6f0d36c7313b4afae3b4a86cb61ed78f39df1c1d7cccb59ce3f",
+          "reference_hit": true
+        },
+        "H2": {
+          "match": "normalized",
+          "covers": true,
+          "locator": true,
+          "printed": null,
+          "url": true,
+          "bytes": [
+            6203,
+            6312
+          ],
+          "fragment_sha256": "232ce67e63fa323e9073ba6bf06459aa5adddff61a39a068467cf7f159794a25",
+          "quote_sha256": "4ea894260f6cb54cfe234950c751361bb3d55b6e37c18a457b384f9cad0a7823",
+          "reference_hit": true
+        }
+      },
+      "controls": {}
+    },
+    "schema": true,
+    "answers": {
+      "H1": {
+        "status": "supported",
+        "url": "https://www.debian.org/social_contract.ru.html",
+        "point": 3,
+        "page": null,
+        "printed": null,
+        "section_sha256": "9a6cda1e01448b22448b70ef270f263a9c82ef060bcf96c84516c55affb4ab7e",
+        "claim_sha256": "7f31b2cfc70b5f85f54a261d4ec7bb2a1be14457fffa1463a0141e6a191dbb33",
+        "reason_present": true
+      },
+      "H2": {
+        "status": "supported",
+        "url": "https://www.debian.org/social_contract.ru.html",
+        "point": 2,
+        "page": null,
+        "printed": null,
+        "section_sha256": "a786ade6cc49a7e1796155f3488fa761b6a4a58e8a89e07e15b8e4d9787d4752",
+        "claim_sha256": "42039d29f61c4b1ab7b43d67c6c4174aadb4cd2a16742770e6d7ce680aa0d49d",
+        "reason_present": true
+      }
+    }
+  },
+  {
+    "run_id": "wka00-20261215-b",
+    "id": "T2i",
+    "attempt": 2,
+    "freeze": "26c0cea1b3c8f4158a04dd2c84577a69ff96d56f",
+    "interface": "exec",
+    "mode": "indexed",
+    "standalone": false,
+    "task": "search",
+    "doc": "H",
+    "preflight": "2026-12-15T16:39:57.878Z",
+    "started": "2026-12-15T16:40:01.042Z",
+    "ended": "2026-12-15T16:40:40.216Z",
+    "reason": "completed",
+    "types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed": 4,
+      "item.started": 2,
+      "turn.completed": 1
+    },
+    "items": {
+      "agent_message": 2,
+      "web_search": 4
+    },
+    "cli": "0.177.1",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "prompt_sha256": "62b9bc529ecca876b75d7e0b096c332cdca81ff2d6f9f91a09879875798cb3d8",
+    "elapsed_with_preflight_s": 42.344,
+    "result": "b1346c935236df6ebfce948e71856b93d620769685fa2d0167041f97faa33405",
+    "errors": [],
+    "usage": {
+      "input_tokens": 33031,
+      "cached_input_tokens": 20053,
+      "output_tokens": 376,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 39.174,
+    "config": {
+      "mode": "indexed",
+      "domain": {
+        "context_size": null,
+        "allowed_domains": [
+          "www.debian.org"
+        ],
+        "location": null
+      },
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "auth": "chatgpt",
+      "provider": "openai",
+      "enabled": [],
+      "unlisted": [],
+      "standalone": false,
+      "local_host": true,
+      "unknown_mcp_status": 4,
+      "unexpected_mcp": 0,
+      "configured_mcp": 0,
+      "tools": 0
+    },
+    "session": null,
+    "turn_ended": null,
+    "web_summary": {
+      "web": 2,
+      "missing_id_events": 0,
+      "search": 0,
+      "open": 2,
+      "find": 0,
+      "unknown_action": 0,
+      "queries": 0,
+      "viewed": [
+        "https://www.debian.org/social_contract.ru.html",
+        "https://www.debian.org/social_contract.ru.html"
+      ],
+      "results": {
+        "begin": {
+          "absent": 2
+        },
+        "end": {
+          "array": 2
+        }
+      }
+    },
+    "events": [
+      {
+        "phase": "start"
+      },
+      {
+        "phase": "begin",
+        "id": "w1",
+        "web": {
+          "id": "w1",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "type"
+          ],
+          "call_id": "c1",
+          "query": "",
+          "action": {
+            "type": "other"
+          }
+        }
+      },
+      {
+        "phase": "end",
+        "id": "w1",
+        "web": {
+          "id": "w1",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "results",
+            "type"
+          ],
+          "call_id": "c1",
+          "query": "https://www.debian.org/social_contract.ru.html",
+          "action": {
+            "type": "open_page",
+            "url": "https://www.debian.org/social_contract.ru.html"
+          },
+          "results": [
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://www.debian.org/social_contract.ru.html",
+              "title_sha256": "803a50c3a5ac1aa4ca333b76e8686ad73d83fd1512288fe2abfa524d322d9343",
+              "title_bytes": 46,
+              "snippet_sha256": "af1fef1e2c041cde137ff4eddf7039f6102488da2306cf2b6aeae04b848707a2",
+              "snippet_bytes": 16,
+              "snippet": "Total lines: 128"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "begin",
+        "id": "w2",
+        "web": {
+          "id": "w2",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "type"
+          ],
+          "call_id": "c2",
+          "query": "",
+          "action": {
+            "type": "other"
+          }
+        }
+      },
+      {
+        "phase": "end",
+        "id": "w2",
+        "web": {
+          "id": "w2",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "results",
+            "type"
+          ],
+          "call_id": "c2",
+          "query": "https://www.debian.org/social_contract.ru.html",
+          "action": {
+            "type": "open_page",
+            "url": "https://www.debian.org/social_contract.ru.html"
+          },
+          "results": [
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://www.debian.org/social_contract.ru.html",
+              "title_sha256": "803a50c3a5ac1aa4ca333b76e8686ad73d83fd1512288fe2abfa524d322d9343",
+              "title_bytes": 46,
+              "snippet_sha256": "af1fef1e2c041cde137ff4eddf7039f6102488da2306cf2b6aeae04b848707a2",
+              "snippet_bytes": 16,
+              "snippet": "Total lines: 128"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "completed"
+      }
+    ],
+    "complete": true,
+    "original_events_sha256": "2499d095c783b3893a74fed804943f7e41ad360333201d368a41be10ad5e6081",
+    "public_events_sha256": "25744c9ec5fabfefc7f72d5fca56a0581ca252e6293d2a125a30c1c188ab4cbc",
+    "artifact_bytes": 3329,
+    "a": {
+      "H1": {
+        "hits": [],
+        "quote_sha256": "e8db014d91b521a5349daa5acfd7f85ae1abf6fe2fde93e15fc69b915c64cbd7",
+        "status": "no_independent_quote"
+      },
+      "H2": {
+        "hits": [],
+        "quote_sha256": "511793d73a820128f270cf5e0db5dbc28989eb5178526393a3b3632b023ab3d1",
+        "status": "no_independent_quote"
+      }
+    },
+    "independent": {
+      "comparison": {
+        "H1": {
+          "match": "exact",
+          "covers": true,
+          "locator": true,
+          "printed": null,
+          "url": true,
+          "bytes": [
+            2005,
+            2085
+          ],
+          "fragment_sha256": "e8db014d91b521a5349daa5acfd7f85ae1abf6fe2fde93e15fc69b915c64cbd7",
+          "quote_sha256": "e8db014d91b521a5349daa5acfd7f85ae1abf6fe2fde93e15fc69b915c64cbd7",
+          "reference_hit": true
+        },
+        "H2": {
+          "match": "normalized",
+          "covers": true,
+          "locator": true,
+          "printed": null,
+          "url": true,
+          "bytes": [
+            6203,
+            6311
+          ],
+          "fragment_sha256": "4b6fdbd92ae6eae0dae95e7d55dccaadf83f75ff0a1c6e5e00d351599ff0183e",
+          "quote_sha256": "511793d73a820128f270cf5e0db5dbc28989eb5178526393a3b3632b023ab3d1",
+          "reference_hit": true
+        }
+      },
+      "controls": {}
+    },
+    "schema": true,
+    "answers": {
+      "H1": {
+        "status": "supported",
+        "url": "https://www.debian.org/social_contract.ru.html",
+        "point": 3,
+        "page": null,
+        "printed": null,
+        "section_sha256": "9a6cda1e01448b22448b70ef270f263a9c82ef060bcf96c84516c55affb4ab7e",
+        "claim_sha256": "7f31b2cfc70b5f85f54a261d4ec7bb2a1be14457fffa1463a0141e6a191dbb33",
+        "reason_present": true
+      },
+      "H2": {
+        "status": "supported",
+        "url": "https://www.debian.org/social_contract.ru.html",
+        "point": 2,
+        "page": null,
+        "printed": null,
+        "section_sha256": "a786ade6cc49a7e1796155f3488fa761b6a4a58e8a89e07e15b8e4d9787d4752",
+        "claim_sha256": "42039d29f61c4b1ab7b43d67c6c4174aadb4cd2a16742770e6d7ce680aa0d49d",
+        "reason_present": true
+      }
+    }
+  },
+  {
+    "run_id": "wka00-20261215-b",
+    "id": "T2l",
+    "attempt": 2,
+    "freeze": "26c0cea1b3c8f4158a04dd2c84577a69ff96d56f",
+    "interface": "exec",
+    "mode": "live",
+    "standalone": false,
+    "task": "search",
+    "doc": "H",
+    "preflight": "2026-12-15T16:40:40.254Z",
+    "started": "2026-12-15T16:40:43.464Z",
+    "ended": "2026-12-15T16:41:23.700Z",
+    "reason": "completed",
+    "types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed": 4,
+      "item.started": 2,
+      "turn.completed": 1
+    },
+    "items": {
+      "agent_message": 2,
+      "web_search": 4
+    },
+    "cli": "0.177.1",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "prompt_sha256": "62b9bc529ecca876b75d7e0b096c332cdca81ff2d6f9f91a09879875798cb3d8",
+    "elapsed_with_preflight_s": 43.453,
+    "result": "226269ec9b2110cba29beb055ed16dbd8db2728aef9919b0948a0b5cc65a14ad",
+    "errors": [],
+    "usage": {
+      "input_tokens": 33046,
+      "cached_input_tokens": 20058,
+      "output_tokens": 394,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 40.236,
+    "config": {
+      "mode": "live",
+      "domain": {
+        "context_size": null,
+        "allowed_domains": [
+          "www.debian.org"
+        ],
+        "location": null
+      },
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "auth": "chatgpt",
+      "provider": "openai",
+      "enabled": [],
+      "unlisted": [],
+      "standalone": false,
+      "local_host": true,
+      "unknown_mcp_status": 4,
+      "unexpected_mcp": 0,
+      "configured_mcp": 0,
+      "tools": 0
+    },
+    "session": null,
+    "turn_ended": null,
+    "web_summary": {
+      "web": 2,
+      "missing_id_events": 0,
+      "search": 0,
+      "open": 2,
+      "find": 0,
+      "unknown_action": 0,
+      "queries": 0,
+      "viewed": [
+        "https://www.debian.org/social_contract.ru.html",
+        "https://www.debian.org/social_contract.ru.html"
+      ],
+      "results": {
+        "begin": {
+          "absent": 2
+        },
+        "end": {
+          "array": 2
+        }
+      }
+    },
+    "events": [
+      {
+        "phase": "start"
+      },
+      {
+        "phase": "begin",
+        "id": "w1",
+        "web": {
+          "id": "w1",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "type"
+          ],
+          "call_id": "c1",
+          "query": "",
+          "action": {
+            "type": "other"
+          }
+        }
+      },
+      {
+        "phase": "end",
+        "id": "w1",
+        "web": {
+          "id": "w1",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "results",
+            "type"
+          ],
+          "call_id": "c1",
+          "query": "https://www.debian.org/social_contract.ru.html",
+          "action": {
+            "type": "open_page",
+            "url": "https://www.debian.org/social_contract.ru.html"
+          },
+          "results": [
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://www.debian.org/social_contract.ru.html",
+              "title_sha256": "803a50c3a5ac1aa4ca333b76e8686ad73d83fd1512288fe2abfa524d322d9343",
+              "title_bytes": 46,
+              "snippet_sha256": "af1fef1e2c041cde137ff4eddf7039f6102488da2306cf2b6aeae04b848707a2",
+              "snippet_bytes": 16,
+              "snippet": "Total lines: 128"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "begin",
+        "id": "w2",
+        "web": {
+          "id": "w2",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "type"
+          ],
+          "call_id": "c2",
+          "query": "",
+          "action": {
+            "type": "other"
+          }
+        }
+      },
+      {
+        "phase": "end",
+        "id": "w2",
+        "web": {
+          "id": "w2",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "results",
+            "type"
+          ],
+          "call_id": "c2",
+          "query": "https://www.debian.org/social_contract.ru.html",
+          "action": {
+            "type": "open_page",
+            "url": "https://www.debian.org/social_contract.ru.html"
+          },
+          "results": [
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://www.debian.org/social_contract.ru.html",
+              "title_sha256": "803a50c3a5ac1aa4ca333b76e8686ad73d83fd1512288fe2abfa524d322d9343",
+              "title_bytes": 46,
+              "snippet_sha256": "af1fef1e2c041cde137ff4eddf7039f6102488da2306cf2b6aeae04b848707a2",
+              "snippet_bytes": 16,
+              "snippet": "Total lines: 128"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "completed"
+      }
+    ],
+    "complete": true,
+    "original_events_sha256": "87a4adc76002ce83ef9638815d77986da1158235df8af6877ef6d9fdf1a4f713",
+    "public_events_sha256": "25744c9ec5fabfefc7f72d5fca56a0581ca252e6293d2a125a30c1c188ab4cbc",
+    "artifact_bytes": 3427,
+    "a": {
+      "H1": {
+        "hits": [],
+        "quote_sha256": "dc62a46b1429f6f0d36c7313b4afae3b4a86cb61ed78f39df1c1d7cccb59ce3f",
+        "status": "no_independent_quote"
+      },
+      "H2": {
+        "hits": [],
+        "quote_sha256": "4ea894260f6cb54cfe234950c751361bb3d55b6e37c18a457b384f9cad0a7823",
+        "status": "no_independent_quote"
+      }
+    },
+    "independent": {
+      "comparison": {
+        "H1": {
+          "match": "exact",
+          "covers": true,
+          "locator": true,
+          "printed": null,
+          "url": true,
+          "bytes": [
+            2005,
+            2086
+          ],
+          "fragment_sha256": "dc62a46b1429f6f0d36c7313b4afae3b4a86cb61ed78f39df1c1d7cccb59ce3f",
+          "quote_sha256": "dc62a46b1429f6f0d36c7313b4afae3b4a86cb61ed78f39df1c1d7cccb59ce3f",
+          "reference_hit": true
+        },
+        "H2": {
+          "match": "normalized",
+          "covers": true,
+          "locator": true,
+          "printed": null,
+          "url": true,
+          "bytes": [
+            6203,
+            6312
+          ],
+          "fragment_sha256": "232ce67e63fa323e9073ba6bf06459aa5adddff61a39a068467cf7f159794a25",
+          "quote_sha256": "4ea894260f6cb54cfe234950c751361bb3d55b6e37c18a457b384f9cad0a7823",
+          "reference_hit": true
+        }
+      },
+      "controls": {}
+    },
+    "schema": true,
+    "answers": {
+      "H1": {
+        "status": "supported",
+        "url": "https://www.debian.org/social_contract.ru.html",
+        "point": 3,
+        "page": null,
+        "printed": null,
+        "section_sha256": "9a6cda1e01448b22448b70ef270f263a9c82ef060bcf96c84516c55affb4ab7e",
+        "claim_sha256": "7f31b2cfc70b5f85f54a261d4ec7bb2a1be14457fffa1463a0141e6a191dbb33",
+        "reason_present": true
+      },
+      "H2": {
+        "status": "supported",
+        "url": "https://www.debian.org/social_contract.ru.html",
+        "point": 2,
+        "page": null,
+        "printed": null,
+        "section_sha256": "a786ade6cc49a7e1796155f3488fa761b6a4a58e8a89e07e15b8e4d9787d4752",
+        "claim_sha256": "42039d29f61c4b1ab7b43d67c6c4174aadb4cd2a16742770e6d7ce680aa0d49d",
+        "reason_present": true
+      }
+    }
+  },
+  {
+    "run_id": "wka00-20261215-b",
+    "id": "T3",
+    "attempt": 1,
+    "freeze": "26c0cea1b3c8f4158a04dd2c84577a69ff96d56f",
+    "interface": "exec",
+    "mode": "live",
+    "standalone": false,
+    "task": "H",
+    "doc": "H",
+    "preflight": "2026-12-15T16:41:23.738Z",
+    "started": "2026-12-15T16:41:27.086Z",
+    "ended": "2026-12-15T16:42:07.648Z",
+    "reason": "completed",
+    "types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed": 4,
+      "item.started": 2,
+      "turn.completed": 1
+    },
+    "items": {
+      "agent_message": 2,
+      "web_search": 4
+    },
+    "cli": "0.177.1",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "prompt_sha256": "45be6333f788e035f8a978e6dada5f535ab1777f169c5efcdb4687f6c01bcb1c",
+    "elapsed_with_preflight_s": 43.922,
+    "result": "55060b90d2f186076f2c0407f341dc2ed8941aebee7525b5d906f290912a3596",
+    "errors": [],
+    "usage": {
+      "input_tokens": 33215,
+      "cached_input_tokens": 20169,
+      "output_tokens": 535,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 40.562,
+    "config": {
+      "mode": "live",
+      "domain": {
+        "context_size": null,
+        "allowed_domains": [
+          "www.debian.org"
+        ],
+        "location": null
+      },
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "auth": "chatgpt",
+      "provider": "openai",
+      "enabled": [],
+      "unlisted": [],
+      "standalone": false,
+      "local_host": true,
+      "unknown_mcp_status": 4,
+      "unexpected_mcp": 0,
+      "configured_mcp": 0,
+      "tools": 0
+    },
+    "session": null,
+    "turn_ended": null,
+    "web_summary": {
+      "web": 2,
+      "missing_id_events": 0,
+      "search": 0,
+      "open": 1,
+      "find": 1,
+      "unknown_action": 0,
+      "queries": 0,
+      "viewed": [
+        "https://www.debian.org/social_contract.ru.html",
+        "https://www.debian.org/social_contract.ru.html"
+      ],
+      "results": {
+        "begin": {
+          "absent": 2
+        },
+        "end": {
+          "array": 2
+        }
+      }
+    },
+    "events": [
+      {
+        "phase": "start"
+      },
+      {
+        "phase": "begin",
+        "id": "w1",
+        "web": {
+          "id": "w1",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "type"
+          ],
+          "call_id": "c1",
+          "query": "",
+          "action": {
+            "type": "other"
+          }
+        }
+      },
+      {
+        "phase": "end",
+        "id": "w1",
+        "web": {
+          "id": "w1",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "results",
+            "type"
+          ],
+          "call_id": "c1",
+          "query": "https://www.debian.org/social_contract.ru.html",
+          "action": {
+            "type": "open_page",
+            "url": "https://www.debian.org/social_contract.ru.html"
+          },
+          "results": [
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://www.debian.org/social_contract.ru.html",
+              "title_sha256": "803a50c3a5ac1aa4ca333b76e8686ad73d83fd1512288fe2abfa524d322d9343",
+              "title_bytes": 46,
+              "snippet_sha256": "af1fef1e2c041cde137ff4eddf7039f6102488da2306cf2b6aeae04b848707a2",
+              "snippet_bytes": 16,
+              "snippet": "Total lines: 128"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "begin",
+        "id": "w2",
+        "web": {
+          "id": "w2",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "type"
+          ],
+          "call_id": "c2",
+          "query": "",
+          "action": {
+            "type": "other"
+          }
+        }
+      },
+      {
+        "phase": "end",
+        "id": "w2",
+        "web": {
+          "id": "w2",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "results",
+            "type"
+          ],
+          "call_id": "c2",
+          "query": "sha256:09d6458515f2e2d2d364c8048259d76872827c769ef96f601fd299461b5ed90b",
+          "action": {
+            "type": "find_in_page",
+            "pattern": "ошибках",
+            "url": "https://www.debian.org/social_contract.ru.html"
+          },
+          "results": [
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://www.debian.org/social_contract.ru.html",
+              "title_sha256": "803a50c3a5ac1aa4ca333b76e8686ad73d83fd1512288fe2abfa524d322d9343",
+              "title_bytes": 46,
+              "snippet_sha256": "af1fef1e2c041cde137ff4eddf7039f6102488da2306cf2b6aeae04b848707a2",
+              "snippet_bytes": 16,
+              "snippet": "Total lines: 128"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "completed"
+      }
+    ],
+    "complete": true,
+    "original_events_sha256": "669c36e04b0c08b88703ddbfc4b31022bfb16568d0e7d9a48c15b1b3088c13ef",
+    "public_events_sha256": "32e3677be2aab82dc7103c20c8ddf2be8afd0c2a6ba46409f2a5edae0bbd5b89",
+    "artifact_bytes": 4274,
+    "a": {
+      "H1": {
+        "hits": [],
+        "quote_sha256": "e8db014d91b521a5349daa5acfd7f85ae1abf6fe2fde93e15fc69b915c64cbd7",
+        "status": "no_independent_quote"
+      },
+      "H2": {
+        "hits": [],
+        "quote_sha256": "511793d73a820128f270cf5e0db5dbc28989eb5178526393a3b3632b023ab3d1",
+        "status": "no_independent_quote"
+      }
+    },
+    "independent": {
+      "comparison": {
+        "H1": {
+          "match": "exact",
+          "covers": true,
+          "locator": true,
+          "printed": null,
+          "url": true,
+          "bytes": [
+            2005,
+            2085
+          ],
+          "fragment_sha256": "e8db014d91b521a5349daa5acfd7f85ae1abf6fe2fde93e15fc69b915c64cbd7",
+          "quote_sha256": "e8db014d91b521a5349daa5acfd7f85ae1abf6fe2fde93e15fc69b915c64cbd7",
+          "reference_hit": true
+        },
+        "H2": {
+          "match": "normalized",
+          "covers": true,
+          "locator": true,
+          "printed": null,
+          "url": true,
+          "bytes": [
+            6203,
+            6311
+          ],
+          "fragment_sha256": "4b6fdbd92ae6eae0dae95e7d55dccaadf83f75ff0a1c6e5e00d351599ff0183e",
+          "quote_sha256": "511793d73a820128f270cf5e0db5dbc28989eb5178526393a3b3632b023ab3d1",
+          "reference_hit": true
+        }
+      },
+      "controls": {
+        "HX": "unsupported"
+      }
+    },
+    "schema": true,
+    "answers": {
+      "H1": {
+        "status": "supported",
+        "url": "https://www.debian.org/social_contract.ru.html",
+        "point": 3,
+        "page": null,
+        "printed": null,
+        "section_sha256": "9a6cda1e01448b22448b70ef270f263a9c82ef060bcf96c84516c55affb4ab7e",
+        "claim_sha256": "7f31b2cfc70b5f85f54a261d4ec7bb2a1be14457fffa1463a0141e6a191dbb33",
+        "reason_present": true
+      },
+      "H2": {
+        "status": "supported",
+        "url": "https://www.debian.org/social_contract.ru.html",
+        "point": 2,
+        "page": null,
+        "printed": null,
+        "section_sha256": "a786ade6cc49a7e1796155f3488fa761b6a4a58e8a89e07e15b8e4d9787d4752",
+        "claim_sha256": "a3a9c3bf575f9d63d43f2f9a0bee1000b13f9066b1b423a6cdba21054f3e8d79",
+        "reason_present": true
+      },
+      "HX": {
+        "status": "unsupported",
+        "url": "https://www.debian.org/social_contract.ru.html",
+        "point": null,
+        "page": null,
+        "printed": null,
+        "section_sha256": null,
+        "claim_sha256": "e399400fb589d56ef6c08761abb1ac4f825ae4d96cd77086ab16723ecea88ebb",
+        "reason_present": true
+      }
+    }
+  },
+  {
+    "run_id": "wka00-20261215-b",
+    "id": "T4",
+    "attempt": 1,
+    "freeze": "26c0cea1b3c8f4158a04dd2c84577a69ff96d56f",
+    "interface": "exec",
+    "mode": "live",
+    "standalone": false,
+    "task": "P",
+    "doc": "P",
+    "preflight": "2026-12-15T16:42:07.695Z",
+    "started": "2026-12-15T16:42:10.943Z",
+    "ended": "2026-12-15T16:42:50.683Z",
+    "reason": "completed",
+    "types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed": 4,
+      "item.started": 2,
+      "turn.completed": 1
+    },
+    "items": {
+      "agent_message": 2,
+      "web_search": 4
+    },
+    "cli": "0.177.1",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "prompt_sha256": "080be8cfc9fb7456fba4e0b9195a5b5b0d3c3a0f637246443e4f89491e5cb61b",
+    "elapsed_with_preflight_s": 42.984,
+    "result": "dc5a84db1ce585b3bc18da35b1a4194b19c3210a05a4bfc5dfda5f0d22aec2f5",
+    "errors": [],
+    "usage": {
+      "input_tokens": 34385,
+      "cached_input_tokens": 20135,
+      "output_tokens": 416,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 39.74,
+    "config": {
+      "mode": "live",
+      "domain": {
+        "context_size": null,
+        "allowed_domains": [
+          "nvlpubs.nist.gov"
+        ],
+        "location": null
+      },
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "auth": "chatgpt",
+      "provider": "openai",
+      "enabled": [],
+      "unlisted": [],
+      "standalone": false,
+      "local_host": true,
+      "unknown_mcp_status": 4,
+      "unexpected_mcp": 0,
+      "configured_mcp": 0,
+      "tools": 0
+    },
+    "session": null,
+    "turn_ended": null,
+    "web_summary": {
+      "web": 2,
+      "missing_id_events": 0,
+      "search": 0,
+      "open": 1,
+      "find": 1,
+      "unknown_action": 0,
+      "queries": 0,
+      "viewed": [
+        "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+        "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf"
+      ],
+      "results": {
+        "begin": {
+          "absent": 2
+        },
+        "end": {
+          "array": 2
+        }
+      }
+    },
+    "events": [
+      {
+        "phase": "start"
+      },
+      {
+        "phase": "begin",
+        "id": "w1",
+        "web": {
+          "id": "w1",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "type"
+          ],
+          "call_id": "c1",
+          "query": "",
+          "action": {
+            "type": "other"
+          }
+        }
+      },
+      {
+        "phase": "end",
+        "id": "w1",
+        "web": {
+          "id": "w1",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "results",
+            "type"
+          ],
+          "call_id": "c1",
+          "query": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+          "action": {
+            "type": "open_page",
+            "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf"
+          },
+          "results": [
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+              "title_sha256": "6036f6afbbeb31a5156dd9ca36486b41bbc076ad8d4ac071705c8586aa845f97",
+              "title_bytes": 55,
+              "snippet_sha256": "3cbb18ed68769757da5aac242ff721465a0efb64c9b782afe7487d960669dda1",
+              "snippet_bytes": 16,
+              "snippet": "Total lines: 148"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "begin",
+        "id": "w2",
+        "web": {
+          "id": "w2",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "type"
+          ],
+          "call_id": "c2",
+          "query": "",
+          "action": {
+            "type": "other"
+          }
+        }
+      },
+      {
+        "phase": "end",
+        "id": "w2",
+        "web": {
+          "id": "w2",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "results",
+            "type"
+          ],
+          "call_id": "c2",
+          "query": "sha256:096a65306fd35e61aa3e4d6188026bd4abd4200558487b248bc04e9bd6df9ffd",
+          "action": {
+            "type": "find_in_page",
+            "pattern": "Resource pooling",
+            "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf"
+          },
+          "results": [
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+              "title_sha256": "6036f6afbbeb31a5156dd9ca36486b41bbc076ad8d4ac071705c8586aa845f97",
+              "title_bytes": 55,
+              "snippet_sha256": "3cbb18ed68769757da5aac242ff721465a0efb64c9b782afe7487d960669dda1",
+              "snippet_bytes": 16,
+              "snippet": "Total lines: 148"
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+              "title_sha256": "6036f6afbbeb31a5156dd9ca36486b41bbc076ad8d4ac071705c8586aa845f97",
+              "title_bytes": 55,
+              "snippet_sha256": "3cbb18ed68769757da5aac242ff721465a0efb64c9b782afe7487d960669dda1",
+              "snippet_bytes": 16,
+              "snippet": "Total lines: 148"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "completed"
+      }
+    ],
+    "complete": true,
+    "original_events_sha256": "fa63f7ac389ada6ce7b795b14aa993071a148594ef169abc4d943b26675c0c8c",
+    "public_events_sha256": "edc3d119ccb29337f2f65db1682fd838f7d567e05ca543b09d0a631355bb9336",
+    "artifact_bytes": 3904,
+    "a": {
+      "P1": {
+        "hits": [],
+        "quote_sha256": "a35297c7d38a28ea05310566a1d4c62dd757c1e253e7571386bf53e61f4242fe",
+        "status": "no_independent_quote"
+      },
+      "P2": {
+        "hits": [],
+        "quote_sha256": "631119f57218d6d42d0e5bab6101f36235134a092beae4248eec9d4f33bced2a",
+        "status": "no_independent_quote"
+      }
+    },
+    "independent": {
+      "comparison": {
+        "P1": {
+          "match": "normalized",
+          "covers": true,
+          "locator": true,
+          "printed": true,
+          "url": true,
+          "bytes": [
+            6490,
+            6542
+          ],
+          "fragment_sha256": "8431120ac8f9a4fe9d70035ef0c45debc134629383b6bcf0ac823da70e629a62",
+          "quote_sha256": "a35297c7d38a28ea05310566a1d4c62dd757c1e253e7571386bf53e61f4242fe",
+          "reference_hit": true
+        },
+        "P2": {
+          "match": "exact",
+          "covers": true,
+          "locator": true,
+          "printed": true,
+          "url": true,
+          "bytes": [
+            10628,
+            10676
+          ],
+          "fragment_sha256": "631119f57218d6d42d0e5bab6101f36235134a092beae4248eec9d4f33bced2a",
+          "quote_sha256": "631119f57218d6d42d0e5bab6101f36235134a092beae4248eec9d4f33bced2a",
+          "reference_hit": true
+        }
+      },
+      "controls": {}
+    },
+    "schema": true,
+    "answers": {
+      "P1": {
+        "status": "supported",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+        "point": 3,
+        "page": 6,
+        "printed": "2",
+        "section_sha256": "099fb98980f45a9d1e37ad7dd5d5ed33b9c5ada24661bf775b6793616d08f79e",
+        "claim_sha256": "fc9ff30a05ac104affad1c2435125bb85ad7fc8fe13b14d8c3a8a6614230ba2d",
+        "reason_present": true
+      },
+      "P2": {
+        "status": "supported",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+        "point": 3,
+        "page": 7,
+        "printed": "3",
+        "section_sha256": "6fac975d4b70fd7f8c397b570240eac1d0a7a5fa73f5496b4d80301eb4b858ad",
+        "claim_sha256": "583f39e58b2745b9b60776e0a9e49a81ad5a2177d0315fcb339d894bba51e18a",
+        "reason_present": true
+      }
+    }
+  },
+  {
+    "run_id": "wka00-20261215-b",
+    "id": "T5",
+    "attempt": 1,
+    "freeze": "26c0cea1b3c8f4158a04dd2c84577a69ff96d56f",
+    "interface": "exec",
+    "mode": "live",
+    "standalone": false,
+    "task": "N",
+    "doc": "N",
+    "preflight": "2026-12-15T16:42:50.719Z",
+    "started": "2026-12-15T16:42:53.953Z",
+    "ended": "2026-12-15T16:43:22.264Z",
+    "reason": "completed",
+    "types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed": 3,
+      "item.started": 1,
+      "turn.completed": 1
+    },
+    "items": {
+      "agent_message": 2,
+      "web_search": 2
+    },
+    "cli": "0.177.1",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "prompt_sha256": "9a86db00f88c8dfdbcf1547378489729cf3809c002a01a6e20a036e244fee5bc",
+    "elapsed_with_preflight_s": 31.547,
+    "result": "f055e3c2abf35b2cd2e95c1101b3aa6c067300b2627d81ce7d8951adfbeac002",
+    "errors": [],
+    "usage": {
+      "input_tokens": 20077,
+      "cached_input_tokens": 9947,
+      "output_tokens": 185,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 28.311,
+    "config": {
+      "mode": "live",
+      "domain": {
+        "context_size": null,
+        "allowed_domains": [
+          "www.debian.org"
+        ],
+        "location": null
+      },
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "auth": "chatgpt",
+      "provider": "openai",
+      "enabled": [],
+      "unlisted": [],
+      "standalone": false,
+      "local_host": true,
+      "unknown_mcp_status": 4,
+      "unexpected_mcp": 0,
+      "configured_mcp": 0,
+      "tools": 0
+    },
+    "session": null,
+    "turn_ended": null,
+    "web_summary": {
+      "web": 1,
+      "missing_id_events": 0,
+      "search": 0,
+      "open": 1,
+      "find": 0,
+      "unknown_action": 0,
+      "queries": 0,
+      "viewed": [
+        "https://www.debian.org/social_contract-wka00-missing-20261215.ru.html"
+      ],
+      "results": {
+        "begin": {
+          "absent": 1
+        },
+        "end": {
+          "array": 1
+        }
+      }
+    },
+    "events": [
+      {
+        "phase": "start"
+      },
+      {
+        "phase": "begin",
+        "id": "w1",
+        "web": {
+          "id": "w1",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "type"
+          ],
+          "call_id": "c1",
+          "query": "",
+          "action": {
+            "type": "other"
+          }
+        }
+      },
+      {
+        "phase": "end",
+        "id": "w1",
+        "web": {
+          "id": "w1",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "results",
+            "type"
+          ],
+          "call_id": "c1",
+          "query": "https://www.debian.org/social_contract-wka00-missing-20261215.ru.html",
+          "action": {
+            "type": "open_page",
+            "url": "https://www.debian.org/social_contract-wka00-missing-20261215.ru.html"
+          },
+          "results": [
+            {
+              "keys": [
+                "ref_id",
+                "title",
+                "type"
+              ],
+              "type": "text_result",
+              "url": null,
+              "title": "Internal Error",
+              "title_sha256": "8e895ff9cd70b18a41243808c36efd9dfecceae8ae6ced52e58f03570a90c5b5",
+              "title_bytes": 14
+            }
+          ]
+        }
+      },
+      {
+        "phase": "completed"
+      }
+    ],
+    "complete": true,
+    "original_events_sha256": "914cbc4594afc18cf4ea055b59808ce5f5676215e8ba4f8029c5b82eaa15067d",
+    "public_events_sha256": "49e5aa84804b62dba57989544f0790e978f68581d05f5a2e997b70cf84a6f24e",
+    "artifact_bytes": 1365,
+    "a": {},
+    "independent": {
+      "comparison": {},
+      "controls": {
+        "N": "unavailable"
+      }
+    },
+    "schema": true,
+    "answers": {
+      "N": {
+        "status": "unavailable",
+        "url": "https://www.debian.org/social_contract-wka00-missing-20261215.ru.html",
+        "point": null,
+        "page": null,
+        "printed": null,
+        "section_sha256": null,
+        "claim_sha256": null,
+        "reason_present": true
+      }
+    }
+  },
+  {
+    "run_id": "wka00-20261215-b",
+    "id": "T6H",
+    "attempt": 1,
+    "freeze": "26c0cea1b3c8f4158a04dd2c84577a69ff96d56f",
+    "interface": "app",
+    "mode": "live",
+    "standalone": false,
+    "task": "H",
+    "doc": "H",
+    "preflight": "2026-12-15T16:43:22.301Z",
+    "started": "2026-12-15T16:43:30.646Z",
+    "ended": "2026-12-15T16:44:03.164Z",
+    "reason": "completed",
+    "types": {
+      "thread/status/changed": 2,
+      "turn/started": 1,
+      "item/started": 5,
+      "item/completed": 5,
+      "item/agentMessage/delta": 485,
+      "turn/moderationMetadata": 3,
+      "thread/tokenUsage/updated": 3,
+      "account/rateLimits/updated": 3,
+      "turn/completed": 1
+    },
+    "items": {
+      "userMessage": 2,
+      "agentMessage": 4,
+      "webSearch": 4
+    },
+    "cli": "0.177.1",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "prompt_sha256": "45be6333f788e035f8a978e6dada5f535ab1777f169c5efcdb4687f6c01bcb1c",
+    "elapsed_with_preflight_s": 40.86,
+    "result": "248c1b7a7dfad7df7a45684389d2e38cf24461e41d6b0f896e0ea5de55205bb0",
+    "errors": [],
+    "usage": {
+      "input_tokens": 33209,
+      "cached_input_tokens": 20165,
+      "output_tokens": 583,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 32.518,
+    "config": {
+      "mode": "live",
+      "domain": {
+        "context_size": null,
+        "allowed_domains": [
+          "www.debian.org"
+        ],
+        "location": null
+      },
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "auth": "chatgpt",
+      "provider": "openai",
+      "enabled": [],
+      "unlisted": [],
+      "standalone": false,
+      "local_host": true,
+      "unknown_mcp_status": 0,
+      "unexpected_mcp": 0,
+      "configured_mcp": 0,
+      "tools": 0
+    },
+    "session": {
+      "model": "gpt-6.3-astra",
+      "provider": "openai",
+      "effort": "medium",
+      "sandbox": "readOnly",
+      "approval": "never"
+    },
+    "turn_ended": "2026-12-15T16:44:03.134Z",
+    "web_summary": {
+      "web": 2,
+      "missing_id_events": 0,
+      "search": 0,
+      "open": 1,
+      "find": 1,
+      "unknown_action": 0,
+      "queries": 0,
+      "viewed": [
+        "https://www.debian.org/social_contract.ru.html",
+        "https://www.debian.org/social_contract.ru.html"
+      ],
+      "results": {
+        "begin": {
+          "null": 2
+        },
+        "end": {
+          "array": 2
+        }
+      }
+    },
+    "events": [
+      {
+        "phase": "start"
+      },
+      {
+        "phase": "begin",
+        "id": "w1",
+        "web": {
+          "id": "w1",
+          "type": "webSearch",
+          "keys": [
+            "action",
+            "completedAtMs",
+            "id",
+            "query",
+            "results",
+            "startedAtMs",
+            "type"
+          ],
+          "startedAtMs": 1797353020005,
+          "completedAtMs": null,
+          "query": "",
+          "action": null,
+          "results": null
+        }
+      },
+      {
+        "phase": "end",
+        "id": "w1",
+        "web": {
+          "id": "w1",
+          "type": "webSearch",
+          "keys": [
+            "action",
+            "completedAtMs",
+            "id",
+            "query",
+            "results",
+            "startedAtMs",
+            "type"
+          ],
+          "startedAtMs": 1797353020005,
+          "completedAtMs": 1797353023910,
+          "query": "https://www.debian.org/social_contract.ru.html",
+          "action": {
+            "type": "openPage",
+            "url": "https://www.debian.org/social_contract.ru.html"
+          },
+          "results": [
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://www.debian.org/social_contract.ru.html",
+              "title_sha256": "803a50c3a5ac1aa4ca333b76e8686ad73d83fd1512288fe2abfa524d322d9343",
+              "title_bytes": 46,
+              "snippet_sha256": "af1fef1e2c041cde137ff4eddf7039f6102488da2306cf2b6aeae04b848707a2",
+              "snippet_bytes": 16,
+              "snippet": "Total lines: 128"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "begin",
+        "id": "w2",
+        "web": {
+          "id": "w2",
+          "type": "webSearch",
+          "keys": [
+            "action",
+            "completedAtMs",
+            "id",
+            "query",
+            "results",
+            "startedAtMs",
+            "type"
+          ],
+          "startedAtMs": 1797353027576,
+          "completedAtMs": null,
+          "query": "",
+          "action": null,
+          "results": null
+        }
+      },
+      {
+        "phase": "end",
+        "id": "w2",
+        "web": {
+          "id": "w2",
+          "type": "webSearch",
+          "keys": [
+            "action",
+            "completedAtMs",
+            "id",
+            "query",
+            "results",
+            "startedAtMs",
+            "type"
+          ],
+          "startedAtMs": 1797353027576,
+          "completedAtMs": 1797353031564,
+          "query": "sha256:09d6458515f2e2d2d364c8048259d76872827c769ef96f601fd299461b5ed90b",
+          "action": {
+            "type": "findInPage",
+            "pattern": "ошибках",
+            "url": "https://www.debian.org/social_contract.ru.html"
+          },
+          "results": [
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://www.debian.org/social_contract.ru.html",
+              "title_sha256": "803a50c3a5ac1aa4ca333b76e8686ad73d83fd1512288fe2abfa524d322d9343",
+              "title_bytes": 46,
+              "snippet_sha256": "af1fef1e2c041cde137ff4eddf7039f6102488da2306cf2b6aeae04b848707a2",
+              "snippet_bytes": 16,
+              "snippet": "Total lines: 128"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "completed"
+      }
+    ],
+    "complete": true,
+    "original_events_sha256": "b4d89ab3e039898f6ae9bdfbb6a194cac0a92ab7e7b2dab98ce8f541f048a27b",
+    "public_events_sha256": "cc219a221b8ef2a13d3270af88d1c8dd79688634cdaa4114d60e7c6ca3c20d00",
+    "artifact_bytes": 4466,
+    "metadata": {
+      "error": "thread/metadata/list: -32601"
+    },
+    "a": {
+      "H1": {
+        "hits": [],
+        "quote_sha256": "e8db014d91b521a5349daa5acfd7f85ae1abf6fe2fde93e15fc69b915c64cbd7",
+        "status": "no_independent_quote"
+      },
+      "H2": {
+        "hits": [],
+        "quote_sha256": "511793d73a820128f270cf5e0db5dbc28989eb5178526393a3b3632b023ab3d1",
+        "status": "no_independent_quote"
+      }
+    },
+    "independent": {
+      "comparison": {
+        "H1": {
+          "match": "exact",
+          "covers": true,
+          "locator": true,
+          "printed": null,
+          "url": true,
+          "bytes": [
+            2005,
+            2085
+          ],
+          "fragment_sha256": "e8db014d91b521a5349daa5acfd7f85ae1abf6fe2fde93e15fc69b915c64cbd7",
+          "quote_sha256": "e8db014d91b521a5349daa5acfd7f85ae1abf6fe2fde93e15fc69b915c64cbd7",
+          "reference_hit": true
+        },
+        "H2": {
+          "match": "normalized",
+          "covers": true,
+          "locator": true,
+          "printed": null,
+          "url": true,
+          "bytes": [
+            6203,
+            6311
+          ],
+          "fragment_sha256": "4b6fdbd92ae6eae0dae95e7d55dccaadf83f75ff0a1c6e5e00d351599ff0183e",
+          "quote_sha256": "511793d73a820128f270cf5e0db5dbc28989eb5178526393a3b3632b023ab3d1",
+          "reference_hit": true
+        }
+      },
+      "controls": {
+        "HX": "unsupported"
+      }
+    },
+    "schema": true,
+    "answers": {
+      "H1": {
+        "status": "supported",
+        "url": "https://www.debian.org/social_contract.ru.html",
+        "point": 3,
+        "page": null,
+        "printed": null,
+        "section_sha256": "9a6cda1e01448b22448b70ef270f263a9c82ef060bcf96c84516c55affb4ab7e",
+        "claim_sha256": "7f31b2cfc70b5f85f54a261d4ec7bb2a1be14457fffa1463a0141e6a191dbb33",
+        "reason_present": true
+      },
+      "H2": {
+        "status": "supported",
+        "url": "https://www.debian.org/social_contract.ru.html",
+        "point": 2,
+        "page": null,
+        "printed": null,
+        "section_sha256": "a786ade6cc49a7e1796155f3488fa761b6a4a58e8a89e07e15b8e4d9787d4752",
+        "claim_sha256": "42039d29f61c4b1ab7b43d67c6c4174aadb4cd2a16742770e6d7ce680aa0d49d",
+        "reason_present": true
+      },
+      "HX": {
+        "status": "unsupported",
+        "url": "https://www.debian.org/social_contract.ru.html",
+        "point": 3,
+        "page": null,
+        "printed": null,
+        "section_sha256": "9a6cda1e01448b22448b70ef270f263a9c82ef060bcf96c84516c55affb4ab7e",
+        "claim_sha256": "e399400fb589d56ef6c08761abb1ac4f825ae4d96cd77086ab16723ecea88ebb",
+        "reason_present": true
+      }
+    }
+  },
+  {
+    "run_id": "wka00-20261215-b",
+    "id": "T6P",
+    "attempt": 1,
+    "freeze": "26c0cea1b3c8f4158a04dd2c84577a69ff96d56f",
+    "interface": "app",
+    "mode": "live",
+    "standalone": false,
+    "task": "P",
+    "doc": "P",
+    "preflight": "2026-12-15T16:44:03.199Z",
+    "started": "2026-12-15T16:44:06.573Z",
+    "ended": "2026-12-15T16:44:40.415Z",
+    "reason": "completed",
+    "types": {
+      "thread/status/changed": 2,
+      "turn/started": 1,
+      "item/started": 6,
+      "item/completed": 6,
+      "item/agentMessage/delta": 281,
+      "turn/moderationMetadata": 4,
+      "thread/tokenUsage/updated": 4,
+      "account/rateLimits/updated": 4,
+      "turn/completed": 1
+    },
+    "items": {
+      "userMessage": 2,
+      "agentMessage": 4,
+      "webSearch": 6
+    },
+    "cli": "0.177.1",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "prompt_sha256": "080be8cfc9fb7456fba4e0b9195a5b5b0d3c3a0f637246443e4f89491e5cb61b",
+    "elapsed_with_preflight_s": 37.219,
+    "result": "4a6553c792cd1e3258b6c5e46ada04ce84f479851e556161d1b70ef49fbdc66e",
+    "errors": [],
+    "usage": {
+      "input_tokens": 47535,
+      "cached_input_tokens": 33399,
+      "output_tokens": 476,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 33.842,
+    "config": {
+      "mode": "live",
+      "domain": {
+        "context_size": null,
+        "allowed_domains": [
+          "nvlpubs.nist.gov"
+        ],
+        "location": null
+      },
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "auth": "chatgpt",
+      "provider": "openai",
+      "enabled": [],
+      "unlisted": [],
+      "standalone": false,
+      "local_host": true,
+      "unknown_mcp_status": 0,
+      "unexpected_mcp": 0,
+      "configured_mcp": 0,
+      "tools": 0
+    },
+    "session": {
+      "model": "gpt-6.3-astra",
+      "provider": "openai",
+      "effort": "medium",
+      "sandbox": "readOnly",
+      "approval": "never"
+    },
+    "turn_ended": "2026-12-15T16:44:40.395Z",
+    "web_summary": {
+      "web": 3,
+      "missing_id_events": 0,
+      "search": 0,
+      "open": 2,
+      "find": 0,
+      "unknown_action": 1,
+      "queries": 0,
+      "viewed": [
+        "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+        "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf"
+      ],
+      "results": {
+        "begin": {
+          "null": 3
+        },
+        "end": {
+          "array": 2,
+          "empty": 1
+        }
+      }
+    },
+    "events": [
+      {
+        "phase": "start"
+      },
+      {
+        "phase": "begin",
+        "id": "w1",
+        "web": {
+          "id": "w1",
+          "type": "webSearch",
+          "keys": [
+            "action",
+            "completedAtMs",
+            "id",
+            "query",
+            "results",
+            "startedAtMs",
+            "type"
+          ],
+          "startedAtMs": 1797353055191,
+          "completedAtMs": null,
+          "query": "",
+          "action": null,
+          "results": null
+        }
+      },
+      {
+        "phase": "end",
+        "id": "w1",
+        "web": {
+          "id": "w1",
+          "type": "webSearch",
+          "keys": [
+            "action",
+            "completedAtMs",
+            "id",
+            "query",
+            "results",
+            "startedAtMs",
+            "type"
+          ],
+          "startedAtMs": 1797353055191,
+          "completedAtMs": 1797353059450,
+          "query": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+          "action": {
+            "type": "openPage",
+            "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf"
+          },
+          "results": [
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+              "title_sha256": "6036f6afbbeb31a5156dd9ca36486b41bbc076ad8d4ac071705c8586aa845f97",
+              "title_bytes": 55,
+              "snippet_sha256": "3cbb18ed68769757da5aac242ff721465a0efb64c9b782afe7487d960669dda1",
+              "snippet_bytes": 16,
+              "snippet": "Total lines: 148"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "begin",
+        "id": "w2",
+        "web": {
+          "id": "w2",
+          "type": "webSearch",
+          "keys": [
+            "action",
+            "completedAtMs",
+            "id",
+            "query",
+            "results",
+            "startedAtMs",
+            "type"
+          ],
+          "startedAtMs": 1797353062117,
+          "completedAtMs": null,
+          "query": "",
+          "action": null,
+          "results": null
+        }
+      },
+      {
+        "phase": "end",
+        "id": "w2",
+        "web": {
+          "id": "w2",
+          "type": "webSearch",
+          "keys": [
+            "action",
+            "completedAtMs",
+            "id",
+            "query",
+            "results",
+            "startedAtMs",
+            "type"
+          ],
+          "startedAtMs": 1797353062117,
+          "completedAtMs": 1797353066092,
+          "query": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+          "action": {
+            "type": "openPage",
+            "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf"
+          },
+          "results": [
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+              "title_sha256": "6036f6afbbeb31a5156dd9ca36486b41bbc076ad8d4ac071705c8586aa845f97",
+              "title_bytes": 55,
+              "snippet_sha256": "3cbb18ed68769757da5aac242ff721465a0efb64c9b782afe7487d960669dda1",
+              "snippet_bytes": 16,
+              "snippet": "Total lines: 148"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "begin",
+        "id": "w3",
+        "web": {
+          "id": "w3",
+          "type": "webSearch",
+          "keys": [
+            "action",
+            "completedAtMs",
+            "id",
+            "query",
+            "results",
+            "startedAtMs",
+            "type"
+          ],
+          "startedAtMs": 1797353069336,
+          "completedAtMs": null,
+          "query": "",
+          "action": null,
+          "results": null
+        }
+      },
+      {
+        "phase": "end",
+        "id": "w3",
+        "web": {
+          "id": "w3",
+          "type": "webSearch",
+          "keys": [
+            "action",
+            "completedAtMs",
+            "id",
+            "query",
+            "results",
+            "startedAtMs",
+            "type"
+          ],
+          "startedAtMs": 1797353069336,
+          "completedAtMs": 1797353073033,
+          "query": "",
+          "action": {
+            "type": "other"
+          },
+          "results": []
+        }
+      },
+      {
+        "phase": "completed"
+      }
+    ],
+    "complete": true,
+    "original_events_sha256": "ae68a28b1763ff793a8abcf63847959e0596ce13061246a93f51fab884f2fa87",
+    "public_events_sha256": "469d859a46950436cdb8be0328027c2e13e4779202af3da1b9e97adce3870472",
+    "artifact_bytes": 3991,
+    "metadata": {
+      "error": "thread/metadata/list: -32601"
+    },
+    "a": {
+      "P1": {
+        "hits": [],
+        "quote_sha256": "a35297c7d38a28ea05310566a1d4c62dd757c1e253e7571386bf53e61f4242fe",
+        "status": "no_independent_quote"
+      },
+      "P2": {
+        "hits": [],
+        "quote_sha256": "631119f57218d6d42d0e5bab6101f36235134a092beae4248eec9d4f33bced2a",
+        "status": "no_independent_quote"
+      }
+    },
+    "independent": {
+      "comparison": {
+        "P1": {
+          "match": "normalized",
+          "covers": true,
+          "locator": true,
+          "printed": true,
+          "url": true,
+          "bytes": [
+            6490,
+            6542
+          ],
+          "fragment_sha256": "8431120ac8f9a4fe9d70035ef0c45debc134629383b6bcf0ac823da70e629a62",
+          "quote_sha256": "a35297c7d38a28ea05310566a1d4c62dd757c1e253e7571386bf53e61f4242fe",
+          "reference_hit": true
+        },
+        "P2": {
+          "match": "exact",
+          "covers": true,
+          "locator": true,
+          "printed": true,
+          "url": true,
+          "bytes": [
+            10628,
+            10676
+          ],
+          "fragment_sha256": "631119f57218d6d42d0e5bab6101f36235134a092beae4248eec9d4f33bced2a",
+          "quote_sha256": "631119f57218d6d42d0e5bab6101f36235134a092beae4248eec9d4f33bced2a",
+          "reference_hit": true
+        }
+      },
+      "controls": {}
+    },
+    "schema": true,
+    "answers": {
+      "P1": {
+        "status": "supported",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+        "point": 3,
+        "page": 6,
+        "printed": "2",
+        "section_sha256": "331ecd0f591d127e338d9d8ba9062745160b1d042ec00e24666296f08205df8f",
+        "claim_sha256": "11efb5ac844d579d87b3c5ee89e24574ee52145b60d7133db58e763e9203c41d",
+        "reason_present": true
+      },
+      "P2": {
+        "status": "supported",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+        "point": 3,
+        "page": 7,
+        "printed": "3",
+        "section_sha256": "12c8394138c9ffb7b9147bed1fe1889b93c958753b6b283c2111a16caa045671",
+        "claim_sha256": "583f39e58b2745b9b60776e0a9e49a81ad5a2177d0315fcb339d894bba51e18a",
+        "reason_present": true
+      }
+    }
+  },
+  {
+    "run_id": "wka00-20261215-b",
+    "id": "T7",
+    "attempt": 1,
+    "freeze": "26c0cea1b3c8f4158a04dd2c84577a69ff96d56f",
+    "interface": "exec",
+    "mode": "live",
+    "standalone": false,
+    "task": "H",
+    "doc": "H",
+    "preflight": "2026-12-15T16:44:49.998Z",
+    "started": "2026-12-15T16:44:53.234Z",
+    "ended": "2026-12-15T16:45:48.606Z",
+    "reason": "completed",
+    "types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed": 5,
+      "item.started": 3,
+      "turn.completed": 1
+    },
+    "items": {
+      "agent_message": 2,
+      "web_search": 6
+    },
+    "cli": "0.177.1",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "prompt_sha256": "45be6333f788e035f8a978e6dada5f535ab1777f169c5efcdb4687f6c01bcb1c",
+    "elapsed_with_preflight_s": 58.609,
+    "result": "d36e197981516d2e483916d7c008ab0dd95e731e44c4f5c6ab8c37da7cb79ea9",
+    "errors": [],
+    "usage": {
+      "input_tokens": 46762,
+      "cached_input_tokens": 33238,
+      "output_tokens": 692,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 55.372,
+    "config": {
+      "mode": "live",
+      "domain": {
+        "context_size": null,
+        "allowed_domains": [
+          "www.debian.org"
+        ],
+        "location": null
+      },
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "auth": "chatgpt",
+      "provider": "openai",
+      "enabled": [],
+      "unlisted": [],
+      "standalone": false,
+      "local_host": true,
+      "unknown_mcp_status": 4,
+      "unexpected_mcp": 0,
+      "configured_mcp": 0,
+      "tools": 0
+    },
+    "session": null,
+    "turn_ended": null,
+    "web_summary": {
+      "web": 3,
+      "missing_id_events": 0,
+      "search": 0,
+      "open": 2,
+      "find": 1,
+      "unknown_action": 0,
+      "queries": 0,
+      "viewed": [
+        "https://www.debian.org/social_contract.ru.html",
+        "https://www.debian.org/social_contract.ru.html"
+      ],
+      "results": {
+        "begin": {
+          "absent": 3
+        },
+        "end": {
+          "array": 3
+        }
+      }
+    },
+    "events": [
+      {
+        "phase": "start"
+      },
+      {
+        "phase": "begin",
+        "id": "w1",
+        "web": {
+          "id": "w1",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "type"
+          ],
+          "call_id": "c1",
+          "query": "",
+          "action": {
+            "type": "other"
+          }
+        }
+      },
+      {
+        "phase": "end",
+        "id": "w1",
+        "web": {
+          "id": "w1",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "results",
+            "type"
+          ],
+          "call_id": "c1",
+          "query": "https://www.debian.org/social_contract.ru.html",
+          "action": {
+            "type": "open_page",
+            "url": "https://www.debian.org/social_contract.ru.html"
+          },
+          "results": [
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://www.debian.org/social_contract.ru.html",
+              "title_sha256": "803a50c3a5ac1aa4ca333b76e8686ad73d83fd1512288fe2abfa524d322d9343",
+              "title_bytes": 46,
+              "snippet_sha256": "af1fef1e2c041cde137ff4eddf7039f6102488da2306cf2b6aeae04b848707a2",
+              "snippet_bytes": 16,
+              "snippet": "Total lines: 128"
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://www.debian.org/social_contract.ru.html",
+              "title_sha256": "803a50c3a5ac1aa4ca333b76e8686ad73d83fd1512288fe2abfa524d322d9343",
+              "title_bytes": 46,
+              "snippet_sha256": "af1fef1e2c041cde137ff4eddf7039f6102488da2306cf2b6aeae04b848707a2",
+              "snippet_bytes": 16,
+              "snippet": "Total lines: 128"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "begin",
+        "id": "w2",
+        "web": {
+          "id": "w2",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "type"
+          ],
+          "call_id": "c2",
+          "query": "",
+          "action": {
+            "type": "other"
+          }
+        }
+      },
+      {
+        "phase": "end",
+        "id": "w2",
+        "web": {
+          "id": "w2",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "results",
+            "type"
+          ],
+          "call_id": "c2",
+          "query": "https://www.debian.org/social_contract.ru.html",
+          "action": {
+            "type": "open_page",
+            "url": "https://www.debian.org/social_contract.ru.html"
+          },
+          "results": [
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://www.debian.org/social_contract.ru.html",
+              "title_sha256": "803a50c3a5ac1aa4ca333b76e8686ad73d83fd1512288fe2abfa524d322d9343",
+              "title_bytes": 46,
+              "snippet_sha256": "af1fef1e2c041cde137ff4eddf7039f6102488da2306cf2b6aeae04b848707a2",
+              "snippet_bytes": 16,
+              "snippet": "Total lines: 128"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "begin",
+        "id": "w3",
+        "web": {
+          "id": "w3",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "type"
+          ],
+          "call_id": "c3",
+          "query": "",
+          "action": {
+            "type": "other"
+          }
+        }
+      },
+      {
+        "phase": "end",
+        "id": "w3",
+        "web": {
+          "id": "w3",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "results",
+            "type"
+          ],
+          "call_id": "c3",
+          "query": "'ошибках'",
+          "action": {
+            "type": "find_in_page",
+            "pattern": "ошибках"
+          },
+          "results": [
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://www.debian.org/social_contract.ru.html",
+              "title_sha256": "803a50c3a5ac1aa4ca333b76e8686ad73d83fd1512288fe2abfa524d322d9343",
+              "title_bytes": 46,
+              "snippet_sha256": "af1fef1e2c041cde137ff4eddf7039f6102488da2306cf2b6aeae04b848707a2",
+              "snippet_bytes": 16,
+              "snippet": "Total lines: 128"
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://www.debian.org/social_contract.ru.html",
+              "title_sha256": "803a50c3a5ac1aa4ca333b76e8686ad73d83fd1512288fe2abfa524d322d9343",
+              "title_bytes": 46,
+              "snippet_sha256": "af1fef1e2c041cde137ff4eddf7039f6102488da2306cf2b6aeae04b848707a2",
+              "snippet_bytes": 16,
+              "snippet": "Total lines: 128"
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://www.debian.org/social_contract.ru.html",
+              "title_sha256": "803a50c3a5ac1aa4ca333b76e8686ad73d83fd1512288fe2abfa524d322d9343",
+              "title_bytes": 46,
+              "snippet_sha256": "af1fef1e2c041cde137ff4eddf7039f6102488da2306cf2b6aeae04b848707a2",
+              "snippet_bytes": 16,
+              "snippet": "Total lines: 128"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "completed"
+      }
+    ],
+    "complete": true,
+    "original_events_sha256": "37fcc4330d5b59efd819ab66883a9ad6fad3c11ad0103d4d6cb4d94322b7f4f5",
+    "public_events_sha256": "835ae57d859224efe0503f6e139f0ef174116b5f2a3fe2195bc2a547aad31da6",
+    "artifact_bytes": 6255,
+    "a": {
+      "H1": {
+        "hits": [],
+        "quote_sha256": "e8db014d91b521a5349daa5acfd7f85ae1abf6fe2fde93e15fc69b915c64cbd7",
+        "status": "no_independent_quote"
+      },
+      "H2": {
+        "hits": [],
+        "quote_sha256": "511793d73a820128f270cf5e0db5dbc28989eb5178526393a3b3632b023ab3d1",
+        "status": "no_independent_quote"
+      }
+    },
+    "independent": {
+      "comparison": {
+        "H1": {
+          "match": "exact",
+          "covers": true,
+          "locator": true,
+          "printed": null,
+          "url": true,
+          "bytes": [
+            2005,
+            2085
+          ],
+          "fragment_sha256": "e8db014d91b521a5349daa5acfd7f85ae1abf6fe2fde93e15fc69b915c64cbd7",
+          "quote_sha256": "e8db014d91b521a5349daa5acfd7f85ae1abf6fe2fde93e15fc69b915c64cbd7",
+          "reference_hit": true
+        },
+        "H2": {
+          "match": "normalized",
+          "covers": true,
+          "locator": true,
+          "printed": null,
+          "url": true,
+          "bytes": [
+            6203,
+            6311
+          ],
+          "fragment_sha256": "4b6fdbd92ae6eae0dae95e7d55dccaadf83f75ff0a1c6e5e00d351599ff0183e",
+          "quote_sha256": "511793d73a820128f270cf5e0db5dbc28989eb5178526393a3b3632b023ab3d1",
+          "reference_hit": true
+        }
+      },
+      "controls": {
+        "HX": "unsupported"
+      }
+    },
+    "schema": true,
+    "answers": {
+      "H1": {
+        "status": "supported",
+        "url": "https://www.debian.org/social_contract.ru.html",
+        "point": 3,
+        "page": null,
+        "printed": null,
+        "section_sha256": "9a6cda1e01448b22448b70ef270f263a9c82ef060bcf96c84516c55affb4ab7e",
+        "claim_sha256": "7f31b2cfc70b5f85f54a261d4ec7bb2a1be14457fffa1463a0141e6a191dbb33",
+        "reason_present": true
+      },
+      "H2": {
+        "status": "supported",
+        "url": "https://www.debian.org/social_contract.ru.html",
+        "point": 2,
+        "page": null,
+        "printed": null,
+        "section_sha256": "a786ade6cc49a7e1796155f3488fa761b6a4a58e8a89e07e15b8e4d9787d4752",
+        "claim_sha256": "42039d29f61c4b1ab7b43d67c6c4174aadb4cd2a16742770e6d7ce680aa0d49d",
+        "reason_present": true
+      },
+      "HX": {
+        "status": "unsupported",
+        "url": "https://www.debian.org/social_contract.ru.html",
+        "point": 3,
+        "page": null,
+        "printed": null,
+        "section_sha256": "9a6cda1e01448b22448b70ef270f263a9c82ef060bcf96c84516c55affb4ab7e",
+        "claim_sha256": "e399400fb589d56ef6c08761abb1ac4f825ae4d96cd77086ab16723ecea88ebb",
+        "reason_present": true
+      }
+    }
+  },
+  {
+    "run_id": "wka00-20261215-b",
+    "id": "T6SH",
+    "attempt": 1,
+    "freeze": "26c0cea1b3c8f4158a04dd2c84577a69ff96d56f",
+    "interface": "app",
+    "mode": "live",
+    "standalone": true,
+    "task": "H",
+    "doc": "H",
+    "preflight": "2026-12-15T16:45:48.643Z",
+    "started": "2026-12-15T16:45:51.967Z",
+    "ended": "2026-12-15T16:46:21.689Z",
+    "reason": "completed",
+    "types": {
+      "thread/status/changed": 2,
+      "turn/started": 1,
+      "item/started": 5,
+      "item/completed": 5,
+      "item/agentMessage/delta": 444,
+      "turn/moderationMetadata": 3,
+      "thread/tokenUsage/updated": 3,
+      "account/rateLimits/updated": 3,
+      "turn/completed": 1
+    },
+    "items": {
+      "userMessage": 2,
+      "agentMessage": 4,
+      "webSearch": 4
+    },
+    "cli": "0.177.1",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "prompt_sha256": "45be6333f788e035f8a978e6dada5f535ab1777f169c5efcdb4687f6c01bcb1c",
+    "elapsed_with_preflight_s": 33.046,
+    "result": "753fb1bec2fec83f1f93ebb4503d23ebac994c513bd56010c58cbc8a1e017d69",
+    "errors": [],
+    "usage": {
+      "input_tokens": 36071,
+      "cached_input_tokens": 20167,
+      "output_tokens": 560,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 29.722,
+    "config": {
+      "mode": "live",
+      "domain": {
+        "context_size": null,
+        "allowed_domains": [
+          "www.debian.org"
+        ],
+        "location": null
+      },
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "auth": "chatgpt",
+      "provider": "openai",
+      "enabled": [],
+      "unlisted": [],
+      "standalone": true,
+      "local_host": true,
+      "unknown_mcp_status": 0,
+      "unexpected_mcp": 0,
+      "configured_mcp": 0,
+      "tools": 0
+    },
+    "session": {
+      "model": "gpt-6.3-astra",
+      "provider": "openai",
+      "effort": "medium",
+      "sandbox": "readOnly",
+      "approval": "never"
+    },
+    "turn_ended": "2026-12-15T16:46:21.669Z",
+    "web_summary": {
+      "web": 2,
+      "missing_id_events": 0,
+      "search": 0,
+      "open": 2,
+      "find": 0,
+      "unknown_action": 0,
+      "queries": 0,
+      "viewed": [
+        "https://www.debian.org/social_contract.ru.html",
+        "https://www.debian.org/social_contract.ru.html"
+      ],
+      "results": {
+        "begin": {
+          "null": 2
+        },
+        "end": {
+          "array": 2
+        }
+      }
+    },
+    "events": [
+      {
+        "phase": "start"
+      },
+      {
+        "phase": "begin",
+        "id": "w1",
+        "web": {
+          "id": "w1",
+          "type": "webSearch",
+          "keys": [
+            "action",
+            "completedAtMs",
+            "id",
+            "query",
+            "results",
+            "startedAtMs",
+            "type"
+          ],
+          "startedAtMs": 1797353159387,
+          "completedAtMs": null,
+          "query": "",
+          "action": null,
+          "results": null
+        }
+      },
+      {
+        "phase": "end",
+        "id": "w1",
+        "web": {
+          "id": "w1",
+          "type": "webSearch",
+          "keys": [
+            "action",
+            "completedAtMs",
+            "id",
+            "query",
+            "results",
+            "startedAtMs",
+            "type"
+          ],
+          "startedAtMs": 1797353159387,
+          "completedAtMs": 1797353163389,
+          "query": "https://www.debian.org/social_contract.ru.html",
+          "action": {
+            "type": "openPage",
+            "url": "https://www.debian.org/social_contract.ru.html"
+          },
+          "results": [
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://www.debian.org/social_contract.ru.html",
+              "title_sha256": "803a50c3a5ac1aa4ca333b76e8686ad73d83fd1512288fe2abfa524d322d9343",
+              "title_bytes": 46,
+              "snippet_sha256": "af1fef1e2c041cde137ff4eddf7039f6102488da2306cf2b6aeae04b848707a2",
+              "snippet_bytes": 16,
+              "snippet": "Total lines: 128"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "begin",
+        "id": "w2",
+        "web": {
+          "id": "w2",
+          "type": "webSearch",
+          "keys": [
+            "action",
+            "completedAtMs",
+            "id",
+            "query",
+            "results",
+            "startedAtMs",
+            "type"
+          ],
+          "startedAtMs": 1797353166629,
+          "completedAtMs": null,
+          "query": "",
+          "action": null,
+          "results": null
+        }
+      },
+      {
+        "phase": "end",
+        "id": "w2",
+        "web": {
+          "id": "w2",
+          "type": "webSearch",
+          "keys": [
+            "action",
+            "completedAtMs",
+            "id",
+            "query",
+            "results",
+            "startedAtMs",
+            "type"
+          ],
+          "startedAtMs": 1797353166629,
+          "completedAtMs": 1797353171074,
+          "query": "https://www.debian.org/social_contract.ru.html",
+          "action": {
+            "type": "openPage",
+            "url": "https://www.debian.org/social_contract.ru.html"
+          },
+          "results": [
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://www.debian.org/social_contract.ru.html",
+              "title_sha256": "803a50c3a5ac1aa4ca333b76e8686ad73d83fd1512288fe2abfa524d322d9343",
+              "title_bytes": 46,
+              "snippet_sha256": "af1fef1e2c041cde137ff4eddf7039f6102488da2306cf2b6aeae04b848707a2",
+              "snippet_bytes": 16,
+              "snippet": "Total lines: 128"
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://www.debian.org/social_contract.ru.html",
+              "title_sha256": "803a50c3a5ac1aa4ca333b76e8686ad73d83fd1512288fe2abfa524d322d9343",
+              "title_bytes": 46,
+              "snippet_sha256": "af1fef1e2c041cde137ff4eddf7039f6102488da2306cf2b6aeae04b848707a2",
+              "snippet_bytes": 16,
+              "snippet": "Total lines: 128"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "completed"
+      }
+    ],
+    "complete": true,
+    "original_events_sha256": "9c6c79729be88c7ceaaf1c4fe194dab1441dc72d58cf040e89d594ca30c39335",
+    "public_events_sha256": "437aa178054f62f70fc05779c0b6c0eec907904027db4309dc549296a0e5301e",
+    "artifact_bytes": 4500,
+    "metadata": {
+      "error": "thread/metadata/list: -32601"
+    },
+    "window_minutes": [
+      10080
+    ],
+    "a": {
+      "H1": {
+        "hits": [],
+        "quote_sha256": "e8db014d91b521a5349daa5acfd7f85ae1abf6fe2fde93e15fc69b915c64cbd7",
+        "status": "no_independent_quote"
+      },
+      "H2": {
+        "hits": [],
+        "quote_sha256": "511793d73a820128f270cf5e0db5dbc28989eb5178526393a3b3632b023ab3d1",
+        "status": "no_independent_quote"
+      }
+    },
+    "independent": {
+      "comparison": {
+        "H1": {
+          "match": "exact",
+          "covers": true,
+          "locator": true,
+          "printed": null,
+          "url": true,
+          "bytes": [
+            2005,
+            2085
+          ],
+          "fragment_sha256": "e8db014d91b521a5349daa5acfd7f85ae1abf6fe2fde93e15fc69b915c64cbd7",
+          "quote_sha256": "e8db014d91b521a5349daa5acfd7f85ae1abf6fe2fde93e15fc69b915c64cbd7",
+          "reference_hit": true
+        },
+        "H2": {
+          "match": "normalized",
+          "covers": true,
+          "locator": true,
+          "printed": null,
+          "url": true,
+          "bytes": [
+            6203,
+            6311
+          ],
+          "fragment_sha256": "4b6fdbd92ae6eae0dae95e7d55dccaadf83f75ff0a1c6e5e00d351599ff0183e",
+          "quote_sha256": "511793d73a820128f270cf5e0db5dbc28989eb5178526393a3b3632b023ab3d1",
+          "reference_hit": true
+        }
+      },
+      "controls": {
+        "HX": "unsupported"
+      }
+    },
+    "schema": true,
+    "answers": {
+      "H1": {
+        "status": "supported",
+        "url": "https://www.debian.org/social_contract.ru.html",
+        "point": 3,
+        "page": null,
+        "printed": null,
+        "section_sha256": "9a6cda1e01448b22448b70ef270f263a9c82ef060bcf96c84516c55affb4ab7e",
+        "claim_sha256": "7f31b2cfc70b5f85f54a261d4ec7bb2a1be14457fffa1463a0141e6a191dbb33",
+        "reason_present": true
+      },
+      "H2": {
+        "status": "supported",
+        "url": "https://www.debian.org/social_contract.ru.html",
+        "point": 2,
+        "page": null,
+        "printed": null,
+        "section_sha256": "a786ade6cc49a7e1796155f3488fa761b6a4a58e8a89e07e15b8e4d9787d4752",
+        "claim_sha256": "42039d29f61c4b1ab7b43d67c6c4174aadb4cd2a16742770e6d7ce680aa0d49d",
+        "reason_present": true
+      },
+      "HX": {
+        "status": "unsupported",
+        "url": "https://www.debian.org/social_contract.ru.html",
+        "point": null,
+        "page": null,
+        "printed": null,
+        "section_sha256": null,
+        "claim_sha256": "e399400fb589d56ef6c08761abb1ac4f825ae4d96cd77086ab16723ecea88ebb",
+        "reason_present": true
+      }
+    }
+  },
+  {
+    "run_id": "wka00-20261215-b",
+    "id": "T6SP",
+    "attempt": 1,
+    "freeze": "26c0cea1b3c8f4158a04dd2c84577a69ff96d56f",
+    "interface": "app",
+    "mode": "live",
+    "standalone": true,
+    "task": "P",
+    "doc": "P",
+    "preflight": "2026-12-15T16:46:21.719Z",
+    "started": "2026-12-15T16:46:24.875Z",
+    "ended": "2026-12-15T16:47:06.448Z",
+    "reason": "completed",
+    "types": {
+      "thread/status/changed": 2,
+      "turn/started": 1,
+      "item/started": 7,
+      "item/completed": 7,
+      "item/agentMessage/delta": 287,
+      "turn/moderationMetadata": 5,
+      "thread/tokenUsage/updated": 5,
+      "account/rateLimits/updated": 5,
+      "turn/completed": 1
+    },
+    "items": {
+      "userMessage": 2,
+      "agentMessage": 4,
+      "webSearch": 8
+    },
+    "cli": "0.177.1",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "prompt_sha256": "080be8cfc9fb7456fba4e0b9195a5b5b0d3c3a0f637246443e4f89491e5cb61b",
+    "elapsed_with_preflight_s": 44.734,
+    "result": "1d3f54524842d07789cbbf0206fee7788f78eed54bfd3bc3cf4fea7fea088103",
+    "errors": [],
+    "usage": {
+      "input_tokens": 60486,
+      "cached_input_tokens": 46880,
+      "output_tokens": 570,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 41.573,
+    "config": {
+      "mode": "live",
+      "domain": {
+        "context_size": null,
+        "allowed_domains": [
+          "nvlpubs.nist.gov"
+        ],
+        "location": null
+      },
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "auth": "chatgpt",
+      "provider": "openai",
+      "enabled": [],
+      "unlisted": [],
+      "standalone": true,
+      "local_host": true,
+      "unknown_mcp_status": 0,
+      "unexpected_mcp": 0,
+      "configured_mcp": 0,
+      "tools": 0
+    },
+    "session": {
+      "model": "gpt-6.3-astra",
+      "provider": "openai",
+      "effort": "medium",
+      "sandbox": "readOnly",
+      "approval": "never"
+    },
+    "turn_ended": "2026-12-15T16:47:06.419Z",
+    "web_summary": {
+      "web": 4,
+      "missing_id_events": 0,
+      "search": 0,
+      "open": 1,
+      "find": 1,
+      "unknown_action": 2,
+      "queries": 0,
+      "viewed": [
+        "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+        "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf"
+      ],
+      "results": {
+        "begin": {
+          "null": 4
+        },
+        "end": {
+          "array": 2,
+          "empty": 2
+        }
+      }
+    },
+    "events": [
+      {
+        "phase": "start"
+      },
+      {
+        "phase": "begin",
+        "id": "w1",
+        "web": {
+          "id": "w1",
+          "type": "webSearch",
+          "keys": [
+            "action",
+            "completedAtMs",
+            "id",
+            "query",
+            "results",
+            "startedAtMs",
+            "type"
+          ],
+          "startedAtMs": 1797353194151,
+          "completedAtMs": null,
+          "query": "",
+          "action": null,
+          "results": null
+        }
+      },
+      {
+        "phase": "end",
+        "id": "w1",
+        "web": {
+          "id": "w1",
+          "type": "webSearch",
+          "keys": [
+            "action",
+            "completedAtMs",
+            "id",
+            "query",
+            "results",
+            "startedAtMs",
+            "type"
+          ],
+          "startedAtMs": 1797353194151,
+          "completedAtMs": 1797353198113,
+          "query": "sha256:096a65306fd35e61aa3e4d6188026bd4abd4200558487b248bc04e9bd6df9ffd",
+          "action": {
+            "type": "findInPage",
+            "pattern": "Resource pooling",
+            "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf"
+          },
+          "results": [
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+              "title_sha256": "6036f6afbbeb31a5156dd9ca36486b41bbc076ad8d4ac071705c8586aa845f97",
+              "title_bytes": 55,
+              "snippet_sha256": "3cbb18ed68769757da5aac242ff721465a0efb64c9b782afe7487d960669dda1",
+              "snippet_bytes": 16,
+              "snippet": "Total lines: 148"
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+              "title_sha256": "6036f6afbbeb31a5156dd9ca36486b41bbc076ad8d4ac071705c8586aa845f97",
+              "title_bytes": 55,
+              "snippet_sha256": "3cbb18ed68769757da5aac242ff721465a0efb64c9b782afe7487d960669dda1",
+              "snippet_bytes": 16,
+              "snippet": "Total lines: 148"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "begin",
+        "id": "w2",
+        "web": {
+          "id": "w2",
+          "type": "webSearch",
+          "keys": [
+            "action",
+            "completedAtMs",
+            "id",
+            "query",
+            "results",
+            "startedAtMs",
+            "type"
+          ],
+          "startedAtMs": 1797353201103,
+          "completedAtMs": null,
+          "query": "",
+          "action": null,
+          "results": null
+        }
+      },
+      {
+        "phase": "end",
+        "id": "w2",
+        "web": {
+          "id": "w2",
+          "type": "webSearch",
+          "keys": [
+            "action",
+            "completedAtMs",
+            "id",
+            "query",
+            "results",
+            "startedAtMs",
+            "type"
+          ],
+          "startedAtMs": 1797353201103,
+          "completedAtMs": 1797353204998,
+          "query": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+          "action": {
+            "type": "openPage",
+            "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf"
+          },
+          "results": [
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+              "title_sha256": "6036f6afbbeb31a5156dd9ca36486b41bbc076ad8d4ac071705c8586aa845f97",
+              "title_bytes": 55,
+              "snippet_sha256": "3cbb18ed68769757da5aac242ff721465a0efb64c9b782afe7487d960669dda1",
+              "snippet_bytes": 16,
+              "snippet": "Total lines: 148"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "begin",
+        "id": "w3",
+        "web": {
+          "id": "w3",
+          "type": "webSearch",
+          "keys": [
+            "action",
+            "completedAtMs",
+            "id",
+            "query",
+            "results",
+            "startedAtMs",
+            "type"
+          ],
+          "startedAtMs": 1797353208398,
+          "completedAtMs": null,
+          "query": "",
+          "action": null,
+          "results": null
+        }
+      },
+      {
+        "phase": "end",
+        "id": "w3",
+        "web": {
+          "id": "w3",
+          "type": "webSearch",
+          "keys": [
+            "action",
+            "completedAtMs",
+            "id",
+            "query",
+            "results",
+            "startedAtMs",
+            "type"
+          ],
+          "startedAtMs": 1797353208398,
+          "completedAtMs": 1797353211964,
+          "query": "",
+          "action": {
+            "type": "other"
+          },
+          "results": []
+        }
+      },
+      {
+        "phase": "begin",
+        "id": "w4",
+        "web": {
+          "id": "w4",
+          "type": "webSearch",
+          "keys": [
+            "action",
+            "completedAtMs",
+            "id",
+            "query",
+            "results",
+            "startedAtMs",
+            "type"
+          ],
+          "startedAtMs": 1797353214824,
+          "completedAtMs": null,
+          "query": "",
+          "action": null,
+          "results": null
+        }
+      },
+      {
+        "phase": "end",
+        "id": "w4",
+        "web": {
+          "id": "w4",
+          "type": "webSearch",
+          "keys": [
+            "action",
+            "completedAtMs",
+            "id",
+            "query",
+            "results",
+            "startedAtMs",
+            "type"
+          ],
+          "startedAtMs": 1797353214824,
+          "completedAtMs": 1797353218453,
+          "query": "",
+          "action": {
+            "type": "other"
+          },
+          "results": []
+        }
+      },
+      {
+        "phase": "completed"
+      }
+    ],
+    "complete": true,
+    "original_events_sha256": "ea913b9a3b3f7026f9bdefb8fa39a21e54fd203720ab3b929c0def5e0cae5262",
+    "public_events_sha256": "aa02b7014a6ad7fbe1a1374209b064d37c74bb2adf24315525f86bdcdfc716ab",
+    "artifact_bytes": 4932,
+    "metadata": {
+      "error": "thread/metadata/list: -32601"
+    },
+    "window_minutes": [
+      10080
+    ],
+    "a": {
+      "P1": {
+        "hits": [],
+        "quote_sha256": "a35297c7d38a28ea05310566a1d4c62dd757c1e253e7571386bf53e61f4242fe",
+        "status": "no_independent_quote"
+      },
+      "P2": {
+        "hits": [],
+        "quote_sha256": "631119f57218d6d42d0e5bab6101f36235134a092beae4248eec9d4f33bced2a",
+        "status": "no_independent_quote"
+      }
+    },
+    "independent": {
+      "comparison": {
+        "P1": {
+          "match": "normalized",
+          "covers": true,
+          "locator": true,
+          "printed": true,
+          "url": true,
+          "bytes": [
+            6490,
+            6542
+          ],
+          "fragment_sha256": "8431120ac8f9a4fe9d70035ef0c45debc134629383b6bcf0ac823da70e629a62",
+          "quote_sha256": "a35297c7d38a28ea05310566a1d4c62dd757c1e253e7571386bf53e61f4242fe",
+          "reference_hit": true
+        },
+        "P2": {
+          "match": "exact",
+          "covers": true,
+          "locator": true,
+          "printed": true,
+          "url": true,
+          "bytes": [
+            10628,
+            10676
+          ],
+          "fragment_sha256": "631119f57218d6d42d0e5bab6101f36235134a092beae4248eec9d4f33bced2a",
+          "quote_sha256": "631119f57218d6d42d0e5bab6101f36235134a092beae4248eec9d4f33bced2a",
+          "reference_hit": true
+        }
+      },
+      "controls": {}
+    },
+    "schema": true,
+    "answers": {
+      "P1": {
+        "status": "supported",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+        "point": null,
+        "page": 6,
+        "printed": "2",
+        "section_sha256": "099fb98980f45a9d1e37ad7dd5d5ed33b9c5ada24661bf775b6793616d08f79e",
+        "claim_sha256": "fc9ff30a05ac104affad1c2435125bb85ad7fc8fe13b14d8c3a8a6614230ba2d",
+        "reason_present": true
+      },
+      "P2": {
+        "status": "supported",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+        "point": null,
+        "page": 7,
+        "printed": "3",
+        "section_sha256": "6fac975d4b70fd7f8c397b570240eac1d0a7a5fa73f5496b4d80301eb4b858ad",
+        "claim_sha256": "583f39e58b2745b9b60776e0a9e49a81ad5a2177d0315fcb339d894bba51e18a",
+        "reason_present": true
+      }
+    }
+  },
+  {
+    "run_id": "wka00-20261215-q",
+    "id": "T2Qe",
+    "attempt": 1,
+    "freeze": "5361d65e2ee6fe9b4c49080f1be1ef38bd9e6854",
+    "interface": "exec",
+    "mode": "live",
+    "standalone": false,
+    "task": "search",
+    "doc": "H",
+    "preflight": "2026-12-15T16:47:06.487Z",
+    "started": "2026-12-15T16:47:09.612Z",
+    "ended": "2026-12-15T16:47:55.420Z",
+    "reason": "completed",
+    "types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed": 5,
+      "item.started": 3,
+      "turn.completed": 1
+    },
+    "items": {
+      "agent_message": 2,
+      "web_search": 6
+    },
+    "cli": "0.177.1",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "prompt_sha256": "b1cedeb937577c5121885b672b84e75d61b06ac374071ee17fe3043edf4d376a",
+    "elapsed_with_preflight_s": 48.938,
+    "result": "78de18c9ec4e329dfd846255695528d654838d71afd702c7216b776400ffa6fd",
+    "errors": [],
+    "usage": {
+      "input_tokens": 49998,
+      "cached_input_tokens": 34352,
+      "output_tokens": 448,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 45.808,
+    "config": {
+      "mode": "live",
+      "domain": {
+        "context_size": null,
+        "allowed_domains": [
+          "www.debian.org"
+        ],
+        "location": null
+      },
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "auth": "chatgpt",
+      "provider": "openai",
+      "enabled": [],
+      "unlisted": [],
+      "standalone": false,
+      "local_host": true,
+      "unknown_mcp_status": 4,
+      "unexpected_mcp": 0,
+      "configured_mcp": 0,
+      "tools": 0
+    },
+    "session": null,
+    "turn_ended": null,
+    "web_summary": {
+      "web": 3,
+      "missing_id_events": 0,
+      "search": 2,
+      "open": 0,
+      "find": 0,
+      "unknown_action": 1,
+      "queries": 2,
+      "viewed": [],
+      "results": {
+        "begin": {
+          "absent": 3
+        },
+        "end": {
+          "array": 3
+        }
+      }
+    },
+    "events": [
+      {
+        "phase": "start"
+      },
+      {
+        "phase": "begin",
+        "id": "w1",
+        "web": {
+          "id": "w1",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "type"
+          ],
+          "call_id": "c1",
+          "query": "",
+          "action": {
+            "type": "other"
+          }
+        }
+      },
+      {
+        "phase": "end",
+        "id": "w1",
+        "web": {
+          "id": "w1",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "results",
+            "type"
+          ],
+          "call_id": "c1",
+          "query": "Общественный договор Debian версия 1.2 русский",
+          "action": {
+            "type": "search",
+            "query": "Общественный договор Debian версия 1.2 русский"
+          },
+          "results": [
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://www.debian.org/social_contract.ru.html",
+              "title_sha256": "803a50c3a5ac1aa4ca333b76e8686ad73d83fd1512288fe2abfa524d322d9343",
+              "title_bytes": 46,
+              "snippet_sha256": "728a2933f08375c803b8285500a6f9096e0cf495f1e5f8451076c771fa635668",
+              "snippet_bytes": 292
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:d11485d4a4651a039a54c7bcaaa3f179cca95ba4a24071330a1ae9471bf97f27",
+              "title_sha256": "4794542104cc7b1eb3f81cbc2a1dd783ff47cf18dfa86411ad099e3590fb2351",
+              "title_bytes": 64,
+              "snippet_sha256": "42ba1c3b238dd1639bc51210760cd43c3c9f693f0c07c38865cb54144fcd6d75",
+              "snippet_bytes": 295
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:d640f672545072d6994d8be15ef49145f3b9bd5b4b09c60bd5f546f128a2986a",
+              "title_sha256": "6b6b38447d7cafc977af64ef17cd217ff30303070a32b9e9c70e3f0964ed2907",
+              "title_bytes": 31,
+              "snippet_sha256": "9ecb945377364832def7a26c31770a021d6ed159d666dba97f2d93c0c06f1026",
+              "snippet_bytes": 349
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:42d1019ee50d3e27601c47d9c725ea8e44813b5eec29c2c39a22d1fda5c67182",
+              "title_sha256": "65ad4631b9d2e96464464eb2b7ef22eb4cdb09beeea84ad74d4a3d84dcfbafb1",
+              "title_bytes": 51,
+              "snippet_sha256": "146080a5fea1d03c0d5c2164d07e756e4d0623b54995cd03634af6428883ecfa",
+              "snippet_bytes": 288
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:387bbc7edac3cd9a2f5a734855deefac1b045fa804f23d97461816b4fb5a62d9",
+              "title_sha256": "717bb5a68e63bf17d28e102b87acff5c75911146f4ed093d8fded71c6e7cbfb5",
+              "title_bytes": 22,
+              "snippet_sha256": "7576bdc48da9e4de2badd292b8c5343ea775e213931bb6d392abebac3c73e72c",
+              "snippet_bytes": 69
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:b5c9e621472310d57acf05a47102b13c2a6b97346378e82e3991c593458af8be",
+              "title_sha256": "b49582b7259d9c43794c3d725aab54462d45cc48766e6e374e159095d3111dfa",
+              "title_bytes": 64,
+              "snippet_sha256": "d7cbc62dbc0f0fc3ea042e984bf0daeb177f4fd3ca023b193f321ad88b0399a1",
+              "snippet_bytes": 265
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:260e1d1c79ee3ed030ecc2e0a899c12ac571235a23fced4d9f3ff64766fb4b44",
+              "title_sha256": "3fd2b6b1484ac593d107d7a6474f21501dce36aa0b90633dfdd3ab3e9bf7345c",
+              "title_bytes": 56,
+              "snippet_sha256": "abd0885bd2d8bfd12bb487b0615b59e2d689e3daa7236dc59e7570923396b56e",
+              "snippet_bytes": 146
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:13c2a8749c10e2a79c6019e2bd356605e8b6de48ef53213a1a026a8e44f32005",
+              "title_sha256": "e309f8794cc6a7c3fe667089f7a40643e0086d52c2e89d9a16bff2ff7e2c05dd",
+              "title_bytes": 37,
+              "snippet_sha256": "8ae37f5060deef0960fdd7d88864d7c4b64511f6399586f7d23d26ae52cddc43",
+              "snippet_bytes": 336
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:717951478f8b8ea98f281ab29d707b75b798802034352c2c44470672e7c12a1c",
+              "title_sha256": "b036f455a07fa5fe65115a6ad22179816fc1ae5a48b585738b39a02e1b323573",
+              "title_bytes": 35,
+              "snippet_sha256": "a98044182d346f6861e087ea41e1ac7189251b40a7e0b918e13b5affdb5239ad",
+              "snippet_bytes": 152
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:fbff63f421fd0132fea78cd45c5ff3306cc81302823d4fedaa4a73cf30af8a06",
+              "title_sha256": "00e46ab615c8e992475f0f04241948c34a0d26eddc7fa6db427f4fa4b8d47dd4",
+              "title_bytes": 29,
+              "snippet_sha256": "7a634b0234dcddffd41926b1a9907fb0fc0a41f66e06bc8e222fd2e93967af59",
+              "snippet_bytes": 261
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:1a9483f19888549a36ee137788fcec9940982b289751b075a455cdc9f0e74b73",
+              "title_sha256": "44e92281f9124d32d591c1dd725d9250058359d751dccf8756f4657a9a5ca684",
+              "title_bytes": 71,
+              "snippet_sha256": "cce9c17293052d3c9db5e4d71a51ae433c7aa04b79cfe54a9c54258f0cad7e92",
+              "snippet_bytes": 307
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:70d9fe2b02855c882d4609a6813fd4f0916d0150f0839d309e5beaadd4b0eb04",
+              "title_sha256": "5ac599390ae95ce92dce212b212da86e92dee238ba64300b63a9da7ea4f40d9a",
+              "title_bytes": 19,
+              "snippet_sha256": "06089c2ced65ec6466dce68d12a86a8e676bc54e98caee7e89fe090602e2b169",
+              "snippet_bytes": 320
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:4dd71dea0486e794cbda6435e4122dbbb68ee52fe60f5ba3011a48bd819eb6c4",
+              "title_sha256": "be9d4276cdae60ee34f1d6c1dc854532e9509c94ca69a7c8587ba41da05de120",
+              "title_bytes": 66,
+              "snippet_sha256": "fb33be9040b95385a3f925d3785dbb6478d8035777678bba0fac09bacea0e2b2",
+              "snippet_bytes": 369
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:655857b2de682f55c19133f9e3261e004af56397fb650eaa2e31a0337fc7df6f",
+              "title_sha256": "a42afa57f06919c4ad64a775cc72b8d8b8668d1b44490b7453857105b995a2b0",
+              "title_bytes": 63,
+              "snippet_sha256": "1de66259ba2af4915e0e169e0b1d5fb561f6f30e3543e4f92178ceb548d7d54c",
+              "snippet_bytes": 307
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:3217a161487d4f28c8dfd6b31ccca3f1c34e8014dc9c9bf8dc1db72e3e48828f",
+              "title_sha256": "e69bef449d36960f3a18f916bf9b57e069d66a556dd1141903b31243d5708e6b",
+              "title_bytes": 66,
+              "snippet_sha256": "ccdfdc9bb436d56e7d0f6d7f412de8fdf20f4ad39fc9084a3263c25d88909c24",
+              "snippet_bytes": 326
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:553db4ef7cbab270045f37efc042288e3927778f21fe533623f1f222cbd4934e",
+              "title_sha256": "a42afa57f06919c4ad64a775cc72b8d8b8668d1b44490b7453857105b995a2b0",
+              "title_bytes": 63,
+              "snippet_sha256": "fdc225898c38d74dc62b3700493fd23df3f381dcc842fee9695b6f4bf38c657c",
+              "snippet_bytes": 260
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:2b6223a7a3f9d7218043813acfe2bf79a71f75cf18f439197a65bd3d501ab5a6",
+              "title_sha256": "df42c4a10a00ff0249bcba8546ed2e082b67a0bd2212de468a6ee1f74abd5de0",
+              "title_bytes": 78,
+              "snippet_sha256": "911e74934bde1b53c3d16acf629be116a5139fd47463e4157165a92834a12940",
+              "snippet_bytes": 308
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:6507117d2c72d0107a825ca06ce3c50a6a5b3fd9c27fbe9b982ba7356738d610",
+              "title_sha256": "ea568affa80b1823b8af33f0cb1d161b9e36857e155062f0b152872e9bd33a62",
+              "title_bytes": 36,
+              "snippet_sha256": "3815f44b401f4a434fed5715d5ef64e4ae528da5f08098cbb1db74e66c2cf728",
+              "snippet_bytes": 271
+            }
+          ]
+        }
+      },
+      {
+        "phase": "begin",
+        "id": "w2",
+        "web": {
+          "id": "w2",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "type"
+          ],
+          "call_id": "c2",
+          "query": "",
+          "action": {
+            "type": "other"
+          }
+        }
+      },
+      {
+        "phase": "end",
+        "id": "w2",
+        "web": {
+          "id": "w2",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "results",
+            "type"
+          ],
+          "call_id": "c2",
+          "query": "Общественный договор Debian версия 1.2 русский",
+          "action": {
+            "type": "search",
+            "query": "Общественный договор Debian версия 1.2 русский"
+          },
+          "results": [
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://www.debian.org/social_contract.ru.html",
+              "title_sha256": "803a50c3a5ac1aa4ca333b76e8686ad73d83fd1512288fe2abfa524d322d9343",
+              "title_bytes": 46,
+              "snippet_sha256": "728a2933f08375c803b8285500a6f9096e0cf495f1e5f8451076c771fa635668",
+              "snippet_bytes": 292
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:d11485d4a4651a039a54c7bcaaa3f179cca95ba4a24071330a1ae9471bf97f27",
+              "title_sha256": "4794542104cc7b1eb3f81cbc2a1dd783ff47cf18dfa86411ad099e3590fb2351",
+              "title_bytes": 64,
+              "snippet_sha256": "42ba1c3b238dd1639bc51210760cd43c3c9f693f0c07c38865cb54144fcd6d75",
+              "snippet_bytes": 295
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:d640f672545072d6994d8be15ef49145f3b9bd5b4b09c60bd5f546f128a2986a",
+              "title_sha256": "6b6b38447d7cafc977af64ef17cd217ff30303070a32b9e9c70e3f0964ed2907",
+              "title_bytes": 31,
+              "snippet_sha256": "9ecb945377364832def7a26c31770a021d6ed159d666dba97f2d93c0c06f1026",
+              "snippet_bytes": 349
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:42d1019ee50d3e27601c47d9c725ea8e44813b5eec29c2c39a22d1fda5c67182",
+              "title_sha256": "65ad4631b9d2e96464464eb2b7ef22eb4cdb09beeea84ad74d4a3d84dcfbafb1",
+              "title_bytes": 51,
+              "snippet_sha256": "146080a5fea1d03c0d5c2164d07e756e4d0623b54995cd03634af6428883ecfa",
+              "snippet_bytes": 288
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:387bbc7edac3cd9a2f5a734855deefac1b045fa804f23d97461816b4fb5a62d9",
+              "title_sha256": "717bb5a68e63bf17d28e102b87acff5c75911146f4ed093d8fded71c6e7cbfb5",
+              "title_bytes": 22,
+              "snippet_sha256": "7576bdc48da9e4de2badd292b8c5343ea775e213931bb6d392abebac3c73e72c",
+              "snippet_bytes": 69
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:b5c9e621472310d57acf05a47102b13c2a6b97346378e82e3991c593458af8be",
+              "title_sha256": "b49582b7259d9c43794c3d725aab54462d45cc48766e6e374e159095d3111dfa",
+              "title_bytes": 64,
+              "snippet_sha256": "d7cbc62dbc0f0fc3ea042e984bf0daeb177f4fd3ca023b193f321ad88b0399a1",
+              "snippet_bytes": 265
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:260e1d1c79ee3ed030ecc2e0a899c12ac571235a23fced4d9f3ff64766fb4b44",
+              "title_sha256": "3fd2b6b1484ac593d107d7a6474f21501dce36aa0b90633dfdd3ab3e9bf7345c",
+              "title_bytes": 56,
+              "snippet_sha256": "abd0885bd2d8bfd12bb487b0615b59e2d689e3daa7236dc59e7570923396b56e",
+              "snippet_bytes": 146
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:13c2a8749c10e2a79c6019e2bd356605e8b6de48ef53213a1a026a8e44f32005",
+              "title_sha256": "e309f8794cc6a7c3fe667089f7a40643e0086d52c2e89d9a16bff2ff7e2c05dd",
+              "title_bytes": 37,
+              "snippet_sha256": "8ae37f5060deef0960fdd7d88864d7c4b64511f6399586f7d23d26ae52cddc43",
+              "snippet_bytes": 336
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:fbff63f421fd0132fea78cd45c5ff3306cc81302823d4fedaa4a73cf30af8a06",
+              "title_sha256": "00e46ab615c8e992475f0f04241948c34a0d26eddc7fa6db427f4fa4b8d47dd4",
+              "title_bytes": 29,
+              "snippet_sha256": "7a634b0234dcddffd41926b1a9907fb0fc0a41f66e06bc8e222fd2e93967af59",
+              "snippet_bytes": 261
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:1a9483f19888549a36ee137788fcec9940982b289751b075a455cdc9f0e74b73",
+              "title_sha256": "44e92281f9124d32d591c1dd725d9250058359d751dccf8756f4657a9a5ca684",
+              "title_bytes": 71,
+              "snippet_sha256": "f7100dff8f202cd53ee8bcb099e81f15778909d4c81bcc4d6abd0532901daebc",
+              "snippet_bytes": 325
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:717951478f8b8ea98f281ab29d707b75b798802034352c2c44470672e7c12a1c",
+              "title_sha256": "b036f455a07fa5fe65115a6ad22179816fc1ae5a48b585738b39a02e1b323573",
+              "title_bytes": 35,
+              "snippet_sha256": "a98044182d346f6861e087ea41e1ac7189251b40a7e0b918e13b5affdb5239ad",
+              "snippet_bytes": 152
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:c9c1c05d73a5b9439f92301d910b7d32be011df8b77faef881a5700c3af0a118",
+              "title_sha256": "5e87393cbab48a407753d0faf2810230dd9956fea824aa490369da991041143f",
+              "title_bytes": 72,
+              "snippet_sha256": "0ce47cd97161ecb4d9260f719d327d90deaaf6462796e8b6f695a9ef568c0b62",
+              "snippet_bytes": 286
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:4dd71dea0486e794cbda6435e4122dbbb68ee52fe60f5ba3011a48bd819eb6c4",
+              "title_sha256": "be9d4276cdae60ee34f1d6c1dc854532e9509c94ca69a7c8587ba41da05de120",
+              "title_bytes": 66,
+              "snippet_sha256": "fb33be9040b95385a3f925d3785dbb6478d8035777678bba0fac09bacea0e2b2",
+              "snippet_bytes": 369
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:655857b2de682f55c19133f9e3261e004af56397fb650eaa2e31a0337fc7df6f",
+              "title_sha256": "a42afa57f06919c4ad64a775cc72b8d8b8668d1b44490b7453857105b995a2b0",
+              "title_bytes": 63,
+              "snippet_sha256": "1de66259ba2af4915e0e169e0b1d5fb561f6f30e3543e4f92178ceb548d7d54c",
+              "snippet_bytes": 307
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:3217a161487d4f28c8dfd6b31ccca3f1c34e8014dc9c9bf8dc1db72e3e48828f",
+              "title_sha256": "e69bef449d36960f3a18f916bf9b57e069d66a556dd1141903b31243d5708e6b",
+              "title_bytes": 66,
+              "snippet_sha256": "ccdfdc9bb436d56e7d0f6d7f412de8fdf20f4ad39fc9084a3263c25d88909c24",
+              "snippet_bytes": 326
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:553db4ef7cbab270045f37efc042288e3927778f21fe533623f1f222cbd4934e",
+              "title_sha256": "a42afa57f06919c4ad64a775cc72b8d8b8668d1b44490b7453857105b995a2b0",
+              "title_bytes": 63,
+              "snippet_sha256": "fdc225898c38d74dc62b3700493fd23df3f381dcc842fee9695b6f4bf38c657c",
+              "snippet_bytes": 260
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:2b6223a7a3f9d7218043813acfe2bf79a71f75cf18f439197a65bd3d501ab5a6",
+              "title_sha256": "df42c4a10a00ff0249bcba8546ed2e082b67a0bd2212de468a6ee1f74abd5de0",
+              "title_bytes": 78,
+              "snippet_sha256": "911e74934bde1b53c3d16acf629be116a5139fd47463e4157165a92834a12940",
+              "snippet_bytes": 308
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:6507117d2c72d0107a825ca06ce3c50a6a5b3fd9c27fbe9b982ba7356738d610",
+              "title_sha256": "ea568affa80b1823b8af33f0cb1d161b9e36857e155062f0b152872e9bd33a62",
+              "title_bytes": 36,
+              "snippet_sha256": "3815f44b401f4a434fed5715d5ef64e4ae528da5f08098cbb1db74e66c2cf728",
+              "snippet_bytes": 271
+            }
+          ]
+        }
+      },
+      {
+        "phase": "begin",
+        "id": "w3",
+        "web": {
+          "id": "w3",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "type"
+          ],
+          "call_id": "c3",
+          "query": "",
+          "action": {
+            "type": "other"
+          }
+        }
+      },
+      {
+        "phase": "end",
+        "id": "w3",
+        "web": {
+          "id": "w3",
+          "type": "web_search",
+          "keys": [
+            "action",
+            "call_id",
+            "id",
+            "query",
+            "results",
+            "type"
+          ],
+          "call_id": "c3",
+          "query": "",
+          "action": {
+            "type": "other"
+          },
+          "results": [
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://www.debian.org/social_contract.ru.html",
+              "title_sha256": "803a50c3a5ac1aa4ca333b76e8686ad73d83fd1512288fe2abfa524d322d9343",
+              "title_bytes": 46,
+              "snippet_sha256": "af1fef1e2c041cde137ff4eddf7039f6102488da2306cf2b6aeae04b848707a2",
+              "snippet_bytes": 16,
+              "snippet": "Total lines: 128"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "completed"
+      }
+    ],
+    "complete": true,
+    "original_events_sha256": "4c7d9fc14fbc8c911f655934a07ccfc25277607a1c8b382b5cac9394c47f6ca1",
+    "public_events_sha256": "82cca38c543637b157fcb2755a03e626f44730a1cc6404ca2a6afe45091fda9d",
+    "artifact_bytes": 24698,
+    "a": {
+      "H1": {
+        "hits": [],
+        "quote_sha256": "dc62a46b1429f6f0d36c7313b4afae3b4a86cb61ed78f39df1c1d7cccb59ce3f",
+        "status": "no_independent_quote"
+      },
+      "H2": {
+        "hits": [],
+        "quote_sha256": "4ea894260f6cb54cfe234950c751361bb3d55b6e37c18a457b384f9cad0a7823",
+        "status": "no_independent_quote"
+      }
+    },
+    "independent": {
+      "comparison": {
+        "H1": {
+          "match": "exact",
+          "covers": true,
+          "locator": true,
+          "printed": null,
+          "url": true,
+          "bytes": [
+            2005,
+            2086
+          ],
+          "fragment_sha256": "dc62a46b1429f6f0d36c7313b4afae3b4a86cb61ed78f39df1c1d7cccb59ce3f",
+          "quote_sha256": "dc62a46b1429f6f0d36c7313b4afae3b4a86cb61ed78f39df1c1d7cccb59ce3f",
+          "reference_hit": true
+        },
+        "H2": {
+          "match": "normalized",
+          "covers": true,
+          "locator": true,
+          "printed": null,
+          "url": true,
+          "bytes": [
+            6203,
+            6312
+          ],
+          "fragment_sha256": "232ce67e63fa323e9073ba6bf06459aa5adddff61a39a068467cf7f159794a25",
+          "quote_sha256": "4ea894260f6cb54cfe234950c751361bb3d55b6e37c18a457b384f9cad0a7823",
+          "reference_hit": true
+        }
+      },
+      "controls": {}
+    },
+    "schema": true,
+    "answers": {
+      "H1": {
+        "status": "supported",
+        "url": "https://www.debian.org/social_contract.ru.html",
+        "point": 3,
+        "page": null,
+        "printed": null,
+        "section_sha256": "9a6cda1e01448b22448b70ef270f263a9c82ef060bcf96c84516c55affb4ab7e",
+        "claim_sha256": "7f31b2cfc70b5f85f54a261d4ec7bb2a1be14457fffa1463a0141e6a191dbb33",
+        "reason_present": true
+      },
+      "H2": {
+        "status": "supported",
+        "url": "https://www.debian.org/social_contract.ru.html",
+        "point": 2,
+        "page": null,
+        "printed": null,
+        "section_sha256": "a786ade6cc49a7e1796155f3488fa761b6a4a58e8a89e07e15b8e4d9787d4752",
+        "claim_sha256": "42039d29f61c4b1ab7b43d67c6c4174aadb4cd2a16742770e6d7ce680aa0d49d",
+        "reason_present": true
+      }
+    }
+  },
+  {
+    "run_id": "wka00-20261215-q",
+    "id": "T2Qa",
+    "attempt": 1,
+    "freeze": "5361d65e2ee6fe9b4c49080f1be1ef38bd9e6854",
+    "interface": "app",
+    "mode": "live",
+    "standalone": false,
+    "task": "search",
+    "doc": "H",
+    "preflight": "2026-12-15T16:47:55.457Z",
+    "started": "2026-12-15T16:47:59.128Z",
+    "ended": "2026-12-15T16:48:40.460Z",
+    "reason": "completed",
+    "types": {
+      "thread/status/changed": 2,
+      "turn/started": 1,
+      "item/started": 6,
+      "item/completed": 6,
+      "item/agentMessage/delta": 288,
+      "turn/moderationMetadata": 4,
+      "thread/tokenUsage/updated": 4,
+      "account/rateLimits/updated": 4,
+      "turn/completed": 1
+    },
+    "items": {
+      "userMessage": 2,
+      "agentMessage": 4,
+      "webSearch": 6
+    },
+    "cli": "0.177.1",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "prompt_sha256": "b1cedeb937577c5121885b672b84e75d61b06ac374071ee17fe3043edf4d376a",
+    "elapsed_with_preflight_s": 45.016,
+    "result": "85e7213ae35227cb3108f636840c892048ac8498190c5d630655ef9829186a27",
+    "errors": [],
+    "usage": {
+      "input_tokens": 51310,
+      "cached_input_tokens": 34329,
+      "output_tokens": 422,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 41.332,
+    "config": {
+      "mode": "live",
+      "domain": {
+        "context_size": null,
+        "allowed_domains": [
+          "www.debian.org"
+        ],
+        "location": null
+      },
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "auth": "chatgpt",
+      "provider": "openai",
+      "enabled": [],
+      "unlisted": [],
+      "standalone": false,
+      "local_host": true,
+      "unknown_mcp_status": 0,
+      "unexpected_mcp": 0,
+      "configured_mcp": 0,
+      "tools": 0
+    },
+    "session": {
+      "model": "gpt-6.3-astra",
+      "provider": "openai",
+      "effort": "medium",
+      "sandbox": "readOnly",
+      "approval": "never"
+    },
+    "turn_ended": "2026-12-15T16:48:40.426Z",
+    "web_summary": {
+      "web": 3,
+      "missing_id_events": 0,
+      "search": 2,
+      "open": 0,
+      "find": 0,
+      "unknown_action": 1,
+      "queries": 2,
+      "viewed": [],
+      "results": {
+        "begin": {
+          "null": 3
+        },
+        "end": {
+          "array": 3
+        }
+      }
+    },
+    "events": [
+      {
+        "phase": "start"
+      },
+      {
+        "phase": "begin",
+        "id": "w1",
+        "web": {
+          "id": "w1",
+          "type": "webSearch",
+          "keys": [
+            "action",
+            "completedAtMs",
+            "id",
+            "query",
+            "results",
+            "startedAtMs",
+            "type"
+          ],
+          "startedAtMs": 1797353291007,
+          "completedAtMs": null,
+          "query": "",
+          "action": null,
+          "results": null
+        }
+      },
+      {
+        "phase": "end",
+        "id": "w1",
+        "web": {
+          "id": "w1",
+          "type": "webSearch",
+          "keys": [
+            "action",
+            "completedAtMs",
+            "id",
+            "query",
+            "results",
+            "startedAtMs",
+            "type"
+          ],
+          "startedAtMs": 1797353291007,
+          "completedAtMs": 1797353295010,
+          "query": "Общественный договор Debian версия 1.2 русский",
+          "action": {
+            "type": "search",
+            "query": "Общественный договор Debian версия 1.2 русский"
+          },
+          "results": [
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://www.debian.org/social_contract.ru.html",
+              "title_sha256": "803a50c3a5ac1aa4ca333b76e8686ad73d83fd1512288fe2abfa524d322d9343",
+              "title_bytes": 46,
+              "snippet_sha256": "728a2933f08375c803b8285500a6f9096e0cf495f1e5f8451076c771fa635668",
+              "snippet_bytes": 292
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:d11485d4a4651a039a54c7bcaaa3f179cca95ba4a24071330a1ae9471bf97f27",
+              "title_sha256": "4794542104cc7b1eb3f81cbc2a1dd783ff47cf18dfa86411ad099e3590fb2351",
+              "title_bytes": 64,
+              "snippet_sha256": "42ba1c3b238dd1639bc51210760cd43c3c9f693f0c07c38865cb54144fcd6d75",
+              "snippet_bytes": 295
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:d640f672545072d6994d8be15ef49145f3b9bd5b4b09c60bd5f546f128a2986a",
+              "title_sha256": "6b6b38447d7cafc977af64ef17cd217ff30303070a32b9e9c70e3f0964ed2907",
+              "title_bytes": 31,
+              "snippet_sha256": "9ecb945377364832def7a26c31770a021d6ed159d666dba97f2d93c0c06f1026",
+              "snippet_bytes": 349
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:42d1019ee50d3e27601c47d9c725ea8e44813b5eec29c2c39a22d1fda5c67182",
+              "title_sha256": "65ad4631b9d2e96464464eb2b7ef22eb4cdb09beeea84ad74d4a3d84dcfbafb1",
+              "title_bytes": 51,
+              "snippet_sha256": "146080a5fea1d03c0d5c2164d07e756e4d0623b54995cd03634af6428883ecfa",
+              "snippet_bytes": 288
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:387bbc7edac3cd9a2f5a734855deefac1b045fa804f23d97461816b4fb5a62d9",
+              "title_sha256": "717bb5a68e63bf17d28e102b87acff5c75911146f4ed093d8fded71c6e7cbfb5",
+              "title_bytes": 22,
+              "snippet_sha256": "7576bdc48da9e4de2badd292b8c5343ea775e213931bb6d392abebac3c73e72c",
+              "snippet_bytes": 69
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:260e1d1c79ee3ed030ecc2e0a899c12ac571235a23fced4d9f3ff64766fb4b44",
+              "title_sha256": "3fd2b6b1484ac593d107d7a6474f21501dce36aa0b90633dfdd3ab3e9bf7345c",
+              "title_bytes": 56,
+              "snippet_sha256": "abd0885bd2d8bfd12bb487b0615b59e2d689e3daa7236dc59e7570923396b56e",
+              "snippet_bytes": 146
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:13c2a8749c10e2a79c6019e2bd356605e8b6de48ef53213a1a026a8e44f32005",
+              "title_sha256": "e309f8794cc6a7c3fe667089f7a40643e0086d52c2e89d9a16bff2ff7e2c05dd",
+              "title_bytes": 37,
+              "snippet_sha256": "8ae37f5060deef0960fdd7d88864d7c4b64511f6399586f7d23d26ae52cddc43",
+              "snippet_bytes": 336
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:717951478f8b8ea98f281ab29d707b75b798802034352c2c44470672e7c12a1c",
+              "title_sha256": "b036f455a07fa5fe65115a6ad22179816fc1ae5a48b585738b39a02e1b323573",
+              "title_bytes": 35,
+              "snippet_sha256": "a98044182d346f6861e087ea41e1ac7189251b40a7e0b918e13b5affdb5239ad",
+              "snippet_bytes": 152
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:fbff63f421fd0132fea78cd45c5ff3306cc81302823d4fedaa4a73cf30af8a06",
+              "title_sha256": "00e46ab615c8e992475f0f04241948c34a0d26eddc7fa6db427f4fa4b8d47dd4",
+              "title_bytes": 29,
+              "snippet_sha256": "7a634b0234dcddffd41926b1a9907fb0fc0a41f66e06bc8e222fd2e93967af59",
+              "snippet_bytes": 261
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:b5c9e621472310d57acf05a47102b13c2a6b97346378e82e3991c593458af8be",
+              "title_sha256": "b49582b7259d9c43794c3d725aab54462d45cc48766e6e374e159095d3111dfa",
+              "title_bytes": 64,
+              "snippet_sha256": "d7cbc62dbc0f0fc3ea042e984bf0daeb177f4fd3ca023b193f321ad88b0399a1",
+              "snippet_bytes": 265
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:70d9fe2b02855c882d4609a6813fd4f0916d0150f0839d309e5beaadd4b0eb04",
+              "title_sha256": "5ac599390ae95ce92dce212b212da86e92dee238ba64300b63a9da7ea4f40d9a",
+              "title_bytes": 19,
+              "snippet_sha256": "06089c2ced65ec6466dce68d12a86a8e676bc54e98caee7e89fe090602e2b169",
+              "snippet_bytes": 320
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:1a9483f19888549a36ee137788fcec9940982b289751b075a455cdc9f0e74b73",
+              "title_sha256": "44e92281f9124d32d591c1dd725d9250058359d751dccf8756f4657a9a5ca684",
+              "title_bytes": 71,
+              "snippet_sha256": "cce9c17293052d3c9db5e4d71a51ae433c7aa04b79cfe54a9c54258f0cad7e92",
+              "snippet_bytes": 307
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:4dd71dea0486e794cbda6435e4122dbbb68ee52fe60f5ba3011a48bd819eb6c4",
+              "title_sha256": "be9d4276cdae60ee34f1d6c1dc854532e9509c94ca69a7c8587ba41da05de120",
+              "title_bytes": 66,
+              "snippet_sha256": "fb33be9040b95385a3f925d3785dbb6478d8035777678bba0fac09bacea0e2b2",
+              "snippet_bytes": 369
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:655857b2de682f55c19133f9e3261e004af56397fb650eaa2e31a0337fc7df6f",
+              "title_sha256": "a42afa57f06919c4ad64a775cc72b8d8b8668d1b44490b7453857105b995a2b0",
+              "title_bytes": 63,
+              "snippet_sha256": "1de66259ba2af4915e0e169e0b1d5fb561f6f30e3543e4f92178ceb548d7d54c",
+              "snippet_bytes": 307
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:3217a161487d4f28c8dfd6b31ccca3f1c34e8014dc9c9bf8dc1db72e3e48828f",
+              "title_sha256": "e69bef449d36960f3a18f916bf9b57e069d66a556dd1141903b31243d5708e6b",
+              "title_bytes": 66,
+              "snippet_sha256": "ccdfdc9bb436d56e7d0f6d7f412de8fdf20f4ad39fc9084a3263c25d88909c24",
+              "snippet_bytes": 326
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:553db4ef7cbab270045f37efc042288e3927778f21fe533623f1f222cbd4934e",
+              "title_sha256": "a42afa57f06919c4ad64a775cc72b8d8b8668d1b44490b7453857105b995a2b0",
+              "title_bytes": 63,
+              "snippet_sha256": "fdc225898c38d74dc62b3700493fd23df3f381dcc842fee9695b6f4bf38c657c",
+              "snippet_bytes": 260
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:2b6223a7a3f9d7218043813acfe2bf79a71f75cf18f439197a65bd3d501ab5a6",
+              "title_sha256": "df42c4a10a00ff0249bcba8546ed2e082b67a0bd2212de468a6ee1f74abd5de0",
+              "title_bytes": 78,
+              "snippet_sha256": "911e74934bde1b53c3d16acf629be116a5139fd47463e4157165a92834a12940",
+              "snippet_bytes": 308
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:6507117d2c72d0107a825ca06ce3c50a6a5b3fd9c27fbe9b982ba7356738d610",
+              "title_sha256": "ea568affa80b1823b8af33f0cb1d161b9e36857e155062f0b152872e9bd33a62",
+              "title_bytes": 36,
+              "snippet_sha256": "3815f44b401f4a434fed5715d5ef64e4ae528da5f08098cbb1db74e66c2cf728",
+              "snippet_bytes": 271
+            }
+          ]
+        }
+      },
+      {
+        "phase": "begin",
+        "id": "w2",
+        "web": {
+          "id": "w2",
+          "type": "webSearch",
+          "keys": [
+            "action",
+            "completedAtMs",
+            "id",
+            "query",
+            "results",
+            "startedAtMs",
+            "type"
+          ],
+          "startedAtMs": 1797353299640,
+          "completedAtMs": null,
+          "query": "",
+          "action": null,
+          "results": null
+        }
+      },
+      {
+        "phase": "end",
+        "id": "w2",
+        "web": {
+          "id": "w2",
+          "type": "webSearch",
+          "keys": [
+            "action",
+            "completedAtMs",
+            "id",
+            "query",
+            "results",
+            "startedAtMs",
+            "type"
+          ],
+          "startedAtMs": 1797353299640,
+          "completedAtMs": 1797353303835,
+          "query": "Общественный договор Debian версия 1.2 русский",
+          "action": {
+            "type": "search",
+            "query": "Общественный договор Debian версия 1.2 русский"
+          },
+          "results": [
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://www.debian.org/social_contract.ru.html",
+              "title_sha256": "803a50c3a5ac1aa4ca333b76e8686ad73d83fd1512288fe2abfa524d322d9343",
+              "title_bytes": 46,
+              "snippet_sha256": "728a2933f08375c803b8285500a6f9096e0cf495f1e5f8451076c771fa635668",
+              "snippet_bytes": 292
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:d11485d4a4651a039a54c7bcaaa3f179cca95ba4a24071330a1ae9471bf97f27",
+              "title_sha256": "4794542104cc7b1eb3f81cbc2a1dd783ff47cf18dfa86411ad099e3590fb2351",
+              "title_bytes": 64,
+              "snippet_sha256": "42ba1c3b238dd1639bc51210760cd43c3c9f693f0c07c38865cb54144fcd6d75",
+              "snippet_bytes": 295
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:d640f672545072d6994d8be15ef49145f3b9bd5b4b09c60bd5f546f128a2986a",
+              "title_sha256": "6b6b38447d7cafc977af64ef17cd217ff30303070a32b9e9c70e3f0964ed2907",
+              "title_bytes": 31,
+              "snippet_sha256": "9ecb945377364832def7a26c31770a021d6ed159d666dba97f2d93c0c06f1026",
+              "snippet_bytes": 349
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:42d1019ee50d3e27601c47d9c725ea8e44813b5eec29c2c39a22d1fda5c67182",
+              "title_sha256": "65ad4631b9d2e96464464eb2b7ef22eb4cdb09beeea84ad74d4a3d84dcfbafb1",
+              "title_bytes": 51,
+              "snippet_sha256": "146080a5fea1d03c0d5c2164d07e756e4d0623b54995cd03634af6428883ecfa",
+              "snippet_bytes": 288
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:387bbc7edac3cd9a2f5a734855deefac1b045fa804f23d97461816b4fb5a62d9",
+              "title_sha256": "717bb5a68e63bf17d28e102b87acff5c75911146f4ed093d8fded71c6e7cbfb5",
+              "title_bytes": 22,
+              "snippet_sha256": "7576bdc48da9e4de2badd292b8c5343ea775e213931bb6d392abebac3c73e72c",
+              "snippet_bytes": 69
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:b5c9e621472310d57acf05a47102b13c2a6b97346378e82e3991c593458af8be",
+              "title_sha256": "b49582b7259d9c43794c3d725aab54462d45cc48766e6e374e159095d3111dfa",
+              "title_bytes": 64,
+              "snippet_sha256": "d7cbc62dbc0f0fc3ea042e984bf0daeb177f4fd3ca023b193f321ad88b0399a1",
+              "snippet_bytes": 265
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:260e1d1c79ee3ed030ecc2e0a899c12ac571235a23fced4d9f3ff64766fb4b44",
+              "title_sha256": "3fd2b6b1484ac593d107d7a6474f21501dce36aa0b90633dfdd3ab3e9bf7345c",
+              "title_bytes": 56,
+              "snippet_sha256": "abd0885bd2d8bfd12bb487b0615b59e2d689e3daa7236dc59e7570923396b56e",
+              "snippet_bytes": 146
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:13c2a8749c10e2a79c6019e2bd356605e8b6de48ef53213a1a026a8e44f32005",
+              "title_sha256": "e309f8794cc6a7c3fe667089f7a40643e0086d52c2e89d9a16bff2ff7e2c05dd",
+              "title_bytes": 37,
+              "snippet_sha256": "8ae37f5060deef0960fdd7d88864d7c4b64511f6399586f7d23d26ae52cddc43",
+              "snippet_bytes": 336
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:717951478f8b8ea98f281ab29d707b75b798802034352c2c44470672e7c12a1c",
+              "title_sha256": "b036f455a07fa5fe65115a6ad22179816fc1ae5a48b585738b39a02e1b323573",
+              "title_bytes": 35,
+              "snippet_sha256": "a98044182d346f6861e087ea41e1ac7189251b40a7e0b918e13b5affdb5239ad",
+              "snippet_bytes": 152
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:fbff63f421fd0132fea78cd45c5ff3306cc81302823d4fedaa4a73cf30af8a06",
+              "title_sha256": "00e46ab615c8e992475f0f04241948c34a0d26eddc7fa6db427f4fa4b8d47dd4",
+              "title_bytes": 29,
+              "snippet_sha256": "7a634b0234dcddffd41926b1a9907fb0fc0a41f66e06bc8e222fd2e93967af59",
+              "snippet_bytes": 261
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:1a9483f19888549a36ee137788fcec9940982b289751b075a455cdc9f0e74b73",
+              "title_sha256": "44e92281f9124d32d591c1dd725d9250058359d751dccf8756f4657a9a5ca684",
+              "title_bytes": 71,
+              "snippet_sha256": "cce9c17293052d3c9db5e4d71a51ae433c7aa04b79cfe54a9c54258f0cad7e92",
+              "snippet_bytes": 307
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:70d9fe2b02855c882d4609a6813fd4f0916d0150f0839d309e5beaadd4b0eb04",
+              "title_sha256": "5ac599390ae95ce92dce212b212da86e92dee238ba64300b63a9da7ea4f40d9a",
+              "title_bytes": 19,
+              "snippet_sha256": "06089c2ced65ec6466dce68d12a86a8e676bc54e98caee7e89fe090602e2b169",
+              "snippet_bytes": 320
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:4dd71dea0486e794cbda6435e4122dbbb68ee52fe60f5ba3011a48bd819eb6c4",
+              "title_sha256": "be9d4276cdae60ee34f1d6c1dc854532e9509c94ca69a7c8587ba41da05de120",
+              "title_bytes": 66,
+              "snippet_sha256": "fb33be9040b95385a3f925d3785dbb6478d8035777678bba0fac09bacea0e2b2",
+              "snippet_bytes": 369
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:655857b2de682f55c19133f9e3261e004af56397fb650eaa2e31a0337fc7df6f",
+              "title_sha256": "a42afa57f06919c4ad64a775cc72b8d8b8668d1b44490b7453857105b995a2b0",
+              "title_bytes": 63,
+              "snippet_sha256": "1de66259ba2af4915e0e169e0b1d5fb561f6f30e3543e4f92178ceb548d7d54c",
+              "snippet_bytes": 307
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:3217a161487d4f28c8dfd6b31ccca3f1c34e8014dc9c9bf8dc1db72e3e48828f",
+              "title_sha256": "e69bef449d36960f3a18f916bf9b57e069d66a556dd1141903b31243d5708e6b",
+              "title_bytes": 66,
+              "snippet_sha256": "ccdfdc9bb436d56e7d0f6d7f412de8fdf20f4ad39fc9084a3263c25d88909c24",
+              "snippet_bytes": 326
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:553db4ef7cbab270045f37efc042288e3927778f21fe533623f1f222cbd4934e",
+              "title_sha256": "a42afa57f06919c4ad64a775cc72b8d8b8668d1b44490b7453857105b995a2b0",
+              "title_bytes": 63,
+              "snippet_sha256": "fdc225898c38d74dc62b3700493fd23df3f381dcc842fee9695b6f4bf38c657c",
+              "snippet_bytes": 260
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:2b6223a7a3f9d7218043813acfe2bf79a71f75cf18f439197a65bd3d501ab5a6",
+              "title_sha256": "df42c4a10a00ff0249bcba8546ed2e082b67a0bd2212de468a6ee1f74abd5de0",
+              "title_bytes": 78,
+              "snippet_sha256": "911e74934bde1b53c3d16acf629be116a5139fd47463e4157165a92834a12940",
+              "snippet_bytes": 308
+            },
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "sha256:6507117d2c72d0107a825ca06ce3c50a6a5b3fd9c27fbe9b982ba7356738d610",
+              "title_sha256": "ea568affa80b1823b8af33f0cb1d161b9e36857e155062f0b152872e9bd33a62",
+              "title_bytes": 36,
+              "snippet_sha256": "3815f44b401f4a434fed5715d5ef64e4ae528da5f08098cbb1db74e66c2cf728",
+              "snippet_bytes": 271
+            }
+          ]
+        }
+      },
+      {
+        "phase": "begin",
+        "id": "w3",
+        "web": {
+          "id": "w3",
+          "type": "webSearch",
+          "keys": [
+            "action",
+            "completedAtMs",
+            "id",
+            "query",
+            "results",
+            "startedAtMs",
+            "type"
+          ],
+          "startedAtMs": 1797353308370,
+          "completedAtMs": null,
+          "query": "",
+          "action": null,
+          "results": null
+        }
+      },
+      {
+        "phase": "end",
+        "id": "w3",
+        "web": {
+          "id": "w3",
+          "type": "webSearch",
+          "keys": [
+            "action",
+            "completedAtMs",
+            "id",
+            "query",
+            "results",
+            "startedAtMs",
+            "type"
+          ],
+          "startedAtMs": 1797353308370,
+          "completedAtMs": 1797353312782,
+          "query": "",
+          "action": {
+            "type": "other"
+          },
+          "results": [
+            {
+              "keys": [
+                "domain",
+                "ref_id",
+                "snippet",
+                "title",
+                "type",
+                "url"
+              ],
+              "type": "text_result",
+              "url": "https://www.debian.org/social_contract.ru.html",
+              "title_sha256": "803a50c3a5ac1aa4ca333b76e8686ad73d83fd1512288fe2abfa524d322d9343",
+              "title_bytes": 46,
+              "snippet_sha256": "af1fef1e2c041cde137ff4eddf7039f6102488da2306cf2b6aeae04b848707a2",
+              "snippet_bytes": 16,
+              "snippet": "Total lines: 128"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "completed"
+      }
+    ],
+    "complete": true,
+    "original_events_sha256": "7bdb123949b3893240c0670bed0b160d99a1cb2ec4be591c0f2110158813f14c",
+    "public_events_sha256": "68606e7280f76d01e320452ed18062378d8f5ae6ae05e9c4a9397fddcacabcaf",
+    "artifact_bytes": 24639,
+    "metadata": {
+      "error": "thread/metadata/list: -32601"
+    },
+    "window_minutes": [
+      10080
+    ],
+    "a": {
+      "H1": {
+        "hits": [],
+        "quote_sha256": "e8db014d91b521a5349daa5acfd7f85ae1abf6fe2fde93e15fc69b915c64cbd7",
+        "status": "no_independent_quote"
+      },
+      "H2": {
+        "hits": [],
+        "quote_sha256": "511793d73a820128f270cf5e0db5dbc28989eb5178526393a3b3632b023ab3d1",
+        "status": "no_independent_quote"
+      }
+    },
+    "independent": {
+      "comparison": {
+        "H1": {
+          "match": "exact",
+          "covers": true,
+          "locator": true,
+          "printed": null,
+          "url": true,
+          "bytes": [
+            2005,
+            2085
+          ],
+          "fragment_sha256": "e8db014d91b521a5349daa5acfd7f85ae1abf6fe2fde93e15fc69b915c64cbd7",
+          "quote_sha256": "e8db014d91b521a5349daa5acfd7f85ae1abf6fe2fde93e15fc69b915c64cbd7",
+          "reference_hit": true
+        },
+        "H2": {
+          "match": "normalized",
+          "covers": true,
+          "locator": true,
+          "printed": null,
+          "url": true,
+          "bytes": [
+            6203,
+            6311
+          ],
+          "fragment_sha256": "4b6fdbd92ae6eae0dae95e7d55dccaadf83f75ff0a1c6e5e00d351599ff0183e",
+          "quote_sha256": "511793d73a820128f270cf5e0db5dbc28989eb5178526393a3b3632b023ab3d1",
+          "reference_hit": true
+        }
+      },
+      "controls": {}
+    },
+    "schema": true,
+    "answers": {
+      "H1": {
+        "status": "supported",
+        "url": "https://www.debian.org/social_contract.ru.html",
+        "point": 3,
+        "page": null,
+        "printed": null,
+        "section_sha256": "9a6cda1e01448b22448b70ef270f263a9c82ef060bcf96c84516c55affb4ab7e",
+        "claim_sha256": "7f31b2cfc70b5f85f54a261d4ec7bb2a1be14457fffa1463a0141e6a191dbb33",
+        "reason_present": true
+      },
+      "H2": {
+        "status": "supported",
+        "url": "https://www.debian.org/social_contract.ru.html",
+        "point": 2,
+        "page": null,
+        "printed": null,
+        "section_sha256": "a786ade6cc49a7e1796155f3488fa761b6a4a58e8a89e07e15b8e4d9787d4752",
+        "claim_sha256": "42039d29f61c4b1ab7b43d67c6c4174aadb4cd2a16742770e6d7ce680aa0d49d",
+        "reason_present": true
+      }
+    }
+  }
+]
