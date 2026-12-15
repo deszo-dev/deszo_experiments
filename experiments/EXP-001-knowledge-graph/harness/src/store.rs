@@ -73,6 +73,11 @@ pub fn stage(db: &mut Client, tables: &J, k: i32, publish: Option<&J>) -> Result
 }
 
 pub fn seal(tx: &mut Transaction, policy: &J, k: i32) -> Result<()> {
+    tx.batch_execute("LOCK TABLE journal IN SHARE ROW EXCLUSIVE MODE")?;
+    let previous: i32 = tx
+        .query_one("SELECT coalesce(max(position),0) FROM journal", &[])?
+        .get(0);
+    ensure!(k == previous + 1, "non-sequential journal publication");
     let time = string(&policy["snapshots"][format!("K{k}")]);
     tx.execute(
         "INSERT INTO journal VALUES($1,$2::text::timestamptz)",

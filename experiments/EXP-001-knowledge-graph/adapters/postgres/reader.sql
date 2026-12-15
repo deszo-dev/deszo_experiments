@@ -15,9 +15,30 @@ CREATE POLICY reader ON versions FOR SELECT TO fixture_reader USING
 ALTER TABLE evidence ENABLE ROW LEVEL SECURITY;
 CREATE POLICY reader ON evidence FOR SELECT TO fixture_reader USING
     (EXISTS (SELECT FROM versions WHERE id=evidence.version_id));
+-- Assertions themselves depend on visible observations. Break the RLS cycle
+-- with a fixed-scope boolean over the complete, authorized chain. The helper
+-- cannot be used to enumerate assertions or remain usable after revocation.
+CREATE FUNCTION kg01.fixture_reader_observation_visible(observation_id text)
+RETURNS boolean STABLE SECURITY DEFINER LANGUAGE sql
+SET search_path = pg_catalog, pg_temp AS $$
+    SELECT has_table_privilege('fixture_reader','kg01.observations','SELECT')
+       AND has_table_privilege('fixture_reader','kg01.assertions','SELECT')
+       AND has_table_privilege('fixture_reader','kg01.sources','SELECT')
+       AND EXISTS (
+           SELECT 1 FROM kg01.observations o
+           JOIN kg01.assertions a ON a.id=o.assertion
+           JOIN kg01.evidence e ON e.id=o.evidence_id
+           JOIN kg01.versions v ON v.id=e.version_id
+           JOIN kg01.sources s ON s.id=v.source
+           WHERE o.id=observation_id AND a.doc#>>'{body,access_scope}'='public_fixture'
+                 AND s.doc->>'access'='public_fixture'
+       )
+$$;
+REVOKE ALL ON FUNCTION kg01.fixture_reader_observation_visible(text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION kg01.fixture_reader_observation_visible(text) TO fixture_reader;
 ALTER TABLE observations ENABLE ROW LEVEL SECURITY;
 CREATE POLICY reader ON observations FOR SELECT TO fixture_reader USING
-    (EXISTS (SELECT FROM evidence WHERE id=observations.evidence_id));
+    (kg01.fixture_reader_observation_visible(id) AND EXISTS (SELECT FROM evidence WHERE id=observations.evidence_id));
 ALTER TABLE assertions ENABLE ROW LEVEL SECURITY;
 CREATE POLICY reader ON assertions FOR SELECT TO fixture_reader USING
     (doc#>>'{body,access_scope}'='public_fixture'
@@ -28,7 +49,9 @@ CREATE POLICY reader ON cached FOR SELECT TO fixture_reader USING (answer->>'acc
 ALTER TABLE relations ENABLE ROW LEVEL SECURITY;
 CREATE POLICY reader ON relations FOR SELECT TO fixture_reader USING (doc->>'access'='public_fixture');
 ALTER TABLE events ENABLE ROW LEVEL SECURITY;
-CREATE POLICY reader ON events FOR SELECT TO fixture_reader USING (doc->>'access'='public_fixture');
+CREATE POLICY reader ON events FOR SELECT TO fixture_reader USING
+    (doc->>'access'='public_fixture' AND EXISTS (SELECT FROM assertions WHERE id=events.assertion)
+     AND (doc->>'replacement' IS NULL OR EXISTS (SELECT FROM assertions WHERE id=events.doc->>'replacement')));
 ALTER TABLE attempts ENABLE ROW LEVEL SECURITY;
 CREATE POLICY reader ON attempts FOR SELECT TO fixture_reader USING (doc->>'access'='public_fixture');
 ALTER TABLE certificates ENABLE ROW LEVEL SECURITY;

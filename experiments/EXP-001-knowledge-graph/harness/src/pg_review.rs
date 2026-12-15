@@ -57,9 +57,14 @@ fn reader(db: &mut Client, visible: &J, secret: &J) -> Result<J> {
 pub fn run(db: &mut Client, input: &J) -> Result<J> {
     let batch: Batch = serde_json::from_value(input["seed"].clone())?;
     validate(&batch)?;
-    store::stage(db, &batch.tables, 1, Some(&batch.policy))?;
-    let first = decide(db, &batch.queries[0], &batch.policy, true)?;
-    let other = decide(db, &batch.queries[1], &batch.policy, true)?;
+    // The before/after ACL probe needs an unsealed fixture. Compute its
+    // reference answers under a temporary seal, then publish the whole K1 once.
+    store::stage(db, &batch.tables, 1, None)?;
+    let mut probe = db.transaction()?;
+    store::seal(&mut probe, &batch.policy, 1)?;
+    let first = decide(&mut probe, &batch.queries[0], &batch.policy, true)?;
+    let other = decide(&mut probe, &batch.queries[1], &batch.policy, true)?;
+    probe.rollback()?;
     let secret = review::private_answer(&batch, &input["hidden"])?;
     store::grant_reader(db, &batch.policy)?;
     let mut tx = db.transaction()?;
@@ -67,7 +72,7 @@ pub fn run(db: &mut Client, input: &J) -> Result<J> {
     insert(&mut tx, "research", &review::research(&first))?;
     tx.commit()?;
     let before = reader(db, &first, &secret)?;
-    store::stage(db, &input["hidden"], 1, None)?;
+    store::stage(db, &input["hidden"], 1, Some(&batch.policy))?;
     let mut tx = db.transaction()?;
     insert(&mut tx, "cached", &secret)?;
     tx.commit()?;

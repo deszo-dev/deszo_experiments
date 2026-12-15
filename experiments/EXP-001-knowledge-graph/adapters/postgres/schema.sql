@@ -70,6 +70,31 @@ CREATE TABLE certificates (
 );
 CREATE TABLE research (LIKE entities INCLUDING ALL);
 
+-- Check only actual inserts, after ON CONFLICT has eliminated redeliveries.
+-- Direct and staged writers serialize with journal publication. Under the
+-- writer's READ COMMITTED isolation an overlapping seal is visible after lock.
+CREATE FUNCTION guard_publication() RETURNS trigger LANGUAGE plpgsql
+SET search_path = pg_catalog, kg01 AS $$
+DECLARE last_sealed integer;
+BEGIN
+    IF NOT EXISTS (SELECT FROM incoming) THEN RETURN NULL; END IF;
+    LOCK TABLE kg01.journal IN SHARE ROW EXCLUSIVE MODE;
+    SELECT coalesce(max(position),0) INTO last_sealed FROM kg01.journal;
+    IF EXISTS (SELECT FROM incoming WHERE coalesce((doc->>'at')::integer,1) <= last_sealed) THEN
+        RAISE EXCEPTION 'Cannot append to sealed knowledge snapshot' USING ERRCODE='23514';
+    END IF;
+    RETURN NULL;
+END $$;
+DO $$
+DECLARE bucket text;
+BEGIN
+    FOREACH bucket IN ARRAY ARRAY['assertions','observations','events','attempts','certificates','relations']
+    LOOP
+        EXECUTE format('CREATE TRIGGER seal_guard AFTER INSERT ON kg01.%I
+                       REFERENCING NEW TABLE AS incoming FOR EACH STATEMENT EXECUTE FUNCTION kg01.guard_publication()',bucket);
+    END LOOP;
+END $$;
+
 -- Add the self-reference after the other tables have copied the common id/doc layout.
 ALTER TABLE entities ADD COLUMN parent text GENERATED ALWAYS AS (doc->>'parent') STORED REFERENCES entities,
     ADD CHECK (parent <> id);
