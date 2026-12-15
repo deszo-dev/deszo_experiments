@@ -56,9 +56,7 @@ class Verify:
         self.issuer = session.lab.issuer
         self.keys = Cache(fetch, ttl=30)
 
-    def identity(self, raw, uri):
-        if uri not in self.allowed.values():
-            raise jwt.InvalidAudienceError("unregistered resource")
+    def signing_key(self, raw):
         header = jwt.get_unverified_header(raw)
         if header.get("alg") != "RS256" or header.get("typ", "").lower() not in (
             "jwt",
@@ -67,10 +65,38 @@ class Verify:
         ):
             raise jwt.InvalidTokenError("header")
         jwk = self.keys.select(header.get("kid"), "RS256")
-        key = jwt.PyJWK.from_dict(jwk, algorithm="RS256")
+        return jwt.PyJWK.from_dict(jwk, algorithm="RS256").key
+
+    def audit_audience(self, raw, cfg, expected):
+        """Only classify an already rejected signed token. Never return a principal."""
+        labels = {uri: key + "_url" for key, uri in cfg["resources"].items()}
+        labels.update({k: k + "_id" for k in cfg["resources"]})
+        labels.update(
+            {v["id"]: alias + "_client" for alias, v in cfg["clients"].items()}
+        )
         c = jwt.decode(
             raw,
-            key.key,
+            self.signing_key(raw),
+            algorithms=list(self.algorithms),
+            issuer=self.issuer,
+            audience=list(labels),
+            options={"require": ["iat", "exp", "iss", "sub", "azp", "typ", "aud"]},
+        )
+        aud = c["aud"] if isinstance(c["aud"], list) else [c["aud"]]
+        return dict(
+            signed=True,
+            target_exact=aud == [expected],
+            audience_labels=[labels.get(a, "other") for a in aud],
+            bearer=c["typ"] == "Bearer",
+            at_s=c["exp"] - c["iat"],
+        )
+
+    def identity(self, raw, uri):
+        if uri not in self.allowed.values():
+            raise jwt.InvalidAudienceError("unregistered resource")
+        c = jwt.decode(
+            raw,
+            self.signing_key(raw),
             algorithms=list(self.algorithms),
             issuer=self.issuer,
             audience=uri,

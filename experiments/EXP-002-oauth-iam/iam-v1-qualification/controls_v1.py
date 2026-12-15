@@ -2,6 +2,8 @@
 
 import time
 from dataclasses import dataclass
+from urllib.parse import parse_qs
+from jwt import InvalidAudienceError
 
 from provider_v1 import (
     CFG,
@@ -93,15 +95,29 @@ class Controls:
         o["http"] = status(r)
         require(r.status_code == 200, "renew_" + status(r))
         data = r.json()
-        ident = self.server.verify.identity(data["access_token"], resource(c.name))
+        form = parse_qs(r.request.body)
         o.update(
+            sent_original_resource=form.get("resource") == [resource(c.name)],
+            sent_same_client=form.get("client_id") == [c.identity.client],
             replaced=bool(data.get("refresh_token")) and data["refresh_token"] != rt,
+            rt_remaining_s=data.get("refresh_expires_in"),
+        )
+        try:
+            ident = self.server.verify.identity(data["access_token"], resource(c.name))
+        except InvalidAudienceError:
+            o["rejected"] = "InvalidAudienceError"
+            o.update(
+                self.server.verify.audit_audience(
+                    data["access_token"], CFG, resource(c.name)
+                )
+            )
+            raise
+        o.update(
             target_exact=True,
             same_subject=ident.subject == c.identity.subject,
             read=ident.read,
             same_client=ident.client == c.identity.client,
             at_s=ident.expires - ident.issued,
-            rt_remaining_s=data.get("refresh_expires_in"),
             iat_step_s=ident.issued - c.identity.issued,
             offline_scope="offline_access" in data.get("scope", "").split(),
         )
