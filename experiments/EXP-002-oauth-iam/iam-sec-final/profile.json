@@ -1,0 +1,53 @@
+{
+  "version": "0.1.5",
+  "stage": "IAM-SEC-FINAL",
+  "reviewed_commit": "a83aeafd478633e86f538f05965e903fa1a360cc",
+  "deployment": "local D0 only",
+  "arm": "A5",
+  "release": "1.47.0",
+  "baseline_selection": "iam02s-a5-80e5354298",
+  "historical": "iam01-a5-f1f7177a8b",
+  "policy": {
+    "at_s": 300,
+    "rt_absolute_s": 86400,
+    "session_absolute_s": 86400,
+    "read_residual_max_s": 30,
+    "local_revoke_s": 0,
+    "paid_start_residual_s": 0,
+    "read_cache_s": 0,
+    "read_deadline_from": "provider grant iat or earlier cutoff",
+    "delegation_s": {
+      "first": 28800,
+      "third": 3600,
+      "chat": 3600,
+      "cli": 1800
+    },
+    "lab_permissions": [
+      "research:read"
+    ],
+    "paid_enabled": false,
+    "external_enabled": false
+  },
+  "rules": {
+    "O16": "Require evidence of absolute RT and session deadlines. A rolling TTL setting alone is insufficient.",
+    "O11": "Strict predecessor rejection and terminal handling of the active family. Earlier counterevidence is not cleared by absence of additional traffic.",
+    "O12": "Only direct AS evidence can establish concurrency and recovery.",
+    "M04b": "Only an observed AS decision for the unknown resource qualifies.",
+    "M05a": "Require AS evidence of confinement to the original consent at exchange.",
+    "M05b": "Require AS evidence of confinement to the original consent at renewal.",
+    "M14": "Require a complete MCP family observation.",
+    "R16": "Explicit approval of an instance, permanent revocation, same-client reauthorization, independence and restart.",
+    "R17": "Authenticated pull from the authority, fresh on every read, durable local denial, no error fallback. Bound measured separately.",
+    "R18": "No missing AS result may be inferred from a client, gateway or model."
+  },
+  "authority": "Only approved D0 sign-ins, supported claim customization and grant/account administration. No reused RT, parallel credential submission, out-of-grant authorization or public traffic.",
+  "methods": [
+    "grant_claim",
+    "lifetime",
+    "independence",
+    "reconcile",
+    "reauthorize",
+    "suspension"
+  ],
+  "source_policy": "Keep the complete historical vector separate. No pooling between configurations or original and supplemental outcomes."
+}
