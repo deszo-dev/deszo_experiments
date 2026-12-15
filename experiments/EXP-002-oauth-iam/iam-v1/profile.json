@@ -1,0 +1,107 @@
+{
+  "version": "0.2.0",
+  "name": "DESZO IAM v1",
+  "status": "OWNER_APPROVED / QUALIFICATION_NOT_RUN",
+  "approval_date": "2026-12-15",
+  "experiment": "EXP-002",
+  "baseline_commit": "fd5364f2e5d4755bc0c25ab4fe0cacbbc4bb17a0",
+  "historical": {
+    "protocol": "../PROTOCOL.md",
+    "profile_015": "../iam-sec-final/profile.json",
+    "profile_016": "../iam-keycloak-final/profile.json",
+    "logto_no_go": "../reports/IAM-SEC-FINAL.md",
+    "keycloak_no_go": "../reports/IAM-KEYCLOAK-FINAL.md",
+    "rule": "Historical profiles, judgments, evidence and checksums remain immutable. 0.2.0 supersedes conflicting requirements for future v1 qualification only."
+  },
+  "requirements": {
+    "IAM-01": "Ready self-hostable AS/IdP, no custom AS/fork or token rewriting",
+    "IAM-02": "Google federation and stable verified identity mapped to DESZO account",
+    "IAM-03": "Separate pre-registered static clients with correct client-specific callback/auth method",
+    "IAM-04": "Secure OAuth/OIDC and token validation; actual applicable normative contract",
+    "IAM-05": "AT 300s target, RT inactivity 604800s, long-lived active connection, document provider maximum",
+    "IAM-06": "Strict rotation for public MCP clients, zero predecessor reuse, family response and concurrency evidence",
+    "IAM-07": "One external MCP gateway, one resource per grant, authorized resource binding and isolation",
+    "IAM-08": "Account + application connection group; revoke all for that user/client only",
+    "IAM-09": "Low-risk read residual no later than original AT expiry; no renewed old grants, pending revoke not success",
+    "IAM-10": "Ordinary app logout independent from agent connections; account block denies all DESZO access",
+    "IAM-11": "Read-only existing data; no writes, paid calls or hidden actions",
+    "IAM-12": "DESZO verifies identity/account/connection/tool/current object and organization rights; no external token passthrough"
+  },
+  "policy": {
+    "ready_self_hosted": true,
+    "google_login_required": true,
+    "external_clients": [
+      "ChatGPT",
+      "Codex"
+    ],
+    "external_mcp_resources": 1,
+    "resources_per_grant": 1,
+    "registration_mode": "pre_registered_static",
+    "app_connection_key": [
+      "account_id",
+      "registered_oauth_client_id"
+    ],
+    "revoke_granularity": "all_connections_for_user_and_client",
+    "rt_idle_s": 604800,
+    "rt_idle_activity": "last successful RT renewal or initial issuance; background refresh counts",
+    "at_s": 300,
+    "at_residual_max_s": 300,
+    "absolute_rt_s": null,
+    "absolute_sso_s": null,
+    "absolute_delegation_s": null,
+    "absolute_limits_note": "No mandatory numeric absolute cap for selection. Record provider actual caps and demonstrate long-lived behavior. Null does not assert unlimited lifetime.",
+    "rt_rotation": "strict_zero_reuse_public_mcp",
+    "ordinary_app_logout_disconnects_agents": false,
+    "account_block": "deny all new DESZO authorization decisions",
+    "pending_revoke": "local deny; no success claim before authority confirmation",
+    "reconnect": "fresh authorization; old RT chains remain invalid, original AT expiry not extended",
+    "low_risk_read_residual": "allowed up to original exp only after confirmed OAuth revoke; earlier deny OK; local account block and withdrawn object/application rights still deny",
+    "mcp_business_operations": "read_only_existing_data",
+    "paid_enabled": false,
+    "write_enabled": false,
+    "external_execution_approved": false,
+    "production_approved": false,
+    "management_pull_each_request_required": false,
+    "per_grant_id_required": false,
+    "a_plus_b_required": false,
+    "cimd_required": false,
+    "dcr_required": false,
+    "sender_proof_required_for_read_only": false,
+    "audience": "canonical target only as resource; extra identifier acceptable solely if known non-resource client identity, exact semantics and isolation proven/reviewed",
+    "token_passthrough": false
+  },
+  "deferred": [
+    "Global logout (all devices/external connections) policy",
+    "Password reset policy and event handling beyond documented safe baseline",
+    "Classification/allowlist of real data by sensitivity before exposure",
+    "Production acceptance of required experimental features",
+    "Exact SSO and optional provider absolute session/grant caps beyond v1 qualification",
+    "Future multiple external resources, dynamic registrations and write/paid operations"
+  ],
+  "candidates": {
+    "primary": "Keycloak 26.8.2 (stable and experimental treated as separate arms; not qualified)",
+    "reserve": "Rauthy 0.38.3; no automatic qualification",
+    "logto": "Logto OSS 1.47.0 retains strict rotation blocker; no retry without new material evidence/configuration or separate policy decision",
+    "version_change": "explicit rationale, new arm, pinned tag/digest; no old PASS transfer"
+  },
+  "gates": {
+    "G0": "legal/reproducible ready distribution",
+    "G1": "applicable security invariants including O/M coverage and V1 additions",
+    "G2_IAM": "local federation analogue, account/connection/session and authorization behavior",
+    "G2_MCP": "local static resource binding, read-only and SDK",
+    "G3": "separately authorized actual Google/ChatGPT/Codex, V01/V20",
+    "G4": "operations, load, recovery, audit and production review"
+  },
+  "artifacts": {
+    "human": "PROFILE.md",
+    "cases": "CASES.json",
+    "qualification_plan": "../reports/IAM-V1-QUALIFICATION-plan.md"
+  },
+  "budget": {
+    "vcpu": 4,
+    "ram_mib": 4096,
+    "disk_gib": 20
+  },
+  "qualification_status": "PLANNED / NOT RUN",
+  "external_status": "BLOCKED"
+}

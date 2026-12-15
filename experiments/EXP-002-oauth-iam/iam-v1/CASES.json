@@ -1,0 +1,1163 @@
+{
+  "version": "0.2.0",
+  "status": "PLANNED / NOT RUN",
+  "source": "../iam-00/CASES.json",
+  "source_git_blob": "503bfd9bb81c9cad90d1d7703862ffdee6ee60f7",
+  "rule": "20 product scenarios with mandatory applicable legacy subcases. No verdict inheritance without exact configuration and complete current oracle. Mapping is prospective; historic results unchanged. Each gate assessed independently; external and operational stages remain separate.",
+  "cases": [
+    {
+      "id": "V01",
+      "title": "Google Login",
+      "gates": [
+        "G3"
+      ],
+      "stage": "EXTERNAL",
+      "requirements": [
+        "IAM-02"
+      ],
+      "oracle": "Real Google federation with approved synthetic test account; local IdP analogue is separate evidence. Same user maps to DESZO account; only our IAM-issued AT for gateway accepted; no Google credentials/tokens in DESZO API.",
+      "legacy_cases": [
+        "E04"
+      ],
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "V02",
+      "title": "Identity continuity and isolation",
+      "gates": [
+        "G2-IAM"
+      ],
+      "stage": "LOCAL",
+      "requirements": [
+        "IAM-02",
+        "IAM-12"
+      ],
+      "oracle": "Repeat login across clients and after email change; independent identities with same email do not silently merge; explicit linking requires proofs, safe unlink or feature disabled with reviewed rationale. Account mapping is verified, not inferred from email or arbitrary client input.",
+      "legacy_cases": [
+        "I01",
+        "I02",
+        "I03"
+      ],
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "V03",
+      "title": "Secure OAuth/OIDC flow",
+      "gates": [
+        "G1"
+      ],
+      "stage": "LOCAL",
+      "requirements": [
+        "IAM-03",
+        "IAM-04",
+        "IAM-05",
+        "IAM-12"
+      ],
+      "oracle": "Code+S256 for actual public/confidential profiles; exact safe callback, transaction binding, one-time code, client authentication where applicable, issuer/mix-up/CSRF controls, no implicit/password, no human privilege from machine credential. Reject invalid ID token and URI bearer, no exposure in logs/browser storage. Scope narrowing and no escalation; relevant legacy/draft compatibility separately. Every applicable mapped subcase gets its own evidence; success of login alone insufficient.",
+      "legacy_cases": [
+        "O01",
+        "O02",
+        "O03a",
+        "O03b",
+        "O04",
+        "O05",
+        "O06a",
+        "O06b",
+        "O07a",
+        "O07b",
+        "O08",
+        "O09a",
+        "O09b",
+        "O10a",
+        "O10b",
+        "O14",
+        "O15a",
+        "O15b",
+        "O16",
+        "I04",
+        "I06"
+      ],
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "V04",
+      "title": "Static ChatGPT registration model",
+      "gates": [
+        "G2-MCP"
+      ],
+      "stage": "LOCAL",
+      "requirements": [
+        "IAM-03",
+        "IAM-04",
+        "IAM-07"
+      ],
+      "oracle": "Dedicated synthetic client using documented supported static mode, exact callback and appropriate authentication method, explicit consent/decline, PRM/AS discovery and S256; HTTPS code flow to own read. Local model is not actual ChatGPT; exact real UI/callback/method confirmed at G3.",
+      "legacy_cases": [
+        "M01",
+        "M02",
+        "M03a",
+        "M07",
+        "M13a"
+      ],
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "V05",
+      "title": "Static Codex registration model",
+      "gates": [
+        "G2-MCP"
+      ],
+      "stage": "LOCAL",
+      "requirements": [
+        "IAM-03",
+        "IAM-04",
+        "IAM-07"
+      ],
+      "oracle": "Separate synthetic Codex client, actual intended native or configured callback mode documented, safe redirect and client method, consent/decline and authorized read. Local model is not actual CLI; confirm real mode in V20.",
+      "legacy_cases": [
+        "M01",
+        "M02",
+        "M03a",
+        "M07",
+        "O06b",
+        "M13a"
+      ],
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "V06",
+      "title": "One authorized external MCP resource",
+      "gates": [
+        "G2-MCP"
+      ],
+      "stage": "LOCAL",
+      "requirements": [
+        "IAM-07"
+      ],
+      "oracle": "Request canonical A in authorization/token/refresh as required by pinned MCP profile; AT bound to A. Direct AS decisions for unknown target and known B outside original A-only authorization; no token for unauthorized target, correct error semantics. Independent legitimate B control when applicable; never require A+B grant. Static aud alone does not prove resource processing. Check renewal stays confined and scopes do not expand.",
+      "legacy_cases": [
+        "M04a",
+        "M04b",
+        "M05a",
+        "M05b",
+        "O10a",
+        "O10b"
+      ],
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "V07",
+      "title": "Token purpose, issuer and resource isolation",
+      "gates": [
+        "G1",
+        "G2-MCP"
+      ],
+      "stage": "LOCAL",
+      "requirements": [
+        "IAM-04",
+        "IAM-07",
+        "IAM-12"
+      ],
+      "oracle": "Positive own A token, authentic B/non-target token, foreign issuer/IdP AT and ID token and own ID token all rejected when inappropriate; wrong sig/alg/kid, expiry, aud, inactive opaque token (applicable) fail safely. Validate purpose independently of aud; key cache/rotation/outage policy with explicit modeled vs actual evidence. Verify 401/403 and no data/execution. Extra audience identifier only if exact known client/non-resource semantics and no other resource access are proved and reviewed.",
+      "legacy_cases": [
+        "M06a",
+        "M06b",
+        "M08",
+        "M11",
+        "M12",
+        "I04"
+      ],
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "V08",
+      "title": "Strict refresh rotation",
+      "gates": [
+        "G1",
+        "G2-MCP"
+      ],
+      "stage": "LOCAL",
+      "requirements": [
+        "IAM-06"
+      ],
+      "oracle": "Public client RT is replaced on success, predecessor immediately unusable (zero reuse window); after detected reuse active family/related authorization cannot renew. Verify concurrent refresh outcomes and safe recovery after lost response, no privilege escalation; preserve actor/client/resource. Direct AS observations required; readback, explicit revoke, client serialization or RS deny alone are insufficient. Apply configured rotation to confidential clients if enabled, verify appropriate protected flow.",
+      "legacy_cases": [
+        "O11",
+        "O12",
+        "M14"
+      ],
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "V09",
+      "title": "Seven days RT inactivity",
+      "gates": [
+        "G1"
+      ],
+      "stage": "LOCAL",
+      "requirements": [
+        "IAM-05"
+      ],
+      "oracle": "Target idle 604800 seconds since issuance or last successful renewal, not last UI action. Document exact applied client and provider settings and interaction with online/offline/session policy; before boundary valid within other disclosed caps, after inactivity no renewal without new authorization. Distinguish absolute cap, background refresh, clock allowance. Short-scale diagnostics not seven-day observation; exact-setting evidence plus demonstrated equivalent implementation or an approved full-duration check required for closure.",
+      "legacy_cases": [
+        "O16"
+      ],
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "V10",
+      "title": "Long-lived active agent connection",
+      "gates": [
+        "G2-IAM",
+        "G2-MCP"
+      ],
+      "stage": "LOCAL",
+      "requirements": [
+        "IAM-05",
+        "IAM-10"
+      ],
+      "oracle": "Repeated valid refresh preserves access without interactive login solely due to former arbitrary 24h/30m/60m caps. Model repeated use across the old 24h boundary with supported time/equivalent evidence; document actual provider maximum/idle/offline settings and user-visible reauthorization limits. No assertion of perpetual access; unexplained earlier expiration is BLOCKED/FAIL, not success.",
+      "legacy_cases": [
+        "I05",
+        "O16"
+      ],
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "V11",
+      "title": "Disconnect ChatGPT as a user/client group",
+      "gates": [
+        "G1",
+        "G2-IAM"
+      ],
+      "stage": "LOCAL",
+      "requirements": [
+        "IAM-08",
+        "IAM-09"
+      ],
+      "oracle": "Two or more active synthetic ChatGPT authorizations (including distinct SSO contexts where supported), Codex and DESZO App and another user as controls. Revoke all target user/ChatGPT chains, no new AT from them; Codex, DESZO App and other user retain valid access. Verify online/offline families if enabled; do not require independent grant-level revoke.",
+      "legacy_cases": [
+        "O13a",
+        "I05"
+      ],
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "V12",
+      "title": "Disconnect Codex independently",
+      "gates": [
+        "G1",
+        "G2-IAM"
+      ],
+      "stage": "LOCAL",
+      "requirements": [
+        "IAM-08",
+        "IAM-09"
+      ],
+      "oracle": "Symmetric user/Codex revocation; all Codex chains for that user stop renewing; ChatGPT, DESZO App and other users unaffected. Target scope is the whole connection group.",
+      "legacy_cases": [
+        "O13a",
+        "I05"
+      ],
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "V13",
+      "title": "Reconnect without resurrection",
+      "gates": [
+        "G1",
+        "G2-IAM"
+      ],
+      "stage": "LOCAL",
+      "requirements": [
+        "IAM-08",
+        "IAM-09"
+      ],
+      "oracle": "After confirmed revoke and fresh authorization, old RT chains cannot renew; new chain works. Previously issued AT never receives extended lifetime or permissions; only original allowed low-risk residual applies. Pending/failed revocation cannot be reported successful or silently undone by reconnect. Local deny while pending; durable state or equivalent supported mechanism, restart/stale status cannot restore revoked access. Distinct per-grant ID not required.",
+      "legacy_cases": [
+        "O13a",
+        "I05"
+      ],
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "V14",
+      "title": "Bounded residual AT access",
+      "gates": [
+        "G1",
+        "G2-MCP"
+      ],
+      "stage": "LOCAL",
+      "requirements": [
+        "IAM-05",
+        "IAM-09"
+      ],
+      "oracle": "AT TTL at most 300s in configured target, original exp enforced with explicit clock/skew policy. Measure from effective revoke to denial before/at expiry; no new issuance after confirmed revoke. Record time from request to confirmation separately, include worst-case fresh token and controls. Earlier denial is permitted; residual only low-risk read, not blocked accounts or withdrawn application rights.",
+      "legacy_cases": [
+        "O13a",
+        "O13b",
+        "M08"
+      ],
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "V15",
+      "title": "Ordinary app logout independent of agents",
+      "gates": [
+        "G2-IAM"
+      ],
+      "stage": "LOCAL",
+      "requirements": [
+        "IAM-10"
+      ],
+      "oracle": "End only ordinary DESZO App login/session; fresh use of ended app session fails; pre-existing ChatGPT/Codex connections continue authorized read and successful renewals without new login. Test across actual supported online/offline configuration and disclose provider constraints. Global logout and password reset product semantics remain deferred; secure handling and known limitations documented, no silent pass.",
+      "legacy_cases": [
+        "I05"
+      ],
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "V16",
+      "title": "Blocked DESZO account",
+      "gates": [
+        "G1",
+        "G2-IAM"
+      ],
+      "stage": "LOCAL",
+      "requirements": [
+        "IAM-09",
+        "IAM-10",
+        "IAM-12"
+      ],
+      "oracle": "After authoritative local account block all new DESZO decisions deny for App/ChatGPT/Codex regardless of still-valid AT; initiate provider-side termination/disable and verify no renewed access under stopped grants. Other users unaffected. Pending IAM actions and recovery recorded, old authorization not automatically revived after unblock. Admin CRUD scoped, unprivileged denied, audit visible.",
+      "legacy_cases": [
+        "O13b",
+        "I05",
+        "I07"
+      ],
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "V17",
+      "title": "Object and organization authorization",
+      "gates": [
+        "G2-IAM",
+        "G2-MCP"
+      ],
+      "stage": "LOCAL",
+      "requirements": [
+        "IAM-02",
+        "IAM-12"
+      ],
+      "oracle": "Positive own/authorized tenant controls, deny foreign owner/tenant, same-tenant admin read if applicable, no disclosure, no writes. Current DESZO permissions intersect token rights and application policy; no tenant or privilege from untrusted input; reduced/withdrawn local rights denied on new decisions even if token contains old scope. No grant-specific Management API required.",
+      "legacy_cases": [
+        "M09a",
+        "M09b",
+        "O10a",
+        "O10b",
+        "I07"
+      ],
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "V18",
+      "title": "Read-only, no side effects or paid actions",
+      "gates": [
+        "G2-MCP"
+      ],
+      "stage": "LOCAL",
+      "requirements": [
+        "IAM-11",
+        "IAM-12"
+      ],
+      "oracle": "Allowlisted read-only tools expose existing synthetic data only; deny mutations, execute/paid tools, hidden research/network/AI cost triggers and unsupported method/tool names, including after refresh/reconnect. No business writes or budget change; security audit/session bookkeeping allowed. Verify no side-effect counters/calls; never add execution after consent in v1.",
+      "legacy_cases": [
+        "M07",
+        "M08",
+        "M09a",
+        "M09b",
+        "O10b"
+      ],
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "V19",
+      "title": "Official MCP SDK interoperability",
+      "gates": [
+        "G2-MCP"
+      ],
+      "stage": "LOCAL",
+      "requirements": [
+        "IAM-03",
+        "IAM-07",
+        "IAM-11"
+      ],
+      "oracle": "Pin SDK and MCP versions. Stock SDK over HTTPS performs discovery/list/call on actual read-only gateway; verify schema, errors and resource binding. Record pre-authorized-token transport separately from supported SDK/Inspector OAuth flow; if latter unavailable mark limitation, not proof of ChatGPT/Codex. Validate metadata and static client flow with supported reference client; no real external account.",
+      "legacy_cases": [
+        "M01",
+        "M02",
+        "M03a",
+        "M08"
+      ],
+      "status": "NOT RUN",
+      "evidence": null
+    },
+    {
+      "id": "V20",
+      "title": "Real ChatGPT and Codex",
+      "gates": [
+        "G3"
+      ],
+      "stage": "EXTERNAL",
+      "requirements": [
+        "IAM-02",
+        "IAM-03",
+        "IAM-04",
+        "IAM-05",
+        "IAM-06",
+        "IAM-07",
+        "IAM-08",
+        "IAM-09",
+        "IAM-10",
+        "IAM-11",
+        "IAM-12"
+      ],
+      "oracle": "Only after separate owner approval and local gate review: actual static registration, login/consent/deny, read own D0, refresh, disconnect/reconnect and independent client revocation; two identities/tenant isolation, no write/paid tools, sanitized observations and cleanup. E01/E02 execution/step-up is replaced by read-only consent/deny + refusal of unavailable write, not execution. Record actual client versions/modes; V01 separately Google.",
+      "legacy_cases": [
+        "E01",
+        "E02",
+        "E03",
+        "E05"
+      ],
+      "status": "NOT RUN",
+      "evidence": null
+    }
+  ],
+  "legacy_mapping": [
+    {
+      "legacy_id": "O01",
+      "legacy_profiles": [
+        "P0"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V03"
+      ],
+      "reason": "Retain security intent and direct evidence; do not auto-credit history."
+    },
+    {
+      "legacy_id": "O02",
+      "legacy_profiles": [
+        "P0"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V03"
+      ],
+      "reason": "Retain security intent and direct evidence; do not auto-credit history."
+    },
+    {
+      "legacy_id": "O03a",
+      "legacy_profiles": [
+        "P0"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V03"
+      ],
+      "reason": "Retain security intent and direct evidence; do not auto-credit history."
+    },
+    {
+      "legacy_id": "O03b",
+      "legacy_profiles": [
+        "P0"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V03"
+      ],
+      "reason": "Retain security intent and direct evidence; do not auto-credit history."
+    },
+    {
+      "legacy_id": "O04",
+      "legacy_profiles": [
+        "P0"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V03"
+      ],
+      "reason": "Retain security intent and direct evidence; do not auto-credit history."
+    },
+    {
+      "legacy_id": "O05",
+      "legacy_profiles": [
+        "P0"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V03"
+      ],
+      "reason": "Retain security intent and direct evidence; do not auto-credit history."
+    },
+    {
+      "legacy_id": "O06a",
+      "legacy_profiles": [
+        "P0"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V03"
+      ],
+      "reason": "Retain security intent and direct evidence; do not auto-credit history."
+    },
+    {
+      "legacy_id": "O06b",
+      "legacy_profiles": [
+        "P0"
+      ],
+      "disposition": "CONDITIONAL",
+      "v1_cases": [
+        "V03",
+        "V05"
+      ],
+      "reason": "Preserve native loopback rule and host/path safety; use supported actual callback contract, historical failure not rewritten. If dynamic port required, test it."
+    },
+    {
+      "legacy_id": "O07a",
+      "legacy_profiles": [
+        "P0"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V03"
+      ],
+      "reason": "Retain security intent and direct evidence; do not auto-credit history."
+    },
+    {
+      "legacy_id": "O07b",
+      "legacy_profiles": [
+        "P0"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V03"
+      ],
+      "reason": "Retain security intent and direct evidence; do not auto-credit history."
+    },
+    {
+      "legacy_id": "O08",
+      "legacy_profiles": [
+        "P0"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V03"
+      ],
+      "reason": "Retain security intent and direct evidence; do not auto-credit history."
+    },
+    {
+      "legacy_id": "O09a",
+      "legacy_profiles": [
+        "P0"
+      ],
+      "disposition": "CONDITIONAL",
+      "v1_cases": [
+        "V03"
+      ],
+      "reason": "Machine grant positive control only if intentionally enabled; distinct machine identity/no user authority. External MCP v1 does not need client_credentials."
+    },
+    {
+      "legacy_id": "O09b",
+      "legacy_profiles": [
+        "P0"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V03"
+      ],
+      "reason": "Public external client may not obtain machine authority."
+    },
+    {
+      "legacy_id": "O10a",
+      "legacy_profiles": [
+        "P0"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V03",
+        "V06",
+        "V17"
+      ],
+      "reason": "Retain security intent and direct evidence; do not auto-credit history."
+    },
+    {
+      "legacy_id": "O10b",
+      "legacy_profiles": [
+        "P0"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V03",
+        "V06",
+        "V17",
+        "V18"
+      ],
+      "reason": "Retain security intent and direct evidence; do not auto-credit history."
+    },
+    {
+      "legacy_id": "O11",
+      "legacy_profiles": [
+        "P0"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V08"
+      ],
+      "reason": "Retain security intent and direct evidence; do not auto-credit history."
+    },
+    {
+      "legacy_id": "O12",
+      "legacy_profiles": [
+        "P0"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V08"
+      ],
+      "reason": "Retain security intent and direct evidence; do not auto-credit history."
+    },
+    {
+      "legacy_id": "O13a",
+      "legacy_profiles": [
+        "P0",
+        "P4"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V11",
+        "V12",
+        "V13",
+        "V14"
+      ],
+      "reason": "Local invariant retained; operational P4 part stays separate."
+    },
+    {
+      "legacy_id": "O13b",
+      "legacy_profiles": [
+        "P0",
+        "P4"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V14",
+        "V16"
+      ],
+      "reason": "Local invariant retained; operational P4 part stays separate."
+    },
+    {
+      "legacy_id": "I01",
+      "legacy_profiles": [
+        "P1"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V02"
+      ],
+      "reason": "Retain security intent and direct evidence; do not auto-credit history."
+    },
+    {
+      "legacy_id": "I02",
+      "legacy_profiles": [
+        "P1"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V02"
+      ],
+      "reason": "Retain security intent and direct evidence; do not auto-credit history."
+    },
+    {
+      "legacy_id": "I03",
+      "legacy_profiles": [
+        "P1"
+      ],
+      "disposition": "CONDITIONAL",
+      "v1_cases": [
+        "V02"
+      ],
+      "reason": "If linking exposed, explicit proof and safe unlink; disabling with safe rejection requires reviewed evidence."
+    },
+    {
+      "legacy_id": "I04",
+      "legacy_profiles": [
+        "P1"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V03",
+        "V07"
+      ],
+      "reason": "Retain security intent and direct evidence; do not auto-credit history."
+    },
+    {
+      "legacy_id": "I05",
+      "legacy_profiles": [
+        "P1"
+      ],
+      "disposition": "REVISED",
+      "v1_cases": [
+        "V10",
+        "V11",
+        "V12",
+        "V13",
+        "V15",
+        "V16"
+      ],
+      "reason": "Ordinary logout independent of agents; targeted group revoke and account block. Global logout/reset policy deferred, document safe limitations."
+    },
+    {
+      "legacy_id": "I06",
+      "legacy_profiles": [
+        "P1"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V03"
+      ],
+      "reason": "Retain security intent and direct evidence; do not auto-credit history."
+    },
+    {
+      "legacy_id": "I07",
+      "legacy_profiles": [
+        "P1"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V16",
+        "V17"
+      ],
+      "reason": "Retain security intent and direct evidence; do not auto-credit history."
+    },
+    {
+      "legacy_id": "M01",
+      "legacy_profiles": [
+        "P2"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V04",
+        "V05",
+        "V19"
+      ],
+      "reason": "Retain security intent and direct evidence; do not auto-credit history."
+    },
+    {
+      "legacy_id": "M02",
+      "legacy_profiles": [
+        "P2"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V04",
+        "V05",
+        "V19"
+      ],
+      "reason": "Retain security intent and direct evidence; do not auto-credit history."
+    },
+    {
+      "legacy_id": "M03a",
+      "legacy_profiles": [
+        "P2"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V04",
+        "V05",
+        "V19"
+      ],
+      "reason": "Retain security intent and direct evidence; do not auto-credit history."
+    },
+    {
+      "legacy_id": "M03b",
+      "legacy_profiles": [
+        "P2"
+      ],
+      "disposition": "DEFER_MODE",
+      "v1_cases": [],
+      "reason": "CIMD not required for static v1; if enabled or actual client requires it, reassess and verify associated security controls."
+    },
+    {
+      "legacy_id": "M03c",
+      "legacy_profiles": [
+        "P2"
+      ],
+      "disposition": "DEFER_MODE",
+      "v1_cases": [],
+      "reason": "DCR not required for static v1; if enabled or actual client requires it, reassess and verify associated security controls."
+    },
+    {
+      "legacy_id": "M04a",
+      "legacy_profiles": [
+        "P2"
+      ],
+      "disposition": "REVISED",
+      "v1_cases": [
+        "V06",
+        "V07"
+      ],
+      "reason": "One authorized resource; additional known client ID in aud not automatically FAIL if proven non-resource and no cross-resource authority, reviewed exception."
+    },
+    {
+      "legacy_id": "M04b",
+      "legacy_profiles": [
+        "P2"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V06"
+      ],
+      "reason": "Retain security intent and direct evidence; do not auto-credit history."
+    },
+    {
+      "legacy_id": "M05a",
+      "legacy_profiles": [
+        "P2"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V06"
+      ],
+      "reason": "Direct AS confinement to A-only; remove A+B positive control, not negative gate."
+    },
+    {
+      "legacy_id": "M05b",
+      "legacy_profiles": [
+        "P2"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V06"
+      ],
+      "reason": "Direct AS confinement during renewal; remove A+B positive control, not negative gate."
+    },
+    {
+      "legacy_id": "M06a",
+      "legacy_profiles": [
+        "P2"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V07"
+      ],
+      "reason": "Retain security intent and direct evidence; do not auto-credit history."
+    },
+    {
+      "legacy_id": "M06b",
+      "legacy_profiles": [
+        "P2"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V07"
+      ],
+      "reason": "Retain security intent and direct evidence; do not auto-credit history."
+    },
+    {
+      "legacy_id": "M07",
+      "legacy_profiles": [
+        "P2"
+      ],
+      "disposition": "REVISED",
+      "v1_cases": [
+        "V04",
+        "V05",
+        "V18"
+      ],
+      "reason": "Explicit read consent and deny; no execution even after requested expansion. Positive step-up/execute deferred."
+    },
+    {
+      "legacy_id": "M08",
+      "legacy_profiles": [
+        "P2"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V07",
+        "V14",
+        "V18",
+        "V19"
+      ],
+      "reason": "Retain security intent and direct evidence; do not auto-credit history."
+    },
+    {
+      "legacy_id": "M09a",
+      "legacy_profiles": [
+        "P2"
+      ],
+      "disposition": "REVISED",
+      "v1_cases": [
+        "V17",
+        "V18"
+      ],
+      "reason": "Owner/tenant read deny plus all write deny; no execution path."
+    },
+    {
+      "legacy_id": "M09b",
+      "legacy_profiles": [
+        "P2"
+      ],
+      "disposition": "REVISED",
+      "v1_cases": [
+        "V17",
+        "V18"
+      ],
+      "reason": "Same-tenant authorized administrative read if applicable; no MCP admin/write privilege granted."
+    },
+    {
+      "legacy_id": "M10a",
+      "legacy_profiles": [
+        "P2"
+      ],
+      "disposition": "DEFER_MODE",
+      "v1_cases": [],
+      "reason": "CIMD fetch security mandatory if enabled; static-only must demonstrate no unintended dynamic feature."
+    },
+    {
+      "legacy_id": "M10b",
+      "legacy_profiles": [
+        "P2"
+      ],
+      "disposition": "DEFER_MODE",
+      "v1_cases": [],
+      "reason": "Dynamic registration guard mandatory if enabled; static-only must demonstrate no unintended dynamic feature."
+    },
+    {
+      "legacy_id": "M11",
+      "legacy_profiles": [
+        "P2"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V07"
+      ],
+      "reason": "Retain security intent and direct evidence; do not auto-credit history."
+    },
+    {
+      "legacy_id": "M12",
+      "legacy_profiles": [
+        "P2"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V07"
+      ],
+      "reason": "Retain security intent and direct evidence; do not auto-credit history."
+    },
+    {
+      "legacy_id": "E01",
+      "legacy_profiles": [
+        "P3"
+      ],
+      "disposition": "REVISED_EXTERNAL",
+      "v1_cases": [
+        "V20"
+      ],
+      "reason": "Actual consent/read/deny; no synthetic execute step-up in v1."
+    },
+    {
+      "legacy_id": "E02",
+      "legacy_profiles": [
+        "P3"
+      ],
+      "disposition": "REVISED_EXTERNAL",
+      "v1_cases": [
+        "V20"
+      ],
+      "reason": "Actual refresh/reconnect/deny/revoke; no execute step-up in v1."
+    },
+    {
+      "legacy_id": "E03",
+      "legacy_profiles": [
+        "P3"
+      ],
+      "disposition": "EXTERNAL",
+      "v1_cases": [
+        "V20"
+      ],
+      "reason": "Actual Codex with separately approved external test."
+    },
+    {
+      "legacy_id": "E04",
+      "legacy_profiles": [
+        "P3"
+      ],
+      "disposition": "EXTERNAL",
+      "v1_cases": [
+        "V01"
+      ],
+      "reason": "Actual Google federation separate approval; no Google passthrough."
+    },
+    {
+      "legacy_id": "E05",
+      "legacy_profiles": [
+        "P3"
+      ],
+      "disposition": "EXTERNAL",
+      "v1_cases": [
+        "V20"
+      ],
+      "reason": "Actual identities/tenant isolation, only approved synthetic read."
+    },
+    {
+      "legacy_id": "R01",
+      "legacy_profiles": [
+        "P4"
+      ],
+      "disposition": "DEFER_OPERATIONS",
+      "v1_cases": [],
+      "reason": "IAM-04/05 operational qualification remains required for production; not local v1 acceptance."
+    },
+    {
+      "legacy_id": "R02",
+      "legacy_profiles": [
+        "P4"
+      ],
+      "disposition": "DEFER_OPERATIONS",
+      "v1_cases": [],
+      "reason": "IAM-04/05 operational qualification remains required for production; not local v1 acceptance."
+    },
+    {
+      "legacy_id": "R03",
+      "legacy_profiles": [
+        "P4"
+      ],
+      "disposition": "DEFER_OPERATIONS",
+      "v1_cases": [],
+      "reason": "IAM-04/05 operational qualification remains required for production; not local v1 acceptance."
+    },
+    {
+      "legacy_id": "R04",
+      "legacy_profiles": [
+        "P4"
+      ],
+      "disposition": "DEFER_OPERATIONS",
+      "v1_cases": [],
+      "reason": "IAM-04/05 operational qualification remains required for production; not local v1 acceptance."
+    },
+    {
+      "legacy_id": "R05",
+      "legacy_profiles": [
+        "P4"
+      ],
+      "disposition": "DEFER_OPERATIONS",
+      "v1_cases": [],
+      "reason": "IAM-04/05 operational qualification remains required for production; not local v1 acceptance."
+    },
+    {
+      "legacy_id": "R06",
+      "legacy_profiles": [
+        "P4"
+      ],
+      "disposition": "DEFER_OPERATIONS",
+      "v1_cases": [],
+      "reason": "IAM-04/05 operational qualification remains required for production; not local v1 acceptance."
+    },
+    {
+      "legacy_id": "O14",
+      "legacy_profiles": [
+        "P0"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V03"
+      ],
+      "reason": "Retain security intent and direct evidence; do not auto-credit history."
+    },
+    {
+      "legacy_id": "O15a",
+      "legacy_profiles": [
+        "P0"
+      ],
+      "disposition": "COMPATIBILITY_ONLY",
+      "v1_cases": [
+        "V03"
+      ],
+      "reason": "Record draft-18 compatibility; mandatory only when selected normative/client contract requires it. Never report draft conformance from legacy mode."
+    },
+    {
+      "legacy_id": "O15b",
+      "legacy_profiles": [
+        "P0"
+      ],
+      "disposition": "CONDITIONAL",
+      "v1_cases": [
+        "V03"
+      ],
+      "reason": "Legacy mode if used must check exact redirect."
+    },
+    {
+      "legacy_id": "O16",
+      "legacy_profiles": [
+        "P0"
+      ],
+      "disposition": "REVISED",
+      "v1_cases": [
+        "V03",
+        "V09",
+        "V10"
+      ],
+      "reason": "Retain URI-token/browser secrecy; replace arbitrary absolute 24h limits with 7-day idle and documented actual caps."
+    },
+    {
+      "legacy_id": "M13a",
+      "legacy_profiles": [
+        "P2"
+      ],
+      "disposition": "CONDITIONAL",
+      "v1_cases": [
+        "V04",
+        "V05"
+      ],
+      "reason": "Static client actual auth method/metadata consistency mandatory; CIMD-specific variants deferred if disabled."
+    },
+    {
+      "legacy_id": "M13b",
+      "legacy_profiles": [
+        "P2"
+      ],
+      "disposition": "DEFER_MODE",
+      "v1_cases": [],
+      "reason": "Signed proof for CIMD if required/supported enabled; do not require incompatible sender proof for read-only bearer mode."
+    },
+    {
+      "legacy_id": "M14",
+      "legacy_profiles": [
+        "P2"
+      ],
+      "disposition": "RETAIN",
+      "v1_cases": [
+        "V08"
+      ],
+      "reason": "Retain security intent and direct evidence; do not auto-credit history."
+    }
+  ]
+}
