@@ -13,6 +13,7 @@ sys.path[:0] = [str(ROOT / d) for d in ("harness", "iam-02", "iam-02s")]
 import lab
 import providers
 from checks import Flow, Suite, require, status, token_json
+from playwright.sync_api import TimeoutError as BrowserTimeout
 from identity import kc
 from transport import B, CLIENT, READ
 
@@ -129,6 +130,19 @@ class Stack(lab.Lab):
             )
 
 
+class LoggedFlow(Flow):
+    def accept(self, values, cookie):
+        ok = super().accept(values, cookie)
+        self.summary.update(
+            callback_ok=ok,
+            callback_code="code" in values,
+            returned_issuer=values.get("iss") == self.suite.lab.issuer,
+            returned_state=values.get("state") == self.state,
+            callback_denial=values.get("error") == "access_denied",
+        )
+        return ok
+
+
 class Browser(Suite):
     def context(self):
         ctx = super().context()
@@ -168,17 +182,38 @@ class Browser(Suite):
             extra["kc_idp_hint"] = broker
         if name != "web":
             extra["prompt"] = "consent"
-        f = Flow(
+        f = LoggedFlow(
             self,
             name,
             scope=scope,
             redirect=x["alternate" if alternate else "callback"],
             extra=extra,
         )
+        diag = {"client": name, "deny": deny, "upstream": bool(broker)}
+        self.lab.observed.setdefault("ui", []).append(diag)
+        f.summary = diag
         page = ctx.new_page()
+
+        def classify():
+            host = urlsplit(page.url).hostname
+            return {
+                lab.AS.split("/")[2].split(":")[0]: "AS",
+                "idp.iam.test": "upstream",
+                "client.iam.test": "chat",
+                "b.iam.test": "control",
+                "web.iam.test": "web",
+                "127.0.0.1": "native",
+            }.get(host, "unknown")
+
         try:
-            page.goto(self.endpoint(f), wait_until="domcontentloaded", timeout=45000)
+            page_response = page.goto(
+                self.endpoint(f), wait_until="domcontentloaded", timeout=45000
+            )
+            diag.update(
+                landing=classify(), http=page_response.status if page_response else None
+            )
             if not f.callback and page.locator("#username").count():
+                diag["login"] = True
                 actor = "ext-" + who if broker else who
                 require(
                     urlsplit(page.url).hostname
@@ -188,6 +223,8 @@ class Browser(Suite):
                 page.locator("#username").fill(actor)
                 page.locator("#password").fill(self.lab.users[who])
                 page.locator("#kc-login").click()
+                page.wait_for_load_state("domcontentloaded")
+            diag["after_login"] = classify()
             if broker and not f.callback:
                 review = page.locator(
                     "#kc-update-profile-form button[type=submit],#kc-update-profile-form input[type=submit]"
@@ -212,10 +249,19 @@ class Browser(Suite):
                     if deny
                     else 'input[name="accept"],button[name="accept"],#kc-accept,button#accept'
                 )
+                if not button.count() and not f.callback:
+                    try:
+                        button.first.wait_for(state="visible", timeout=3500)
+                    except BrowserTimeout:
+                        pass
                 if button.count():
                     consent = True
+                    diag["consent_form"] = True
                     button.first.click()
-            page.wait_for_url("**/done", timeout=12000)
+            if not f.callback and "callback_ok" not in diag:
+                page.wait_for_url("**/done", timeout=14000)
+            require(f.callback, "callback_not_accepted")
+            page.wait_for_url("**/done", timeout=15000)
             observation = dict(
                 consent=consent,
                 issuer=f.callback.get("iss") == self.lab.issuer,
@@ -256,6 +302,35 @@ class Browser(Suite):
                     for c in ctx.cookies()
                 )
             return observation, (f, data, identity)
+        except Exception:
+            diag["stopped_at"] = classify()
+            try:
+                body = page.locator("body").inner_text(timeout=1000).lower()
+                diag["screen"] = [
+                    k
+                    for k in (
+                        "invalid client",
+                        "invalid parameter",
+                        "invalid scope",
+                        "invalid redirect",
+                        "not allowed",
+                        "invalid user",
+                        "already",
+                        "unexpected",
+                        "access denied",
+                        "grant access",
+                        "consent",
+                        "offline",
+                        "restart",
+                        "expired",
+                        "enable",
+                        "not found",
+                    )
+                    if k in body
+                ]
+            except Exception:
+                diag["screen_unavailable"] = True
+            raise
         finally:
             page.close()
 

@@ -180,6 +180,8 @@ def run():
         )
         print(m["phase"], m["error"], flush=True)
     finally:
+        if stack and "ui" in stack.observed:
+            cases["ui"] = stack.observed["ui"]
         lab.write(dest / "cases.json", cases)
         m["cases_sha256"] = digest(dest / "cases.json")
         try:

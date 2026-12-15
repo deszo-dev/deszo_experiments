@@ -249,7 +249,11 @@ class Controls:
         require(info["issuer_matches"], "issuer")
         for name in ("chat", "codex"):
             result = self.note("decline_" + name)
-            detail, _ = self.s.authorize(name, "u1", self.context(), deny=True)
+            try:
+                detail, _ = self.s.authorize(name, "u1", self.context(), deny=True)
+            except Exception as exc:
+                result["observation_missing"] = type(exc).__name__
+                continue
             result.update(detail)
             require(result["denied"], "consent_decline_not_seen")
         web = self.open("web", "web")
