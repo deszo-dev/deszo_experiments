@@ -1,0 +1,85 @@
+{
+  "H": {
+    "status": 200,
+    "url": "https://www.debian.org/social_contract.ru.html",
+    "type": "text/html",
+    "sha256": "b5d6ea8f1ef57e8420932e80bb7daa7bb3eecfc3207a9c58a76bfdef574c4d9a",
+    "bytes": 23715,
+    "modified": "Sat, 21 Nov 2026 12:06:09 GMT",
+    "received": "2026-12-15T16:27:48Z",
+    "text_sha256": "b115601f85961511ec8bf11433e3ea9a1dc34d198c457e5355c482e1f0ab1ef0",
+    "text_bytes": 10199,
+    "anchors": {
+      "H1": {
+        "part": "1.3",
+        "context": [
+          1820,
+          2236
+        ],
+        "bytes": [
+          2005,
+          2085
+        ],
+        "sha256": "e8db014d91b521a5349daa5acfd7f85ae1abf6fe2fde93e15fc69b915c64cbd7"
+      },
+      "H2": {
+        "part": "2.2",
+        "context": [
+          6017,
+          6312
+        ],
+        "bytes": [
+          6203,
+          6311
+        ],
+        "sha256": "4b6fdbd92ae6eae0dae95e7d55dccaadf83f75ff0a1c6e5e00d351599ff0183e"
+      }
+    },
+    "version": "1.2, 2022-10-01"
+  },
+  "P": {
+    "status": 200,
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+    "type": "application/pdf",
+    "sha256": "7b0c1a9fdfc67218b8ba2098f448c100c27070db91736b3c87fed63bfa21d418",
+    "bytes": 85781,
+    "modified": "Wed, 18 Nov 2015 17:41:26 GMT",
+    "received": "2026-12-15T16:27:53Z",
+    "text_sha256": "a9c15d6b9b53cca9460f32b058b1619eedf171f7cc4e552c0ddf69cb19fefe13",
+    "text_bytes": 11224,
+    "anchors": {
+      "P1": {
+        "part": "6",
+        "context": [
+          4993,
+          8807
+        ],
+        "bytes": [
+          6490,
+          6541
+        ],
+        "sha256": "7f17339926b84536979a36645fa609f49d26e351c34d6fc42020d69ab725899d",
+        "printed": "2"
+      },
+      "P2": {
+        "part": "7",
+        "context": [
+          8808,
+          11223
+        ],
+        "bytes": [
+          10628,
+          10676
+        ],
+        "sha256": "631119f57218d6d42d0e5bab6101f36235134a092beae4248eec9d4f33bced2a",
+        "printed": "3"
+      }
+    },
+    "version": "NIST SP 800-145, 2011-09, errata 2012-04-27"
+  },
+  "N": {
+    "status": 404,
+    "url": "https://www.debian.org/social_contract-wka00-missing-20261215.ru.html",
+    "received": "2026-12-15T16:27:55Z"
+  }
+}

@@ -1,0 +1,4 @@
+PROTOCOL.md text eol=lf
+wka-00/** text eol=lf
+reports/WKA-00*.json* text eol=lf
+reports/WKA-00*.csv text eol=lf

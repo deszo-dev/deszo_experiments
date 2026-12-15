@@ -1,0 +1,181 @@
+{
+  "cli": "0.177.1",
+  "generated_by": "codex app-server generate-json-schema --out .local/schema",
+  "bundle_sha256": "07815987d36dbce253fcbc4d09a1cc1e375c724be0ebd4a7eb42df714cd2d890",
+  "item": {
+    "properties": {
+      "action": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/WebSearchAction"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "id": {
+        "type": "string"
+      },
+      "query": {
+        "type": "string"
+      },
+      "results": {
+        "default": null,
+        "description": "Structured search results returned out-of-band by standalone web search.\n\nThese stay as opaque JSON at the extension/app-server boundary so new result fields and result types can pass through without a Codex release.",
+        "items": true,
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "type": {
+        "enum": [
+          "webSearch"
+        ],
+        "title": "WebSearchThreadItemType",
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "query",
+      "type"
+    ],
+    "title": "WebSearchThreadItem",
+    "type": "object"
+  },
+  "action": {
+    "oneOf": [
+      {
+        "properties": {
+          "queries": {
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "query": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "type": {
+            "enum": [
+              "search"
+            ],
+            "title": "SearchWebSearchActionType",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "SearchWebSearchAction",
+        "type": "object"
+      },
+      {
+        "properties": {
+          "type": {
+            "enum": [
+              "openPage"
+            ],
+            "title": "OpenPageWebSearchActionType",
+            "type": "string"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "OpenPageWebSearchAction",
+        "type": "object"
+      },
+      {
+        "properties": {
+          "pattern": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "type": {
+            "enum": [
+              "findInPage"
+            ],
+            "title": "FindInPageWebSearchActionType",
+            "type": "string"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "FindInPageWebSearchAction",
+        "type": "object"
+      },
+      {
+        "properties": {
+          "type": {
+            "enum": [
+              "other"
+            ],
+            "title": "OtherWebSearchActionType",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "OtherWebSearchAction",
+        "type": "object"
+      }
+    ]
+  },
+  "modes": {
+    "enum": [
+      "disabled",
+      "cached",
+      "indexed",
+      "live"
+    ],
+    "type": "string"
+  },
+  "link": {
+    "properties": {
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "url": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "url"
+    ],
+    "type": "object"
+  },
+  "feature": {
+    "standalone_web_search": {
+      "stage": "under development",
+      "enabled": false
+    }
+  }
+}

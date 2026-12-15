@@ -1,0 +1,86 @@
+[
+  {
+    "id": "T1",
+    "mode": "disabled",
+    "task": "search",
+    "interface": "exec",
+    "standalone": false
+  },
+  {
+    "id": "T2c",
+    "mode": "cached",
+    "task": "search",
+    "interface": "exec",
+    "standalone": false
+  },
+  {
+    "id": "T2i",
+    "mode": "indexed",
+    "task": "search",
+    "interface": "exec",
+    "standalone": false
+  },
+  {
+    "id": "T2l",
+    "mode": "live",
+    "task": "search",
+    "interface": "exec",
+    "standalone": false
+  },
+  {
+    "id": "T3",
+    "mode": "live",
+    "task": "H",
+    "interface": "exec",
+    "standalone": false
+  },
+  {
+    "id": "T4",
+    "mode": "live",
+    "task": "P",
+    "interface": "exec",
+    "standalone": false
+  },
+  {
+    "id": "T5",
+    "mode": "live",
+    "task": "N",
+    "interface": "exec",
+    "standalone": false
+  },
+  {
+    "id": "T6H",
+    "mode": "live",
+    "task": "H",
+    "interface": "app",
+    "standalone": false
+  },
+  {
+    "id": "T6P",
+    "mode": "live",
+    "task": "P",
+    "interface": "app",
+    "standalone": false
+  },
+  {
+    "id": "T7",
+    "mode": "live",
+    "task": "H",
+    "interface": "exec",
+    "standalone": false
+  },
+  {
+    "id": "T6SH",
+    "mode": "live",
+    "task": "H",
+    "interface": "app",
+    "standalone": true
+  },
+  {
+    "id": "T6SP",
+    "mode": "live",
+    "task": "P",
+    "interface": "app",
+    "standalone": true
+  }
+]
