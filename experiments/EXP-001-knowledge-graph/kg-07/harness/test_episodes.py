@@ -2,6 +2,9 @@
 
 import unittest
 from copy import deepcopy
+from unittest.mock import patch
+from pathlib import Path
+import measure
 
 from common import digest, encode, sha
 import episodes
@@ -95,3 +98,15 @@ class Research(unittest.TestCase):
         items[3] = items[3] | dict(research_id=items[0]["research_id"])
         with self.assertRaisesRegex(ValueError, "split or duplicate"):
             self.collect(items=items)
+
+    def test_recomputed_package_rejects_changed_output(self):
+        folder = Path("control-750b9123660d")
+        published = dict(run=folder.name, output_sha256=digest({"observed": 1}))
+        with patch.object(
+            measure, "evaluate", return_value={"observed": 0}
+        ), patch.object(
+            measure, "verify_run", return_value=published
+        ), self.assertRaisesRegex(
+            ValueError, "sealed run"
+        ):
+            measure.check_run(folder)

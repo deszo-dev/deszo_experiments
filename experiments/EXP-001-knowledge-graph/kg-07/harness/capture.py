@@ -263,56 +263,134 @@ def verify_capture(d):
     return records["summary"]
 
 
-def purge(name, *, clock=None):
-    """Expire only a named, ignored KG-07 corpus plus registered local derivatives."""
-    from common import git, ROOT
+WEB_FILES = frozenset(
+    {
+        "closed.json",
+        "domain-review.json",
+        "fetch-plan.json",
+        "frozen.json",
+        "ledger.json",
+        "opened.json",
+        "proposals.json",
+        "review.md",
+        "human-review.json",
+        "seal.json",
+        "sources.json",
+        "summary.json",
+        "stop.json",
+    }
+)
+PAIRED_FILES = frozenset(
+    {"plan.json", "resources.json", "trial.in", "trial.out", "episode-manifests.jsonl"}
+)
+WEB_ARTIFACT = re.compile(
+    r"(?:(?:active|shadow)-(?:search|fetch)-[0-9]{3}\.(?:deferred|request|response)|excerpt-[a-f0-9]{64}\.txt)"
+)
+
+
+def expiry_plan(name):
+    """Inventory the entire scope before deleting anything. Reject unrelated files."""
+    from datetime import timedelta
+    from common import ROOT, git
 
     require(re.fullmatch(r"live-[a-f0-9]{12}", name), "invalid run")
-    d = PRIVATE / name
     allowed = ROOT.resolve() / "runs" / "local" / "kg-07"
-    require(
-        PRIVATE.resolve() == allowed
-        and d.resolve() == allowed / name
-        and not d.is_symlink(),
-        "bad location",
-    )
-    opened = read(d / "opened.json")
-    require(
-        stamp(clock or now()) >= stamp(opened["retain_until"]), "retention not elapsed"
-    )
-    paths = [d]
-    for extra in PRIVATE.glob("paired-*"):
-        if (extra / "plan.json").exists() and read(extra / "plan.json")["live"] == name:
-            paths.append(extra)
-    entries = []
-    for directory in paths:
+    require(PRIVATE.resolve() == allowed and PRIVATE == allowed, "bad location")
+    origin = PRIVATE / name
+
+    def check_dir(path):
         require(
-            directory.resolve().parent == allowed
-            and directory.resolve() == directory
-            and not directory.is_symlink()
-            and git(
-                "check-ignore", "--", str(directory.relative_to(ROOT) / "trial.in")
-            ),
-            "unsafe derivative",
+            path.resolve() == path
+            and path.parent == allowed
+            and path.is_dir()
+            and not path.is_symlink(),
+            "unsafe directory",
         )
-        for p in directory.iterdir():
+
+    def check_file(path):
+        require(
+            path.is_file()
+            and not path.is_symlink()
+            and path.resolve() == path
+            and path.stat().st_nlink == 1,
+            "unexpected entry",
+        )
+
+    check_dir(origin)
+    check_file(origin / "opened.json")
+    opened = read(origin / "opened.json")
+    deadline = stamp(opened["retain_until"])
+    require(
+        stamp(opened["started"]) + timedelta(days=30) == deadline, "retention drift"
+    )
+    directories = []
+    for p in sorted(PRIVATE.glob("paired-*")):
+        check_dir(p)
+        check_file(p / "plan.json")
+        if read(p / "plan.json")["live"] == name:
             require(
-                p.is_file() and not p.is_symlink() and p.resolve().parent == directory,
-                "unexpected entry",
+                re.fullmatch(r"paired-[0-9a-f]{12}", p.name), "unexpected derivative"
             )
-            entries.append(p)
-    for path in sorted(entries, key=lambda f: f.name == "opened.json"):
-        path.unlink()
-    for folder in paths:
+            directories.append(p)
+    directories.append(origin)
+    inventory = []
+    for folder in directories:
+        files = list(folder.iterdir())
+        for path in files:
+            check_file(path)
+            require(
+                (
+                    (path.name in WEB_FILES or WEB_ARTIFACT.fullmatch(path.name))
+                    if folder == origin
+                    else path.name in PAIRED_FILES
+                ),
+                "unexpected file name",
+            )
+        # Batch the ignore check to avoid a separate process per receipt.
+        for i in range(0, len(files), 75):
+            names = [f.relative_to(ROOT).as_posix() for f in files[i : i + 75]]
+            require(
+                set(git("check-ignore", "--", *names).splitlines()) == set(names),
+                "unignored entry",
+            )
+        inventory.append(
+            (
+                folder,
+                sorted(files, key=lambda f: f.name in {"opened.json", "plan.json"}),
+            )
+        )
+    return deadline, inventory
+
+
+def expiry_preview(name):
+    deadline, inventory = expiry_plan(name)
+    return dict(
+        retain_until=deadline.isoformat(),
+        due=stamp(now()) >= deadline,
+        directories=len(inventory),
+        files=sum(len(items) for _, items in inventory),
+        bytes=sum(p.stat().st_size for _, items in inventory for p in items),
+    )
+
+
+def purge(name):
+    """Expire the named web corpus and its private derivatives, keeping public summaries."""
+    deadline, inventory = expiry_plan(name)
+    require(stamp(now()) >= deadline, "retention not elapsed")
+    for folder, entries in inventory:
+        for path in entries:
+            path.unlink()
         folder.rmdir()
-    return dict(expired_files=len(entries), directories=len(paths))
+    return dict(
+        expired_files=sum(len(x) for _, x in inventory), directories=len(inventory)
+    )
 
 
 if __name__ == "__main__":
     op, name = sys.argv[1:]
     require(re.fullmatch("live-[0-9a-f]{12}", name), "unknown corpus")
-    if op == "purge":
-        result = purge(name)
+    if op in ("purge", "preview"):
+        result = purge(name) if op == "purge" else expiry_preview(name)
     else:
         result = {"close": close, "verify": verify_capture}[op](PRIVATE / name)
     print(encode(result).decode())

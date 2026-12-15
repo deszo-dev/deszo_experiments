@@ -5,13 +5,13 @@ from collections import Counter, defaultdict
 import re
 
 
-from common import KG, PRIVATE, PLAN, require, read, digest, sha, git
+from common import KG, ROOT, PRIVATE, PLAN, require, read, digest, sha, git
 import capture
 import replay
 import source
 from independent import verify
 from economics import rate, quantiles, compare
-from record import publish, validate
+from record import publish, validate, verify as verify_run
 
 PINS = list(
     dict.fromkeys(
@@ -377,6 +377,25 @@ def evaluate(folder):
     return results
 
 
+def check_run(folder):
+    """If a public package exists, independently require an exact output match."""
+    package = digest(evaluate(folder))
+    name = "exp001-kg07-d-" + folder.name.split("-")[-1]
+    target = ROOT / "runs" / name
+    scope = "D_live" if folder.name.startswith("paired-") else "D_control"
+    registered = read(KG / "status.json")["runs"][scope]
+    if target.exists() or name == registered:
+        bound = verify_run(target)
+        require(
+            bound["run"] == folder.name and bound["output_sha256"] == package,
+            "recomputed output does not match the sealed run",
+        )
+        print("VERIFIED", name, package)
+    else:
+        print("UNPUBLISHED", package)
+    return package
+
+
 def report(folder):
     files = evaluate(folder)
     plan = files["run-inputs.json"]
@@ -433,6 +452,6 @@ if __name__ == "__main__":
     args = p.parse_args()
     require(re.fullmatch("(control|paired)-[0-9a-f]{12}", args.run), "unknown replay")
     if args.check:
-        print(digest(evaluate(PRIVATE / args.run)))
+        check_run(PRIVATE / args.run)
     else:
         report(PRIVATE / args.run)

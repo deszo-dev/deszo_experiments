@@ -19,25 +19,17 @@ def collection(name):
     refs = read(folder / "sources.json")
     outcomes = Counter(x["disposition"] for x in refs)
     queue = read(folder / "proposals.json")
-    signoff = None
-    if (folder / "human-review.json").exists():
-        from review import DECISIONS
-
-        signoff = capture.fetch.sealed(folder / "human-review.json", False)
-        require(
-            len(queue) == 1
-            and signoff["proposal"] == queue[0]["id"]
-            and signoff["disposition"] in DECISIONS
-            and not signoff["admitted"],
-            "review drift",
-        )
+    require(
+        not (folder / "human-review.json").exists(),
+        "use the separate review supplement after closure",
+    )
     results = dict(
         counter=outcomes,
         labels=Counter(p["decision"] for p in queue),
         technical_modalities=Counter(x["canonical"]["modality"] for x in queue),
-        independent_human=int(bool(signoff)),
-        human_disposition=signoff["disposition"] if signoff else None,
-        human_receipt=signoff["id"] if signoff else None,
+        independent_human=0,
+        human_disposition=None,
+        human_receipt=None,
         verified_accepted=0,
         precision=None,
         recall=None,
@@ -86,8 +78,7 @@ def collection(name):
         receipts=hashes,
         actual=costs,
         decisions=results,
-        errors=["INDEX_UNKNOWN"]
-        + ([] if signoff else ["HUMAN_REVIEW_UNAVAILABLE"])
+        errors=["INDEX_UNKNOWN", "HUMAN_REVIEW_UNAVAILABLE"]
         + (["PROVIDER_OR_FINAL_HOST_FAILURE"] if actual["error_count"] else []),
         cleanup="approved private receipts expire " + actual["retention"],
         live=True,

@@ -5,6 +5,9 @@ import argparse
 from common import KG, ROOT, PRIVATE, read, require, sha, digest
 from record import verify, protocol
 from economics import ratio
+from live import approve, stamp, COHORT
+from episodes import verify_aggregate
+from review import check_public
 
 RUNS = ROOT / "runs"
 
@@ -87,6 +90,15 @@ def compare(folder, real):
 
 def audit(status):
     require(protocol() == status["protocol_sha256"], "protocol revision")
+    approve()
+    require(
+        sha((KG / "plan-v1.json").read_bytes()) == status["approval_sha256"]
+        and status["live"]["closed"] is True
+        and status["live"]["reopen_permitted"] is False
+        and status["production"] is False
+        and status["decision"] == "PARTIAL_GO_RESEARCH_ONLY",
+        "scope of the approved pilot",
+    )
     results = {}
     for key, run in status["runs"].items():
         folder = RUNS / run
@@ -117,6 +129,41 @@ def audit(status):
         row("B_live", "collection") == row("D_live", "collection"), "corpus mismatch"
     )
     live = row("B_live", "collection")
+    counters = status["live"]
+    require(
+        row("B_live")["inputs"]["approval"] == status["approval_sha256"]
+        and stamp(counters["retention_limit"]) == stamp(live["retention"])
+        and counters["company_count"] == live["companies"] == 20
+        and counters["paid_api_RUB"] == live["paid_incremental_RUB"]
+        and counters["external_llm"] == live["external_llm"]
+        and counters["search_calls"] == live["source_status"]["search_calls"]
+        and counters["fetch_calls"] == live["source_status"]["fetch_calls"]
+        and counters["deferred_opens"] == live["source_status"]["fetch_deferred"]
+        and counters["admitted_assertions"] == live["admitted"]
+        and counters["proposed_cancellations"]
+        == counters["shadow_checks"]
+        == live["shadow_spent"]
+        == 0
+        and counters["shadow_fraction"] is None,
+        "status or budget mismatch",
+    )
+    quality = row("B_live", "quality")
+    require(
+        live["human_reviews"] == quality["independent_human"] == 0
+        and quality["labels"] == {"PENDING": 1}
+        and quality["human_receipt"] is None,
+        "original assessment",
+    )
+    if "B_review" in status["runs"]:
+        check_public(
+            RUNS / status["runs"]["B_live"], row("B_review"), row("B_review", "review")
+        )
+        require(
+            counters["review_status"] == row("B_review", "review")["human_disposition"],
+            "review status mismatch",
+        )
+    else:
+        require(counters["review_status"] == "PENDING", "missing human review")
     require(
         live["paid_incremental_RUB"] == live["external_llm"] == live["admitted"] == 0
         and live["source_status"]["search_calls"] == 240
@@ -143,6 +190,14 @@ def audit(status):
         and d["paired"]["n01"] == 84,
         "D1",
     )
+    for scope in ("control", "live"):
+        key = "D_episodes_" + scope
+        verify_aggregate(
+            row(key, "episodes"),
+            RUNS / status["runs"]["D_" + scope],
+            row(key),
+            scope == "live",
+        )
     require(compare(RUNS / status["runs"]["D_control"], False) == 0.224299, "control")
     require(compare(RUNS / status["runs"]["D_live"], True) == 0, "live")
     require(
@@ -151,25 +206,73 @@ def audit(status):
         and set(row("E_fix")["checks"].values()) == {"PASS"},
         "historical failure",
     )
+    curated = row("E_curated", "summary")
+    integrity = row("E_curated", "integrity")
+    workload = row("E_100k")
+    answers = row("E_100k", "answers")
+    require(
+        all(
+            not row(k)["dirty"] and row(k)["run"] == status["runs"][k]
+            for k in ("E_curated", "E_100k", "E_initial", "E_fix")
+        )
+        and row("E_curated")["commit"]
+        == workload["commit"]
+        == row("E_initial")["commit"]
+        and row("E_initial")["status"] == "FAIL"
+        and row("E_curated")["status"]
+        == workload["status"]
+        == row("E_fix")["status"]
+        == "PASS",
+        "independent runs",
+    )
+    require(
+        curated["mandatory_cases"] == 60
+        and curated["additional_cases"] == 64
+        and curated["assessment_steps_per_arm"] == 118
+        and not curated["failures"]
+        and len(integrity["writes"]) == 59
+        and integrity["private_write_denied"]
+        and integrity["before"] == integrity["after"]
+        and not integrity["after"]["private_returned"],
+        "curated or ACL mismatch",
+    )
+    require(
+        workload["fixture"]["assertions"] == 100000
+        and workload["fixture"]["companies"] == len(answers) == 4000
+        and set(workload["arms"]) == {"B1-C-TB", "B1-TB"}
+        and all(k == v["requirement"] for k, v in answers.items()),
+        "shared workload",
+    )
+    expected = {
+        name: sha((RUNS / status["runs"]["E_curated"] / name).read_bytes())
+        for name in (
+            "adversarial.jsonl",
+            "cases.jsonl",
+            "examples.json",
+            "summary.json",
+        )
+    }
     for key in ("E_regression", "E_final"):
-        if key in status["runs"]:
-            require(
-                row(key, "regression")["rejected"] == 59
-                and row(key)["status"] == "PASS_REGRESSION",
-                "integrity",
-            )
+        require(
+            key in status["runs"]
+            and row(key, "regression")["rejected"] == 59
+            and row(key, "regression")["identical"] == expected
+            and row(key, "regression")["response"]
+            == row("E_regression", "regression")["response"]
+            and row(key)["status"] == "PASS_REGRESSION",
+            "integrity",
+        )
     return results
 
 
 def private_scan(status):
-    from live import COHORT
     from archive import sample
 
     selected = sample(read(PRIVATE / COHORT / "candidate.json")["rows"])[0]
     needles = {x["inn"].encode() for x in selected} | {
         x["name"].encode() for x in selected
     }
-    path = PRIVATE / "live-ad4267a30ef0"
+    path = PRIVATE / read(RUNS / status["runs"]["B_live"] / "run.json")["run"]
     if path.is_dir():
         needles.update(
             r["host"].encode()
@@ -187,6 +290,7 @@ def private_scan(status):
     files += list((ROOT / "reports").glob("KG-07*.md")) + [
         ROOT / "REPORT.md",
         KG / "README.md",
+        KG / "status.json",
     ]
     for f in files:
         body = f.read_bytes()
