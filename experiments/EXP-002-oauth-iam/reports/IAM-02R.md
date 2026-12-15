@@ -112,7 +112,9 @@ R03 остаётся закрытым в прежнем объёме. R04 о с�
 
 ## Состав выборки
 
-Сравнивались Logto OSS 1.47.0, Rauthy 0.38.3 и Keycloak 26.8.2. Версии закреплены [по digest](../iam-01/images.json). Основа — [опубликованный d1e592f](https://github.com/deszo-dev/deszo_experiments/commit/d1e592f1052bc7d1d71d6f0f275cc96979f39e35), код измерений — `ac875060e7a6718a2aab150a6921b06fe0a53743`. Сохранены отдельные [сценарии](../iam-02r/measures.py), [параметры Logto](../iam-02r/partners.py) и [проверка архива](../iam-02r/qa/audit02r.py).
+Сравнивались Logto OSS 1.47.0, Rauthy 0.38.3 и Keycloak 26.8.2. Версии закреплены [по digest](../iam-01/images.json). Основа — [опубликованный d1e592f](https://github.com/deszo-dev/deszo_experiments/commit/d1e592f1052bc7d1d71d6f0f275cc96979f39e35). Сохранены отдельные [сценарии](../iam-02r/measures.py), [параметры Logto](../iam-02r/partners.py) и [проверка архива](../iam-02r/qa/audit02r.py).
+
+Манифесты содержат исходный локальный коммит измерений `ac875060e7a6718a2aab150a6921b06fe0a53743`. При отдельной публикации EXP-002 его код получил [коммит ec90750](https://github.com/deszo-dev/deszo_experiments/commit/ec90750e3ce3573db8eac79d47026c1293c76ea3). В обоих коммитах Git-хеш дерева каталога EXP-002 равен `c4fd100d1d1c20aacb0804f33a277665cc55cf4d`. Верификатор сверяет это дерево и контрольные суммы входных файлов.
 
 | Выбранный запуск и профиль | PASS | FAIL | BLOCKED | NOT RUN | Всего |
 |---|---:|---:|---:|---:|---:|

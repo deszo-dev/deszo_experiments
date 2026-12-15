@@ -353,6 +353,14 @@ def audit(run):
     secure(start <= end <= closed and m["elapsed_s"] > 0, "clock")
     secure(m["inputs"] == sources(), "source drift")
     ref = m["harness_commit"]
+    # The run predates publication. Only the parent history outside EXP-002 differs.
+    if ref == "ac875060e7a6718a2aab150a6921b06fe0a53743":
+        ref = "ec90750e3ce3573db8eac79d47026c1293c76ea3"
+        secure(
+            git("rev-parse", "--verify", ref + ":./")
+            == "c4fd100d1d1c20aacb0804f33a277665cc55cf4d",
+            "published EXP-002 source tree",
+        )
     secure(
         re.fullmatch("[0-9a-f]{40}", ref)
         and not git("diff", "--name-only", ref, "--", *m["inputs"]),
