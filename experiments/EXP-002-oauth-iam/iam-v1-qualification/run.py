@@ -109,6 +109,7 @@ def run():
         "provider_v1.py",
         "controls_v1.py",
         "read_gateway.py",
+        "sdk_login.py",
         "accounts.py",
     ]
     m = dict(

@@ -20,7 +20,6 @@ from transport import (
     READ,
     Cache,
     challenge,
-    Validator,
 )
 
 TOOL = {
@@ -41,7 +40,7 @@ TOOL = {
 }
 
 
-class Verify(Validator):
+class Verify:
     algorithms = ("RS256",)
 
     def __init__(self, session, cfg):
@@ -54,15 +53,37 @@ class Verify(Validator):
             r.raise_for_status()
             return r.json()["keys"]
 
-        super().__init__(session.lab.issuer, Cache(fetch, ttl=30))
+        self.issuer = session.lab.issuer
+        self.keys = Cache(fetch, ttl=30)
 
     def identity(self, raw, uri):
-        c = super().check(raw, uri)
+        if uri not in self.allowed.values():
+            raise jwt.InvalidAudienceError("unregistered resource")
+        header = jwt.get_unverified_header(raw)
+        if header.get("alg") != "RS256" or header.get("typ", "").lower() not in (
+            "jwt",
+            "at+jwt",
+            "application/at+jwt",
+        ):
+            raise jwt.InvalidTokenError("header")
+        jwk = self.keys.select(header.get("kid"), "RS256")
+        key = jwt.PyJWK.from_dict(jwk, algorithm="RS256")
+        c = jwt.decode(
+            raw,
+            key.key,
+            algorithms=list(self.algorithms),
+            issuer=self.issuer,
+            audience=uri,
+            options={"require": ["iat", "exp", "iss", "sub", "azp", "typ", "aud"]},
+        )
         aud = c["aud"] if isinstance(c["aud"], list) else [c["aud"]]
         cid = c.get("azp")
         scopes = set(c.get("scope", "").split())
         if (
             c.get("typ") != "Bearer"
+            or not c["sub"]
+            or c.get("token_use") not in (None, "access")
+            or any(k in c for k in ("at_hash", "c_hash"))
             or self.allowed.get(cid) != uri
             or aud != [uri]
             or not 0 < c["exp"] - c["iat"] <= 300

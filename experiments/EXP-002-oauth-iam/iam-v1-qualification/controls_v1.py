@@ -18,6 +18,7 @@ from accounts import Accounts
 from read_gateway import serve
 from transport import Client, PRM, A, B
 from sdk_check import exercise
+import sdk_login
 
 
 @dataclass(repr=False)
@@ -322,6 +323,11 @@ class Controls:
             sdk["transport_ok"] = exercise(self, chat.tokens["access_token"], sdk)
         except Exception as exc:
             sdk["error_class"] = type(exc).__name__
+        oauth = self.note("sdk_authorization")
+        try:
+            sdk_login.run(self.s, oauth)
+        except Exception as exc:
+            oauth["error_class"] = type(exc).__name__
         try:
             self.federation()
         except Exception as exc:
