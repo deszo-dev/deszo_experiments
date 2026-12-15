@@ -12,8 +12,14 @@ import tempfile
 from client import BIN, MODEL, EFFORT, SITES, config, environment, flags, inspect, process, RPC
 from common import LOCAL, ROOT, inputs, now, prompt, read, save, sha
 
-PLAN = read(ROOT / "run-plan-b.json")
+EXTRA = read(ROOT / "search-pair.json")
 MATRIX = {r["id"]: r for r in read(ROOT / "matrix.json")}
+PAIR = {r["id"]: r for r in EXTRA["rows"]}
+
+
+def task_text(job):
+    text = prompt(job["task"])
+    return text + "\n" + EXTRA["instruction"] if job["id"] in PAIR else text
 
 
 def ensure(ok, why):
@@ -52,11 +58,11 @@ def error_note(msg):
 
 
 class Log:
-    def __init__(self, job, directory):
+    def __init__(self, job, directory, plan):
         self.job, self.directory = job, directory
-        self.info = dict(run_id=PLAN["run_id"], **job, freeze=PLAN["freeze"], preflight=now(),
+        self.info = dict(run_id=plan["run_id"], **job, freeze=plan["freeze"], preflight=now(),
                          cli="0.177.1", model=MODEL, effort=EFFORT, sha256=inputs(),
-                         prompt_sha256=sha(prompt(job["task"]).encode()), started=None,
+                         prompt_sha256=sha(task_text(job).encode()), started=None,
                          usage=None, reason="incomplete", errors=[], result=None)
         self.events, self.ids = [], {}
         self.types, self.items = Counter(), Counter()
@@ -128,7 +134,7 @@ def via_exec(cwd, opts, log):
                "--sandbox", "read-only", "--json", "--output-schema", schema, *flags(opts, True), "-"]
     log.info["started"] = now()
     with process(command, cwd) as proc:
-        proc.stdin.write(prompt(log.job["task"]))
+        proc.stdin.write(task_text(log.job))
         proc.stdin.close()
         for line in proc.stdout:
             log.event(json.loads(line))
@@ -174,7 +180,7 @@ def via_app(cwd, opts, log):
         rpc.event = log.event
         log.info["started"] = now()
         rpc.call("turn/start", {"threadId": tid, "model": MODEL, "effort": EFFORT,
-                                "input": [{"type": "text", "text": prompt(log.job["task"])}],
+                                "input": [{"type": "text", "text": task_text(log.job)}],
                                 "outputSchema": read(ROOT / "result.schema.json")})
         while not log.terminal:
             rpc.receive()
@@ -184,24 +190,27 @@ def via_app(cwd, opts, log):
 
 def run(probe, retry_reason):
     ensure(not (LOCAL / "STOP").exists(), "stop")
-    job = MATRIX[probe].copy()
+    plan = read(ROOT / ("run-plan-q.json" if probe in PAIR else "run-plan-b.json"))
+    job = (PAIR if probe in PAIR else MATRIX)[probe].copy()
     job["doc"] = "H" if job["task"] == "search" else job["task"]
-    ensure(PLAN["inputs"] == inputs() and PLAN["prompts"][job["task"]] ==
-           sha(prompt(job["task"]).encode()), "frozen_input_changed")
+    ensure(plan["inputs"] == inputs() and plan["prompts"][job["task"]] ==
+           sha(task_text(job).encode()), "frozen_input_changed")
+    if probe in PAIR:
+        ensure(sha((ROOT / "search-pair.json").read_bytes()) == plan["pair_sha256"], "pair_changed")
     ensure(subprocess.check_output([BIN, "--version"], text=True, env=environment()).strip() ==
            "codex-cli 0.177.1", "version")
     root = LOCAL / "runs"
     root.mkdir(parents=True, exist_ok=True)
     previous = sorted(root.glob(f"{probe}-*"))
     prior = read(previous[-1] / "run.json") if previous else None
-    repeat = prior is not None and prior["freeze"] == PLAN["freeze"]
+    repeat = prior is not None and prior["freeze"] == plan["freeze"]
     ensure(repeat == bool(retry_reason), "supply_reason_only_for_technical_retry")
     if repeat:
         ensure(prior["reason"] != "completed", "already_completed")
     job.update(attempt=len(previous) + 1, retry=retry_reason)
     d = root / f"{probe}-{job['attempt']:02}"
     d.mkdir()
-    log = Log(job, d)
+    log = Log(job, d, plan)
     save(d / "run.json", log.info)
     began = monotonic()
     try:
@@ -222,7 +231,7 @@ def run(probe, retry_reason):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("rows", nargs="+", choices=MATRIX)
+    ap.add_argument("rows", nargs="+", choices=MATRIX | PAIR)
     ap.add_argument("--retry-reason")
     args = ap.parse_args()
     for row in args.rows:
