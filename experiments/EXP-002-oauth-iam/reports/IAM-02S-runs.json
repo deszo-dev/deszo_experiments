@@ -1,0 +1,88 @@
+{
+  "assessment": {
+    "P0": {
+      "BLOCKED": 8,
+      "NOT RUN": 8,
+      "PASS": 7
+    },
+    "P1": {
+      "BLOCKED": 2,
+      "NOT RUN": 3,
+      "PASS": 2
+    },
+    "P2": {
+      "BLOCKED": 2,
+      "NOT RUN": 11,
+      "PASS": 9
+    }
+  },
+  "attempts": [
+    {
+      "counts": {
+        "P0": {
+          "BLOCKED": 7,
+          "NOT RUN": 8,
+          "PASS": 8
+        },
+        "P1": {
+          "BLOCKED": 2,
+          "NOT RUN": 3,
+          "PASS": 2
+        },
+        "P2": {
+          "BLOCKED": 3,
+          "NOT RUN": 11,
+          "PASS": 8
+        },
+        "S": {
+          "FAIL": 1,
+          "NOT RUN": 1,
+          "PASS": 11
+        }
+      },
+      "manifest_sha256": "c9e77ada45c5c409956b55a5b756b1821245ab86d5652dcd8d2188251b3d05df",
+      "run": "iam02s-a5-04205b88c5",
+      "status": "EXECUTED",
+      "timeouts": 1
+    },
+    {
+      "counts": {
+        "P0": {
+          "BLOCKED": 7,
+          "NOT RUN": 8,
+          "PASS": 8
+        },
+        "P1": {
+          "BLOCKED": 2,
+          "NOT RUN": 3,
+          "PASS": 2
+        },
+        "P2": {
+          "BLOCKED": 2,
+          "NOT RUN": 11,
+          "PASS": 9
+        },
+        "S": {
+          "FAIL": 1,
+          "NOT RUN": 1,
+          "PASS": 11
+        }
+      },
+      "manifest_sha256": "b71db628edee7e69ae06aaff7930dfe497fac2b9b0e8c61c690da67e23f0246f",
+      "run": "iam02s-a5-80e5354298",
+      "status": "EXECUTED",
+      "timeouts": 0
+    }
+  ],
+  "baseline": "b030c0e0ab33bd054736e89ab0e0b176d2aa29ab",
+  "gates": {
+    "G1": "OPEN",
+    "G2-IAM": "OPEN",
+    "G2-MCP": "OPEN",
+    "P3": "NOT RUN"
+  },
+  "harness": "3088006490eb6b539a3bdd20874608be1da33192",
+  "profile": "0.1.4",
+  "selected": "iam02s-a5-80e5354298",
+  "selection": "Only complete attempts. Fewest transport or UI timeouts, earliest start breaks ties. No splicing."
+}

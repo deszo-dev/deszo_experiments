@@ -1,0 +1,12 @@
+{
+  "resource": "https://mcp.deszo.invalid/mcp",
+  "authorization_servers": [
+    "https://login.deszo.invalid/oidc"
+  ],
+  "bearer_methods_supported": [
+    "header"
+  ],
+  "scopes_supported": [
+    "research:read"
+  ]
+}

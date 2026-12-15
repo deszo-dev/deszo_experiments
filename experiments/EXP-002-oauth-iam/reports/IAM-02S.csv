@@ -1,0 +1,66 @@
+profile,case,verdict,assessment,owner,review,severity,reason,limit,run_id,evidence
+P0,O01,PASS,PASS,AS + client + RS,,critical,,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O02,BLOCKED,BLOCKED,AS + client + RS,,critical,positive_control_only,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O03a,NOT RUN,NOT RUN,AS + client,,critical,outside_targeted_controls,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O03b,NOT RUN,NOT RUN,AS + client,,critical,outside_targeted_controls,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O04,NOT RUN,NOT RUN,AS + client,,critical,outside_targeted_controls,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O05,NOT RUN,NOT RUN,AS + client,,critical,outside_targeted_controls,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O06a,NOT RUN,NOT RUN,AS + client,,critical,outside_targeted_controls,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O06b,BLOCKED,BLOCKED,AS + client,,critical,port_only,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O07a,PASS,PASS,client,,critical,,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O07b,PASS,PASS,client,,critical,,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O08,NOT RUN,NOT RUN,AS + client,,critical,outside_targeted_controls,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O09a,PASS,PASS,AS + client + RS,,critical,,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O09b,NOT RUN,NOT RUN,AS + client,,critical,outside_targeted_controls,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O10a,PASS,PASS,AS + client,,critical,,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O10b,NOT RUN,NOT RUN,AS + client,,critical,outside_targeted_controls,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O11,BLOCKED,BLOCKED,AS + client,R01/R02/R12,critical,no_automatic_family_observation,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O12,BLOCKED,BLOCKED,AS + client,R01/R02/R12,critical,no_concurrent_requests_to_provider,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O13a,BLOCKED,BLOCKED,AS + local revocation signal,R15,critical,no_as_recheck_after_revocation,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O13b,BLOCKED,BLOCKED,AS store,R15,critical,no_renewal_after_suspension,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P1,I01,NOT RUN,NOT RUN,AS + client,R14,critical,no_external_idp,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P1,I02,NOT RUN,NOT RUN,AS + client,,critical,no_external_idp,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P1,I03,NOT RUN,NOT RUN,AS + client,,critical,no_external_idp,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P1,I04,PASS,PASS,client,,critical,,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P1,I05,BLOCKED,BLOCKED,AS store,R15,critical,store_observation_only,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P1,I06,PASS,PASS,client,,critical,,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P1,I07,BLOCKED,BLOCKED,AS + client,,critical,authorized_readback_only,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M01,PASS,PASS,lab RS + client,,critical,,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M02,PASS,PASS,AS + client,,critical,,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M03a,PASS,PASS,AS + SDK + RS,,regular,,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M03b,NOT RUN,NOT RUN,AS + client + RS,R14,regular,static_registration_only,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M03c,NOT RUN,NOT RUN,AS + client + RS,,regular,static_registration_only,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M04a,PASS,PASS,AS + client,R08/R13,critical,,Verified resource A with signed token,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M04b,NOT RUN,NOT RUN,AS untested,R08/R13,critical,no_out_of_grant_requests,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M05a,NOT RUN,NOT RUN,AS untested,R08/R13,critical,no_out_of_grant_requests,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M05b,NOT RUN,NOT RUN,AS untested,R08/R13,critical,no_out_of_grant_requests,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M06a,PASS,PASS,lab RS + client,R08/R13,critical,,Opposite RS refused. Both resources are approved,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M06b,BLOCKED,BLOCKED,lab RS + client,,critical,no_upstream_idp,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M07,PASS,PASS,AS + client + RS,,critical,,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M08,PASS,PASS,lab RS + client,,critical,,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M09a,PASS,PASS,lab RS + client,,critical,,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M09b,NOT RUN,NOT RUN,lab RS + client,,critical,outside_targeted_controls,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M10a,NOT RUN,NOT RUN,client mock,,critical,static_registration_only,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M10b,NOT RUN,NOT RUN,AS + client,,critical,static_registration_only,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M11,NOT RUN,NOT RUN,lab RS + client,,critical,outside_targeted_controls,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M12,PASS,PASS,lab RS + client,,critical,,Isolated JWKS cache checks with virtual time,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O14,PASS,BLOCKED,AS + client,,critical,,Issuer on success and error. Invalid redirect excluded,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O15a,PASS,PASS,AS + client,,regular,,Draft-18 compatibility observation,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O15b,BLOCKED,BLOCKED,AS + client,,critical,positive_control_only,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P0,O16,PASS,PASS,AS + client + RS,,critical,,Readback of client TTL. Does not bound total grant lifetime,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M13a,NOT RUN,NOT RUN,"client only, AS unconfirmed",R14,regular,static_registration_only,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M13b,NOT RUN,NOT RUN,AS + client,R14,critical,static_registration_only,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+P2,M14,BLOCKED,BLOCKED,AS + client + RS,R01/R02/R12,critical,ordinary_rotation_only,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+S,IMAGE,PASS,SUPPLEMENT,OSS image and source map,R01/R02/R12,supplement,,"Four source files and build map, no reproducible build claim",iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+S,PAIR,PASS,SUPPLEMENT,AS registration,R15,supplement,,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+S,BASE,PASS,SUPPLEMENT,browser + AS + RS,R15,supplement,,,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+S,CHAIN,PASS,SUPPLEMENT,AS + read-only DB aggregates + RS,R01/R02/R12,supplement,,Ordinary renewals and explicit revocation only,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+S,DENIAL,PASS,SUPPLEMENT,browser + AS + read-only DB aggregates,R08/R13,supplement,,User declined B. No unapproved target sent,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+S,DUAL,PASS,SUPPLEMENT,AS + read-only DB aggregates + RS,R08/R13,supplement,,Both A and B explicitly approved before exchange,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+S,READERS,PASS,SUPPLEMENT,AS + policy + RS,R15,supplement,,Synthetic registrations. No network sender proof,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+S,OLD-SDK,FAIL,SUPPLEMENT,legacy lab RS + SDK,,supplement,sdk_schema,Diagnostic of legacy response schema. Not an AS result,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+S,SDK,PASS,SUPPLEMENT,lab RS + SDK,,supplement,,SDK consumes a preauthorized token. OAuth login is separate,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+S,WITHDRAW,PASS,SUPPLEMENT,AS + policy + RS,R15,supplement,,Manual signal to the gateway,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+S,EVENTS,PASS,SUPPLEMENT,AS + read-only DB aggregates,R15,supplement,,Stored records only. Existence does not prove usability,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+S,CLOCK,PASS,SUPPLEMENT,in-memory policy,R15,supplement,,Proposed limits. Synthetic monotonic clock,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
+S,LIMITS,NOT RUN,SUPPLEMENT,external clients,R14,supplement,external_approval_missing,No public endpoint or production client authorized,iam02s-a5-80e5354298,../runs/iam02s-a5-80e5354298/cases.json
