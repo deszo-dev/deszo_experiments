@@ -1,0 +1,213 @@
+[
+  {
+    "name": "B1-HS-S",
+    "session": "B1-HS-S",
+    "stage": "B1",
+    "mode": "S",
+    "transport": "exec",
+    "docs": [
+      "HS"
+    ]
+  },
+  {
+    "name": "B1-PS-S",
+    "session": "B1-PS-S",
+    "stage": "B1",
+    "mode": "S",
+    "transport": "exec",
+    "docs": [
+      "PS"
+    ]
+  },
+  {
+    "name": "B1-HL-S",
+    "session": "B1-HL-S",
+    "stage": "B1",
+    "mode": "S",
+    "transport": "exec",
+    "docs": [
+      "HL"
+    ]
+  },
+  {
+    "name": "B1-PL-S",
+    "session": "B1-PL-S",
+    "stage": "B1",
+    "mode": "S",
+    "transport": "exec",
+    "docs": [
+      "PL"
+    ]
+  },
+  {
+    "name": "B1-HS-C",
+    "session": "B1-HS-C",
+    "stage": "B1",
+    "mode": "C",
+    "transport": "exec",
+    "docs": [
+      "HS"
+    ]
+  },
+  {
+    "name": "B1-PS-C",
+    "session": "B1-PS-C",
+    "stage": "B1",
+    "mode": "C",
+    "transport": "exec",
+    "docs": [
+      "PS"
+    ]
+  },
+  {
+    "name": "B1-HL-C",
+    "session": "B1-HL-C",
+    "stage": "B1",
+    "mode": "C",
+    "transport": "exec",
+    "docs": [
+      "HL"
+    ]
+  },
+  {
+    "name": "B1-PL-C",
+    "session": "B1-PL-C",
+    "stage": "B1",
+    "mode": "C",
+    "transport": "exec",
+    "docs": [
+      "PL"
+    ]
+  },
+  {
+    "name": "B1-HS-F",
+    "session": "B1-HS-F",
+    "stage": "B1",
+    "mode": "F",
+    "transport": "exec",
+    "docs": [
+      "HS"
+    ]
+  },
+  {
+    "name": "B1-PS-F",
+    "session": "B1-PS-F",
+    "stage": "B1",
+    "mode": "F",
+    "transport": "exec",
+    "docs": [
+      "PS"
+    ]
+  },
+  {
+    "name": "B1-HL-F",
+    "session": "B1-HL-F",
+    "stage": "B1",
+    "mode": "F",
+    "transport": "exec",
+    "docs": [
+      "HL"
+    ]
+  },
+  {
+    "name": "B1-PL-F",
+    "session": "B1-PL-F",
+    "stage": "B1",
+    "mode": "F",
+    "transport": "exec",
+    "docs": [
+      "PL"
+    ]
+  },
+  {
+    "name": "B2-I-HS",
+    "session": "B2-I-HS",
+    "stage": "I",
+    "mode": "C",
+    "transport": "app",
+    "docs": [
+      "HS"
+    ]
+  },
+  {
+    "name": "B2-I-HL",
+    "session": "B2-I-HL",
+    "stage": "I",
+    "mode": "C",
+    "transport": "app",
+    "docs": [
+      "HL"
+    ]
+  },
+  {
+    "name": "B2-T-HS",
+    "session": "B2-T",
+    "stage": "T",
+    "mode": "C",
+    "transport": "app",
+    "docs": [
+      "HS"
+    ]
+  },
+  {
+    "name": "B2-T-HL",
+    "session": "B2-T",
+    "stage": "T",
+    "mode": "C",
+    "transport": "app",
+    "docs": [
+      "HL"
+    ]
+  },
+  {
+    "name": "B2-G",
+    "session": "B2-G",
+    "stage": "G",
+    "mode": "C",
+    "transport": "app",
+    "docs": [
+      "HS",
+      "HL"
+    ]
+  },
+  {
+    "name": "B3-HL-C",
+    "session": "B3-HL-C",
+    "stage": "B3",
+    "mode": "C",
+    "transport": "exec",
+    "docs": [
+      "HL"
+    ]
+  },
+  {
+    "name": "B3-PL-C",
+    "session": "B3-PL-C",
+    "stage": "B3",
+    "mode": "C",
+    "transport": "exec",
+    "docs": [
+      "PL"
+    ]
+  },
+  {
+    "name": "B3-HL-F",
+    "session": "B3-HL-F",
+    "stage": "B3",
+    "mode": "F",
+    "transport": "exec",
+    "docs": [
+      "HL"
+    ]
+  },
+  {
+    "name": "B3-PL-F",
+    "session": "B3-PL-F",
+    "stage": "B3",
+    "mode": "F",
+    "transport": "exec",
+    "docs": [
+      "PL"
+    ]
+  }
+]

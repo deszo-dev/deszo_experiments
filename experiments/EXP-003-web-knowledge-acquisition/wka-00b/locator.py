@@ -74,7 +74,7 @@ def regions(source, data, x, y):
 
 
 def locator_matches(anchor, row):
-    for k in ("section", "point", "role", "unit", "subject"):
+    for k in ("section", "point", "role", "unit", "subject", "row", "column"):
         if k in anchor and (type(row.get(k)) is not type(anchor[k]) or row.get(k) != anchor[k]):
             return False, k
     page = anchor.get("page")
