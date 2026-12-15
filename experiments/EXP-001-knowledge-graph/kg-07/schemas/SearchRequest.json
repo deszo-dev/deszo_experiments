@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:exp001:kg07:SearchRequest",
+  "title": "SearchRequest",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "SearchRequest/1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "research_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "requirement_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "gap_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "channel": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provider": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model": {
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "strategy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "query": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parameters": {
+      "type": "object"
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "region": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ranking": {
+      "type": "string",
+      "minLength": 1
+    },
+    "bounds": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "requested_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "budget": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "research_id",
+    "requirement_id",
+    "gap_id",
+    "source",
+    "channel",
+    "provider",
+    "model",
+    "strategy",
+    "query",
+    "parameters",
+    "language",
+    "region",
+    "ranking",
+    "bounds",
+    "parts",
+    "as_of",
+    "requested_at",
+    "budget"
+  ]
+}

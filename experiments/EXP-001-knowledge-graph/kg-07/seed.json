@@ -1,0 +1,72 @@
+{
+  "version": "O_seed/1",
+  "scope": "kg07:private",
+  "source": "KG-07 controlled vocabulary for predeclared prompts, definition only; no company facts",
+  "approved_for": "research_only",
+  "predicates": [
+    "uses_software",
+    "uses_machine",
+    "has_production"
+  ],
+  "products": [
+    "software:1c-erp",
+    "software:lab-suite",
+    "machine:cnc-5",
+    "activity:own_production"
+  ],
+  "concepts": [
+    "class:ERP",
+    "class:MES",
+    "class:enterprise_software",
+    "class:metalworking_equipment",
+    "class:five_axis_milling_machine",
+    "class:cnc"
+  ],
+  "aliases": {
+    "1С:ERP": "software:1c-erp",
+    "1С ERP": "software:1c-erp",
+    "1C:ERP": "software:1c-erp",
+    "ERP": "class:ERP",
+    "MES": "class:MES",
+    "ЧПУ": "class:cnc"
+  },
+  "edges": [
+    [
+      "erp",
+      "software:1c-erp",
+      "class:ERP",
+      "instance_of"
+    ],
+    [
+      "enterprise",
+      "class:ERP",
+      "class:enterprise_software",
+      "subclass_of"
+    ],
+    [
+      "mes",
+      "class:MES",
+      "class:enterprise_software",
+      "subclass_of"
+    ],
+    [
+      "cnc",
+      "machine:cnc-5",
+      "class:five_axis_milling_machine",
+      "instance_of"
+    ],
+    [
+      "metal",
+      "class:five_axis_milling_machine",
+      "class:metalworking_equipment",
+      "subclass_of"
+    ]
+  ],
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+  ]
+}

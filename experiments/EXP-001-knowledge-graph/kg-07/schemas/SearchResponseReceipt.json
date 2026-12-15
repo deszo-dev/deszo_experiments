@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:exp001:kg07:SearchResponseReceipt",
+  "title": "SearchResponseReceipt",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "SearchResponseReceipt/1"
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "received_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "enum": [
+        "FOUND",
+        "NOT_FOUND_WITHIN_SCOPE",
+        "PARTIAL",
+        "CANCELLED",
+        "FAILED",
+        "MISSING_RESPONSE"
+      ]
+    },
+    "bounds": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "version": {
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "version_state": {
+      "enum": [
+        "UNKNOWN",
+        "UNCHANGED",
+        "CHANGED"
+      ]
+    },
+    "etag": {
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "response_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "items": {
+      "type": "array"
+    },
+    "usage": {
+      "type": "object"
+    },
+    "price": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "error": {
+      "type": [
+        "null",
+        "string"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "request_id",
+    "id",
+    "received_at",
+    "status",
+    "bounds",
+    "version",
+    "version_state",
+    "etag",
+    "response_sha256",
+    "complete",
+    "items",
+    "usage",
+    "price",
+    "error"
+  ]
+}

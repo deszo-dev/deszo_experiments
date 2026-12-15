@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:exp001:kg07:WriteReceipt",
+  "title": "WriteReceipt",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "WriteReceipt/1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "position": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "changes": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "payload": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "position",
+    "changes",
+    "payload"
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:exp001:kg07:Ledger",
+  "title": "Ledger",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "Ledger/1"
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "research_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "enum": [
+        "actual",
+        "estimated",
+        "counterfactual"
+      ]
+    },
+    "provider": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model": {
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "currency": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "quantity": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "price": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "tariff_source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tariff_date": {
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "actual_cost": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "estimated_cost": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "counterfactual_cost": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "usage": {
+      "type": "object"
+    },
+    "shadow": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema",
+    "event_id",
+    "research_id",
+    "category",
+    "provider",
+    "model",
+    "currency",
+    "unit",
+    "quantity",
+    "price",
+    "tariff_source",
+    "tariff_date",
+    "actual_cost",
+    "estimated_cost",
+    "counterfactual_cost",
+    "usage",
+    "shadow"
+  ]
+}

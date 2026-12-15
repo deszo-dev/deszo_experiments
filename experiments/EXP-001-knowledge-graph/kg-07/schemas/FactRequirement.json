@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:exp001:kg07:FactRequirement",
+  "title": "FactRequirement",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "FactRequirement/1"
+    },
+    "research_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "task": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "predicate": {
+      "type": "string",
+      "minLength": 1
+    },
+    "predicate_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "object_condition": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "class",
+            "exact",
+            "range"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "value"
+      ]
+    },
+    "modality": {
+      "type": "string",
+      "minLength": 1
+    },
+    "polarity": {
+      "enum": [
+        "positive",
+        "negative"
+      ]
+    },
+    "qualifiers": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "scope"
+      ]
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "max_age_days": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "policy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "min_independent_sources": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "coverage": {
+      "enum": [
+        "exists",
+        "count",
+        "known_set",
+        "exhaustive"
+      ]
+    },
+    "acl": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_plan": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "budget": {
+      "type": "object",
+      "properties": {
+        "search": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fetch": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "search",
+        "fetch"
+      ]
+    },
+    "ambiguity": {
+      "type": [
+        "null",
+        "string"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "research_id",
+    "id",
+    "subject",
+    "version",
+    "task",
+    "predicate",
+    "predicate_version",
+    "object_condition",
+    "modality",
+    "polarity",
+    "qualifiers",
+    "as_of",
+    "max_age_days",
+    "policy",
+    "evidence",
+    "min_independent_sources",
+    "coverage",
+    "acl",
+    "source_plan",
+    "budget",
+    "ambiguity"
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:exp001:kg07:CandidateSet",
+  "title": "CandidateSet",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "CandidateSet/1"
+    },
+    "research_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "program_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "input_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "protocol_epoch": {
+      "format": "uuid",
+      "type": "string"
+    },
+    "data_revision": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "versions": {
+      "type": "object",
+      "properties": {
+        "service": {
+          "type": "string",
+          "minLength": 1
+        },
+        "runner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "SDK": {
+          "type": "object"
+        },
+        "SDK_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "compiler": {
+          "type": "object"
+        },
+        "rustc_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "runner_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "service",
+        "runner",
+        "SDK",
+        "SDK_sha256",
+        "compiler",
+        "rustc_sha256",
+        "runner_sha256"
+      ]
+    },
+    "criteria": {
+      "type": "object"
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "selected": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "population": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "selected",
+        "population"
+      ]
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "company_id": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "inn": {
+            "type": "string",
+            "pattern": "^[0-9]+$"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "okved": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "revenue_krub": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "company_id",
+          "inn",
+          "name",
+          "region",
+          "okved",
+          "revenue_krub"
+        ]
+      }
+    },
+    "selected_ids": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "uniqueItems": true
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "output_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "receipts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "program_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "input_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "stdout_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "rc": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "key",
+          "program_sha256",
+          "input_sha256",
+          "stdout_sha256",
+          "rc"
+        ]
+      }
+    },
+    "split": {
+      "type": "object"
+    },
+    "exclusions": {
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema",
+    "research_id",
+    "program_sha256",
+    "input_sha256",
+    "protocol_epoch",
+    "data_revision",
+    "versions",
+    "criteria",
+    "count",
+    "coverage",
+    "rows",
+    "selected_ids",
+    "seed",
+    "complete",
+    "output_sha256",
+    "receipts",
+    "split",
+    "exclusions"
+  ]
+}

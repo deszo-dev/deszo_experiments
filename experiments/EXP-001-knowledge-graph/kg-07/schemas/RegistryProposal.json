@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:exp001:kg07:RegistryProposal",
+  "title": "RegistryProposal",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "RegistryProposal/1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "kind": {
+      "enum": [
+        "concept",
+        "alias",
+        "identity",
+        "predicate",
+        "instance_of",
+        "subclass_of",
+        "subproperty_of"
+      ]
+    },
+    "src": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dst": {
+      "type": "string",
+      "minLength": 1
+    },
+    "definition": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "access": {
+      "type": "string",
+      "minLength": 1
+    },
+    "at": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "provenance": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fragment": {
+      "type": "string",
+      "minLength": 1
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1
+    },
+    "state": {
+      "enum": [
+        "PROPOSED",
+        "APPROVED",
+        "REJECTED",
+        "RETIRED"
+      ]
+    },
+    "reviewer": {
+      "type": [
+        "null",
+        "string"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "kind",
+    "src",
+    "dst",
+    "definition",
+    "version",
+    "scope",
+    "access",
+    "at",
+    "provenance",
+    "fragment",
+    "author",
+    "state",
+    "reviewer"
+  ]
+}

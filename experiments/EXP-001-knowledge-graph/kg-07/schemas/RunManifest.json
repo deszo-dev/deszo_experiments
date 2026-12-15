@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:exp001:kg07:RunManifest",
+  "title": "RunManifest",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "RunManifest/1"
+    },
+    "experiment": {
+      "const": "EXP-001"
+    },
+    "phase": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run": {
+      "type": "string",
+      "minLength": 1
+    },
+    "protocol": {
+      "type": "string",
+      "minLength": 1
+    },
+    "addendum": {
+      "type": "string",
+      "minLength": 1
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "dirty": {
+      "type": "boolean"
+    },
+    "archive": {
+      "type": "object"
+    },
+    "code_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "input_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "output_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "candidate_set": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "requirements": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "versions": {
+      "type": "object"
+    },
+    "initial_snapshot": {
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "final_snapshot": {
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "providers": {
+      "type": "object"
+    },
+    "receipts": {
+      "type": "object"
+    },
+    "budget": {
+      "type": "object"
+    },
+    "actual_cost": {
+      "type": "object"
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "started_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ended_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "decisions": {
+      "type": "object"
+    },
+    "errors": {
+      "type": "array"
+    },
+    "cleanup": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema",
+    "experiment",
+    "phase",
+    "run",
+    "protocol",
+    "addendum",
+    "commit",
+    "dirty",
+    "archive",
+    "code_sha256",
+    "input_sha256",
+    "output_sha256",
+    "candidate_set",
+    "requirements",
+    "versions",
+    "initial_snapshot",
+    "final_snapshot",
+    "providers",
+    "receipts",
+    "budget",
+    "actual_cost",
+    "status",
+    "started_utc",
+    "ended_utc",
+    "decisions",
+    "errors",
+    "cleanup"
+  ]
+}
