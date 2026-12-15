@@ -47,6 +47,7 @@
     "E_100k": "exp001-kg05b-c0cc628d1ea2",
     "E_initial": "exp001-kg07e-475b54333e8c",
     "E_fix": "exp001-kg07e-9aa3ca6910ba",
-    "E_regression": "exp001-kg07-e-2f4c391cd9e5"
+    "E_regression": "exp001-kg07-e-2f4c391cd9e5",
+    "E_final": "exp001-kg07-e-caf1507359e8"
   }
 }
