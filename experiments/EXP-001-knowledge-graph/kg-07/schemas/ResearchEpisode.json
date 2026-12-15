@@ -1,0 +1,312 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema",
+    "id",
+    "trial",
+    "parent",
+    "research_id",
+    "prompt",
+    "task",
+    "group",
+    "split",
+    "arm",
+    "profile",
+    "input_sha256",
+    "initial_snapshot",
+    "final_snapshot",
+    "requirements",
+    "resource_scope",
+    "currency",
+    "incremental_paid_api",
+    "full_cost"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ResearchEpisode/1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "trial": {
+      "enum": [
+        1,
+        2
+      ]
+    },
+    "parent": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "research_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "prompt": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "task": {
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "group": {
+      "enum": [
+        "setup",
+        "refinement",
+        "overlap",
+        "extend",
+        "stricter",
+        "repeat",
+        "disjoint_or_freshness"
+      ]
+    },
+    "split": {
+      "enum": [
+        "controlled",
+        "calibration",
+        "held_out"
+      ]
+    },
+    "arm": {
+      "enum": [
+        "A0",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A3-no-attempts"
+      ]
+    },
+    "profile": {
+      "enum": [
+        "observed",
+        "mask25",
+        "mask50",
+        "mask75",
+        "mask100",
+        "as_of_plus_100d"
+      ]
+    },
+    "input_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "initial_snapshot": {
+      "type": "string",
+      "pattern": "^K[1-9][0-9]*$"
+    },
+    "final_snapshot": {
+      "type": "string",
+      "pattern": "^K[1-9][0-9]*$"
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "requirement",
+          "query",
+          "as_of",
+          "source",
+          "delivery",
+          "response",
+          "request",
+          "prior",
+          "after",
+          "dispatch",
+          "proof",
+          "gap",
+          "status",
+          "ontology",
+          "usage"
+        ],
+        "properties": {
+          "requirement": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "query": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "delivery": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "id",
+                  "changes",
+                  "payload",
+                  "position"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "changes": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "payload": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "position": {
+                    "type": "integer",
+                    "minimum": 2
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "response": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "request": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "prior": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "after": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "dispatch": {
+            "enum": [
+              "SEND_A",
+              "HOLD_A",
+              "NONE"
+            ]
+          },
+          "proof": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "gap": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ontology": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "usage": {
+            "type": "object",
+            "required": [
+              "sent",
+              "fetch",
+              "extract",
+              "review",
+              "error",
+              "edges",
+              "added"
+            ],
+            "properties": {
+              "sent": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "fetch": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "extract": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "review": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "error": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "edges": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "added": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 4
+    },
+    "resource_scope": {
+      "const": "counterfactual"
+    },
+    "currency": {
+      "const": "RUB"
+    },
+    "incremental_paid_api": {
+      "const": 0
+    },
+    "full_cost": {
+      "type": "null"
+    }
+  },
+  "additionalProperties": false
+}
