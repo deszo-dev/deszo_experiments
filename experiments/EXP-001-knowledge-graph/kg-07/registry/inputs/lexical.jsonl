@@ -1,0 +1,36 @@
+{"text":"ERP","expected":["class:ERP"]}
+{"text":"mes","expected":["class:MES"]}
+{"text":"Корпоративное ПО","expected":["class:enterprise_software"]}
+{"text":"Лаб Суит","expected":["software:lab-suite"]}
+{"text":"Lab Suite","expected":["software:lab-suite"]}
+{"text":"  Lab   Lite ","expected":["software:lab-lite"]}
+{"text":"Учебный-набор-Лаб","expected":["software:lab-suite"]}
+{"text":"СТАНОК с ЧПУ","expected":["class:cnc"]}
+{"text":"Станок Лаб","expected":["machine:lab"]}
+{"text":"Лаб Финансы","expected":["software:lab-fin"]}
+{"text":"учебный планировщик","expected":["software:lab-plan"]}
+{"text":"ресурсов предприятия планирование","expected":["class:ERP"]}
+{"text":"управления производством система","expected":["class:MES"]}
+{"text":"Лаб сборочный станок","expected":["machine:lab"]}
+{"text":"планировщик учебный","expected":["software:lab-plan"]}
+{"text":"Планирование ресурсов","expected":["class:ERP"]}
+{"text":"станок ЧПУ","expected":["class:cnc"]}
+{"text":"Lite Lab","expected":["software:lab-lite"]}
+{"text":"Lab Finanse","expected":["software:lab-fin"]}
+{"text":"Lab Suiet","expected":["software:lab-suite"]}
+{"text":"Лаб финасы","expected":["software:lab-fin"]}
+{"text":"Корпоративнное ПО","expected":["class:enterprise_software"]}
+{"text":"планировщик учбный","expected":["software:lab-plan"]}
+{"text":"учебный набор лайт","expected":["software:lab-lite"]}
+{"text":"Lab","expected":[]}
+{"text":"Учебный контур","expected":["company:alpha","company:beta","company:unknown"]}
+{"text":"пакет данных","expected":[]}
+{"text":"медицинская система","expected":[]}
+{"text":"finance","expected":[]}
+{"text":"Lab Suite Plus","expected":[]}
+{"text":"аппарат ЧПУ","expected":[]}
+{"text":"Лаб закрытая версия","expected":[]}
+{"text":"Alpha Lab","expected":["company:alpha"]}
+{"text":"Beta Lab","expected":["company:beta"]}
+{"text":"АРХИВ Альфа","expected":["company:alpha-old"]}
+{"text":"Знак Альфа","expected":["brand:alpha"]}

@@ -1,0 +1,42 @@
+{
+  "proposal": {
+    "key": "lab",
+    "at": 1,
+    "kind": "instance_of",
+    "src": "software:lab-suite",
+    "dst": "class:ERP",
+    "definition": "В учебном паспорте Lab Suite классифицирован как экземпляр ERP.",
+    "version": 1,
+    "src_type": "software",
+    "dst_type": "class",
+    "src_version": 1,
+    "dst_version": 1,
+    "scope": "production_department",
+    "access": "public_fixture",
+    "valid_from": "2026-12-01T00:00:00Z",
+    "valid_to": "2027-01-01T00:00:00Z",
+    "rules": [
+      "R2",
+      "R3"
+    ],
+    "author": "fixture:author",
+    "provenance": "synthetic:kg07c/lab"
+  },
+  "review": {
+    "at": 2,
+    "reviewer": "fixture:public"
+  },
+  "source": {
+    "id": "synthetic:kg07c/lab",
+    "kind": "instance_of",
+    "src": "software:lab-suite",
+    "dst": "class:ERP",
+    "scope": "production_department",
+    "access": "public_fixture",
+    "available_at": 1,
+    "valid_from": "2026-12-01T00:00:00Z",
+    "valid_to": "2027-01-01T00:00:00Z",
+    "grade": "specification",
+    "text": "Учебная запись lab. В учебном паспорте Lab Suite классифицирован как экземпляр ERP."
+  }
+}

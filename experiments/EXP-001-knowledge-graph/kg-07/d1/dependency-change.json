@@ -1,0 +1,10 @@
+{
+  "stage": "after all three review files and before adjudication or held evaluation",
+  "file": "fixtures/generate.py",
+  "original_revision": "e92809757d1859dc5bd79c1358eeda1a6980f6bb",
+  "original_sha256_lf": "50af805049c6126a4c49c7b7fb9f746b8811ef365428241eedabd2049a7f5096",
+  "restored_in": "0022f71",
+  "current_sha256_lf": "ef59a6bcbf3783b192f1485ace7de9c63ce581f5bd8c696a21cc52b887d2b9d2",
+  "change": "KG-07E restored the D0 generator. Draft202012Validator is imported at module level. datetime.fromisoformat now accepts UTC Z directly under Python 3.11.",
+  "verification": "Keep the original preregistration. Verify every other input source pin and regenerate the exact bytes of both exports and producer labels with the current helper."
+}

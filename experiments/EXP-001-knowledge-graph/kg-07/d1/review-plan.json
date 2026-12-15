@@ -1,0 +1,13 @@
+{
+  "amendment": "KG07-D1-synthetic/1-review",
+  "stage": "after the second file was deposited, before importing it, before third review and all held B0/B1 comparisons",
+  "reason": "The second technical pass saw the first three input cases while reading the instructions. No labels or core results were disclosed. Preserve all inputs and report both scopes.",
+  "producer_sha256": "4adf54be6d53426cca20c8f148e5a1b9ae8ae15ab05a4f0ad74ae365c6d4969a",
+  "second_sha256": "7cb1f64d500bfdd0eaa92ab2c35b8c1d5908ce8fc29f03c95c6fbf80516e2749",
+  "passes": ["producer", "second", "third"],
+  "primary": "strict",
+  "strict_exclusions": ["0089ea01ec97fb19", "00a303925258423a", "00ab91f48102ca89"],
+  "sizes": {"strict": 333, "all": 336},
+  "same_gates_for_both": true,
+  "no_other_exclusions": true
+}

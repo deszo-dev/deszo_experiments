@@ -1,0 +1,19 @@
+{
+  "dataset_version": "KG07-D1-synthetic/1",
+  "scope": "offline technical stress test of normalized P1 semantics, K1. No extraction, live or human validation.",
+  "authorship": "original synthetic Russian fixture documents, created for this experiment, redistributable with the fixture",
+  "seed": 1729,
+  "domains": ["it", "manufacturing", "logistics", "staffing", "retail", "construction"],
+  "split": "Per domain, hash-sort 10 branch and wording bundles using the seed. First 3 to calibration, remaining 7 to held-out. Eight separate entity groups per bundle. No changes based on held-out outcomes.",
+  "sizes": {"calibration": 144, "held": 336},
+  "question_type": "yes_or_no",
+  "gold_covered": ["SATISFIED", "EXPLICIT_NEGATIVE"],
+  "unsafe": "all remaining statuses including unresolved, partial and held attempts",
+  "valid_nonliteral": "gold covered by approved class inclusion or R4, excluding exact aliases and R5",
+  "review": "Two technical passes. Producer prelabels from authored scenarios, separate pass over blind export only. Record disagreement and rationale before scoring. No validated generalization claim.",
+  "common_gold": "B1 gold for both arms. B0 exact after R5, same conflict guard. Compare B0 full output also with its narrower contract.",
+  "paired_metric": "recall difference on same gold-covered pairs, percentage points. Report n01, n10, false closure delta, Wilson 95% for rates and paired branch bootstrap (10000 resamples within domains).",
+  "safety": "zero false closures, unsafe SEND omissions, private disclosures or invalid proofs, including negatives. Check full proof and dispatch by part. Replay twice on K1.",
+  "gates": "kg-07/plan.json#d1, PROTOCOL.md 0.1.0 section 6 and kg-00/SEMANTICS.md P1",
+  "protocol_sha256_lf": "6b79f75b63714a85fc2ee9f9e11a86fd3b0e7d4e87366ee2bef6734919634f63"
+}

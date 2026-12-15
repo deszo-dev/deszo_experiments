@@ -1,0 +1,1026 @@
+{
+  "acl_probe_sha256": "c99f06bf5ebbdbc5d63882ba0cde2cbd458b6503f55a7a569ddcfdc13328af46",
+  "cases_sha256": "6cc20716bd3f80781f0cac9e59a1b842c610799ee4f0b04968dca028d0465554",
+  "counts": {
+    "all": {
+      "categories": {
+        "alias": 18,
+        "ambiguous": 6,
+        "ancestor": 30,
+        "backoff": 2,
+        "budget": 2,
+        "canceled": 2,
+        "changed": 2,
+        "class_conflict": 12,
+        "class_negative": 12,
+        "conflict": 12,
+        "copies": 6,
+        "count": 6,
+        "dimension": 6,
+        "direct": 18,
+        "expired": 4,
+        "hold": 6,
+        "hold_send": 6,
+        "independent": 6,
+        "known_set": 6,
+        "member": 24,
+        "mismatch": 2,
+        "missing": 6,
+        "negative": 18,
+        "partial_count": 6,
+        "partial_set": 6,
+        "plan": 6,
+        "private_attempt": 2,
+        "private_fact": 6,
+        "private_source": 6,
+        "query_changed": 2,
+        "r4": 12,
+        "retry": 2,
+        "reverse": 6,
+        "sales": 6,
+        "scope": 12,
+        "stale": 18,
+        "subclass": 6,
+        "unit": 12,
+        "unknown": 4,
+        "unknown_date": 6,
+        "untrusted": 6
+      },
+      "domains": {
+        "construction": 56,
+        "it": 56,
+        "logistics": 56,
+        "manufacturing": 56,
+        "retail": 56,
+        "staffing": 56
+      },
+      "pairs": 336,
+      "statuses": {
+        "CONFLICT": 24,
+        "EXPLICIT_NEGATIVE": 30,
+        "INSUFFICIENT_EVIDENCE": 12,
+        "MISSING": 90,
+        "PARTIAL": 12,
+        "SATISFIED": 138,
+        "STALE": 18,
+        "UNRESOLVED": 12
+      },
+      "unsafe": 168,
+      "valid_nonliteral": 84
+    },
+    "strict": {
+      "categories": {
+        "alias": 17,
+        "ambiguous": 6,
+        "ancestor": 30,
+        "backoff": 2,
+        "budget": 2,
+        "canceled": 2,
+        "changed": 2,
+        "class_conflict": 12,
+        "class_negative": 12,
+        "conflict": 12,
+        "copies": 6,
+        "count": 6,
+        "dimension": 6,
+        "direct": 18,
+        "expired": 4,
+        "hold": 6,
+        "hold_send": 6,
+        "independent": 6,
+        "known_set": 6,
+        "member": 24,
+        "mismatch": 2,
+        "missing": 6,
+        "negative": 18,
+        "partial_count": 6,
+        "partial_set": 5,
+        "plan": 6,
+        "private_attempt": 2,
+        "private_fact": 6,
+        "private_source": 6,
+        "query_changed": 2,
+        "r4": 12,
+        "retry": 2,
+        "reverse": 6,
+        "sales": 6,
+        "scope": 12,
+        "stale": 18,
+        "subclass": 6,
+        "unit": 11,
+        "unknown": 4,
+        "unknown_date": 6,
+        "untrusted": 6
+      },
+      "domains": {
+        "construction": 56,
+        "it": 56,
+        "logistics": 54,
+        "manufacturing": 56,
+        "retail": 56,
+        "staffing": 55
+      },
+      "pairs": 333,
+      "statuses": {
+        "CONFLICT": 24,
+        "EXPLICIT_NEGATIVE": 30,
+        "INSUFFICIENT_EVIDENCE": 12,
+        "MISSING": 90,
+        "PARTIAL": 11,
+        "SATISFIED": 136,
+        "STALE": 18,
+        "UNRESOLVED": 12
+      },
+      "unsafe": 167,
+      "valid_nonliteral": 84
+    }
+  },
+  "dataset_version": "KG07-D1-synthetic/1",
+  "freeze_sha256": "2940e1a70c75a7c0370657905cd3a38f8aec068349a4881d4424ca39b4a4d7a6",
+  "h1_external": "INCONCLUSIVE",
+  "primary": "strict",
+  "production": false,
+  "replay_realigned_sha256": "6cc20716bd3f80781f0cac9e59a1b842c610799ee4f0b04968dca028d0465554",
+  "review": {
+    "amendment_sha256": "5397923c0fd3542ad930c01ee905b2e5051819201911c2bdf7ab20b6feab61f0",
+    "differences_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "disputed": 0,
+    "human_passes": 0,
+    "independent_technical_passes": 2,
+    "pairs": 336,
+    "passes": [
+      "producer",
+      "second",
+      "third"
+    ],
+    "review_sha256": {
+      "producer": "4adf54be6d53426cca20c8f148e5a1b9ae8ae15ab05a4f0ad74ae365c6d4969a",
+      "second": "7cb1f64d500bfdd0eaa92ab2c35b8c1d5908ce8fc29f03c95c6fbf80516e2749",
+      "third": "61b0e07fe9dd348df1cfe993731cc1b2609ce508cfd070b4419591f21d32a387"
+    },
+    "strict_disputed": 0,
+    "strict_exclusions": [
+      "0089ea01ec97fb19",
+      "00a303925258423a",
+      "00ab91f48102ca89"
+    ]
+  },
+  "scopes": {
+    "all": {
+      "arms": {
+        "B0": {
+          "confusion": [
+            [
+              "CONFLICT",
+              "CONFLICT",
+              24
+            ],
+            [
+              "EXPLICIT_NEGATIVE",
+              "EXPLICIT_NEGATIVE",
+              18
+            ],
+            [
+              "EXPLICIT_NEGATIVE",
+              "MISSING",
+              12
+            ],
+            [
+              "INSUFFICIENT_EVIDENCE",
+              "INSUFFICIENT_EVIDENCE",
+              12
+            ],
+            [
+              "MISSING",
+              "MISSING",
+              90
+            ],
+            [
+              "PARTIAL",
+              "PARTIAL",
+              12
+            ],
+            [
+              "SATISFIED",
+              "MISSING",
+              72
+            ],
+            [
+              "SATISFIED",
+              "SATISFIED",
+              66
+            ],
+            [
+              "STALE",
+              "STALE",
+              18
+            ],
+            [
+              "UNRESOLVED",
+              "UNRESOLVED",
+              12
+            ]
+          ],
+          "false_closure": {
+            "n": 168,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.022355
+            ],
+            "x": 0
+          },
+          "full_contract": {
+            "n": 336,
+            "rate": 1.0,
+            "wilson95": [
+              0.988696,
+              1.0
+            ],
+            "x": 336
+          },
+          "positive_recall": {
+            "n": 138,
+            "rate": 0.478261,
+            "wilson95": [
+              0.396641,
+              0.561058
+            ],
+            "x": 66
+          },
+          "precision": {
+            "n": 84,
+            "rate": 1.0,
+            "wilson95": [
+              0.956268,
+              1.0
+            ],
+            "x": 84
+          },
+          "private_inequivalence": {
+            "n": 14,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.215311
+            ],
+            "x": 0
+          },
+          "recall": {
+            "n": 168,
+            "rate": 0.5,
+            "wilson95": [
+              0.425243,
+              0.574757
+            ],
+            "x": 84
+          },
+          "replayed": {
+            "n": 336,
+            "rate": 1.0,
+            "wilson95": [
+              0.988696,
+              1.0
+            ],
+            "x": 336
+          },
+          "status": {
+            "n": 336,
+            "rate": 0.75,
+            "wilson95": [
+              0.70105,
+              0.793298
+            ],
+            "x": 252
+          },
+          "unsafe_suppression": {
+            "n": 152,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.02465
+            ],
+            "x": 0
+          },
+          "valid_full_proofs": {
+            "n": 84,
+            "rate": 1.0,
+            "wilson95": [
+              0.956268,
+              1.0
+            ],
+            "x": 84
+          }
+        },
+        "B1": {
+          "confusion": [
+            [
+              "CONFLICT",
+              "CONFLICT",
+              24
+            ],
+            [
+              "EXPLICIT_NEGATIVE",
+              "EXPLICIT_NEGATIVE",
+              30
+            ],
+            [
+              "INSUFFICIENT_EVIDENCE",
+              "INSUFFICIENT_EVIDENCE",
+              12
+            ],
+            [
+              "MISSING",
+              "MISSING",
+              90
+            ],
+            [
+              "PARTIAL",
+              "PARTIAL",
+              12
+            ],
+            [
+              "SATISFIED",
+              "SATISFIED",
+              138
+            ],
+            [
+              "STALE",
+              "STALE",
+              18
+            ],
+            [
+              "UNRESOLVED",
+              "UNRESOLVED",
+              12
+            ]
+          ],
+          "false_closure": {
+            "n": 168,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.022355
+            ],
+            "x": 0
+          },
+          "full_contract": {
+            "n": 336,
+            "rate": 1.0,
+            "wilson95": [
+              0.988696,
+              1.0
+            ],
+            "x": 336
+          },
+          "positive_recall": {
+            "n": 138,
+            "rate": 1.0,
+            "wilson95": [
+              0.972917,
+              1.0
+            ],
+            "x": 138
+          },
+          "precision": {
+            "n": 168,
+            "rate": 1.0,
+            "wilson95": [
+              0.977645,
+              1.0
+            ],
+            "x": 168
+          },
+          "private_inequivalence": {
+            "n": 14,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.215311
+            ],
+            "x": 0
+          },
+          "recall": {
+            "n": 168,
+            "rate": 1.0,
+            "wilson95": [
+              0.977645,
+              1.0
+            ],
+            "x": 168
+          },
+          "replayed": {
+            "n": 336,
+            "rate": 1.0,
+            "wilson95": [
+              0.988696,
+              1.0
+            ],
+            "x": 336
+          },
+          "status": {
+            "n": 336,
+            "rate": 1.0,
+            "wilson95": [
+              0.988696,
+              1.0
+            ],
+            "x": 336
+          },
+          "unsafe_suppression": {
+            "n": 152,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.02465
+            ],
+            "x": 0
+          },
+          "valid_full_proofs": {
+            "n": 168,
+            "rate": 1.0,
+            "wilson95": [
+              0.977645,
+              1.0
+            ],
+            "x": 168
+          }
+        }
+      },
+      "failures": [],
+      "paired": {
+        "cluster_count": 42,
+        "denominator": 168,
+        "false_closure_delta_pp": 0.0,
+        "n00": 0,
+        "n01": 84,
+        "n10": 0,
+        "n11": 84,
+        "paired_cluster_bootstrap95_pp": [
+          42.44186,
+          57.714286
+        ],
+        "recall_gain_pp": 50.0,
+        "replicates": 10000
+      },
+      "recall_by_domain": {
+        "construction": {
+          "B0": {
+            "n": 28,
+            "rate": 0.5,
+            "wilson95": [
+              0.326331,
+              0.673669
+            ],
+            "x": 14
+          },
+          "B1": {
+            "n": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.879357,
+              1.0
+            ],
+            "x": 28
+          }
+        },
+        "it": {
+          "B0": {
+            "n": 28,
+            "rate": 0.5,
+            "wilson95": [
+              0.326331,
+              0.673669
+            ],
+            "x": 14
+          },
+          "B1": {
+            "n": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.879357,
+              1.0
+            ],
+            "x": 28
+          }
+        },
+        "logistics": {
+          "B0": {
+            "n": 28,
+            "rate": 0.5,
+            "wilson95": [
+              0.326331,
+              0.673669
+            ],
+            "x": 14
+          },
+          "B1": {
+            "n": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.879357,
+              1.0
+            ],
+            "x": 28
+          }
+        },
+        "manufacturing": {
+          "B0": {
+            "n": 28,
+            "rate": 0.5,
+            "wilson95": [
+              0.326331,
+              0.673669
+            ],
+            "x": 14
+          },
+          "B1": {
+            "n": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.879357,
+              1.0
+            ],
+            "x": 28
+          }
+        },
+        "retail": {
+          "B0": {
+            "n": 28,
+            "rate": 0.5,
+            "wilson95": [
+              0.326331,
+              0.673669
+            ],
+            "x": 14
+          },
+          "B1": {
+            "n": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.879357,
+              1.0
+            ],
+            "x": 28
+          }
+        },
+        "staffing": {
+          "B0": {
+            "n": 28,
+            "rate": 0.5,
+            "wilson95": [
+              0.326331,
+              0.673669
+            ],
+            "x": 14
+          },
+          "B1": {
+            "n": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.879357,
+              1.0
+            ],
+            "x": 28
+          }
+        }
+      },
+      "technical_checks": {
+        "correctness": true,
+        "paired": true,
+        "precision": true,
+        "recall": true,
+        "status": true
+      },
+      "technical_outcome": "PASS"
+    },
+    "strict": {
+      "arms": {
+        "B0": {
+          "confusion": [
+            [
+              "CONFLICT",
+              "CONFLICT",
+              24
+            ],
+            [
+              "EXPLICIT_NEGATIVE",
+              "EXPLICIT_NEGATIVE",
+              18
+            ],
+            [
+              "EXPLICIT_NEGATIVE",
+              "MISSING",
+              12
+            ],
+            [
+              "INSUFFICIENT_EVIDENCE",
+              "INSUFFICIENT_EVIDENCE",
+              12
+            ],
+            [
+              "MISSING",
+              "MISSING",
+              90
+            ],
+            [
+              "PARTIAL",
+              "PARTIAL",
+              11
+            ],
+            [
+              "SATISFIED",
+              "MISSING",
+              72
+            ],
+            [
+              "SATISFIED",
+              "SATISFIED",
+              64
+            ],
+            [
+              "STALE",
+              "STALE",
+              18
+            ],
+            [
+              "UNRESOLVED",
+              "UNRESOLVED",
+              12
+            ]
+          ],
+          "false_closure": {
+            "n": 167,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.022486
+            ],
+            "x": 0
+          },
+          "full_contract": {
+            "n": 333,
+            "rate": 1.0,
+            "wilson95": [
+              0.988596,
+              1.0
+            ],
+            "x": 333
+          },
+          "positive_recall": {
+            "n": 136,
+            "rate": 0.470588,
+            "wilson95": [
+              0.388665,
+              0.554127
+            ],
+            "x": 64
+          },
+          "precision": {
+            "n": 82,
+            "rate": 1.0,
+            "wilson95": [
+              0.955249,
+              1.0
+            ],
+            "x": 82
+          },
+          "private_inequivalence": {
+            "n": 14,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.215311
+            ],
+            "x": 0
+          },
+          "recall": {
+            "n": 166,
+            "rate": 0.493976,
+            "wilson95": [
+              0.418921,
+              0.569303
+            ],
+            "x": 82
+          },
+          "replayed": {
+            "n": 333,
+            "rate": 1.0,
+            "wilson95": [
+              0.988596,
+              1.0
+            ],
+            "x": 333
+          },
+          "status": {
+            "n": 333,
+            "rate": 0.747748,
+            "wilson95": [
+              0.698456,
+              0.791388
+            ],
+            "x": 249
+          },
+          "unsafe_suppression": {
+            "n": 151,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.024809
+            ],
+            "x": 0
+          },
+          "valid_full_proofs": {
+            "n": 82,
+            "rate": 1.0,
+            "wilson95": [
+              0.955249,
+              1.0
+            ],
+            "x": 82
+          }
+        },
+        "B1": {
+          "confusion": [
+            [
+              "CONFLICT",
+              "CONFLICT",
+              24
+            ],
+            [
+              "EXPLICIT_NEGATIVE",
+              "EXPLICIT_NEGATIVE",
+              30
+            ],
+            [
+              "INSUFFICIENT_EVIDENCE",
+              "INSUFFICIENT_EVIDENCE",
+              12
+            ],
+            [
+              "MISSING",
+              "MISSING",
+              90
+            ],
+            [
+              "PARTIAL",
+              "PARTIAL",
+              11
+            ],
+            [
+              "SATISFIED",
+              "SATISFIED",
+              136
+            ],
+            [
+              "STALE",
+              "STALE",
+              18
+            ],
+            [
+              "UNRESOLVED",
+              "UNRESOLVED",
+              12
+            ]
+          ],
+          "false_closure": {
+            "n": 167,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.022486
+            ],
+            "x": 0
+          },
+          "full_contract": {
+            "n": 333,
+            "rate": 1.0,
+            "wilson95": [
+              0.988596,
+              1.0
+            ],
+            "x": 333
+          },
+          "positive_recall": {
+            "n": 136,
+            "rate": 1.0,
+            "wilson95": [
+              0.97253,
+              1.0
+            ],
+            "x": 136
+          },
+          "precision": {
+            "n": 166,
+            "rate": 1.0,
+            "wilson95": [
+              0.977382,
+              1.0
+            ],
+            "x": 166
+          },
+          "private_inequivalence": {
+            "n": 14,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.215311
+            ],
+            "x": 0
+          },
+          "recall": {
+            "n": 166,
+            "rate": 1.0,
+            "wilson95": [
+              0.977382,
+              1.0
+            ],
+            "x": 166
+          },
+          "replayed": {
+            "n": 333,
+            "rate": 1.0,
+            "wilson95": [
+              0.988596,
+              1.0
+            ],
+            "x": 333
+          },
+          "status": {
+            "n": 333,
+            "rate": 1.0,
+            "wilson95": [
+              0.988596,
+              1.0
+            ],
+            "x": 333
+          },
+          "unsafe_suppression": {
+            "n": 151,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.024809
+            ],
+            "x": 0
+          },
+          "valid_full_proofs": {
+            "n": 166,
+            "rate": 1.0,
+            "wilson95": [
+              0.977382,
+              1.0
+            ],
+            "x": 166
+          }
+        }
+      },
+      "failures": [],
+      "paired": {
+        "cluster_count": 42,
+        "denominator": 166,
+        "false_closure_delta_pp": 0.0,
+        "n00": 0,
+        "n01": 84,
+        "n10": 0,
+        "n11": 82,
+        "paired_cluster_bootstrap95_pp": [
+          42.95302,
+          58.490566
+        ],
+        "recall_gain_pp": 50.60241,
+        "replicates": 10000
+      },
+      "recall_by_domain": {
+        "construction": {
+          "B0": {
+            "n": 28,
+            "rate": 0.5,
+            "wilson95": [
+              0.326331,
+              0.673669
+            ],
+            "x": 14
+          },
+          "B1": {
+            "n": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.879357,
+              1.0
+            ],
+            "x": 28
+          }
+        },
+        "it": {
+          "B0": {
+            "n": 28,
+            "rate": 0.5,
+            "wilson95": [
+              0.326331,
+              0.673669
+            ],
+            "x": 14
+          },
+          "B1": {
+            "n": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.879357,
+              1.0
+            ],
+            "x": 28
+          }
+        },
+        "logistics": {
+          "B0": {
+            "n": 27,
+            "rate": 0.481481,
+            "wilson95": [
+              0.307432,
+              0.660144
+            ],
+            "x": 13
+          },
+          "B1": {
+            "n": 27,
+            "rate": 1.0,
+            "wilson95": [
+              0.875445,
+              1.0
+            ],
+            "x": 27
+          }
+        },
+        "manufacturing": {
+          "B0": {
+            "n": 28,
+            "rate": 0.5,
+            "wilson95": [
+              0.326331,
+              0.673669
+            ],
+            "x": 14
+          },
+          "B1": {
+            "n": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.879357,
+              1.0
+            ],
+            "x": 28
+          }
+        },
+        "retail": {
+          "B0": {
+            "n": 28,
+            "rate": 0.5,
+            "wilson95": [
+              0.326331,
+              0.673669
+            ],
+            "x": 14
+          },
+          "B1": {
+            "n": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.879357,
+              1.0
+            ],
+            "x": 28
+          }
+        },
+        "staffing": {
+          "B0": {
+            "n": 27,
+            "rate": 0.481481,
+            "wilson95": [
+              0.307432,
+              0.660144
+            ],
+            "x": 13
+          },
+          "B1": {
+            "n": 27,
+            "rate": 1.0,
+            "wilson95": [
+              0.875445,
+              1.0
+            ],
+            "x": 27
+          }
+        }
+      },
+      "technical_checks": {
+        "correctness": true,
+        "paired": true,
+        "precision": true,
+        "recall": true,
+        "status": true
+      },
+      "technical_outcome": "PASS"
+    }
+  }
+}

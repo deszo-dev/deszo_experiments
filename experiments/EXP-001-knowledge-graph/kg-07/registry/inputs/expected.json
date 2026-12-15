@@ -1,0 +1,78 @@
+{
+  "proposals": {
+    "lab": "APPROVED",
+    "lab-v2": "APPROVED",
+    "lab-name": "APPROVED",
+    "same-company": "APPROVED",
+    "new-class": "APPROVED",
+    "child": "APPROVED",
+    "locked": "APPROVED",
+    "owns": "APPROVED",
+    "no-key": "LEGAL_KEY_REQUIRED",
+    "different": "LEGAL_KEY_MISMATCH",
+    "brand": "TYPE",
+    "ambiguous": "AMBIGUOUS_ALIAS",
+    "occupied": "AMBIGUOUS_ALIAS",
+    "alias-concept": "AMBIGUOUS_ALIAS",
+    "weak": "WEAK_BASIS",
+    "cycle": "CYCLE",
+    "self-loop": "CYCLE",
+    "wrong-order": "TYPE",
+    "wrong-type": "CATEGORY",
+    "inverted": "DIRECTION",
+    "wrong-subproperty": "R4_NOT_LICENSED",
+    "sale": "R4_NOT_LICENSED",
+    "wrong-signature": "SIGNATURE",
+    "unknown-rule": "RULES",
+    "wrong-rule": "RULES",
+    "untested-predicate": "CONTRACT_REQUIRED",
+    "leak-doc": "ACCESS",
+    "leak-node": "ACCESS",
+    "wrong-scope": "SCOPE",
+    "future": "FUTURE",
+    "expired": "OUT_OF_TIME",
+    "not-yet": "OUT_OF_TIME",
+    "wide-time": "EXCESS_TIME",
+    "versions": "ENDPOINT_VERSION",
+    "skip": "VERSION",
+    "tampered": "FRAGMENT",
+    "testing": "WEAK_BASIS",
+    "unseen": "UNKNOWN_NODE",
+    "pending-alias": "PROPOSED",
+    "pending-link": "PROPOSED"
+  },
+  "proofs": [
+    {
+      "at": 0,
+      "v": null
+    },
+    {
+      "at": 1,
+      "v": null
+    },
+    {
+      "at": 2,
+      "v": 1
+    },
+    {
+      "at": 3,
+      "v": 1
+    },
+    {
+      "at": 4,
+      "v": 2
+    },
+    {
+      "at": 5,
+      "v": null
+    },
+    {
+      "at": 80,
+      "v": null
+    }
+  ],
+  "retired": [
+    "lab",
+    "lab-v2"
+  ]
+}

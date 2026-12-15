@@ -1,0 +1,108 @@
+{"mode":"dictionary","query":"ERP","ranked":[[1.0,"class:ERP"]],"unique_top":"class:ERP"}
+{"mode":"dictionary","query":"mes","ranked":[[1.0,"class:MES"]],"unique_top":"class:MES"}
+{"mode":"dictionary","query":"Корпоративное ПО","ranked":[[1.0,"class:enterprise_software"]],"unique_top":"class:enterprise_software"}
+{"mode":"dictionary","query":"Лаб Суит","ranked":[[1.0,"software:lab-suite"]],"unique_top":"software:lab-suite"}
+{"mode":"dictionary","query":"Lab Suite","ranked":[[1.0,"software:lab-suite"]],"unique_top":"software:lab-suite"}
+{"mode":"dictionary","query":"  Lab   Lite ","ranked":[[1.0,"software:lab-lite"]],"unique_top":"software:lab-lite"}
+{"mode":"dictionary","query":"Учебный-набор-Лаб","ranked":[[1.0,"software:lab-suite"]],"unique_top":"software:lab-suite"}
+{"mode":"dictionary","query":"СТАНОК с ЧПУ","ranked":[[1.0,"class:cnc"]],"unique_top":"class:cnc"}
+{"mode":"dictionary","query":"Станок Лаб","ranked":[[1.0,"machine:lab"]],"unique_top":"machine:lab"}
+{"mode":"dictionary","query":"Лаб Финансы","ranked":[[1.0,"software:lab-fin"]],"unique_top":"software:lab-fin"}
+{"mode":"dictionary","query":"учебный планировщик","ranked":[[1.0,"software:lab-plan"]],"unique_top":"software:lab-plan"}
+{"mode":"dictionary","query":"ресурсов предприятия планирование","ranked":[],"unique_top":null}
+{"mode":"dictionary","query":"управления производством система","ranked":[],"unique_top":null}
+{"mode":"dictionary","query":"Лаб сборочный станок","ranked":[],"unique_top":null}
+{"mode":"dictionary","query":"планировщик учебный","ranked":[],"unique_top":null}
+{"mode":"dictionary","query":"Планирование ресурсов","ranked":[],"unique_top":null}
+{"mode":"dictionary","query":"станок ЧПУ","ranked":[],"unique_top":null}
+{"mode":"dictionary","query":"Lite Lab","ranked":[],"unique_top":null}
+{"mode":"dictionary","query":"Lab Finanse","ranked":[],"unique_top":null}
+{"mode":"dictionary","query":"Lab Suiet","ranked":[],"unique_top":null}
+{"mode":"dictionary","query":"Лаб финасы","ranked":[],"unique_top":null}
+{"mode":"dictionary","query":"Корпоративнное ПО","ranked":[],"unique_top":null}
+{"mode":"dictionary","query":"планировщик учбный","ranked":[],"unique_top":null}
+{"mode":"dictionary","query":"учебный набор лайт","ranked":[[1.0,"software:lab-lite"]],"unique_top":"software:lab-lite"}
+{"mode":"dictionary","query":"Lab","ranked":[],"unique_top":null}
+{"mode":"dictionary","query":"Учебный контур","ranked":[[1.0,"company:alpha"],[1.0,"company:beta"],[1.0,"company:unknown"]],"unique_top":null}
+{"mode":"dictionary","query":"пакет данных","ranked":[],"unique_top":null}
+{"mode":"dictionary","query":"медицинская система","ranked":[],"unique_top":null}
+{"mode":"dictionary","query":"finance","ranked":[],"unique_top":null}
+{"mode":"dictionary","query":"Lab Suite Plus","ranked":[],"unique_top":null}
+{"mode":"dictionary","query":"аппарат ЧПУ","ranked":[],"unique_top":null}
+{"mode":"dictionary","query":"Лаб закрытая версия","ranked":[],"unique_top":null}
+{"mode":"dictionary","query":"Alpha Lab","ranked":[[1.0,"company:alpha"]],"unique_top":"company:alpha"}
+{"mode":"dictionary","query":"Beta Lab","ranked":[[1.0,"company:beta"]],"unique_top":"company:beta"}
+{"mode":"dictionary","query":"АРХИВ Альфа","ranked":[[1.0,"company:alpha-old"]],"unique_top":"company:alpha-old"}
+{"mode":"dictionary","query":"Знак Альфа","ranked":[[1.0,"brand:alpha"]],"unique_top":"brand:alpha"}
+{"mode":"words","query":"ERP","ranked":[[1.0,"class:ERP"]],"unique_top":"class:ERP"}
+{"mode":"words","query":"mes","ranked":[[1.0,"class:MES"]],"unique_top":"class:MES"}
+{"mode":"words","query":"Корпоративное ПО","ranked":[[1.0,"class:enterprise_software"]],"unique_top":"class:enterprise_software"}
+{"mode":"words","query":"Лаб Суит","ranked":[[1.0,"software:lab-suite"],[0.3333333333333333,"machine:lab"],[0.3333333333333333,"software:lab-fin"]],"unique_top":"software:lab-suite"}
+{"mode":"words","query":"Lab Suite","ranked":[[1.0,"software:lab-suite"],[0.3333333333333333,"company:alpha"],[0.3333333333333333,"company:beta"]],"unique_top":"software:lab-suite"}
+{"mode":"words","query":"  Lab   Lite ","ranked":[[1.0,"software:lab-lite"],[0.3333333333333333,"company:alpha"],[0.3333333333333333,"company:beta"]],"unique_top":"software:lab-lite"}
+{"mode":"words","query":"Учебный-набор-Лаб","ranked":[[1.0,"software:lab-suite"],[0.5,"software:lab-lite"]],"unique_top":"software:lab-suite"}
+{"mode":"words","query":"СТАНОК с ЧПУ","ranked":[[1.0,"class:cnc"]],"unique_top":"class:cnc"}
+{"mode":"words","query":"Станок Лаб","ranked":[[1.0,"machine:lab"],[0.3333333333333333,"software:lab-fin"],[0.3333333333333333,"software:lab-lite"]],"unique_top":"machine:lab"}
+{"mode":"words","query":"Лаб Финансы","ranked":[[1.0,"software:lab-fin"],[0.3333333333333333,"machine:lab"],[0.3333333333333333,"software:lab-lite"]],"unique_top":"software:lab-fin"}
+{"mode":"words","query":"учебный планировщик","ranked":[[1.0,"software:lab-plan"],[0.3333333333333333,"company:alpha"],[0.3333333333333333,"company:beta"]],"unique_top":"software:lab-plan"}
+{"mode":"words","query":"ресурсов предприятия планирование","ranked":[[1.0,"class:ERP"]],"unique_top":"class:ERP"}
+{"mode":"words","query":"управления производством система","ranked":[[1.0,"class:MES"]],"unique_top":"class:MES"}
+{"mode":"words","query":"Лаб сборочный станок","ranked":[[0.6666666666666666,"machine:lab"]],"unique_top":"machine:lab"}
+{"mode":"words","query":"планировщик учебный","ranked":[[1.0,"software:lab-plan"],[0.3333333333333333,"company:alpha"],[0.3333333333333333,"company:beta"]],"unique_top":"software:lab-plan"}
+{"mode":"words","query":"Планирование ресурсов","ranked":[[0.6666666666666666,"class:ERP"]],"unique_top":"class:ERP"}
+{"mode":"words","query":"станок ЧПУ","ranked":[[0.6666666666666666,"class:cnc"],[0.3333333333333333,"machine:lab"]],"unique_top":"class:cnc"}
+{"mode":"words","query":"Lite Lab","ranked":[[1.0,"software:lab-lite"],[0.3333333333333333,"company:alpha"],[0.3333333333333333,"company:beta"]],"unique_top":"software:lab-lite"}
+{"mode":"words","query":"Lab Finanse","ranked":[[0.3333333333333333,"company:alpha"],[0.3333333333333333,"company:beta"],[0.3333333333333333,"machine:lab"]],"unique_top":null}
+{"mode":"words","query":"Lab Suiet","ranked":[[0.3333333333333333,"company:alpha"],[0.3333333333333333,"company:beta"],[0.3333333333333333,"machine:lab"]],"unique_top":null}
+{"mode":"words","query":"Лаб финасы","ranked":[[0.3333333333333333,"machine:lab"],[0.3333333333333333,"software:lab-fin"],[0.3333333333333333,"software:lab-lite"]],"unique_top":null}
+{"mode":"words","query":"Корпоративнное ПО","ranked":[[0.3333333333333333,"class:enterprise_software"]],"unique_top":"class:enterprise_software"}
+{"mode":"words","query":"планировщик учбный","ranked":[[0.3333333333333333,"software:lab-plan"]],"unique_top":"software:lab-plan"}
+{"mode":"words","query":"учебный набор лайт","ranked":[[1.0,"software:lab-lite"],[0.5,"software:lab-suite"]],"unique_top":"software:lab-lite"}
+{"mode":"words","query":"Lab","ranked":[[0.5,"company:alpha"],[0.5,"company:beta"],[0.5,"machine:lab"]],"unique_top":null}
+{"mode":"words","query":"Учебный контур","ranked":[[1.0,"company:alpha"],[1.0,"company:beta"],[1.0,"company:unknown"]],"unique_top":null}
+{"mode":"words","query":"пакет данных","ranked":[],"unique_top":null}
+{"mode":"words","query":"медицинская система","ranked":[],"unique_top":null}
+{"mode":"words","query":"finance","ranked":[[0.5,"software:lab-fin"]],"unique_top":"software:lab-fin"}
+{"mode":"words","query":"Lab Suite Plus","ranked":[[0.6666666666666666,"software:lab-suite"]],"unique_top":"software:lab-suite"}
+{"mode":"words","query":"аппарат ЧПУ","ranked":[],"unique_top":null}
+{"mode":"words","query":"Лаб закрытая версия","ranked":[],"unique_top":null}
+{"mode":"words","query":"Alpha Lab","ranked":[[1.0,"company:alpha"],[0.3333333333333333,"company:beta"],[0.3333333333333333,"machine:lab"]],"unique_top":"company:alpha"}
+{"mode":"words","query":"Beta Lab","ranked":[[1.0,"company:beta"],[0.3333333333333333,"company:alpha"],[0.3333333333333333,"machine:lab"]],"unique_top":"company:beta"}
+{"mode":"words","query":"АРХИВ Альфа","ranked":[[1.0,"company:alpha-old"],[0.3333333333333333,"brand:alpha"]],"unique_top":"company:alpha-old"}
+{"mode":"words","query":"Знак Альфа","ranked":[[1.0,"brand:alpha"],[0.3333333333333333,"company:alpha-old"]],"unique_top":"brand:alpha"}
+{"mode":"trigrams","query":"ERP","ranked":[[1.0,"class:ERP"]],"unique_top":"class:ERP"}
+{"mode":"trigrams","query":"mes","ranked":[[1.0,"class:MES"]],"unique_top":"class:MES"}
+{"mode":"trigrams","query":"Корпоративное ПО","ranked":[[1.0,"class:enterprise_software"]],"unique_top":"class:enterprise_software"}
+{"mode":"trigrams","query":"Лаб Суит","ranked":[[1.0,"software:lab-suite"],[0.35714285714285715,"software:lab-lite"],[0.3333333333333333,"software:lab-fin"]],"unique_top":"software:lab-suite"}
+{"mode":"trigrams","query":"Lab Suite","ranked":[[1.0,"software:lab-suite"],[0.5,"software:lab-lite"]],"unique_top":"software:lab-suite"}
+{"mode":"trigrams","query":"  Lab   Lite ","ranked":[[1.0,"software:lab-lite"],[0.5,"software:lab-suite"]],"unique_top":"software:lab-lite"}
+{"mode":"trigrams","query":"Учебный-набор-Лаб","ranked":[[1.0,"software:lab-suite"],[0.6956521739130435,"software:lab-lite"]],"unique_top":"software:lab-suite"}
+{"mode":"trigrams","query":"СТАНОК с ЧПУ","ranked":[[1.0,"class:cnc"],[0.3684210526315789,"machine:lab"]],"unique_top":"class:cnc"}
+{"mode":"trigrams","query":"Станок Лаб","ranked":[[1.0,"machine:lab"],[0.3684210526315789,"class:cnc"]],"unique_top":"machine:lab"}
+{"mode":"trigrams","query":"Лаб Финансы","ranked":[[1.0,"software:lab-fin"]],"unique_top":"software:lab-fin"}
+{"mode":"trigrams","query":"учебный планировщик","ranked":[[1.0,"software:lab-plan"]],"unique_top":"software:lab-plan"}
+{"mode":"trigrams","query":"ресурсов предприятия планирование","ranked":[[0.8378378378378378,"class:ERP"]],"unique_top":"class:ERP"}
+{"mode":"trigrams","query":"управления производством система","ranked":[[0.8378378378378378,"class:MES"]],"unique_top":"class:MES"}
+{"mode":"trigrams","query":"Лаб сборочный станок","ranked":[[0.36,"machine:lab"]],"unique_top":"machine:lab"}
+{"mode":"trigrams","query":"планировщик учебный","ranked":[[0.75,"software:lab-plan"]],"unique_top":"software:lab-plan"}
+{"mode":"trigrams","query":"Планирование ресурсов","ranked":[[0.6,"class:ERP"]],"unique_top":"class:ERP"}
+{"mode":"trigrams","query":"станок ЧПУ","ranked":[[0.7333333333333333,"class:cnc"],[0.4117647058823529,"machine:lab"]],"unique_top":"class:cnc"}
+{"mode":"trigrams","query":"Lite Lab","ranked":[[0.6666666666666666,"software:lab-lite"],[0.4,"software:lab-suite"]],"unique_top":"software:lab-lite"}
+{"mode":"trigrams","query":"Lab Finanse","ranked":[[0.625,"software:lab-fin"]],"unique_top":"software:lab-fin"}
+{"mode":"trigrams","query":"Lab Suiet","ranked":[[0.4666666666666667,"software:lab-suite"]],"unique_top":"software:lab-suite"}
+{"mode":"trigrams","query":"Лаб финасы","ranked":[[0.6666666666666666,"software:lab-fin"]],"unique_top":"software:lab-fin"}
+{"mode":"trigrams","query":"Корпоративнное ПО","ranked":[[0.85,"class:enterprise_software"]],"unique_top":"class:enterprise_software"}
+{"mode":"trigrams","query":"планировщик учбный","ranked":[[0.5769230769230769,"software:lab-plan"]],"unique_top":"software:lab-plan"}
+{"mode":"trigrams","query":"учебный набор лайт","ranked":[[1.0,"software:lab-lite"],[0.6956521739130435,"software:lab-suite"]],"unique_top":"software:lab-lite"}
+{"mode":"trigrams","query":"Lab","ranked":[[0.36363636363636365,"company:beta"],[0.36363636363636365,"software:lab-lite"],[0.3333333333333333,"company:alpha"]],"unique_top":null}
+{"mode":"trigrams","query":"Учебный контур","ranked":[[1.0,"company:alpha"],[1.0,"company:beta"],[1.0,"company:unknown"]],"unique_top":null}
+{"mode":"trigrams","query":"пакет данных","ranked":[],"unique_top":null}
+{"mode":"trigrams","query":"медицинская система","ranked":[],"unique_top":null}
+{"mode":"trigrams","query":"finance","ranked":[[0.5714285714285714,"software:lab-fin"]],"unique_top":"software:lab-fin"}
+{"mode":"trigrams","query":"Lab Suite Plus","ranked":[[0.5882352941176471,"software:lab-suite"],[0.3,"software:lab-lite"]],"unique_top":"software:lab-suite"}
+{"mode":"trigrams","query":"аппарат ЧПУ","ranked":[],"unique_top":null}
+{"mode":"trigrams","query":"Лаб закрытая версия","ranked":[],"unique_top":null}
+{"mode":"trigrams","query":"Alpha Lab","ranked":[[1.0,"company:alpha"],[0.3125,"company:beta"]],"unique_top":"company:alpha"}
+{"mode":"trigrams","query":"Beta Lab","ranked":[[1.0,"company:beta"],[0.3125,"company:alpha"]],"unique_top":"company:beta"}
+{"mode":"trigrams","query":"АРХИВ Альфа","ranked":[[1.0,"company:alpha-old"],[0.3157894736842105,"brand:alpha"]],"unique_top":"company:alpha-old"}
+{"mode":"trigrams","query":"Знак Альфа","ranked":[[1.0,"brand:alpha"],[0.3157894736842105,"company:alpha-old"]],"unique_top":"brand:alpha"}

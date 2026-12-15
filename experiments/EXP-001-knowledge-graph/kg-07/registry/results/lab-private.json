@@ -1,0 +1,25 @@
+{
+  "access": "kg07:private",
+  "at": 2,
+  "dst": "class:ERP",
+  "id": "b7145bc5ee83aa30aa688b7724143ebce6a4154e70c3d94ed8cf4fd8fcb6c6ef",
+  "kind": "instance_of",
+  "provenance": "review:b7145bc5ee83aa30aa688b7724143ebce6a4154e70c3d94ed8cf4fd8fcb6c6ef",
+  "recorded_at": "2026-12-13T00:02:00Z",
+  "scope": "production_department",
+  "src": "software:lab-suite",
+  "state": "approved",
+  "valid_time": {
+    "from": {
+      "from": "2026-12-01T00:00:00Z",
+      "precision": "second",
+      "to": "2026-12-01T00:00:01Z"
+    },
+    "to": {
+      "from": "2027-01-01T00:00:00Z",
+      "precision": "second",
+      "to": "2027-01-01T00:00:01Z"
+    }
+  },
+  "version": 1
+}

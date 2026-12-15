@@ -1,0 +1,14 @@
+[package]
+name = "kg07-d1"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+kg-exp = { path = "../..", default-features = false }
+anyhow = "1"
+serde_json = "1"
+
+[profile.dev]
+debug = 0
+incremental = false

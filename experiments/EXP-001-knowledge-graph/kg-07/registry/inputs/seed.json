@@ -1,0 +1,210 @@
+{
+  "schema": "O_seed/1",
+  "fixture": "synthetic:kg07c",
+  "scope": "production_department",
+  "access": "public_fixture",
+  "private": "kg07:private",
+  "policy": "P1",
+  "revision": "0.1.0",
+  "ruleset": "R@2",
+  "as_of": "2026-12-15T00:00:00Z",
+  "start": "2026-12-01T00:00:00Z",
+  "end": "2027-01-01T00:00:00Z",
+  "signers": {
+    "fixture:public": [
+      "public_fixture"
+    ],
+    "fixture:private": [
+      "kg07:private",
+      "public_fixture"
+    ]
+  },
+  "R4": [
+    [
+      "owns_and_uses@1",
+      "uses_software@1"
+    ]
+  ],
+  "nodes": {
+    "class:ERP": {
+      "type": "class",
+      "version": 1,
+      "names": [
+        "ERP",
+        "Планирование ресурсов предприятия"
+      ],
+      "category": "software"
+    },
+    "class:MES": {
+      "type": "class",
+      "version": 1,
+      "names": [
+        "MES",
+        "Система управления производством"
+      ],
+      "category": "software"
+    },
+    "class:enterprise_software": {
+      "type": "class",
+      "version": 1,
+      "names": [
+        "Корпоративное ПО",
+        "Enterprise software"
+      ],
+      "category": "software"
+    },
+    "class:cnc": {
+      "type": "class",
+      "version": 1,
+      "names": [
+        "Станок с ЧПУ",
+        "CNC machine"
+      ],
+      "category": "machine"
+    },
+    "software:lab-suite": {
+      "type": "software",
+      "version": 1,
+      "names": [
+        "Lab Suite",
+        "Лаб Суит",
+        "Учебный набор Лаб"
+      ]
+    },
+    "software:lab-lite": {
+      "type": "software",
+      "version": 1,
+      "names": [
+        "Lab Lite",
+        "Лаб Лайт",
+        "Учебный набор Лайт"
+      ]
+    },
+    "software:lab-fin": {
+      "type": "software",
+      "version": 1,
+      "names": [
+        "Lab Finance",
+        "Лаб Финансы",
+        "Лаб учёт"
+      ]
+    },
+    "software:lab-plan": {
+      "type": "software",
+      "version": 1,
+      "names": [
+        "План Лаб",
+        "Lab planner",
+        "Учебный планировщик"
+      ]
+    },
+    "software:lab-locked": {
+      "type": "software",
+      "version": 1,
+      "names": [
+        "Лаб закрытая версия"
+      ],
+      "access": "kg07:private"
+    },
+    "machine:lab": {
+      "type": "machine",
+      "version": 1,
+      "names": [
+        "Станок Лаб",
+        "Lab Machine"
+      ]
+    },
+    "company:alpha": {
+      "type": "company",
+      "version": 1,
+      "names": [
+        "Учебный контур",
+        "Alpha Lab"
+      ],
+      "legal": "synthetic-key:A"
+    },
+    "company:alpha-old": {
+      "type": "company",
+      "version": 1,
+      "names": [
+        "Архив Альфа"
+      ],
+      "legal": "synthetic-key:A"
+    },
+    "company:beta": {
+      "type": "company",
+      "version": 1,
+      "names": [
+        "Учебный контур",
+        "Beta Lab"
+      ],
+      "legal": "synthetic-key:B"
+    },
+    "company:unknown": {
+      "type": "company",
+      "version": 1,
+      "names": [
+        "Учебный контур"
+      ]
+    },
+    "brand:alpha": {
+      "type": "brand",
+      "version": 1,
+      "names": [
+        "Знак Альфа"
+      ]
+    },
+    "uses_software@1": {
+      "type": "predicate",
+      "version": 1,
+      "names": [],
+      "signature": [
+        "company",
+        "software"
+      ]
+    },
+    "owns_and_uses@1": {
+      "type": "predicate",
+      "version": 1,
+      "names": [],
+      "signature": [
+        "company",
+        "software"
+      ]
+    },
+    "sells@1": {
+      "type": "predicate",
+      "version": 1,
+      "names": [],
+      "signature": [
+        "company",
+        "software"
+      ]
+    },
+    "uses_machine@1": {
+      "type": "predicate",
+      "version": 1,
+      "names": [],
+      "signature": [
+        "company",
+        "machine"
+      ]
+    }
+  },
+  "edges": [
+    {
+      "id": "seed-erp-root",
+      "src": "class:ERP",
+      "dst": "class:enterprise_software",
+      "kind": "subclass_of",
+      "version": 1
+    },
+    {
+      "id": "seed-mes-root",
+      "src": "class:MES",
+      "dst": "class:enterprise_software",
+      "kind": "subclass_of",
+      "version": 1
+    }
+  ]
+}

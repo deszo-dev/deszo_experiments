@@ -1,0 +1,8 @@
+{
+  "cases.jsonl": "11af05a755bff3ea98be1dbedaedd2fc9a2aa2443cc415fa250bd3bd2deeac7b",
+  "expected.json": "db32ea2ec32c11e2dfd259573e8e9526c03debfc446f456d511d2344f3be29af",
+  "lab.json": "97fbcb903742844d2acdbb93ef770b563a3e898b0a4e2fe36d4a297c494225cd",
+  "lexical.jsonl": "dceed655fb2fdd4c6ef63e3a2d9e6affe6f1de7e73d59198eb5caf4d82a73b30",
+  "retire.json": "c0d4ca000f2eb9e7716e014e34df52e4f4eb55b2e343e78f41b33250cba16d4a",
+  "seed.json": "e50ef6d0acbcdf37c125966793a96f8c26f59c99eb008549ce0c1fd0b9f0ebec"
+}
