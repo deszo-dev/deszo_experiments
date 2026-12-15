@@ -18,7 +18,7 @@ PROD = P["default_scope"]
 USE, OWN = "uses_software", "owns_and_uses"
 SW, OTHER = "software:1c-erp", "software:other"
 AS_OF = P["as_of"]
-NOW = datetime.fromisoformat(AS_OF.replace("Z","+00:00"))
+NOW = datetime.fromisoformat(AS_OF.replace("Z", "+00:00"))
 FRESH = "2026-11-20T00:00:00Z"
 OLD = "2022-06-01T00:00:00Z"
 ERP = "class:ERP"
@@ -40,7 +40,7 @@ def sha(data):
 def second(iso):
     if iso is None or isinstance(iso, dict):
         return iso
-    hi = datetime.fromisoformat(iso.replace("Z","+00:00")) + timedelta(seconds=1)
+    hi = datetime.fromisoformat(iso.replace("Z", "+00:00")) + timedelta(seconds=1)
     return {"from": iso, "to": hi.strftime("%Y-%m-%dT%H:%M:%SZ"), "precision": "second"}
 
 
