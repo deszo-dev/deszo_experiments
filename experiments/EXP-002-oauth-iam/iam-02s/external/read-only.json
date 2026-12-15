@@ -1,0 +1,64 @@
+{
+  "server/discover": {
+    "supportedVersions": [
+      "2026-07-28"
+    ],
+    "capabilities": {
+      "tools": {}
+    },
+    "resultType": "complete",
+    "cacheScope": "private",
+    "ttlMs": 0,
+    "_meta": {
+      "io.modelcontextprotocol/serverInfo": {
+        "name": "deszo-synthetic",
+        "version": "0.1.4"
+      }
+    }
+  },
+  "tools/list": {
+    "tools": [
+      {
+        "name": "research_list",
+        "description": "Read one synthetic object",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "object": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "object"
+          ],
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "_meta": {
+          "securitySchemes": [
+            {
+              "type": "oauth2",
+              "scopes": [
+                "research:read"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "resultType": "complete",
+    "cacheScope": "private",
+    "ttlMs": 0,
+    "_meta": {
+      "io.modelcontextprotocol/serverInfo": {
+        "name": "deszo-synthetic",
+        "version": "0.1.4"
+      }
+    }
+  },
+  "expected_object": "a1"
+}
