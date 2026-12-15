@@ -15,7 +15,7 @@ BIN = shutil.which("codex.exe") or shutil.which("codex")
 MODEL, EFFORT = "gpt-6.3-astra", "medium"
 OFF = ("apps", "plugins", "remote_plugin", "hooks", "browser_use", "in_app_browser",
        "browser_use_external", "computer_use", "shell_tool", "shell_snapshot",
-       "code_mode", "code_mode_host", "multi_agent", "multi_agent_v2", "view_image",
+       "code_mode", "multi_agent", "multi_agent_v2", "view_image",
        "image_generation", "memories", "skill_mcp_dependency_install")
 SITES = {"H": "www.debian.org", "N": "www.debian.org", "P": "nvlpubs.nist.gov"}
 
@@ -35,6 +35,7 @@ def config(mode, doc, standalone):
     if settings.get("openai_base_url") or settings.get("model_provider", "openai") != "openai":
         raise ValueError("Check provider before starting")
     result = {f"features.{f}": False for f in OFF}
+    result["features.code_mode_host"] = True
     result["features.standalone_web_search"] = standalone
     for name in settings.get("mcp_servers", {}):
         if not re.fullmatch(r"[\w-]+", name):
@@ -127,7 +128,7 @@ def inspect(rpc, cwd, tid=None):
                 model=cfg.get("model"), effort=cfg.get("model_reasoning_effort"),
                 auth=account.get("type"), provider=cfg.get("model_provider"),
                 enabled=[f for f in OFF if features.get(f)], unlisted=[f for f in OFF if f not in features],
-                standalone=features.get("standalone_web_search"),
+                standalone=features.get("standalone_web_search"), local_host=features.get("code_mode_host"),
                 unknown_mcp_status=sum(s.get("runtimeStatus") is None for s in servers),
                 unexpected_mcp=sum(s.get("name") not in disabled or
                                    s.get("runtimeStatus") not in (None, "disabled", "notStarted")

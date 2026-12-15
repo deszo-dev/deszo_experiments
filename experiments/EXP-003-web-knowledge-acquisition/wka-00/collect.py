@@ -12,7 +12,7 @@ import tempfile
 from client import BIN, MODEL, EFFORT, SITES, config, environment, flags, inspect, process, RPC
 from common import LOCAL, ROOT, inputs, now, prompt, read, save, sha
 
-PLAN = read(ROOT / "run-plan.json")
+PLAN = read(ROOT / "run-plan-b.json")
 MATRIX = {r["id"]: r for r in read(ROOT / "matrix.json")}
 
 
@@ -25,6 +25,7 @@ def guard(rpc, cwd, job, info, tid=None):
     v = inspect(rpc, cwd, tid)
     info["thread_config" if tid else "config"] = v
     ensure(v["auth"] == "chatgpt" and v["provider"] == "openai", "account")
+    ensure(v["local_host"] is True, "code_mode_host")
     ensure(v["mode"] == job["mode"] and v["standalone"] == job["standalone"], "config")
     ensure(v["domain"]["allowed_domains"] == [SITES[job["doc"]]], "domain")
     ensure(v["model"] == MODEL and v["effort"] == EFFORT, "model")
@@ -192,9 +193,11 @@ def run(probe, retry_reason):
     root = LOCAL / "runs"
     root.mkdir(parents=True, exist_ok=True)
     previous = sorted(root.glob(f"{probe}-*"))
-    ensure(bool(previous) == bool(retry_reason), "supply_reason_only_for_technical_retry")
-    if previous:
-        ensure(read(previous[-1] / "run.json")["reason"] != "completed", "already_completed")
+    prior = read(previous[-1] / "run.json") if previous else None
+    repeat = prior is not None and prior["freeze"] == PLAN["freeze"]
+    ensure(repeat == bool(retry_reason), "supply_reason_only_for_technical_retry")
+    if repeat:
+        ensure(prior["reason"] != "completed", "already_completed")
     job.update(attempt=len(previous) + 1, retry=retry_reason)
     d = root / f"{probe}-{job['attempt']:02}"
     d.mkdir()
