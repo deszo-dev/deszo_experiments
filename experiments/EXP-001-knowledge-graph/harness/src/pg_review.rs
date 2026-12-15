@@ -84,6 +84,56 @@ pub fn run(db: &mut Client, input: &J) -> Result<J> {
         .get(0);
     ensure!(stored == secret);
     let after = reader(db, &first, &secret)?;
+    ensure!(first["proof"].as_array().is_some_and(|x| x.len() == 2));
+    // Exercise the real RLS path for cached and materialized history, not only the helper.
+    for table in [
+        "sources",
+        "versions",
+        "evidence",
+        "observations",
+        "assertions",
+    ] {
+        let mut tx = db.transaction()?;
+        tx.batch_execute(
+            "GRANT SELECT ON research TO fixture_reader;
+            CREATE POLICY allow_test ON research FOR SELECT TO fixture_reader USING (true);
+            SET LOCAL ROLE fixture_reader",
+        )?;
+        let visible = |tx: &mut Transaction<'_>| -> Result<(i64, i64)> {
+            let r = tx.query_one(
+                "SELECT (SELECT count(*) FROM cached),(SELECT count(*) FROM research)",
+                &[],
+            )?;
+            Ok((r.get(0), r.get(1)))
+        };
+        ensure!(visible(&mut tx)? == (1, 1));
+        tx.batch_execute(&format!(
+            "RESET ROLE; REVOKE SELECT ON {table} FROM fixture_reader;
+                                 SET LOCAL ROLE fixture_reader"
+        ))?;
+        ensure!(visible(&mut tx)? == (0, 0));
+        tx.rollback()?;
+    }
+    // The same complete decision must survive the actual publication of K2.
+    let mut tx = db.transaction()?;
+    let mut historical = batch.queries[0].clone();
+    historical["subject_id"] = json!("fixture:registered-later");
+    historical.as_object_mut().unwrap().remove("id");
+    historical["id"] = json!(kg_core::hash(&historical));
+    let old = decide(&mut tx, &historical, &batch.policy, true)?;
+    ensure!(old["status"] == "UNRESOLVED" && old["fact_reason"] == "IDENTITY");
+    store::insert(
+        &mut tx,
+        "entities",
+        &json!([{"id":"fixture:registered-later","kind":"company","at":2}]),
+    )?;
+    store::seal(&mut tx, &batch.policy, 2)?;
+    tx.commit()?;
+    ensure!(decide(db, &historical, &batch.policy, true)? == old);
+    historical["snapshot"] = json!(2);
+    historical.as_object_mut().unwrap().remove("id");
+    historical["id"] = json!(kg_core::hash(&historical));
+    ensure!(decide(db, &historical, &batch.policy, true)?["status"] == "MISSING");
     let mut reader = db.transaction()?;
     reader.batch_execute("SET LOCAL ROLE fixture_reader")?;
     let write_denied = reader

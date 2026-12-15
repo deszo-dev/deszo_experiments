@@ -47,7 +47,18 @@ CREATE POLICY reader ON assertions FOR SELECT TO fixture_reader USING
      AND EXISTS (SELECT FROM observations WHERE assertion=assertions.id));
 
 ALTER TABLE cached ENABLE ROW LEVEL SECURITY;
-CREATE POLICY reader ON cached FOR SELECT TO fixture_reader USING (answer->>'access'='public_fixture');
+CREATE POLICY reader ON cached FOR SELECT TO fixture_reader USING
+    (answer->>'access'='public_fixture' AND NOT EXISTS (
+        SELECT FROM jsonb_array_elements(answer->'proof') x
+        WHERE NOT kg01.fixture_reader_observation_visible(x->>'observation')
+    ));
+-- An explicit permissive policy is still required before granting access to research.
+ALTER TABLE research ENABLE ROW LEVEL SECURITY;
+CREATE POLICY fixture_reader_dependencies ON research AS RESTRICTIVE FOR SELECT TO fixture_reader USING
+    (doc->>'access'='public_fixture' AND NOT EXISTS (
+        SELECT FROM jsonb_array_elements(doc->'facts') x
+        WHERE NOT kg01.fixture_reader_observation_visible(x->>'observation')
+    ));
 ALTER TABLE relations ENABLE ROW LEVEL SECURITY;
 CREATE POLICY reader ON relations FOR SELECT TO fixture_reader USING (doc->>'access'='public_fixture');
 ALTER TABLE events ENABLE ROW LEVEL SECURITY;
