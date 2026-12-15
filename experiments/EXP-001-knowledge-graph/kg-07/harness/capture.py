@@ -115,6 +115,14 @@ def reconcile(d):
         )
         for i, basis in enumerate(plan):
             key = d / f"active-{op}-{i:03}"
+            if op == "fetch":
+                hold = fetch.deferred(d, rows, i)
+                if hold:
+                    require(
+                        read(key.with_suffix(".deferred")) == hold, "missing deferral"
+                    )
+                    stats["fetch_deferred"] += 1
+                    continue
             req = fetch.sealed(key.with_suffix(".request"), op == "search")
             res = fetch.sealed(key.with_suffix(".response"))
             end = res.get("received_at") or res.get("fetched_at")

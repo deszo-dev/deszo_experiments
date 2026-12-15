@@ -117,10 +117,42 @@ def plan(d):
     return rows
 
 
+def deferred(d, rows, i):
+    # A failed or unidentifiable first page closes this domain for this pilot.
+    for n, previous in enumerate(rows[:i]):
+        if previous["cohort"] != rows[i]["cohort"]:
+            continue
+        path = d / f"active-fetch-{n:03}.response"
+        if not path.exists():
+            continue
+        receipt = sealed(path)
+        if receipt["status"] == "FAILED" or (
+            previous["query_num"] < 20 and not receipt["identity_marker"]
+        ):
+            return dict(
+                reason="ORIGIN_DEFERRED",
+                basis=receipt["id"],
+                planned=digest(rows[i]),
+                sent=False,
+            )
+    return None
+
+
 def reserve(d, i):
     rows = read(d / "fetch-plan.json")
     require(rows == plan(d) and 0 <= i < len(rows), "fetch-plan drift")
-    require(not i or (d / f"active-fetch-{i-1:03}.response").exists(), "prior step")
+    require(
+        not i
+        or any(
+            (d / f"active-fetch-{i-1:03}.{s}").exists()
+            for s in ("response", "deferred")
+        ),
+        "prior step",
+    )
+    hold = deferred(d, rows, i)
+    if hold:
+        save(d / f"active-fetch-{i:03}.deferred", hold)
+        return {"deferred": True}
     require(
         all(p.with_suffix(".response").is_file() for p in d.glob("*.request")), "busy"
     )
