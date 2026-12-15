@@ -51,6 +51,17 @@ class Callback:
         self.state = ""
 
     def accept(self, values, cookie):
+        self.obs["callback_error"] = (
+            values.get("error")
+            if values.get("error")
+            in (
+                "invalid_scope",
+                "invalid_request",
+                "access_denied",
+                "unauthorized_client",
+            )
+            else ("other" if "error" in values else "none")
+        )
         return bool(
             self.state
             and not self.callback
@@ -74,6 +85,10 @@ class Callback:
             if params.get(name) != [expected]:
                 raise ValueError("unexpected authorization parameter")
         self.obs["authorization_target"] = True
+        self.obs["read_scope_only"] = params.get("scope") == [READ]
+        self.obs["offline_requested"] = (
+            "offline_access" in params.get("scope", [""])[0].split()
+        )
         self.state = params["state"][0]
         self.s.servers[443].target = self
         async with async_playwright() as pw:
@@ -195,8 +210,20 @@ async def authorize(s, obs):
             obs["protocol"] = client.protocol_version == VERSION
             cat = await client.list_tools()
             obs["catalog"] = [t.name for t in cat.tools] == ["research_list"]
+            from read_gateway import TOOL
+
+            obs["schema_match"] = cat.tools[0].input_schema == TOOL["inputSchema"]
+            obs["read_hint"] = cat.tools[0].annotations.read_only_hint
             result = await client.call_tool("research_list", {"object": "a1"})
             obs["read"] = not result.is_error and result.content[0].text == "a1"
+            try:
+                missing = await client.call_tool(
+                    "research_list", {"object": "absent-d0-item"}
+                )
+                obs["missing_denied"] = missing.is_error
+            except Exception as exc:
+                obs["missing_error_class"] = type(exc).__name__
+                obs["missing_denied"] = obs["wire"][-1] == ["mcp", 403]
 
 
 def run(s, obs):

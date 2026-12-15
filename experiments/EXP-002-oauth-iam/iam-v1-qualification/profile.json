@@ -1,6 +1,6 @@
 {
   "stage": "IAM-V1-QUALIFICATION",
-  "revision": "0.2.0-q4-online",
+  "revision": "0.2.0-q5-online",
   "owner_profile": "iam-v1/profile.json",
   "oracle": "iam-v1/CASES.json",
   "fixtures": "iam-00/D0.json",
@@ -184,5 +184,6 @@
     "tls_client_auth",
     "none"
   ],
-  "discovery": "Keycloak stock well-known provider configuration for OAuth AS and OIDC. Preserve five previously reported methods plus none for the public client. Require both actual public and confidential exchanges. No token or proxy changes."
+  "discovery_scopes": ["openid", "research:read"],
+  "discovery": "Keycloak stock well-known provider configuration for OAuth AS and OIDC. Advertise the two application scopes of this online realm and supported methods including none. Verify discovery and actual public and confidential exchanges. SDK, tokens and proxy remain unmodified."
 }

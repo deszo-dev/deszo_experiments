@@ -70,6 +70,7 @@ class Controls:
         principal = self.server.verify.identity(data["access_token"], resource(name))
         o.update(
             same_subject=idc["sub"] == principal.subject,
+            fixture_subject=self.s.local_users[user] == principal.subject,
             at_s=principal.expires - principal.issued,
             refresh_available=bool(data.get("refresh_token")),
             rt_remaining_s=data.get("refresh_expires_in"),
@@ -77,7 +78,9 @@ class Controls:
             read=principal.read,
             offline_scope="offline_access" in data.get("scope", "").split(),
         )
-        require(o["same_subject"] and principal.read, "binding")
+        require(
+            o["same_subject"] and o["fixture_subject"] and principal.read, "binding"
+        )
         prev = self.groups.setdefault(user, principal.subject)
         require(prev == principal.subject, "subject_changed")
         self.accounts.approve(principal, user)
@@ -96,7 +99,11 @@ class Controls:
         require(r.status_code == 200, "renew_" + status(r))
         data = r.json()
         form = parse_qs(r.request.body)
+        scopes = set(data.get("scope", "").split())
         o.update(
+            granted_scopes_equal=scopes == set(c.tokens["scope"].split()),
+            read_only_scopes=scopes.issubset({"openid", "research:read"})
+            and "research:read" in scopes,
             sent_original_resource=form.get("resource") == [resource(c.name)],
             sent_same_client=form.get("client_id") == [c.identity.client],
             replaced=bool(data.get("refresh_token")) and data["refresh_token"] != rt,
@@ -174,6 +181,7 @@ class Controls:
         o["before_reads"] = [self.read(c) for c in twin]
         o["fresh_remaining_s"] = first.identity.expires - int(time.time())
         key = (first.user, first.identity.client)
+        t_intent = time.monotonic()
         seq = self.accounts.request(*key)
         o["pending_reads"] = [self.read(c) for c in twin]
         self.phase = "admin_delete_" + name
@@ -190,6 +198,7 @@ class Controls:
             offline=0, online=0, consent=False
         )
         o["request_to_readback_ms"] = round((time.monotonic() - t) * 1000)
+        o["intent_to_readback_ms"] = round((time.monotonic() - t_intent) * 1000)
         changed = self.accounts.finish(*key, seq, ack, int(time.time()))
         o["administrative_ack"] = changed
         o["old_rt_retested"] = False
@@ -263,6 +272,30 @@ class Controls:
         require(info["canonical"] and info["issuer"], "prm")
         metadata = self.lab.call("GET", self.lab.issuer + DISCOVERY)
         info["issuer_matches"] = metadata.json()["issuer"] == self.lab.issuer
+        root, realm = self.lab.issuer.split("/realms/")
+        asinfo = self.lab.call(
+            "GET", root + "/.well-known/oauth-authorization-server/realms/" + realm
+        )
+        info["oauth_metadata"] = asinfo.status_code
+        if asinfo.ok:
+            info["agree"] = all(
+                asinfo.json().get(k) == metadata.json().get(k) and k in asinfo.json()
+                for k in (
+                    "issuer",
+                    "authorization_endpoint",
+                    "token_endpoint",
+                    "jwks_uri",
+                )
+            )
+            info["oauth_s256"] = "S256" in asinfo.json().get(
+                "code_challenge_methods_supported", []
+            )
+            info["oauth_public"] = "none" in asinfo.json().get(
+                "token_endpoint_auth_methods_supported", []
+            )
+            info["oauth_online_scopes"] = sorted(
+                asinfo.json().get("scopes_supported", [])
+            ) == sorted(CFG["discovery_scopes"])
         require(info["issuer_matches"], "issuer")
         for name in ("chat", "codex"):
             result = self.note("decline_" + name)
@@ -330,6 +363,7 @@ class Controls:
                 A, chat.tokens["access_token"], "records/create"
             ).status_code,
         )
+        o["rejected_read_delta"] = self.server.reads - before[0]
         o.update(
             unchanged=before == (self.server.reads, self.accounts.items),
             other_member=self.read(second_user),

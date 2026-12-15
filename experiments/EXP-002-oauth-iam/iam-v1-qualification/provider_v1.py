@@ -128,7 +128,10 @@ class Stack(lab.Lab):
         app = self.stack["services"]["app"]
         lab.write(
             self.path / "methods.json",
-            {"token_endpoint_auth_methods_supported": CFG["discovery_methods"]},
+            {
+                "token_endpoint_auth_methods_supported": CFG["discovery_methods"],
+                "scopes_supported": CFG["discovery_scopes"],
+            },
         )
         target = "/opt/keycloak/conf/methods.json"
         app["volumes"].append(self.mount("methods.json", target))
@@ -304,6 +307,16 @@ class Browser(Suite):
             require("code" in f.callback, "callback_no_code")
             r = f.exchange(resource=uri)
             observation["exchange"] = status(r)
+            from urllib.parse import parse_qs
+
+            sent = parse_qs(r.request.body)
+            observation["canonical_both"] = f.params.get(
+                "resource"
+            ) == uri and sent.get("resource") == [uri]
+            observation["exact_redirect"] = sent.get("redirect_uri") == [f.redirect]
+            observation["auth_consistent"] = ("client_secret" in sent) == (
+                name == "web"
+            ) and sent.get("client_id") == [x["id"]]
             diag["exchange"] = status(r)
             if not r.ok:
                 diag["offline_not_allowed"] = (
@@ -369,6 +382,8 @@ def readback(session, out):
     out["metadata"] = {
         "issuer": md["issuer"] == session.lab.issuer,
         "s256": "S256" in md.get("code_challenge_methods_supported", []),
+        "online_scopes": sorted(md.get("scopes_supported", []))
+        == sorted(CFG["discovery_scopes"]),
         "iss_response": md.get("authorization_response_iss_parameter_supported", False),
         "methods": sorted(md.get("token_endpoint_auth_methods_supported", [])),
         "cimd": bool(md.get("client_id_metadata_document_supported")),
@@ -422,4 +437,10 @@ def readback(session, out):
             "online_client_readback",
         )
     require(out["realm_match"], "realm_readback")
+    session.local_users = {}
+    for name in ("u1", "u2", "u3", "u4"):
+        matches = query(session, "users?username=" + name + "&exact=true")
+        require(len(matches) == 1, "fixture_readback")
+        session.local_users[name] = matches[0]["id"]
+    out["distinct_fixture_subjects"] = len(set(session.local_users.values()))
     return ids
