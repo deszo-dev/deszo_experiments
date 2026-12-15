@@ -121,6 +121,25 @@ class AdapterTests(unittest.TestCase):
             ]
             self.assertEqual(versions, ["v1", "v2"])
 
+    def test_closed_approval_cannot_be_reused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for operation in [
+                live.prepare,
+                lambda: live.reserve(Path(tmp), 0),
+                lambda: fetch.reserve(Path(tmp), 0),
+            ]:
+                with self.assertRaisesRegex(ValueError, "already closed"):
+                    operation()
+            self.assertFalse(list(Path(tmp).iterdir()))
+
+    def test_inflight_across_operations(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            live.quota(d, "search")
+            save(d / "active-search-000.request", {})
+            with self.assertRaisesRegex(ValueError, "in-flight"):
+                live.quota(d, "fetch")
+
     def test_access_and_urls(self):
         for v in (
             "http://demo.test/",

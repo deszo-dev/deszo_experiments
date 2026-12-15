@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
 from common import PRIVATE, create, digest, encode, now, read, require, save, sha
-from live import P, frozen, quota, safe_url, stamp
+from live import authorize_dispatch, P, frozen, quota, safe_url, stamp
 from record import validate
 
 REVIEW = "24abbbb677f8ee9bf2bbef75f46d2c039af529e23973105efc1d71d9783a91f1"
@@ -139,6 +139,7 @@ def deferred(d, rows, i):
 
 
 def reserve(d, i):
+    authorize_dispatch()
     rows = read(d / "fetch-plan.json")
     require(rows == plan(d) and 0 <= i < len(rows), "fetch-plan drift")
     require(

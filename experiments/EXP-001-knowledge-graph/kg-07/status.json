@@ -1,0 +1,52 @@
+{
+  "experiment": "EXP-001",
+  "stage": "KG-07",
+  "revision": "0.1.0",
+  "measured_on": "2026-12-15",
+  "protocol_sha256": "6b79f75b63714a85fc2ee9f9e11a86fd3b0e7d4e87366ee2bef6734919634f63",
+  "approval_sha256": "486fe97e0b02b7ab6721fd1c8db2309f998e3d5d589ba68e5cf92fd445cc34f7",
+  "decision": "PARTIAL_GO_RESEARCH_ONLY",
+  "production": false,
+  "gates": {
+    "A": "PASS_TECHNICAL",
+    "B": "PARTIAL_LIVE",
+    "C": "PASS_CONTROLLED",
+    "D": "REPLAY_VERIFIED_LIVE_EFFECT_INCONCLUSIVE",
+    "E": "PARTIAL_GO"
+  },
+  "live": {
+    "closed": true,
+    "reopen_permitted": false,
+    "paid_api_RUB": 0,
+    "external_llm": 0,
+    "company_count": 20,
+    "search_calls": 240,
+    "fetch_calls": 4,
+    "deferred_opens": 8,
+    "admitted_assertions": 0,
+    "proposed_cancellations": 0,
+    "shadow_checks": 0,
+    "shadow_fraction": null,
+    "review_status": "PENDING",
+    "retention_limit": "2027-01-14T07:24:13Z"
+  },
+  "blocked": [
+    "GraphDB license",
+    "production decision",
+    "1M early filter under concurrent ontology changes",
+    "10M disk budget"
+  ],
+  "runs": {
+    "A": "exp001-kg07-a-9af0576f6495",
+    "B_control": "exp001-kg07-b-8034acfd981c",
+    "B_live": "exp001-kg07-b-ad4267a30ef0",
+    "C": "exp001-kg07-c-9bbd6f8705a5",
+    "D_control": "exp001-kg07-d-750b9123660d",
+    "D_live": "exp001-kg07-d-d07aa12d2b4f",
+    "E_curated": "exp001-kg07e-48a50696a3da",
+    "E_100k": "exp001-kg05b-c0cc628d1ea2",
+    "E_initial": "exp001-kg07e-475b54333e8c",
+    "E_fix": "exp001-kg07e-9aa3ca6910ba",
+    "E_regression": "exp001-kg07-e-2f4c391cd9e5"
+  }
+}

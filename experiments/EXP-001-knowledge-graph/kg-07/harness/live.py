@@ -113,7 +113,20 @@ def schedule(requirements, subjects):
     return entries
 
 
+def authorize_dispatch():
+    # The owner approved one corpus. Recreating a folder must not reset that grant.
+    approve()
+    state = read(KG / "status.json")
+    require(
+        state["approval_sha256"] == PIN
+        and state["live"]["reopen_permitted"] is True
+        and not state["live"]["closed"],
+        "pilot already closed or unapproved revision",
+    )
+
+
 def prepare():
+    authorize_dispatch()
     from gate_a import verify
     from record import verify as verify_public
     from archive import sample
@@ -238,11 +251,13 @@ def quota(folder, op, shadow=False):
         "budget stop",
     )
     require(
-        all(p.with_suffix(".response").exists() for p in existing), "in-flight request"
+        all(p.with_suffix(".response").exists() for p in folder.glob("*.request")),
+        "in-flight request",
     )
 
 
 def reserve(folder, num):
+    authorize_dispatch()
     data = frozen(folder)
     item = data["queries"][num]
     require(
