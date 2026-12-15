@@ -137,7 +137,7 @@ def execute(source, dest):
 
                 t = threading.Thread(target=feed, daemon=True)
                 t.start()
-                deadline = time.monotonic() + 1800
+                deadline = time.monotonic() + 3600  # offline only, no network permission
                 try:
                     while True:
                         try:

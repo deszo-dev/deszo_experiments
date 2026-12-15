@@ -46,3 +46,35 @@ function parseHits(raw, r, key) {
   }
   return {id:r.id,items,error:error?'PROVIDER_FAILURE':null,sha256:typeof raw==='string'?sha256(raw):null};
 }
+function parsePage(raw, r, key) {
+  const view=typeof raw==="string"?raw:"";
+  const m=view.match(/\((https:\/\/[^ \n]+)\)\s*\n/);
+  const final=m?m[1]:null;
+  const error=!final||/(?:blocked by robots|internal error|access denied|authenticat|forbidden|cannot open|unsafe to open|requires login|captcha|ошибка доступа|доступ запрещ|копирование запрещ)/iu.test(view);
+  let fragment="";
+  if(!error&&!r.discovery){
+    const signal=/(?:1[сc][ :.-]*)?\bERP\b|\bMES\b|ЧПУ|пятиосев|фрезер|собственн[а-я]* производств|металлообрабат|корпоративн[а-я]* ПО/iu;
+    for(const line of view.split("\n")){
+      if(!/^L\d+\s*[:：]/.test(line)) continue;
+      const value=line.replace(/^L\d+\s*[:：]\s*/,"").replace(/【.*?】/gu," ").replace(/\s+/gu," ").trim();
+      if(!signal.test(value)||/@|(?:\d[-\s()+.]*){6}|телефон|тел\.|директор|адрес|имя|контакты|почта|whatsapp|e-mail|https?:\/\/|[<>]/iu.test(value))continue;
+      const tokens=value.split(" ");
+      const pos=Math.max(0,tokens.findIndex(x=>signal.test(x))-6);
+      fragment=tokens.slice(pos,pos+20).join(" ").slice(0,220);
+      if(signal.test(fragment))break;
+      fragment="";
+    }
+  }
+  return {id:r.id,final,error,fragment,view_hash:view?sha256(view):null,
+    identity_marker:!error&&new RegExp('(?:^|\\D)'+key+'(?!\\d)').test(view)};
+}
+async function searchOne(call,r,key) {
+  let raw=null;
+  try{raw=await call({search_query:[{q:r.q}],response_length:"short"})}catch{}
+  return parseHits(raw,r,key);
+}
+async function openOne(call,r,key) {
+  let raw=null;
+  try{raw=await call({open:[{ref_id:r.url}],response_length:"short"})}catch{}
+  return parsePage(raw,r,key);
+}
