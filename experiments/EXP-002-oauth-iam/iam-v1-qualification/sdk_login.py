@@ -62,7 +62,7 @@ class Callback:
             )
             else ("other" if "error" in values else "none")
         )
-        return bool(
+        verified = bool(
             self.state
             and not self.callback
             and "code" in values
@@ -70,6 +70,8 @@ class Callback:
             and secrets.compare_digest(self.state, values.get("state", ""))
             and values.get("iss") == self.s.lab.issuer
         )
+        self.obs["verified_code_callback"] = verified
+        return verified
 
     async def redirect_to_iam(self, url):
         base = urlsplit(url)
@@ -122,11 +124,18 @@ class Callback:
                 await pg.locator("#username").fill("u1")
                 await pg.locator("#password").fill(self.s.lab.users["u1"])
                 await pg.locator("#kc-login").click()
-                await pg.locator(
+                await pg.wait_for_load_state("domcontentloaded")
+                consent = pg.locator(
                     'input[name="accept"],button[name="accept"],#kc-accept,button#accept'
-                ).first.click()
+                ).first
+                # This registered client has already obtained read consent in the same run.
+                self.obs["consent_form"] = bool(
+                    not self.callback and await consent.count()
+                )
+                if self.obs["consent_form"]:
+                    await consent.click()
                 await pg.wait_for_url("**/done")
-                self.obs["consent_callback"] = bool(self.callback)
+                self.obs["completed_redirect"] = bool(self.callback)
             finally:
                 await browser.close()
 
@@ -159,6 +168,14 @@ async def authorize(s, obs):
         if addr == resource_metadata and req.method == "GET":
             return
         if addr == s.md["token_endpoint"] and req.method == "POST":
+            form = parse_qs((await req.aread()).decode("ascii"))
+            obs["exchange_target"] = form.get("resource") == [A]
+            obs["public_exchange"] = (
+                "client_secret" not in form
+                and "authorization" not in req.headers
+                and form.get("client_id") == [s.lab.clients["chat"]]
+                and form.get("redirect_uri") == [CB]
+            )
             return
         u = urlsplit(addr)
         if (
