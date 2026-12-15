@@ -1,0 +1,26 @@
+{
+  "run_id": "wka00-20261215-q",
+  "protocol": "0.1.2",
+  "freeze": "5361d65e2ee6fe9b4c49080f1be1ef38bd9e6854",
+  "prepared_at": "2026-12-15T16:42:28.974Z",
+  "authorization": "Распоряжение владельца в текущей сессии от 2026-12-15 начать WKA-00 после фиксации без начальных лимитов. Область и обращение с материалами определены в PROTOCOL.md, раздел «Допуск и условия».",
+  "account": "chatgpt",
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "limits": null,
+  "limits_reason": "По решению владельца ограничения при необходимости вводятся по ходу исследования.",
+  "inputs": {
+    "matrix.json": "4e51dd25c5b00e213b893c7fb651e78a74794507dbd8d51fdeb6f8f1d25fc245",
+    "prompts.json": "3e2f7b6fac85881d3b99e87f6914e2925db9445262abe4aa10fa416c00e48add",
+    "sources.json": "14ae3cb08fe13b99e943ef1ea1c31fd9263906aad860a4bf92afea11150abce4",
+    "result.schema.json": "a8d1d100c2a017b5204a2ed91d66163a693ba4c1782c3bf5ea6f7e878ce2437f",
+    "L.txt": "9e146722b35b0206933d49c55c7345756bbc147d6ba0b25e937d389e7c86b8bb"
+  },
+  "prompts": {
+    "search": "b1cedeb937577c5121885b672b84e75d61b06ac374071ee17fe3043edf4d376a"
+  },
+  "matrix": "search-pair.json",
+  "local_first": "T0 shared with 0.1.0",
+  "change": "Дополнительная диагностика search, две пробы по search-pair.md после основной серии",
+  "pair_sha256": "3034b8ad6222e0a575d552995a957e8d125ec590d11fa0d557f316aa94773a3e"
+}
