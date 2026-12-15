@@ -1,0 +1,11 @@
+{
+  "repository": "logto-io/logto",
+  "tag": "v1.47.0",
+  "revision": "19e6c8f689d560e129e86943cea870b6e74c2a24",
+  "git_blobs": {
+    "packages/core/src/queries/oidc-model-instance.ts": "894f43cca9d890fb70f5dabebb38742677ae2806",
+    "packages/core/src/oidc/grants/refresh-token.ts": "8991a93f9ea71ffdcb5e2e385e7d027617a6419b",
+    "packages/core/src/oidc/init.ts": "a41de294e7d0dbcf994142a3765f35ba36137e56",
+    "packages/core/src/oidc/cimd/index.ts": "ff1f904c4942b49d0b1b3c92c8ad75acdbcb97ef"
+  }
+}
