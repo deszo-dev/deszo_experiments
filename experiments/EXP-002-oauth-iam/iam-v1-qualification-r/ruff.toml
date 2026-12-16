@@ -1,0 +1,3 @@
+# The frozen runner resolves the archived q5 module directory before these imports.
+[lint.per-file-ignores]
+"qualify.py" = ["E402"]

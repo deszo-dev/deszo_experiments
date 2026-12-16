@@ -1,0 +1,518 @@
+{
+  "stage": "IAM-V1-QUALIFICATION-R",
+  "date": "2026-12-16",
+  "profile": "DESZO IAM 0.2.0",
+  "scope_sha256": "4a232bde8666752f7051eecb5c088d3048f58ff68731134995211307e750c394",
+  "status": "EXPLORATORY / REVIEW PENDING",
+  "baseline": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+  "plan_commit": "7b7eeab1d2331068687e367947361e8dd4a5a1d7",
+  "outcome": "Нет допуска в IAM-03. Победитель не назначен.",
+  "independent_review": "PENDING",
+  "independent_repeats": 0,
+  "external_clients": "NOT RUN",
+  "production": false,
+  "G3": "BLOCKED",
+  "G4": "NOT RUN",
+  "reserve": "FusionAuth Essentials 1.72.0 deferred, self-host price and entitlement UNKNOWN",
+  "counts_basis": "20 V assessments per arm, including V01/V20 as BLOCKED assessment with NOT RUN execution. Counts are not comparative scores.",
+  "attempts": [
+    {
+      "run_id": "iamv1qr-a-7ba5fa400d",
+      "arm": "A1-ON",
+      "state": "EXECUTED",
+      "start": "2026-12-16T08:32:46+00:00",
+      "end": "2026-12-16T08:36:54+00:00",
+      "ready_s": 210.95,
+      "elapsed_s": 247.094,
+      "code_commit": "2a130a749836af70a6407b1a68f82644d8fbedf5",
+      "cases_sha256": "190db51d8bb83645a17f4ff8aeb55befb723042c2afcd1fb0a035776ad45bb0b",
+      "remaining": {
+        "container": 0,
+        "volume": 0,
+        "network": 0
+      },
+      "cleanup": "owned ephemeral resources and temp files removed",
+      "manifest_sha256": "957b6c0fe0d6a43413e14de76b2d183f7615bfefe65827b70a9486a6a259fcdc",
+      "selected": false,
+      "rationale": "Техническая неполнота. Повторное использование одного разрешения в двух проверках ресурса и отсутствие свидетеля потери.",
+      "method_files": []
+    },
+    {
+      "run_id": "iamv1qr-b-940bd82da9",
+      "arm": "A9-MINT",
+      "state": "EXECUTED",
+      "start": "2026-12-16T08:42:16+00:00",
+      "end": "2026-12-16T08:44:57+00:00",
+      "ready_s": 134.58,
+      "elapsed_s": 161.141,
+      "code_commit": "a0446c7c33c1297310af18ed4349a902b8f7b96b",
+      "cases_sha256": "5493168781b2ed7de8c125bb1d76bb811600999ca8f0a618cc2ebc226bb0c108",
+      "remaining": {
+        "container": 0,
+        "volume": 0,
+        "network": 0
+      },
+      "cleanup": "owned ephemeral resources and temp files removed",
+      "manifest_sha256": "4087b2b8ebc3418e7a8f6315fdb7f89f6588ae5eb1fabb099e47554e747f5897",
+      "selected": false,
+      "rationale": "Первый B1 не использовал штатный список семейств и не проверял прерывание после 204.",
+      "method_files": []
+    },
+    {
+      "run_id": "iamv1qr-a-7651939175",
+      "arm": "A1-ON",
+      "state": "EXECUTED",
+      "start": "2026-12-16T08:45:52+00:00",
+      "end": "2026-12-16T08:53:33+00:00",
+      "ready_s": 132.98,
+      "elapsed_s": 460.89,
+      "code_commit": "dec7b63218adcf24484297d0e144912cc7993367",
+      "cases_sha256": "21d3de7ec26d3b7e5c65e73ec51fb7ab6663433ef5f71491ecf6d9e42c4ce4be",
+      "remaining": {
+        "container": 0,
+        "volume": 0,
+        "network": 0
+      },
+      "cleanup": "owned ephemeral resources and temp files removed",
+      "manifest_sha256": "a5c3d44007e2d2aa6fdc1c9f403db8a7e9d108aa60dd2d2c6a4fb05c07ac417e",
+      "selected": false,
+      "rationale": "Пять активных online-контекстов chat, при отзыве непосредственно наблюдались только два.",
+      "method_files": [
+        "RETRY-A.md"
+      ]
+    },
+    {
+      "run_id": "iamv1qr-a-63ae0eac7a",
+      "arm": "A1-ON",
+      "state": "EXECUTED",
+      "start": "2026-12-16T08:53:51+00:00",
+      "end": "2026-12-16T09:01:08+00:00",
+      "ready_s": 110.5,
+      "elapsed_s": 436.594,
+      "code_commit": "41abebb2a9c369afeb6e787e455c244eb669a1fd",
+      "cases_sha256": "3cea4490074bbe3799ef95ad4fbcf3d7f631f9224444755be19ff013cfa68821",
+      "remaining": {
+        "container": 0,
+        "volume": 0,
+        "network": 0
+      },
+      "cleanup": "owned ephemeral resources and temp files removed",
+      "manifest_sha256": "77341e5811a1e3e1b114c027b24e33c8528a903ea8ace760096868cc321b87ce",
+      "selected": true,
+      "rationale": "Первая методически полная разрешённая серия. Открытые критерии перечислены в матрице.",
+      "method_files": [
+        "RETRY-A.md",
+        "RETRY-GROUPS.md"
+      ]
+    },
+    {
+      "run_id": "iamv1qr-b-6642470b17",
+      "arm": "A9-MINT",
+      "state": "EXECUTED",
+      "start": "2026-12-16T09:01:10+00:00",
+      "end": "2026-12-16T09:02:54+00:00",
+      "ready_s": 82.31,
+      "elapsed_s": 104.125,
+      "code_commit": "ffcb2a028982e3f135eaa3f3cea3d7533ccc441b",
+      "cases_sha256": "f301f57e1a4e1c5b586e4d62ac9c9d0b33771fed92a1e5f9e941792023cc0354",
+      "remaining": {
+        "container": 0,
+        "volume": 0,
+        "network": 0
+      },
+      "cleanup": "owned ephemeral resources and temp files removed",
+      "manifest_sha256": "0b90220f9d6b7d1cdd5e3921d0251a136320053d0570c1accc4902ea845d371b",
+      "selected": true,
+      "rationale": "Первая методически полная разрешённая серия. Открытые критерии перечислены в матрице.",
+      "method_files": [
+        "RETRY-B.md",
+        "sources-b1.json"
+      ]
+    }
+  ],
+  "arms": {
+    "A1-ON": {
+      "edition": "Community / online / resource-indicators",
+      "version": "26.8.3",
+      "release": {
+        "A1": {
+          "latest_public": "26.8.3",
+          "released_utc": "2026-12-15T15:53:20Z",
+          "commit": "877a59c2b810b774b743818e805d132983803b0c",
+          "release": "https://github.com/keycloak/keycloak/releases/tag/26.8.3"
+        }
+      },
+      "profile": "iam-v1-qualification-r/arms/A1-ON.json",
+      "scope": "V02–V19 and applicable legacy; stop on proven mandatory incompatibility",
+      "selected": "iamv1qr-a-63ae0eac7a",
+      "previous": "SHORTLIST CANDIDATE",
+      "V": {
+        "PASS": 7,
+        "FAIL": 0,
+        "BLOCKED": 11,
+        "NOT RUN": 2,
+        "N/A": 0
+      },
+      "legacy": {
+        "PASS": 15,
+        "FAIL": 0,
+        "BLOCKED": 21,
+        "NOT RUN": 27,
+        "N/A": 0
+      },
+      "targeted": {
+        "PASS": 2,
+        "FAIL": 0,
+        "BLOCKED": 3,
+        "NOT RUN": 1,
+        "N/A": 0
+      },
+      "documentary": "SUPPORTED CANDIDATE",
+      "execution": "PARTIAL",
+      "decision": "BLOCKED",
+      "gates": {
+        "G0": "PASS",
+        "G1": "BLOCKED",
+        "G2-IAM": "BLOCKED",
+        "G2-MCP": "BLOCKED",
+        "G3": "BLOCKED",
+        "G4": "NOT RUN"
+      },
+      "reason": "V07, V09, V10 и V16 открыты. A2 не допущен.",
+      "next_step": "Независимо воспроизвести A1, закрыть V07/V16, согласовать отдельный длительный тест с контролем активности.",
+      "residual": [
+        "experimental resource-indicators",
+        "negative P0 and SDK incomplete",
+        "no long RT observation"
+      ],
+      "pass_ids": [
+        "V06",
+        "V08",
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15"
+      ],
+      "steps": [
+        {
+          "case": "A0",
+          "documentary": "SUPPORTED CANDIDATE",
+          "execution": "NOT RUN",
+          "disposition": "ADMIT",
+          "reason": "Поставка 26.8.3 закреплена. Квалификация только для online с experimental resource-indicators.",
+          "evidence": "iam-v1-qualification-r/SCREENING.md",
+          "evidence_ids": ""
+        },
+        {
+          "case": "A1.1",
+          "documentary": "",
+          "execution": "PASS",
+          "disposition": "PASS",
+          "reason": "Прямой контроль ротации на трёх клиентах и ограниченные O12 в D0.",
+          "evidence": "runs/iamv1qr-a-63ae0eac7a/cases.json",
+          "evidence_ids": "rotate_chat family_chat rotate_codex family_codex double_submit double_family lost_response lost_retry lost_family fresh_consent web_rotate web_family"
+        },
+        {
+          "case": "A1.2",
+          "documentary": "",
+          "execution": "BLOCKED",
+          "disposition": "BLOCKED",
+          "reason": "V06 подтверждён. Для V07 не хватает независимой проверки purpose, чужого issuer и полного цикла проверки ключей.",
+          "evidence": "runs/iamv1qr-a-63ae0eac7a/cases.json",
+          "evidence_ids": "isolation unknown_same_target unknown_code unknown_renew outside_same_target outside_code outside_renew scope_subset scope_superset at_window"
+        },
+        {
+          "case": "A1.3",
+          "documentary": "",
+          "execution": "BLOCKED",
+          "disposition": "BLOCKED",
+          "reason": "Подтверждены целые группы и переподключение. Остался V16 с активным App, unblock, audit и I07.",
+          "evidence": "runs/iamv1qr-a-63ae0eac7a/cases.json",
+          "evidence_ids": "disconnect_chat disconnect_codex restart_chat restart_codex block disabled_chat disabled_codex"
+        },
+        {
+          "case": "A1.4",
+          "documentary": "",
+          "execution": "BLOCKED",
+          "disposition": "BLOCKED",
+          "reason": "Измерен короткий срок AT. Не доказаны реальные границы RT и активность через 24 ч.",
+          "evidence": "runs/iamv1qr-a-63ae0eac7a/cases.json",
+          "evidence_ids": "settings at_window timing ordinary_logout chat_after_logout codex_after_logout"
+        },
+        {
+          "case": "A2",
+          "documentary": "",
+          "execution": "NOT RUN",
+          "disposition": "NOT RUN",
+          "reason": "Допуск закрыт по A1.2–A1.4. Нет полного P0, identity, SDK и матрицы RS.",
+          "evidence": "reports/IAM-V1-QUALIFICATION-R-plan.md",
+          "evidence_ids": ""
+        }
+      ]
+    },
+    "A9-MINT": {
+      "edition": "OSS / Mint + Community upstream",
+      "version": "0.2.5 + 26.8.3",
+      "release": {
+        "A9": {
+          "latest_public": "v0.2.5",
+          "released_utc": "2026-12-14T21:14:44Z",
+          "commit": "55467ae2db051314cdc78d63b5124eb270881cd2",
+          "release": "https://github.com/AuthPlane/authserver/releases/tag/v0.2.5"
+        },
+        "A1": {
+          "latest_public": "26.8.3",
+          "released_utc": "2026-12-15T15:53:20Z",
+          "commit": "877a59c2b810b774b743818e805d132983803b0c",
+          "release": "https://github.com/keycloak/keycloak/releases/tag/26.8.3"
+        }
+      },
+      "profile": "iam-v1-qualification-r/arms/A9-MINT.json",
+      "scope": "Targeted D0 feasibility; return to owner before full V02–V19",
+      "selected": "iamv1qr-b-6642470b17",
+      "previous": "TARGETED CHECK CANDIDATE",
+      "V": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 18,
+        "NOT RUN": 2,
+        "N/A": 0
+      },
+      "legacy": {
+        "PASS": 3,
+        "FAIL": 0,
+        "BLOCKED": 25,
+        "NOT RUN": 35,
+        "N/A": 0
+      },
+      "targeted": {
+        "PASS": 3,
+        "FAIL": 0,
+        "BLOCKED": 3,
+        "NOT RUN": 0,
+        "N/A": 0
+      },
+      "documentary": "SUPPORTED CANDIDATE",
+      "execution": "PARTIAL",
+      "decision": "BLOCKED",
+      "gates": {
+        "G0": "PASS",
+        "G1": "BLOCKED",
+        "G2-IAM": "BLOCKED",
+        "G2-MCP": "BLOCKED",
+        "G3": "BLOCKED",
+        "G4": "NOT RUN"
+      },
+      "reason": "B1.2 остаётся открытым. Нет подтверждённой внешней связи App с Mint. Полная квалификация не допущена.",
+      "next_step": "Получить поддерживаемую привязку issuer+subject и подтверждение полного каскада. Возврат к владельцу до полной квалификации.",
+      "residual": [
+        "pre-1.0",
+        "separate identity domains",
+        "partial cascade",
+        "RT boundary"
+      ],
+      "pass_ids": [],
+      "steps": [
+        {
+          "case": "B0",
+          "documentary": "SUPPORTED CANDIDATE",
+          "execution": "PASS",
+          "disposition": "ADMIT",
+          "reason": "Изолированный доверенный HTTPS issuer. Причина старого bootstrap не установлена однозначно.",
+          "evidence": "runs/iamv1qr-b-6642470b17/cases.json",
+          "evidence_ids": "bootstrap"
+        },
+        {
+          "case": "B1.1",
+          "documentary": "",
+          "execution": "PASS",
+          "disposition": "PASS",
+          "reason": "Федерация, повторный вход после рестарта AuthPlane, те же issuer, endpoints и JWKS.",
+          "evidence": "runs/iamv1qr-b-6642470b17/cases.json",
+          "evidence_ids": "bootstrap first_mint restart_result after_restart"
+        },
+        {
+          "case": "B1.2",
+          "documentary": "",
+          "execution": "BLOCKED",
+          "disposition": "BLOCKED",
+          "reason": "Второй sub с тем же email получает безопасный 409. После смены адреса субъекты стабильны, внешняя однозначная связь App и Mint не доказана.",
+          "evidence": "runs/iamv1qr-b-6642470b17/cases.json",
+          "evidence_ids": "web_first web_collision same_email distinct_email web_change agent_change mapping"
+        },
+        {
+          "case": "B1.3",
+          "documentary": "",
+          "execution": "BLOCKED",
+          "disposition": "BLOCKED",
+          "reason": "Два клиента, consent, AT 300, чтение и обновление A, отказ двум токенам Keycloak. Код подтверждает расчёт RT 168h. Эффективный срок RT и сквозная привязка пока открыты.",
+          "evidence": "runs/iamv1qr-b-6642470b17/cases.json",
+          "evidence_ids": "register_chat register_codex first_mint agent_change static_chat static_codex read"
+        },
+        {
+          "case": "B1.4",
+          "documentary": "",
+          "execution": "BLOCKED",
+          "disposition": "BLOCKED",
+          "reason": "Изоляция на фикстурах подтверждена. Блокировка у двух поставщиков выполнена раздельно. Нет единого проверенного ключа аккаунта.",
+          "evidence": "runs/iamv1qr-b-6642470b17/cases.json",
+          "evidence_ids": "ordinary_logout chat_after_logout codex_after_logout group disconnect after_revoke_1 after_revoke_2 unaffected block_both after_block unaffected_after_block"
+        },
+        {
+          "case": "B1.5",
+          "documentary": "",
+          "execution": "PASS",
+          "disposition": "PASS",
+          "reason": "Для двух известных цепочек D0 подтверждение только после согласованной проверки состава, состояний, audit и отказов обоим RT. Пока API недоступен после 204 сохраняется pending, сосед читает. Внутренняя ошибка каскада не инъецировалась.",
+          "evidence": "runs/iamv1qr-b-6642470b17/cases.json",
+          "evidence_ids": "group disconnect confirmation_interrupted after_revoke_1 after_revoke_2 confirmation"
+        }
+      ]
+    },
+    "A6-SINGLE": {
+      "edition": "OSS / single instance",
+      "version": "0.38.4",
+      "release": {
+        "A6": {
+          "latest_public": "v0.38.4",
+          "released_utc": "2026-12-15T16:21:33Z",
+          "commit": "92871be3c3bd478d9e6e003acfe079aeb2750813",
+          "release": "https://github.com/sebadob/rauthy/releases/tag/v0.38.4"
+        }
+      },
+      "profile": "iam-v1-qualification-r/arms/A6-SINGLE.json",
+      "scope": "Targeted resolution of historical blockers; no full V02–V19 until separately approved",
+      "selected": null,
+      "previous": "HOLD",
+      "V": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 2,
+        "NOT RUN": 18,
+        "N/A": 0
+      },
+      "legacy": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 5,
+        "NOT RUN": 58,
+        "N/A": 0
+      },
+      "targeted": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT RUN": 6,
+        "N/A": 0
+      },
+      "documentary": "INCOMPATIBLE",
+      "execution": "NOT RUN",
+      "decision": "NO GO",
+      "gates": {
+        "G0": "NOT RUN",
+        "G1": "BLOCKED",
+        "G2-IAM": "NOT RUN",
+        "G2-MCP": "BLOCKED",
+        "G3": "BLOCKED",
+        "G4": "NOT RUN"
+      },
+      "reason": "C0, O10a. Выдача по refresh не учитывает запрошенное сужение при неизменном consent. C1 не запускался.",
+      "next_step": "Только при новой предпосылке по O10a и отдельном решении владельца вернуться к C0.",
+      "residual": [
+        "single node only",
+        "client ID audience unreviewed",
+        "AT-relative RT expiry",
+        "no runtime"
+      ],
+      "pass_ids": [],
+      "steps": [
+        {
+          "case": "C0",
+          "documentary": "INCOMPATIBLE",
+          "execution": "NOT RUN",
+          "disposition": "NO GO",
+          "reason": "Документальный NO GO. Отсутствует поддерживаемый путь соблюдения O10a при неизменном согласии.",
+          "evidence": "iam-v1-qualification-r/SCREENING.md",
+          "evidence_ids": ""
+        },
+        {
+          "case": "C1.1",
+          "documentary": "",
+          "execution": "NOT RUN",
+          "disposition": "NOT RUN",
+          "reason": "Прямой AS тест O10a/O10b не допущен по C0.",
+          "evidence": "iam-v1-qualification-r/SCREENING.md",
+          "evidence_ids": ""
+        },
+        {
+          "case": "C1.2",
+          "documentary": "",
+          "execution": "NOT RUN",
+          "disposition": "NOT RUN",
+          "reason": "C0 закрыт. Дополнительный client ID в aud и изоляция не переоценивались на стенде.",
+          "evidence": "iam-v1-qualification-r/SCREENING.md",
+          "evidence_ids": ""
+        },
+        {
+          "case": "C1.3",
+          "documentary": "",
+          "execution": "NOT RUN",
+          "disposition": "NOT RUN",
+          "reason": "C0 закрыт. Нулевая grace на одном узле не доказывает прекращения цепочки.",
+          "evidence": "iam-v1-qualification-r/SCREENING.md",
+          "evidence_ids": ""
+        },
+        {
+          "case": "C1.4",
+          "documentary": "",
+          "execution": "NOT RUN",
+          "disposition": "NOT RUN",
+          "reason": "C0 закрыт. Расчёт RT от exp AT выделен в SCREENING. Границы не измерены.",
+          "evidence": "iam-v1-qualification-r/SCREENING.md",
+          "evidence_ids": ""
+        },
+        {
+          "case": "C1.5",
+          "documentary": "",
+          "execution": "NOT RUN",
+          "disposition": "NOT RUN",
+          "reason": "C0 закрыт. Callback, O15a, identity, группы и независимость не проверены.",
+          "evidence": "iam-v1-qualification-r/SCREENING.md",
+          "evidence_ids": ""
+        }
+      ]
+    }
+  },
+  "matrices": {
+    "reports/IAM-V1-QUALIFICATION-R.csv": {
+      "rows": 60,
+      "sha256": "22f577caff7c079eee4b21a90c0af93600282672fb7b3dbbda4626e2744c31da"
+    },
+    "iam-v1-qualification-r/legacy-coverage.csv": {
+      "rows": 189,
+      "sha256": "7bf95f2ee0bb2b9d11c240ffa3263b1095f83f18c9238091a02946676026212a"
+    },
+    "iam-v1-qualification-r/targeted.csv": {
+      "rows": 18,
+      "sha256": "47f75288960e8923f763627a889bf96fe306e5d70fb36253f97d38fafaadd127"
+    }
+  },
+  "historical": [
+    "Keycloak 26.8.2 q5 BLOCKED, V04 V15 V18 V19 historical PASS only",
+    "Keycloak stable and offline q3 NO GO, Logto NO GO unchanged",
+    "Rauthy rescreen HOLD, 0.38.3 O10a FAIL x2",
+    "AuthPlane 0.2.4 bootstrap BLOCKED",
+    "Other rescreen decisions unchanged"
+  ],
+  "total_elapsed_s": 1409.844,
+  "gate_notes": {
+    "G0": "A/B tested actual licensed delivery in D0. C registry and source only.",
+    "G1": "A incomplete P0 and long-term controls, B outside full qualification, C documentary O10a incompatibility.",
+    "G2-IAM": "A identity/admin matrix incomplete, B no supported external issuer-subject link verified, C not run.",
+    "G2-MCP": "A purpose, keys, discovery and SDK incomplete, B limited feasibility, C documentary stop.",
+    "G3": "No external account authorization.",
+    "G4": "Operations deferred."
+  },
+  "evidence_scope": "Only synthetic local D0. Independent review required. No production, real clients or business actions."
+}

@@ -1,0 +1,436 @@
+{
+  "configure": {
+    "utc": "2026-12-16T09:01:12.645+00:00",
+    "offset_ms": 2204
+  },
+  "compose_start": {
+    "utc": "2026-12-16T09:01:13.394+00:00",
+    "offset_ms": 2954
+  },
+  "readiness": {
+    "utc": "2026-12-16T09:02:32.718+00:00",
+    "offset_ms": 82282
+  },
+  "bootstrap": {
+    "utc": "2026-12-16T09:02:32.748+00:00",
+    "offset_ms": 82313,
+    "issuers_exact": true,
+    "up_keys": 2,
+    "s256": true,
+    "iss_parameter": true
+  },
+  "mint_resource": {
+    "utc": "2026-12-16T09:02:32.777+00:00",
+    "offset_ms": 82344,
+    "http": 201
+  },
+  "register_chat": {
+    "utc": "2026-12-16T09:02:32.801+00:00",
+    "offset_ms": 82360,
+    "http": 201,
+    "exact": true,
+    "public": true,
+    "grants": true,
+    "scope": true
+  },
+  "register_codex": {
+    "utc": "2026-12-16T09:02:32.829+00:00",
+    "offset_ms": 82391,
+    "http": 201,
+    "exact": true,
+    "public": true,
+    "grants": true,
+    "scope": true
+  },
+  "first_mint": {
+    "utc": "2026-12-16T09:02:33.835+00:00",
+    "offset_ms": 83407,
+    "client": "chat",
+    "s256": true,
+    "federation_http": [
+      303
+    ],
+    "consent_read_only": true,
+    "state": true,
+    "issuer": true,
+    "exact_return": true,
+    "exchange": "200",
+    "signed": true,
+    "target_A": true,
+    "read_only": true,
+    "static_match": true,
+    "at_s": 300,
+    "refresh_present": true,
+    "rt_duration_reported_s": null,
+    "upstream_sub_claim": false
+  },
+  "restart": {
+    "utc": "2026-12-16T09:02:36.312+00:00",
+    "offset_ms": 85875
+  },
+  "restart_result": {
+    "utc": "2026-12-16T09:02:38.989+00:00",
+    "offset_ms": 88547,
+    "issuer": true,
+    "metadata": true,
+    "same_jwks": true
+  },
+  "after_restart": {
+    "utc": "2026-12-16T09:02:38.989+00:00",
+    "offset_ms": 88547,
+    "client": "chat",
+    "s256": true,
+    "federation_http": [
+      303
+    ],
+    "state": true,
+    "issuer": true,
+    "exact_return": true,
+    "exchange": "200",
+    "signed": true,
+    "target_A": true,
+    "read_only": true,
+    "static_match": true,
+    "at_s": 300,
+    "refresh_present": true,
+    "rt_duration_reported_s": null,
+    "upstream_sub_claim": false
+  },
+  "web_first": {
+    "utc": "2026-12-16T09:02:39.663+00:00",
+    "offset_ms": 89235,
+    "federation_http": [],
+    "state": true,
+    "issuer": true,
+    "exact_return": true,
+    "exchange": "200",
+    "self": 200,
+    "nonce": true
+  },
+  "web_collision": {
+    "utc": "2026-12-16T09:02:40.150+00:00",
+    "offset_ms": 89719,
+    "federation_http": [],
+    "state": true,
+    "issuer": true,
+    "exact_return": true,
+    "exchange": "200",
+    "self": 200,
+    "nonce": true
+  },
+  "same_email": {
+    "utc": "2026-12-16T09:02:40.640+00:00",
+    "offset_ms": 90204,
+    "client": "chat",
+    "s256": true,
+    "federation_http": [
+      409
+    ],
+    "collision_message": true
+  },
+  "distinct_email": {
+    "utc": "2026-12-16T09:02:41.501+00:00",
+    "offset_ms": 91063,
+    "client": "chat",
+    "s256": true,
+    "federation_http": [
+      303
+    ],
+    "consent_read_only": true,
+    "state": true,
+    "issuer": true,
+    "exact_return": true,
+    "exchange": "200",
+    "signed": true,
+    "target_A": true,
+    "read_only": true,
+    "static_match": true,
+    "at_s": 300,
+    "refresh_present": true,
+    "rt_duration_reported_s": null,
+    "upstream_sub_claim": false
+  },
+  "web_change": {
+    "utc": "2026-12-16T09:02:42.378+00:00",
+    "offset_ms": 91938,
+    "federation_http": [],
+    "state": true,
+    "issuer": true,
+    "exact_return": true,
+    "exchange": "200",
+    "self": 200,
+    "nonce": true
+  },
+  "agent_change": {
+    "utc": "2026-12-16T09:02:42.799+00:00",
+    "offset_ms": 92360,
+    "client": "codex",
+    "s256": true,
+    "federation_http": [
+      303
+    ],
+    "consent_read_only": true,
+    "state": true,
+    "issuer": true,
+    "exact_return": true,
+    "exchange": "200",
+    "signed": true,
+    "target_A": true,
+    "read_only": true,
+    "static_match": true,
+    "at_s": 300,
+    "refresh_present": true,
+    "rt_duration_reported_s": null,
+    "upstream_sub_claim": false
+  },
+  "mapping": {
+    "utc": "2026-12-16T09:02:43.643+00:00",
+    "offset_ms": 93204,
+    "app_distinct_same_email": true,
+    "mint_distinct": true,
+    "app_stable": true,
+    "app_email_changed": true,
+    "mint_stable": true,
+    "provider_visible": true,
+    "admin_sub_visible": false,
+    "mint_email_changed": true,
+    "external_binding_proven": false
+  },
+  "static_chat": {
+    "utc": "2026-12-16T09:02:43.644+00:00",
+    "offset_ms": 93204,
+    "client": "chat",
+    "exchange": "200",
+    "signed": true,
+    "target_A": true,
+    "read_only": true,
+    "static_match": true,
+    "at_s": 300,
+    "refresh_present": true,
+    "rt_duration_reported_s": null,
+    "upstream_sub_claim": false,
+    "subject_same": true,
+    "replaced": true
+  },
+  "static_codex": {
+    "utc": "2026-12-16T09:02:43.705+00:00",
+    "offset_ms": 93266,
+    "client": "codex",
+    "exchange": "200",
+    "signed": true,
+    "target_A": true,
+    "read_only": true,
+    "static_match": true,
+    "at_s": 300,
+    "refresh_present": true,
+    "rt_duration_reported_s": null,
+    "upstream_sub_claim": false,
+    "subject_same": true,
+    "replaced": true
+  },
+  "read": {
+    "utc": "2026-12-16T09:02:43.875+00:00",
+    "offset_ms": 93438,
+    "fixture": "Mint-local only",
+    "own": [
+      200,
+      200,
+      200
+    ],
+    "upstream_at_and_id": [
+      401,
+      401
+    ],
+    "external_google": "NOT RUN"
+  },
+  "ordinary_logout": {
+    "utc": "2026-12-16T09:02:43.893+00:00",
+    "offset_ms": 93454,
+    "local_session": 403
+  },
+  "chat_after_logout": {
+    "utc": "2026-12-16T09:02:43.895+00:00",
+    "offset_ms": 93454,
+    "client": "chat",
+    "exchange": "200",
+    "signed": true,
+    "target_A": true,
+    "read_only": true,
+    "static_match": true,
+    "at_s": 300,
+    "refresh_present": true,
+    "rt_duration_reported_s": null,
+    "upstream_sub_claim": false,
+    "subject_same": true,
+    "replaced": true
+  },
+  "codex_after_logout": {
+    "utc": "2026-12-16T09:02:43.946+00:00",
+    "offset_ms": 93516,
+    "client": "codex",
+    "exchange": "200",
+    "signed": true,
+    "target_A": true,
+    "read_only": true,
+    "static_match": true,
+    "at_s": 300,
+    "refresh_present": true,
+    "rt_duration_reported_s": null,
+    "upstream_sub_claim": false,
+    "subject_same": true,
+    "replaced": true
+  },
+  "group": {
+    "utc": "2026-12-16T09:02:44.021+00:00",
+    "offset_ms": 93579,
+    "active_grants": 1,
+    "read": [
+      200,
+      200
+    ],
+    "inventory": {
+      "http": 200,
+      "total": 4,
+      "active": 4
+    },
+    "active_families": 2,
+    "full_page": true,
+    "family_expiry_reported": false
+  },
+  "disconnect": {
+    "utc": "2026-12-16T09:02:44.160+00:00",
+    "offset_ms": 93719,
+    "pending": 403,
+    "reopen": 403,
+    "http": 204,
+    "transitioned": false,
+    "deny_after": 403,
+    "active_grants": 0,
+    "inventory": {
+      "http": 200,
+      "total": 4,
+      "active": 0
+    },
+    "same_families": true,
+    "revoked_state_count": 2,
+    "matching_audit": 1,
+    "revoked_issuances": 4,
+    "revoked_families": 2,
+    "issuance_failure": false,
+    "family_failure": false
+  },
+  "confirmation_interrupted": {
+    "utc": "2026-12-16T09:02:47.578+00:00",
+    "offset_ms": 97141,
+    "lookup": 502,
+    "pending_after_reopen": [
+      403,
+      403
+    ],
+    "peer_read": 200,
+    "transitioned": false
+  },
+  "after_revoke_1": {
+    "utc": "2026-12-16T09:02:49.641+00:00",
+    "offset_ms": 99204,
+    "client": "chat",
+    "exchange": "400/invalid_grant",
+    "issued": false
+  },
+  "after_revoke_2": {
+    "utc": "2026-12-16T09:02:49.660+00:00",
+    "offset_ms": 99219,
+    "client": "chat",
+    "exchange": "400/invalid_grant",
+    "issued": false
+  },
+  "confirmation": {
+    "utc": "2026-12-16T09:02:49.696+00:00",
+    "offset_ms": 99266,
+    "matched_all": true,
+    "transitioned": true,
+    "still_denied": 403,
+    "direct_rejections": 2,
+    "scope": "known two-family fixture, no concurrent grant creation",
+    "intra_cascade_error_injected": false
+  },
+  "other_client": {
+    "utc": "2026-12-16T09:02:49.697+00:00",
+    "offset_ms": 99266,
+    "client": "codex",
+    "exchange": "200",
+    "signed": true,
+    "target_A": true,
+    "read_only": true,
+    "static_match": true,
+    "at_s": 300,
+    "refresh_present": true,
+    "rt_duration_reported_s": null,
+    "upstream_sub_claim": false,
+    "subject_same": true,
+    "replaced": true
+  },
+  "other_user": {
+    "utc": "2026-12-16T09:02:49.783+00:00",
+    "offset_ms": 99344,
+    "client": "chat",
+    "exchange": "200",
+    "signed": true,
+    "target_A": true,
+    "read_only": true,
+    "static_match": true,
+    "at_s": 300,
+    "refresh_present": true,
+    "rt_duration_reported_s": null,
+    "upstream_sub_claim": false,
+    "subject_same": true,
+    "replaced": true
+  },
+  "unaffected": {
+    "utc": "2026-12-16T09:02:49.881+00:00",
+    "offset_ms": 99438,
+    "reads": [
+      200,
+      200
+    ],
+    "upstream_enabled": true
+  },
+  "block_both": {
+    "utc": "2026-12-16T09:02:50.075+00:00",
+    "offset_ms": 99641,
+    "local_read": 403,
+    "upstream_disabled": true,
+    "disable_http": 200,
+    "as_disabled": true,
+    "scope": "two separate controlled fixture actions"
+  },
+  "after_block": {
+    "utc": "2026-12-16T09:02:50.076+00:00",
+    "offset_ms": 99641,
+    "client": "codex",
+    "exchange": "400/invalid_grant",
+    "issued": false
+  },
+  "unaffected_after_block": {
+    "utc": "2026-12-16T09:02:50.095+00:00",
+    "offset_ms": 99657,
+    "client": "chat",
+    "exchange": "200",
+    "signed": true,
+    "target_A": true,
+    "read_only": true,
+    "static_match": true,
+    "at_s": 300,
+    "refresh_present": true,
+    "rt_duration_reported_s": null,
+    "upstream_sub_claim": false,
+    "subject_same": true,
+    "replaced": true
+  },
+  "gate": {
+    "utc": "2026-12-16T09:02:50.148+00:00",
+    "offset_ms": 99719,
+    "decision": "BLOCKED",
+    "reason": "No proven external identity binding. No full qualification."
+  }
+}

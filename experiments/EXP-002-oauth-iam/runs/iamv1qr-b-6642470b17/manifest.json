@@ -1,0 +1,126 @@
+{
+  "stage": "IAM-V1-QUALIFICATION-R",
+  "run_id": "iamv1qr-b-6642470b17",
+  "arm": "A9-MINT",
+  "revision": "qr1",
+  "selection": "First complete valid series on frozen inputs, or first proven mandatory failure, superseding no earlier failure. Retain every attempt. Technical retry only after recorded changed prerequisite or harness correction. No pooling.",
+  "scope": "Targeted D0 feasibility; return to owner before full V02–V19",
+  "code_commit": "ffcb2a028982e3f135eaa3f3cea3d7533ccc441b",
+  "start": "2026-12-16T09:01:10+00:00",
+  "python": "3.11.0",
+  "freeze": {
+    "SCOPE.json": "4a232bde8666752f7051eecb5c088d3048f58ff68731134995211307e750c394",
+    "images.json": "39c23a1c568651c4dc1074d67cecde2146ea5ec2ba91a8df81ef3406daf25fa5",
+    "sources.json": "2300209cf88f1c425ee4c11c4a75a32fddf831b86bdafefef1fc397c375d195e",
+    "SCREENING.md": "49df59df2c9a21671ba104af055df66ef4ecbf0516e46f40bc56d7d785b8aa8c",
+    "arms/A9-MINT.json": "123c708c9f76367bdbd93290db73551a53a843bdd4614b4ce496b0face13e1cf",
+    "qualify.py": "00d560a830126155cf500b716a0a7df6ad81278f4294d9ac3e9efcc1af8bfcbd",
+    "composition.py": "e2f3df930c2aa79d06eb9c22aa5d5f47d834501816417a08968abbebf949d9a2"
+  },
+  "state": "EXECUTED",
+  "cleanup": "owned ephemeral resources and temp files removed",
+  "limits": {
+    "vcpu": 4,
+    "ram_mib": 4096,
+    "disk_gib": 20,
+    "host_free_min_gib": 24,
+    "max_runtime_s": 1200,
+    "container_caps": {
+      "up": [
+        1.75,
+        1792
+      ],
+      "app": [
+        1.25,
+        1408
+      ],
+      "db": [
+        0.75,
+        640
+      ],
+      "gateway": [
+        0.25,
+        192
+      ]
+    },
+    "logs": "local 2 x 1 MiB per service",
+    "pull": "never",
+    "bind": "127.0.0.1",
+    "ports": [
+      443,
+      8765,
+      8766,
+      19443,
+      19444
+    ],
+    "tls": "ephemeral CA for HTTP clients and AS trust, per-run browser SPKI pin",
+    "clock_skew_allowance_s": 0
+  },
+  "host": {
+    "context": "desktop-linux",
+    "engine": "29.9.3",
+    "platform": "linux/amd64",
+    "cpu": 8,
+    "ram": 8221057024,
+    "host": "Windows Docker Desktop WSL2",
+    "host_free": 34313736192,
+    "vhdx_length": 144082731008,
+    "compose": "5.7.0",
+    "engine_fingerprint": "68a397db041cf7a4",
+    "guest_free_kib": 892215072
+  },
+  "images": {
+    "db": "docker.io/library/postgres@sha256:d680ba94a0b8e53652a59432dd9af9a84cf5029b4c8501f509bcd1e8f4587f6c",
+    "up": "quay.io/keycloak/keycloak@sha256:95de2c5998d1992acdaea863aa4c71054cce7ee2e07db80936c8785564308c4e",
+    "app": "docker.io/authplane/authserver@sha256:5f2217a01a24ce6861f37c6c088bbe3940b96f6f2ec6cb8f11cb13c2492db11a",
+    "gateway": "docker.io/library/caddy@sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424"
+  },
+  "actual_caps": {
+    "app": [
+      1.25,
+      1408
+    ],
+    "up": [
+      1.75,
+      1792
+    ],
+    "gateway": [
+      0.25,
+      192
+    ],
+    "db": [
+      0.75,
+      640
+    ]
+  },
+  "owned": {
+    "container": [
+      "855dc67b5430fd56d163739ea1a6f7d581eeca8104fb4a210a026553fe656233",
+      "b04e52eadc2960126eeae7894228f7ce06fc56aeb4051f2543f4cbe595524859",
+      "0a9b1267e5cfcf354b262141f139cce0b72e77467f7451af8f3e0d4c31009bb5",
+      "89830b10c33b201a64e302277d6fbc7130bb9c49dc04acdedaa321e81d9c260c"
+    ],
+    "volume": [
+      "iamv1qr-b-6642470b17_apdata",
+      "iamv1qr-b-6642470b17_data"
+    ],
+    "network": [
+      "7a8ced5f6b3db69557c33f251ca686e55b8ae881266b7b299f636b2e32c1abad",
+      "68dca9cdf5971134e98b68b3a0d0c3185febdbe19213fabd682b57609d07d1bc"
+    ]
+  },
+  "internal_backend": true,
+  "front": "127.0.0.1:19443",
+  "bounded_logs": true,
+  "ownership_label": "io.deszo.run",
+  "ready_s": 82.31,
+  "browser": "160.0.8195.19",
+  "cases_sha256": "f301f57e1a4e1c5b586e4d62ac9c9d0b33771fed92a1e5f9e941792023cc0354",
+  "remaining": {
+    "container": 0,
+    "volume": 0,
+    "network": 0
+  },
+  "end": "2026-12-16T09:02:54+00:00",
+  "elapsed_s": 104.125
+}

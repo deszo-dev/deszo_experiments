@@ -1,0 +1,69 @@
+{
+  "collection": "Sampled from Win32_Process by test runner process tree and docker stats / docker ps --size by exact run label, during second A series only. Includes both Python launch and child. Summing working sets may count shared pages twice. Images in images.json. No peak, no heap attribution, no B process extrapolation or enforced disk quota.",
+  "sampled_volume": {
+    "run": "iamv1qr-a-7651939175",
+    "name": "iamv1qr-a-7651939175_data",
+    "source": "docker system df -v",
+    "reported": "71.49MB",
+    "observed_by_utc": "2026-12-16T08:52:31Z"
+  },
+  "venv_files_bytes": 162490524,
+  "samples": [
+    {
+      "utc": "2026-12-16T08:47:05.5395711+00:00",
+      "run": "iamv1qr-a-7651939175",
+      "host": [
+        {
+          "role": "python.exe",
+          "process_count": 2,
+          "working_set_bytes": 95064064
+        }
+      ],
+      "usage": [
+        "iamv1qr-a-7651939175-app-1 101.13% 146.4MiB / 1.75GiB",
+        "iamv1qr-a-7651939175-gateway-1 0.19% 10.43MiB / 192MiB",
+        "iamv1qr-a-7651939175-up-1 123.94% 439.9MiB / 1.406GiB",
+        "iamv1qr-a-7651939175-db-1 0.03% 32.46MiB / 640MiB"
+      ],
+      "writable": [
+        "iamv1qr-a-7651939175-app-1 177MB (virtual 662MB)",
+        "iamv1qr-a-7651939175-gateway-1 8.19kB (virtual 66.9MB)",
+        "iamv1qr-a-7651939175-up-1 177MB (virtual 662MB)",
+        "iamv1qr-a-7651939175-db-1 20.5kB (virtual 305MB)"
+      ]
+    },
+    {
+      "utc": "2026-12-16T08:48:43.9450193+00:00",
+      "run": "iamv1qr-a-7651939175",
+      "host": [
+        {
+          "role": "chrome-headless-shell.exe",
+          "process_count": 3,
+          "working_set_bytes": 159518720
+        },
+        {
+          "role": "node.exe",
+          "process_count": 1,
+          "working_set_bytes": 91316224
+        },
+        {
+          "role": "python.exe",
+          "process_count": 2,
+          "working_set_bytes": 99704832
+        }
+      ],
+      "usage": [
+        "iamv1qr-a-7651939175-app-1 0.32% 493.9MiB / 1.75GiB",
+        "iamv1qr-a-7651939175-gateway-1 0.00% 15.15MiB / 192MiB",
+        "iamv1qr-a-7651939175-up-1 0.53% 463.6MiB / 1.406GiB",
+        "iamv1qr-a-7651939175-db-1 0.00% 57.73MiB / 640MiB"
+      ],
+      "writable": [
+        "iamv1qr-a-7651939175-app-1 177MB (virtual 663MB)",
+        "iamv1qr-a-7651939175-gateway-1 8.19kB (virtual 66.9MB)",
+        "iamv1qr-a-7651939175-up-1 177MB (virtual 662MB)",
+        "iamv1qr-a-7651939175-db-1 20.5kB (virtual 305MB)"
+      ]
+    }
+  ]
+}
