@@ -60,6 +60,7 @@ def launch(engine, memory):
         TMP=str(directory),
         WDA_SITES=os.pathsep.join(libs),
         WDA_PREFIX=str(prefix),
+        LITELLM_LOCAL_MODEL_COST_MAP="True",
         HF_HUB_OFFLINE="1",
         TRANSFORMERS_OFFLINE="1",
         HF_HUB_DISABLE_TELEMETRY="1",
