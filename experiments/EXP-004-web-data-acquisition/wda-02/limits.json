@@ -1,0 +1,11 @@
+{
+  "decoded": 16777216,
+  "documents": 12,
+  "duration_us": 180000000,
+  "gap_us": 5000,
+  "gets": 40,
+  "quiet_us": 100000,
+  "redirects": 2,
+  "total": 67108864,
+  "wire": 12582912
+}

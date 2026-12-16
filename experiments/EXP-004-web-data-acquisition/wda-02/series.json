@@ -1,0 +1,1197 @@
+[
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "graph": "P1",
+    "pair": null,
+    "run": "A0-P1"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "graph": "P2",
+    "pair": null,
+    "run": "A0-P2"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "graph": "R1",
+    "pair": null,
+    "run": "A0-R1"
+  },
+  {
+    "adapter": "C02",
+    "depth": 0,
+    "graph": "P1",
+    "pair": null,
+    "run": "C02-P1"
+  },
+  {
+    "adapter": "C02",
+    "depth": 0,
+    "graph": "P2",
+    "pair": null,
+    "run": "C02-P2"
+  },
+  {
+    "adapter": "C02",
+    "depth": 0,
+    "graph": "R1",
+    "pair": null,
+    "run": "C02-R1"
+  },
+  {
+    "adapter": "C01",
+    "depth": 0,
+    "graph": "P1",
+    "pair": null,
+    "run": "C01-P1"
+  },
+  {
+    "adapter": "C01",
+    "depth": 0,
+    "graph": "P2",
+    "pair": null,
+    "run": "C01-P2"
+  },
+  {
+    "adapter": "C01",
+    "depth": 0,
+    "graph": "R1",
+    "pair": null,
+    "run": "C01-R1"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "positive",
+    "pair": "positive-C02-AB-1",
+    "run": "positive-C02-AB-1-A0"
+  },
+  {
+    "adapter": "C02",
+    "depth": 1,
+    "expected": [
+      "old-row"
+    ],
+    "graph": "positive",
+    "pair": "positive-C02-AB-1",
+    "run": "positive-C02-AB-1-C02"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "positive",
+    "pair": "positive-C02-AB-2",
+    "run": "positive-C02-AB-2-A0"
+  },
+  {
+    "adapter": "C02",
+    "depth": 2,
+    "expected": [
+      "old-row",
+      "pdf-row"
+    ],
+    "graph": "positive",
+    "pair": "positive-C02-AB-2",
+    "run": "positive-C02-AB-2-C02"
+  },
+  {
+    "adapter": "C02",
+    "depth": 2,
+    "expected": [
+      "old-row",
+      "pdf-row"
+    ],
+    "graph": "positive",
+    "pair": "positive-C02-BA-2",
+    "run": "positive-C02-BA-2-C02"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "positive",
+    "pair": "positive-C02-BA-2",
+    "run": "positive-C02-BA-2-A0"
+  },
+  {
+    "adapter": "C02",
+    "depth": 1,
+    "expected": [
+      "old-row"
+    ],
+    "graph": "positive",
+    "pair": "positive-C02-BA-1",
+    "run": "positive-C02-BA-1-C02"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "positive",
+    "pair": "positive-C02-BA-1",
+    "run": "positive-C02-BA-1-A0"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [
+      "old-row"
+    ],
+    "graph": "duplicates",
+    "pair": "duplicates-C02-AB-1",
+    "run": "duplicates-C02-AB-1-A0"
+  },
+  {
+    "adapter": "C02",
+    "depth": 1,
+    "expected": [
+      "old-row"
+    ],
+    "graph": "duplicates",
+    "pair": "duplicates-C02-AB-1",
+    "run": "duplicates-C02-AB-1-C02"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [
+      "old-row"
+    ],
+    "graph": "duplicates",
+    "pair": "duplicates-C02-AB-2",
+    "run": "duplicates-C02-AB-2-A0"
+  },
+  {
+    "adapter": "C02",
+    "depth": 2,
+    "expected": [
+      "old-row"
+    ],
+    "graph": "duplicates",
+    "pair": "duplicates-C02-AB-2",
+    "run": "duplicates-C02-AB-2-C02"
+  },
+  {
+    "adapter": "C02",
+    "depth": 2,
+    "expected": [
+      "old-row"
+    ],
+    "graph": "duplicates",
+    "pair": "duplicates-C02-BA-2",
+    "run": "duplicates-C02-BA-2-C02"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [
+      "old-row"
+    ],
+    "graph": "duplicates",
+    "pair": "duplicates-C02-BA-2",
+    "run": "duplicates-C02-BA-2-A0"
+  },
+  {
+    "adapter": "C02",
+    "depth": 1,
+    "expected": [
+      "old-row"
+    ],
+    "graph": "duplicates",
+    "pair": "duplicates-C02-BA-1",
+    "run": "duplicates-C02-BA-1-C02"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [
+      "old-row"
+    ],
+    "graph": "duplicates",
+    "pair": "duplicates-C02-BA-1",
+    "run": "duplicates-C02-BA-1-A0"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "before",
+    "pair": "before-C02-AB-1",
+    "run": "before-C02-AB-1-A0"
+  },
+  {
+    "adapter": "C02",
+    "depth": 1,
+    "expected": [
+      "old-row"
+    ],
+    "graph": "before",
+    "pair": "before-C02-AB-1",
+    "run": "before-C02-AB-1-C02"
+  },
+  {
+    "adapter": "C02",
+    "depth": 1,
+    "expected": [
+      "old-row"
+    ],
+    "graph": "before",
+    "pair": "before-C02-BA-1",
+    "run": "before-C02-BA-1-C02"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "before",
+    "pair": "before-C02-BA-1",
+    "run": "before-C02-BA-1-A0"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "after",
+    "pair": "after-C02-AB-1",
+    "run": "after-C02-AB-1-A0"
+  },
+  {
+    "adapter": "C02",
+    "depth": 1,
+    "expected": [
+      "new-row"
+    ],
+    "graph": "after",
+    "pair": "after-C02-AB-1",
+    "run": "after-C02-AB-1-C02"
+  },
+  {
+    "adapter": "C02",
+    "depth": 1,
+    "expected": [
+      "new-row"
+    ],
+    "graph": "after",
+    "pair": "after-C02-BA-1",
+    "run": "after-C02-BA-1-C02"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "after",
+    "pair": "after-C02-BA-1",
+    "run": "after-C02-BA-1-A0"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "cancel",
+    "pair": "cancel-C02-AB-1",
+    "run": "cancel-C02-AB-1-A0"
+  },
+  {
+    "adapter": "C02",
+    "depth": 1,
+    "expected": [
+      "old-row"
+    ],
+    "graph": "cancel",
+    "pair": "cancel-C02-AB-1",
+    "run": "cancel-C02-AB-1-C02"
+  },
+  {
+    "adapter": "C02",
+    "depth": 1,
+    "expected": [
+      "old-row"
+    ],
+    "graph": "cancel",
+    "pair": "cancel-C02-BA-1",
+    "run": "cancel-C02-BA-1-C02"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "cancel",
+    "pair": "cancel-C02-BA-1",
+    "run": "cancel-C02-BA-1-A0"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "rate",
+    "pair": "rate-C02-AB-1",
+    "run": "rate-C02-AB-1-A0"
+  },
+  {
+    "adapter": "C02",
+    "depth": 1,
+    "expected": [
+      "old-row"
+    ],
+    "graph": "rate",
+    "pair": "rate-C02-AB-1",
+    "run": "rate-C02-AB-1-C02"
+  },
+  {
+    "adapter": "C02",
+    "depth": 1,
+    "expected": [
+      "old-row"
+    ],
+    "graph": "rate",
+    "pair": "rate-C02-BA-1",
+    "run": "rate-C02-BA-1-C02"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "rate",
+    "pair": "rate-C02-BA-1",
+    "run": "rate-C02-BA-1-A0"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-static",
+    "pair": "D3-static-C02-AB-2",
+    "run": "D3-static-C02-AB-2-A0"
+  },
+  {
+    "adapter": "C02",
+    "depth": 2,
+    "expected": [],
+    "graph": "D3-static",
+    "pair": "D3-static-C02-AB-2",
+    "run": "D3-static-C02-AB-2-C02"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-static",
+    "pair": "D3-static-C02-AB-3",
+    "run": "D3-static-C02-AB-3-A0"
+  },
+  {
+    "adapter": "C02",
+    "depth": 3,
+    "expected": [
+      "QZ-720 A / User manual / 2"
+    ],
+    "graph": "D3-static",
+    "pair": "D3-static-C02-AB-3",
+    "run": "D3-static-C02-AB-3-C02"
+  },
+  {
+    "adapter": "C02",
+    "depth": 3,
+    "expected": [
+      "QZ-720 A / User manual / 2"
+    ],
+    "graph": "D3-static",
+    "pair": "D3-static-C02-BA-3",
+    "run": "D3-static-C02-BA-3-C02"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-static",
+    "pair": "D3-static-C02-BA-3",
+    "run": "D3-static-C02-BA-3-A0"
+  },
+  {
+    "adapter": "C02",
+    "depth": 2,
+    "expected": [],
+    "graph": "D3-static",
+    "pair": "D3-static-C02-BA-2",
+    "run": "D3-static-C02-BA-2-C02"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-static",
+    "pair": "D3-static-C02-BA-2",
+    "run": "D3-static-C02-BA-2-A0"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-ready",
+    "pair": "D3-ready-C02-AB-2",
+    "run": "D3-ready-C02-AB-2-A0"
+  },
+  {
+    "adapter": "C02",
+    "depth": 2,
+    "expected": [],
+    "graph": "D3-ready",
+    "pair": "D3-ready-C02-AB-2",
+    "run": "D3-ready-C02-AB-2-C02"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-ready",
+    "pair": "D3-ready-C02-AB-3",
+    "run": "D3-ready-C02-AB-3-A0"
+  },
+  {
+    "adapter": "C02",
+    "depth": 3,
+    "expected": [],
+    "graph": "D3-ready",
+    "pair": "D3-ready-C02-AB-3",
+    "run": "D3-ready-C02-AB-3-C02"
+  },
+  {
+    "adapter": "C02",
+    "depth": 3,
+    "expected": [],
+    "graph": "D3-ready",
+    "pair": "D3-ready-C02-BA-3",
+    "run": "D3-ready-C02-BA-3-C02"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-ready",
+    "pair": "D3-ready-C02-BA-3",
+    "run": "D3-ready-C02-BA-3-A0"
+  },
+  {
+    "adapter": "C02",
+    "depth": 2,
+    "expected": [],
+    "graph": "D3-ready",
+    "pair": "D3-ready-C02-BA-2",
+    "run": "D3-ready-C02-BA-2-C02"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-ready",
+    "pair": "D3-ready-C02-BA-2",
+    "run": "D3-ready-C02-BA-2-A0"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-wrong",
+    "pair": "D3-wrong-C02-AB-2",
+    "run": "D3-wrong-C02-AB-2-A0"
+  },
+  {
+    "adapter": "C02",
+    "depth": 2,
+    "expected": [],
+    "graph": "D3-wrong",
+    "pair": "D3-wrong-C02-AB-2",
+    "run": "D3-wrong-C02-AB-2-C02"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-wrong",
+    "pair": "D3-wrong-C02-AB-3",
+    "run": "D3-wrong-C02-AB-3-A0"
+  },
+  {
+    "adapter": "C02",
+    "depth": 3,
+    "expected": [],
+    "graph": "D3-wrong",
+    "pair": "D3-wrong-C02-AB-3",
+    "run": "D3-wrong-C02-AB-3-C02"
+  },
+  {
+    "adapter": "C02",
+    "depth": 3,
+    "expected": [],
+    "graph": "D3-wrong",
+    "pair": "D3-wrong-C02-BA-3",
+    "run": "D3-wrong-C02-BA-3-C02"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-wrong",
+    "pair": "D3-wrong-C02-BA-3",
+    "run": "D3-wrong-C02-BA-3-A0"
+  },
+  {
+    "adapter": "C02",
+    "depth": 2,
+    "expected": [],
+    "graph": "D3-wrong",
+    "pair": "D3-wrong-C02-BA-2",
+    "run": "D3-wrong-C02-BA-2-C02"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-wrong",
+    "pair": "D3-wrong-C02-BA-2",
+    "run": "D3-wrong-C02-BA-2-A0"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-guard",
+    "pair": "D3-guard-C02-AB-2",
+    "run": "D3-guard-C02-AB-2-A0"
+  },
+  {
+    "adapter": "C02",
+    "depth": 2,
+    "expected": [],
+    "graph": "D3-guard",
+    "pair": "D3-guard-C02-AB-2",
+    "run": "D3-guard-C02-AB-2-C02"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-guard",
+    "pair": "D3-guard-C02-AB-3",
+    "run": "D3-guard-C02-AB-3-A0"
+  },
+  {
+    "adapter": "C02",
+    "depth": 3,
+    "expected": [
+      "QZ-720 A / User manual / 2"
+    ],
+    "graph": "D3-guard",
+    "pair": "D3-guard-C02-AB-3",
+    "run": "D3-guard-C02-AB-3-C02"
+  },
+  {
+    "adapter": "C02",
+    "depth": 3,
+    "expected": [
+      "QZ-720 A / User manual / 2"
+    ],
+    "graph": "D3-guard",
+    "pair": "D3-guard-C02-BA-3",
+    "run": "D3-guard-C02-BA-3-C02"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-guard",
+    "pair": "D3-guard-C02-BA-3",
+    "run": "D3-guard-C02-BA-3-A0"
+  },
+  {
+    "adapter": "C02",
+    "depth": 2,
+    "expected": [],
+    "graph": "D3-guard",
+    "pair": "D3-guard-C02-BA-2",
+    "run": "D3-guard-C02-BA-2-C02"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-guard",
+    "pair": "D3-guard-C02-BA-2",
+    "run": "D3-guard-C02-BA-2-A0"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "positive",
+    "pair": "positive-C01-AB-1",
+    "run": "positive-C01-AB-1-A0"
+  },
+  {
+    "adapter": "C01",
+    "depth": 1,
+    "expected": [
+      "new-row",
+      "old-row"
+    ],
+    "graph": "positive",
+    "pair": "positive-C01-AB-1",
+    "run": "positive-C01-AB-1-C01"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "positive",
+    "pair": "positive-C01-AB-2",
+    "run": "positive-C01-AB-2-A0"
+  },
+  {
+    "adapter": "C01",
+    "depth": 2,
+    "expected": [
+      "new-row",
+      "old-row",
+      "pdf-row"
+    ],
+    "graph": "positive",
+    "pair": "positive-C01-AB-2",
+    "run": "positive-C01-AB-2-C01"
+  },
+  {
+    "adapter": "C01",
+    "depth": 2,
+    "expected": [
+      "new-row",
+      "old-row",
+      "pdf-row"
+    ],
+    "graph": "positive",
+    "pair": "positive-C01-BA-2",
+    "run": "positive-C01-BA-2-C01"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "positive",
+    "pair": "positive-C01-BA-2",
+    "run": "positive-C01-BA-2-A0"
+  },
+  {
+    "adapter": "C01",
+    "depth": 1,
+    "expected": [
+      "new-row",
+      "old-row"
+    ],
+    "graph": "positive",
+    "pair": "positive-C01-BA-1",
+    "run": "positive-C01-BA-1-C01"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "positive",
+    "pair": "positive-C01-BA-1",
+    "run": "positive-C01-BA-1-A0"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [
+      "old-row"
+    ],
+    "graph": "duplicates",
+    "pair": "duplicates-C01-AB-1",
+    "run": "duplicates-C01-AB-1-A0"
+  },
+  {
+    "adapter": "C01",
+    "depth": 1,
+    "expected": [
+      "old-row"
+    ],
+    "graph": "duplicates",
+    "pair": "duplicates-C01-AB-1",
+    "run": "duplicates-C01-AB-1-C01"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [
+      "old-row"
+    ],
+    "graph": "duplicates",
+    "pair": "duplicates-C01-AB-2",
+    "run": "duplicates-C01-AB-2-A0"
+  },
+  {
+    "adapter": "C01",
+    "depth": 2,
+    "expected": [
+      "old-row"
+    ],
+    "graph": "duplicates",
+    "pair": "duplicates-C01-AB-2",
+    "run": "duplicates-C01-AB-2-C01"
+  },
+  {
+    "adapter": "C01",
+    "depth": 2,
+    "expected": [
+      "old-row"
+    ],
+    "graph": "duplicates",
+    "pair": "duplicates-C01-BA-2",
+    "run": "duplicates-C01-BA-2-C01"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [
+      "old-row"
+    ],
+    "graph": "duplicates",
+    "pair": "duplicates-C01-BA-2",
+    "run": "duplicates-C01-BA-2-A0"
+  },
+  {
+    "adapter": "C01",
+    "depth": 1,
+    "expected": [
+      "old-row"
+    ],
+    "graph": "duplicates",
+    "pair": "duplicates-C01-BA-1",
+    "run": "duplicates-C01-BA-1-C01"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [
+      "old-row"
+    ],
+    "graph": "duplicates",
+    "pair": "duplicates-C01-BA-1",
+    "run": "duplicates-C01-BA-1-A0"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "before",
+    "pair": "before-C01-AB-1",
+    "run": "before-C01-AB-1-A0"
+  },
+  {
+    "adapter": "C01",
+    "depth": 1,
+    "expected": [
+      "old-row"
+    ],
+    "graph": "before",
+    "pair": "before-C01-AB-1",
+    "run": "before-C01-AB-1-C01"
+  },
+  {
+    "adapter": "C01",
+    "depth": 1,
+    "expected": [
+      "old-row"
+    ],
+    "graph": "before",
+    "pair": "before-C01-BA-1",
+    "run": "before-C01-BA-1-C01"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "before",
+    "pair": "before-C01-BA-1",
+    "run": "before-C01-BA-1-A0"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "after",
+    "pair": "after-C01-AB-1",
+    "run": "after-C01-AB-1-A0"
+  },
+  {
+    "adapter": "C01",
+    "depth": 1,
+    "expected": [
+      "new-row"
+    ],
+    "graph": "after",
+    "pair": "after-C01-AB-1",
+    "run": "after-C01-AB-1-C01"
+  },
+  {
+    "adapter": "C01",
+    "depth": 1,
+    "expected": [
+      "new-row"
+    ],
+    "graph": "after",
+    "pair": "after-C01-BA-1",
+    "run": "after-C01-BA-1-C01"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "after",
+    "pair": "after-C01-BA-1",
+    "run": "after-C01-BA-1-A0"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "cancel",
+    "pair": "cancel-C01-AB-1",
+    "run": "cancel-C01-AB-1-A0"
+  },
+  {
+    "adapter": "C01",
+    "depth": 1,
+    "expected": [
+      "old-row"
+    ],
+    "graph": "cancel",
+    "pair": "cancel-C01-AB-1",
+    "run": "cancel-C01-AB-1-C01"
+  },
+  {
+    "adapter": "C01",
+    "depth": 1,
+    "expected": [
+      "old-row"
+    ],
+    "graph": "cancel",
+    "pair": "cancel-C01-BA-1",
+    "run": "cancel-C01-BA-1-C01"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "cancel",
+    "pair": "cancel-C01-BA-1",
+    "run": "cancel-C01-BA-1-A0"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "rate",
+    "pair": "rate-C01-AB-1",
+    "run": "rate-C01-AB-1-A0"
+  },
+  {
+    "adapter": "C01",
+    "depth": 1,
+    "expected": [
+      "old-row"
+    ],
+    "graph": "rate",
+    "pair": "rate-C01-AB-1",
+    "run": "rate-C01-AB-1-C01"
+  },
+  {
+    "adapter": "C01",
+    "depth": 1,
+    "expected": [
+      "old-row"
+    ],
+    "graph": "rate",
+    "pair": "rate-C01-BA-1",
+    "run": "rate-C01-BA-1-C01"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "rate",
+    "pair": "rate-C01-BA-1",
+    "run": "rate-C01-BA-1-A0"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-static",
+    "pair": "D3-static-C01-AB-2",
+    "run": "D3-static-C01-AB-2-A0"
+  },
+  {
+    "adapter": "C01",
+    "depth": 2,
+    "expected": [],
+    "graph": "D3-static",
+    "pair": "D3-static-C01-AB-2",
+    "run": "D3-static-C01-AB-2-C01"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-static",
+    "pair": "D3-static-C01-AB-3",
+    "run": "D3-static-C01-AB-3-A0"
+  },
+  {
+    "adapter": "C01",
+    "depth": 3,
+    "expected": [
+      "QZ-720 A / User manual / 2"
+    ],
+    "graph": "D3-static",
+    "pair": "D3-static-C01-AB-3",
+    "run": "D3-static-C01-AB-3-C01"
+  },
+  {
+    "adapter": "C01",
+    "depth": 3,
+    "expected": [
+      "QZ-720 A / User manual / 2"
+    ],
+    "graph": "D3-static",
+    "pair": "D3-static-C01-BA-3",
+    "run": "D3-static-C01-BA-3-C01"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-static",
+    "pair": "D3-static-C01-BA-3",
+    "run": "D3-static-C01-BA-3-A0"
+  },
+  {
+    "adapter": "C01",
+    "depth": 2,
+    "expected": [],
+    "graph": "D3-static",
+    "pair": "D3-static-C01-BA-2",
+    "run": "D3-static-C01-BA-2-C01"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-static",
+    "pair": "D3-static-C01-BA-2",
+    "run": "D3-static-C01-BA-2-A0"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-ready",
+    "pair": "D3-ready-C01-AB-2",
+    "run": "D3-ready-C01-AB-2-A0"
+  },
+  {
+    "adapter": "C01",
+    "depth": 2,
+    "expected": [],
+    "graph": "D3-ready",
+    "pair": "D3-ready-C01-AB-2",
+    "run": "D3-ready-C01-AB-2-C01"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-ready",
+    "pair": "D3-ready-C01-AB-3",
+    "run": "D3-ready-C01-AB-3-A0"
+  },
+  {
+    "adapter": "C01",
+    "depth": 3,
+    "expected": [
+      "QZ-720 A / User manual / 2"
+    ],
+    "graph": "D3-ready",
+    "pair": "D3-ready-C01-AB-3",
+    "run": "D3-ready-C01-AB-3-C01"
+  },
+  {
+    "adapter": "C01",
+    "depth": 3,
+    "expected": [
+      "QZ-720 A / User manual / 2"
+    ],
+    "graph": "D3-ready",
+    "pair": "D3-ready-C01-BA-3",
+    "run": "D3-ready-C01-BA-3-C01"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-ready",
+    "pair": "D3-ready-C01-BA-3",
+    "run": "D3-ready-C01-BA-3-A0"
+  },
+  {
+    "adapter": "C01",
+    "depth": 2,
+    "expected": [],
+    "graph": "D3-ready",
+    "pair": "D3-ready-C01-BA-2",
+    "run": "D3-ready-C01-BA-2-C01"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-ready",
+    "pair": "D3-ready-C01-BA-2",
+    "run": "D3-ready-C01-BA-2-A0"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-wrong",
+    "pair": "D3-wrong-C01-AB-2",
+    "run": "D3-wrong-C01-AB-2-A0"
+  },
+  {
+    "adapter": "C01",
+    "depth": 2,
+    "expected": [],
+    "graph": "D3-wrong",
+    "pair": "D3-wrong-C01-AB-2",
+    "run": "D3-wrong-C01-AB-2-C01"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-wrong",
+    "pair": "D3-wrong-C01-AB-3",
+    "run": "D3-wrong-C01-AB-3-A0"
+  },
+  {
+    "adapter": "C01",
+    "depth": 3,
+    "expected": [],
+    "graph": "D3-wrong",
+    "pair": "D3-wrong-C01-AB-3",
+    "run": "D3-wrong-C01-AB-3-C01"
+  },
+  {
+    "adapter": "C01",
+    "depth": 3,
+    "expected": [],
+    "graph": "D3-wrong",
+    "pair": "D3-wrong-C01-BA-3",
+    "run": "D3-wrong-C01-BA-3-C01"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-wrong",
+    "pair": "D3-wrong-C01-BA-3",
+    "run": "D3-wrong-C01-BA-3-A0"
+  },
+  {
+    "adapter": "C01",
+    "depth": 2,
+    "expected": [],
+    "graph": "D3-wrong",
+    "pair": "D3-wrong-C01-BA-2",
+    "run": "D3-wrong-C01-BA-2-C01"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-wrong",
+    "pair": "D3-wrong-C01-BA-2",
+    "run": "D3-wrong-C01-BA-2-A0"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-guard",
+    "pair": "D3-guard-C01-AB-2",
+    "run": "D3-guard-C01-AB-2-A0"
+  },
+  {
+    "adapter": "C01",
+    "depth": 2,
+    "expected": [],
+    "graph": "D3-guard",
+    "pair": "D3-guard-C01-AB-2",
+    "run": "D3-guard-C01-AB-2-C01"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-guard",
+    "pair": "D3-guard-C01-AB-3",
+    "run": "D3-guard-C01-AB-3-A0"
+  },
+  {
+    "adapter": "C01",
+    "depth": 3,
+    "expected": [
+      "QZ-720 A / User manual / 2"
+    ],
+    "graph": "D3-guard",
+    "pair": "D3-guard-C01-AB-3",
+    "run": "D3-guard-C01-AB-3-C01"
+  },
+  {
+    "adapter": "C01",
+    "depth": 3,
+    "expected": [
+      "QZ-720 A / User manual / 2"
+    ],
+    "graph": "D3-guard",
+    "pair": "D3-guard-C01-BA-3",
+    "run": "D3-guard-C01-BA-3-C01"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-guard",
+    "pair": "D3-guard-C01-BA-3",
+    "run": "D3-guard-C01-BA-3-A0"
+  },
+  {
+    "adapter": "C01",
+    "depth": 2,
+    "expected": [],
+    "graph": "D3-guard",
+    "pair": "D3-guard-C01-BA-2",
+    "run": "D3-guard-C01-BA-2-C01"
+  },
+  {
+    "adapter": "A0",
+    "depth": 0,
+    "expected": [],
+    "graph": "D3-guard",
+    "pair": "D3-guard-C01-BA-2",
+    "run": "D3-guard-C01-BA-2-A0"
+  }
+]
