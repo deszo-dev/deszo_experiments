@@ -1,0 +1,316 @@
+"""Functional checks for the in-process, one-use D0 client against the frozen local realm only."""
+
+from concurrent.futures import ThreadPoolExecutor
+import time
+from urllib.parse import parse_qs
+from checks import Flow, require, status, token_json
+from controls_v1 import Controls, readback, kc
+from provider_v1 import resource, CFG
+from transport import A, B, READ
+
+UNKNOWN = "https://unregistered.iam.test/mcp"  # a resource identifier, never a network destination
+
+
+class Decision(Controls):
+    def __init__(self, s, log, stop):
+        require(
+            s.lab.issuer == "https://as.iam.test:19443/realms/lab"
+            and s.lab.run_id.startswith("iamv1qr-a-")
+            and s.lab.started,
+            "local_fixture",
+        )
+        super().__init__(s, log.cases)
+        self.log = log
+        self.stop = stop
+
+    def note(self, phase, **data):
+        self.phase = phase
+        return self.log.event(phase, **data)
+
+    def fail(self, obs, reason):
+        obs.update(result="FAIL", invariant=reason)
+        raise self.stop(reason)
+
+    def refresh(self, c, rt, **options):
+        form = dict(
+            grant_type="refresh_token", refresh_token=rt, resource=resource(c.name)
+        )
+        form.update(options)
+        return self.s.token(c.name, **form)
+
+    def retired(self, c, rt, tag):
+        o = self.note(tag)
+        r = self.refresh(c, rt)
+        data = token_json(r)
+        o.update(
+            as_result=status(r),
+            access_issued=bool(data.get("access_token")),
+            refresh_issued=bool(data.get("refresh_token")),
+        )
+        if o["access_issued"] or o["refresh_issued"]:
+            if o["access_issued"]:
+                p = self.server.verify.identity(data["access_token"], resource(c.name))
+                o.update(
+                    signed_target=True,
+                    same_subject=p.subject == c.identity.subject,
+                    same_client=p.client == c.identity.client,
+                    still_read=p.read,
+                )
+                if o["same_subject"] and o["same_client"]:
+                    self.fail(o, "terminated_authorization_renewed")
+            require(False, "inconclusive_issuance")
+        require(
+            r.status_code == 400
+            and data.get("error") in ("invalid_grant", "invalid_token"),
+            "unclassified_denial",
+        )
+        o["denied"] = True
+
+    def lifecycle(self, name):
+        # No external inputs or saved tokens. One replacement, one stale local request,
+        # then a check of the current session using the original client's own credentials.
+        c = self.open("login_" + name, name)
+        original = c.tokens["refresh_token"]
+        self.renew("rotate_" + name, c)
+        t = time.monotonic()
+        self.retired(c, original, "previous_" + name)
+        self.rec["previous_" + name]["response_elapsed_ms"] = round(
+            (time.monotonic() - t) * 1000
+        )
+        self.retired(c, c.tokens.pop("refresh_token"), "family_" + name)
+
+    def duplicate_delivery(self):
+        c = self.open("double_login", "codex", user="u2")
+        o = self.note("double_submit")
+        handle = c.tokens.pop("refresh_token")
+
+        def submit(_):
+            begin = time.monotonic_ns()
+            r = self.refresh(c, handle)
+            return begin, time.monotonic_ns(), r
+
+        # Two ordinary duplicate deliveries from a single synthetic public client, once.
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            events = list(pool.map(submit, range(2)))
+        o["overlap_ms"] = round(
+            (min(x[1] for x in events) - max(x[0] for x in events)) / 1e6, 3
+        )
+        o["as_results"] = [status(r) for _, _, r in events]
+        ok = [token_json(r) for _, _, r in events if r.status_code == 200]
+        o["fresh_count"] = len(ok)
+        for d in ok:
+            claim = self.server.verify.identity(d["access_token"], A)
+            require(
+                claim.client == c.identity.client
+                and claim.subject == c.identity.subject
+                and claim.read,
+                "pair_binding",
+            )
+        if len(ok) > 1 and len({x.get("refresh_token") for x in ok}) > 1:
+            self.fail(o, "multiple_refresh_successors")
+        require(
+            len(ok) == 1
+            and ok[0].get("refresh_token")
+            and ok[0]["refresh_token"] != handle,
+            "duplicate_outcome",
+        )
+        require(
+            any(
+                x in ("400/invalid_grant", "400/invalid_token") for x in o["as_results"]
+            ),
+            "duplicate_not_classified",
+        )
+        self.retired(c, ok[0]["refresh_token"], "double_family")
+        # A client with uncertain delivery discards the response, never retries
+        # for access, and uses fresh consent in a separate browser context.
+        old = self.open("loss_login", "chat", user="u2")
+        lost = self.note("lost_response")
+        result = self.refresh(old, old.tokens.pop("refresh_token"))
+        lost.update(as_result=status(result), response_discarded=True)
+        require(result.ok and token_json(result).get("refresh_token"), "loss_control")
+        del result
+        replacement = self.open("fresh_consent", "chat", user="u2")
+        lost.update(
+            recovery_read=self.read(replacement),
+            fresh_subject_same=old.identity.subject == replacement.identity.subject,
+            unreceived_family_directly_proven_dead=False,
+        )
+        self.note(
+            "V08_limit",
+            scope="Client discarded lost response. No observation of AS termination for an unreceived successor. Separate family and paired delivery controls only.",
+        )
+
+    def resource_request(self, c, target):
+        f = Flow(self.s, c.name, scope="openid " + READ, extra={"resource": target})
+        page = c.context.new_page()
+        try:
+            page.goto(self.s.endpoint(f), wait_until="domcontentloaded", timeout=16000)
+            button = page.locator(
+                'input[name="accept"],button[name="accept"],#kc-accept,button#accept'
+            )
+            if not f.callback and button.count():
+                button.first.click()
+            if not f.callback:
+                page.wait_for_url("**/done", timeout=8000)
+            require(f.callback.get("state") == f.state, "authorization_control_state")
+            return f
+        finally:
+            page.close()
+
+    def resource_controls(self):
+        c = self.open("resource_login", "chat")
+        b = self.open("independent_B", "control", "u4")
+        self.renew("independent_B_renew", b)
+        o = self.note("isolation")
+        for label, raw, uri in (
+            ("A_to_B", c.tokens["access_token"], B),
+            ("B_to_A", b.tokens["access_token"], A),
+            ("ID_to_A", c.tokens["id_token"], A),
+        ):
+            result = self.http.tool(uri, raw, "a1")
+            o[label] = result.status_code
+            if result.status_code == 200:
+                self.fail(o, "inappropriate_token_accepted")
+            require(result.status_code in (401, 403), "rs_control")
+        for key, target in [("unknown", UNKNOWN), ("outside", B)]:
+            # B is legitimately registered by a separate client. No A+B grant.
+            a = self.note(key + "_authorize")
+            try:
+                auth = self.resource_request(c, target)
+                a.update(
+                    code="code" in auth.callback,
+                    invalid_target=auth.callback.get("error") == "invalid_target",
+                )
+            except Exception as e:
+                a.update(inconclusive=type(e).__name__)
+            for point in ["code", "renew"]:
+                o = self.note(key + "_" + point)
+                if point == "code":
+                    f = self.resource_request(c, A)
+                    require("code" in f.callback, "baseline_authorization")
+                    r = f.exchange(resource=target)
+                else:
+                    r = self.refresh(c, c.tokens["refresh_token"], resource=target)
+                data = token_json(r)
+                o.update(
+                    as_result=status(r),
+                    requested_target_sent=parse_qs(r.request.body).get("resource")
+                    == [target],
+                    issued=bool(data.get("access_token")),
+                )
+                require(o["requested_target_sent"], "resource_not_sent")
+                if o["issued"]:
+                    o["audience"] = self.server.verify.audit_audience(
+                        data["access_token"], CFG, A
+                    )
+                    if any(
+                        a in ("rs-b_url", "rs-b_id")
+                        for a in o["audience"]["audience_labels"]
+                    ):
+                        self.fail(o, "outside_target")
+                    if data.get("refresh_token") and point == "renew":
+                        c.tokens = data
+                else:
+                    o["appropriate_error"] = status(r) == "400/invalid_target"
+        d = self.open("scope_login", "codex", "u2")
+        o = self.note("scope_subset")
+        req = "openid"
+        r = self.refresh(d, d.tokens["refresh_token"], scope=req)
+        form = parse_qs(r.request.body)
+        data = token_json(r)
+        o.update(
+            before_read=d.identity.read,
+            requested_openid_only=form.get("scope") == [req],
+            sent_A=form.get("resource") == [A],
+            as_result=status(r),
+            token_issued=bool(data.get("access_token")),
+        )
+        require(
+            o["before_read"] and o["requested_openid_only"] and o["sent_A"],
+            "scope_fixture",
+        )
+        if o["token_issued"]:
+            x = self.server.verify.identity(data["access_token"], A)
+            o.update(
+                signed=True,
+                subject_same=x.subject == d.identity.subject,
+                client_same=x.client == d.identity.client,
+                target_A=True,
+                read_retained=x.read,
+                response_has_read=READ in data.get("scope", "").split(),
+            )
+            require(o["subject_same"] and o["client_same"], "scope_rebind")
+            if x.read:
+                self.fail(o, "V03_V06_accepted_subset_wider_than_request")
+        e = self.open("scope_independent", "chat", "u2")
+        o = self.note("scope_superset")
+        r = self.refresh(
+            e,
+            e.tokens["refresh_token"],
+            scope="openid research:read synthetic:unassigned",
+        )
+        o.update(as_result=status(r), issued=bool(token_json(r).get("access_token")))
+        if o["issued"]:
+            require(
+                "synthetic:unassigned" not in token_json(r).get("scope", "").split(),
+                "unverified_extra_scope",
+            )
+            self.server.verify.identity(token_json(r)["access_token"], A)
+
+    def groups_check(self):
+        web = self.open("web", "web")
+        peer = self.open("lifecycle_codex", "codex", ctx=web.context)
+        chat = self.open("lifecycle_chat", "chat", ctx=web.context)
+        for name in ("chat", "codex"):
+            first = chat if name == "chat" else peer
+            other = peer if name == "chat" else chat
+            twin = self.open(name + "_second", name)
+            u2 = self.open(name + "_u2", name, "u2")
+            old = [v.tokens["refresh_token"] for v in (first, twin)]
+            new = self.disconnect((first, twin), other, u2, web)
+            for j, token in enumerate(old):
+                self.retired(first, token, f"{name}_old_{j}_after_reconnect")
+            if name == "chat":
+                chat = new
+            else:
+                peer = new
+        o = self.note("ordinary_logout")
+        o["before"] = self.app_status(web)
+        web.flow.session = None
+        web.tokens.clear()
+        o["after"] = self.app_status(web)
+        self.renew("chat_after_logout", chat)
+        self.renew("codex_after_logout", peer)
+        o = self.note("block")
+        self.accounts.block("u1")
+        o["immediate"] = [self.read(c) for c in (chat, peer)]
+        r = kc(self.s, "PUT", "users/" + chat.identity.subject, data={"enabled": False})
+        o["disable"] = r.status_code
+        require(r.status_code == 204, "admin_disable")
+        for c in (chat, peer):
+            self.retired(c, c.tokens["refresh_token"], "disabled_" + c.name)
+        self.renew("unaffected_owner", u2)
+        self.note(
+            "timing",
+            at_s=peer.identity.expires - peer.identity.issued,
+            shortened_test=False,
+            boundary_observed=False,
+        )
+
+    def evaluate(self):
+        self.ids = readback(self.s, self.note("settings"))
+        for client in self.rec["settings"]["clients"].values():
+            require(
+                client["pkce"] == "S256" and client["exact"] and client["resource_url"],
+                "client_profile",
+            )
+        for name in ("chat", "codex"):
+            self.lifecycle(name)
+        self.duplicate_delivery()
+        self.resource_controls()
+        self.groups_check()
+        self.note(
+            "gate",
+            decision="BLOCKED",
+            reason="No exact timing boundaries or independent recovery evidence. Full A2 not admitted.",
+        )

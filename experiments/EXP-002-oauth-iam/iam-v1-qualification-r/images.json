@@ -1,0 +1,64 @@
+{
+  "platform": "linux/amd64",
+  "mode": "No build, no pull during D0. Auxiliary services pinned to previous platform digests. Release tags are descriptive only.",
+  "images": {
+    "A1": {
+      "tag": "quay.io/keycloak/keycloak:26.8.3",
+      "index": "sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222",
+      "platform_digest": "sha256:95de2c5998d1992acdaea863aa4c71054cce7ee2e07db80936c8785564308c4e",
+      "image": "quay.io/keycloak/keycloak@sha256:95de2c5998d1992acdaea863aa4c71054cce7ee2e07db80936c8785564308c4e",
+      "config_digest": "sha256:d5fd4bf6ceebbceb33021b94df45d7f0e494bb8bde22a063138e8aa0127412d6",
+      "checked": "2026-12-16T08:25:39+00:00",
+      "manifest_url": "https://quay.io/v2/keycloak/keycloak/manifests/26.8.3",
+      "local_id": "sha256:95de2c5998d1992acdaea863aa4c71054cce7ee2e07db80936c8785564308c4e",
+      "platform": "linux/amd64",
+      "bytes": 750726034
+    },
+    "A9": {
+      "tag": "docker.io/authplane/authserver:0.2.5",
+      "index": "sha256:49ca974896f9f1d422d0a1585c2e6b4a172f7cd6b5cb0da1056a1624b6e45a66",
+      "platform_digest": "sha256:5f2217a01a24ce6861f37c6c088bbe3940b96f6f2ec6cb8f11cb13c2492db11a",
+      "image": "docker.io/authplane/authserver@sha256:5f2217a01a24ce6861f37c6c088bbe3940b96f6f2ec6cb8f11cb13c2492db11a",
+      "config_digest": "sha256:9c29ae184c447b3c52b10d6277556c490eb1c292e970cd0d6de9c2802d2c6a02",
+      "checked": "2026-12-16T08:25:39+00:00",
+      "manifest_url": "https://registry-1.docker.io/v2/authplane/authserver/manifests/0.2.5",
+      "local_id": "sha256:5f2217a01a24ce6861f37c6c088bbe3940b96f6f2ec6cb8f11cb13c2492db11a",
+      "platform": "linux/amd64",
+      "bytes": 51124836
+    },
+    "A6": {
+      "tag": "ghcr.io/sebadob/rauthy:0.38.4",
+      "index": "sha256:59681c630b6665947a28561fd25267741c6163663eb5ec7acd048bb2846fe51c",
+      "platform_digest": "sha256:f32ea90eb9915e6bd500228bc9c2d5b7d5e47c0b1365969a89ec0e1a2944d1ef",
+      "image": "ghcr.io/sebadob/rauthy@sha256:f32ea90eb9915e6bd500228bc9c2d5b7d5e47c0b1365969a89ec0e1a2944d1ef",
+      "config_digest": "sha256:5823478dfc9fd75447ee1bf9e65d0684e55c2653bcfd4da8b1f8ae68c4949802",
+      "checked": "2026-12-16T08:25:39+00:00",
+      "manifest_url": "https://ghcr.io/v2/sebadob/rauthy/manifests/0.38.4",
+      "availability": "registry metadata only (C0 stop)"
+    },
+    "db": {
+      "tag": "docker.io/library/postgres:17.11-alpine3.23",
+      "image": "docker.io/library/postgres@sha256:d680ba94a0b8e53652a59432dd9af9a84cf5029b4c8501f509bcd1e8f4587f6c",
+      "platform_digest": "sha256:d680ba94a0b8e53652a59432dd9af9a84cf5029b4c8501f509bcd1e8f4587f6c",
+      "index": "sha256:3a5d537cf82c9dc297fe985add4a7e1111b5c9ec52439073968d0fec9cf1ed08",
+      "config_digest": "sha256:094ecc9ca4ea66931822a93f1d814e059deda57f355d9416fa72f85170871cb7",
+      "local_version": null,
+      "source": "iam-v1-qualification/images.json, immutable child digest only",
+      "local_id": "sha256:d680ba94a0b8e53652a59432dd9af9a84cf5029b4c8501f509bcd1e8f4587f6c",
+      "platform": "linux/amd64",
+      "bytes": 421327148
+    },
+    "proxy": {
+      "tag": "docker.io/library/caddy:2-alpine",
+      "image": "docker.io/library/caddy@sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424",
+      "platform_digest": "sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424",
+      "index": "sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "config_digest": "sha256:5813f7eb9b94fac4970f9f576695fe1ed1d53d41586fd3eaa350caf7c4627d9c",
+      "local_version": "v2.11.9",
+      "source": "iam-v1-qualification/images.json, immutable child digest only",
+      "local_id": "sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424",
+      "platform": "linux/amd64",
+      "bytes": 91673747
+    }
+  }
+}

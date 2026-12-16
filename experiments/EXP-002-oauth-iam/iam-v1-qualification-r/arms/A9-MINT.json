@@ -1,0 +1,155 @@
+{
+  "stage": "IAM-V1-QUALIFICATION-R",
+  "revision": "qr1",
+  "track": "B",
+  "arm": "A9-MINT",
+  "version": "0.2.5 + 26.8.3",
+  "edition": "OSS / Mint + Community upstream",
+  "release": {
+    "A9": {
+      "latest_public": "v0.2.5",
+      "released_utc": "2026-12-14T21:14:44Z",
+      "commit": "55467ae2db051314cdc78d63b5124eb270881cd2",
+      "release": "https://github.com/AuthPlane/authserver/releases/tag/v0.2.5"
+    },
+    "A1": {
+      "latest_public": "26.8.3",
+      "released_utc": "2026-12-15T15:53:20Z",
+      "commit": "877a59c2b810b774b743818e805d132983803b0c",
+      "release": "https://github.com/keycloak/keycloak/releases/tag/26.8.3"
+    }
+  },
+  "scope": "Targeted D0 feasibility; return to owner before full V02–V19",
+  "authority": "Local disposable D0 only. No external account, paid work, public route, production grant or provider modification.",
+  "mode": "TARGETED_COMPOSITION_ONLY",
+  "old_status": "TARGETED CHECK CANDIDATE",
+  "inputs_commit": "7b7eeab1d2331068687e367947361e8dd4a5a1d7",
+  "oracle": "iam-v1/CASES.json + iam-00/CASES.json / D0; v1 0.2.0 takes precedence. Union of forward and reverse links.",
+  "fixture": "iam-00/D0.json",
+  "policy": {
+    "requirements_unchanged": true,
+    "at_s": 300,
+    "rt_idle_s": 604800,
+    "rt_rotation": "strict_zero_reuse_public_mcp",
+    "resources_per_grant": 1,
+    "external_mcp_resources": 1,
+    "static_registration": true,
+    "ordinary_app_logout_disconnects_agents": false,
+    "read_only": true,
+    "paid": false,
+    "external": false,
+    "production": false,
+    "own_disposable_d0_only": true,
+    "approval_for_full_B_C_required": true,
+    "system_clock_change": false,
+    "no_unsupported_provider_modification": true
+  },
+  "budget": {
+    "vcpu": 4,
+    "ram_mib": 4096,
+    "disk_gib": 20,
+    "scope": "whole local stack, one arm at a time",
+    "long_runtime_separate_approval": true
+  },
+  "selection": "First complete valid series on frozen inputs, or first proven mandatory failure, superseding no earlier failure. Retain every attempt. Technical retry only after recorded changed prerequisite or harness correction. No pooling.",
+  "stop": "Stop at mandatory incompatibility, loss of isolation, budget overrun or external side effect. Unavailable proof BLOCKED. No V01/V20 or long timing.",
+  "config_source": "Один OIDC upstream Keycloak, только AuthPlane Mint для A, статические клиенты, без Broker, передачи внешних токенов и token exchange. Цель default_token_expiry=5m и default_refresh_expiry=168h. Применимость к static требует проверки.",
+  "images": {
+    "app": "A9",
+    "up": "A1",
+    "db": "db",
+    "gateway": "proxy"
+  },
+  "isolation": {
+    "vcpu": 4,
+    "ram_mib": 4096,
+    "disk_gib": 20,
+    "host_free_min_gib": 24,
+    "max_runtime_s": 1200,
+    "container_caps": {
+      "up": [
+        1.75,
+        1792
+      ],
+      "app": [
+        1.25,
+        1408
+      ],
+      "db": [
+        0.75,
+        640
+      ],
+      "gateway": [
+        0.25,
+        192
+      ]
+    },
+    "logs": "local 2 x 1 MiB per service",
+    "pull": "never",
+    "bind": "127.0.0.1",
+    "ports": [
+      443,
+      8765,
+      8766,
+      19443,
+      19444
+    ],
+    "tls": "ephemeral CA for HTTP clients and AS trust, per-run browser SPKI pin",
+    "clock_skew_allowance_s": 0
+  },
+  "requirements": "iam-02s/requirements.txt",
+  "tls": "Ephemeral CA, validated in HTTP clients and AS. Local browser pinned exclusively to run-specific leaf SPKI. No external DNS, no global ignore TLS.",
+  "timing": "Target values only. No clock changes. V09/V10 need separately supported equivalence or approved long observation.",
+  "features": [],
+  "local_only": true,
+  "issuer": "https://as.iam.test:19443",
+  "upstream": "https://idp.iam.test:19443/realms/alpha",
+  "authplane": {
+    "backend_kind": "mint",
+    "scope": "research:read",
+    "resource": "https://a.iam.test/mcp",
+    "dcr": {
+      "mode": "admin_only",
+      "default_token_expiry": "5m",
+      "default_refresh_expiry": "168h"
+    },
+    "oidc": {
+      "enabled": true,
+      "allow_private_addresses": true,
+      "scope": "fixed trusted IdP only, isolated internal network"
+    },
+    "cimd": {
+      "enabled": false
+    },
+    "storage": "SQLite /data, named volume",
+    "upstream_storage": "PostgreSQL 17, named volume"
+  },
+  "clients": {
+    "chat": {
+      "callback": "https://client.iam.test/cb",
+      "auth": "none",
+      "pkce": "S256",
+      "issuer": "AuthPlane"
+    },
+    "codex": {
+      "callback": "http://127.0.0.1:8765/cb",
+      "auth": "none",
+      "pkce": "S256",
+      "issuer": "AuthPlane"
+    },
+    "web": {
+      "callback": "https://web.iam.test:19444/cb",
+      "auth": "client_secret_post",
+      "pkce": "S256",
+      "issuer": "Keycloak"
+    }
+  },
+  "method": [
+    "B0 HTTPS discovery only through private lab. Stop on untrusted bootstrap.",
+    "B1.1 federation and restart",
+    "B1.2 independent synthetic subjects, email collision/change and supported external mapping",
+    "B1.3 static tokens and renew, effective AT and RT settings, read-only client and issuer separation",
+    "B1.4 group and peer, logout/block",
+    "B1.5 cascade confirmation and durable pending deny. No full V."
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "stage": "IAM-V1-QUALIFICATION-R",
+  "revision": "qr1",
+  "track": "C",
+  "arm": "A6-SINGLE",
+  "version": "0.38.4",
+  "edition": "OSS / single instance",
+  "release": {
+    "A6": {
+      "latest_public": "v0.38.4",
+      "released_utc": "2026-12-15T16:21:33Z",
+      "commit": "92871be3c3bd478d9e6e003acfe079aeb2750813",
+      "release": "https://github.com/sebadob/rauthy/releases/tag/v0.38.4"
+    }
+  },
+  "scope": "Targeted resolution of historical blockers; no full V02–V19 until separately approved",
+  "authority": "Local disposable D0 only. No external account, paid work, public route, production grant or provider modification.",
+  "mode": "HOLD_DOCUMENTARY_FIRST",
+  "old_status": "HOLD",
+  "inputs_commit": "7b7eeab1d2331068687e367947361e8dd4a5a1d7",
+  "oracle": "iam-v1/CASES.json + iam-00/CASES.json / D0; v1 0.2.0 takes precedence. Union of forward and reverse links.",
+  "fixture": "iam-00/D0.json",
+  "policy": {
+    "requirements_unchanged": true,
+    "at_s": 300,
+    "rt_idle_s": 604800,
+    "rt_rotation": "strict_zero_reuse_public_mcp",
+    "resources_per_grant": 1,
+    "external_mcp_resources": 1,
+    "static_registration": true,
+    "ordinary_app_logout_disconnects_agents": false,
+    "read_only": true,
+    "paid": false,
+    "external": false,
+    "production": false,
+    "own_disposable_d0_only": true,
+    "approval_for_full_B_C_required": true,
+    "system_clock_change": false,
+    "no_unsupported_provider_modification": true
+  },
+  "budget": {
+    "vcpu": 4,
+    "ram_mib": 4096,
+    "disk_gib": 20,
+    "scope": "whole local stack, one arm at a time",
+    "long_runtime_separate_approval": true
+  },
+  "selection": "First complete valid series on frozen inputs, or first proven mandatory failure, superseding no earlier failure. Retain every attempt. Technical retry only after recorded changed prerequisite or harness correction. No pooling.",
+  "stop": "Stop at mandatory incompatibility, loss of isolation, budget overrun or external side effect. Unavailable proof BLOCKED. No V01/V20 or long timing.",
+  "config_source": "Один узел, CONSENT_ENABLE=true, allowed_resources=[A], default_aud=[], REFRESH_TOKEN_GRACE_TIME=0s, REFRESH_TOKEN_LIFETIME=7d как целевое значение. Без ослабления сетевой политики.",
+  "admission": "C0 DOCUMENTARY INCOMPATIBLE / NO GO",
+  "reason": "Accepted syntactically valid narrow request cannot constrain issued scopes for unchanged wider grant. C1 NOT RUN.",
+  "runtime_frozen": false,
+  "images": {
+    "registry_only": "A6"
+  },
+  "nominal_time_s": {
+    "AT": 300,
+    "configured_RT": 604800,
+    "exp_minus_iat": 605100,
+    "nbf_minus_iat_default": 150,
+    "possible_offset_unverified": 604500
+  }
+}

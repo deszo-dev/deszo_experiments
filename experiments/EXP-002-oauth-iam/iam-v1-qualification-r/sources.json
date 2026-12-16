@@ -1,0 +1,2222 @@
+{
+  "stage": "IAM-V1-QUALIFICATION-R",
+  "checked_utc": "2026-12-16T08:28:20+00:00",
+  "plan_commit": "7b7eeab1d2331068687e367947361e8dd4a5a1d7",
+  "baseline": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+  "inputs": {
+    "reports/IAM-V1-QUALIFICATION-R-draft.md": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "ef8bcc69c2bf2d053d7468e9122d7e013c346172",
+      "sha256": "a983c7ae8cc918b18b19abd0c3ccb1a4dbd9c9f859e5f917ae9758906f98f211"
+    },
+    "reports/IAM-V1-RESCREEN.md": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "121406cddcaea8069a39cee811d403c06e0bd75a",
+      "sha256": "c61f72f61118a411cd4fc88a8cddebe18ef729277a3ef575e0d0f7c8017375ce"
+    },
+    "iam-v1/profile.json": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "8294052d81ca002de8a4009c09225014fda8d54c",
+      "sha256": "a47f6320e7cf3d01ee42a00ded5bc1167805d5b5ea3d666cc284484f044d8d32"
+    },
+    "iam-v1/CASES.json": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "66a5495aa1c3a28bd99b4e81c91505b7311edca3",
+      "sha256": "fde02406b4dd67e3ac05d60cc94377b1bedcec9f8c3e92af3a5c3f25d452162d"
+    },
+    "iam-v1-rescreen/ARMS.json": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "6c1f510ee42a4d4073338b3fe7c513a3681ee6ef",
+      "sha256": "31f7f57c8cb9e4130e3bc2ba80da0efc022c9077334bf5067fb8e6c83c1ca200"
+    },
+    "iam-v1-rescreen/SELECTION.md": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "2d05d7145d4ac6dd09c7745e6b19f6b30fdc94b8",
+      "sha256": "ddb1c967746a8a5f1472e2e8c9cae246e43ffb290f0062d9337af8deab0ef772"
+    },
+    "iam-v1-rescreen/SOURCES.json": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "9faa5f5f3df236626155a6c0d30c2fe6a46962b0",
+      "sha256": "ebe4299f05f56e37cdacd203c2805cc4207a214dfa1af33f2b341a4044b157e7"
+    },
+    "iam-v1-qualification-r/SCOPE.json": {
+      "commit": "7b7eeab1d2331068687e367947361e8dd4a5a1d7",
+      "git_blob": "1c54dd48147026ff065a834a354a421de6b3261d",
+      "sha256": "4a232bde8666752f7051eecb5c088d3048f58ff68731134995211307e750c394"
+    },
+    "reports/IAM-V1-QUALIFICATION-R-plan.md": {
+      "commit": "7b7eeab1d2331068687e367947361e8dd4a5a1d7",
+      "git_blob": "1c5fe0690e292f36db8867fa1a0875cda4a8fab2",
+      "sha256": "55da08afc07457a46dad643dc8edf7b5fd4aa4c9ed621f053d227512dff9c7c4"
+    },
+    "iam-00/CASES.json": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "503bfd9bb81c9cad90d1d7703862ffdee6ee60f7",
+      "sha256": "4207dccc527f501a906d738014adb4555b2b099e1da3bc4e8b7b05eeb7d16c4c"
+    },
+    "iam-00/D0.json": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "97c64fda3b5cbb978626bd177582cf69cd391289",
+      "sha256": "45bf45f0a389eedf68403305f4fa0623fbd0a181080254cf2ff6d62425913ee3"
+    },
+    "iam-v1/PROFILE.md": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "98754e83b97b1bfe36655fd31bd7b2d5305c4149",
+      "sha256": "780b49cbf53a2355e66d9fd0a41c3feac1318cfd6e2868b4117d1468abe6db5e"
+    },
+    "PROTOCOL.md": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "a91bd28b16b3340a15fdc110e2aa6ce0c59f63ea",
+      "sha256": "c1202fff5e4db146982629052a684e207d3107f77ba4ae3ef8cfb47be3e0d407"
+    },
+    "iam-01/profile.json": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "00ae53651fb7c1967b97e6719a433ab48b37cc6b",
+      "sha256": "62a035ceb05a830bb001b6c3e8efb599ae76f3009c455797dc7889acc15ba13d"
+    },
+    "iam-01/images.json": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "3788961b5e72510139bca9a880658cd634c7b346",
+      "sha256": "40617ed2e7d95f2942224385976e1f3287f64837a2df0b5febcc1cc3533d28db"
+    },
+    "iam-02s/requirements.txt": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "001ebf2452b14b338ce727679549fede3feb2d26",
+      "sha256": "e8b3bfb7dce797706dfddd96aba249d646e3e924ff49534c8159daf6424f6155"
+    },
+    "iam-01r/recheck.py": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "c3711826c7bd8e3cbe7990cf1895e59d481b9484",
+      "sha256": "bb3457042d6875eef089b91618ed7b459dab5701a472f09a777f7f38d4f66a80"
+    },
+    "iam-v1-qualification/images.json": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "6c51f5dafde9153e403a22a12399b53b8d2c9422",
+      "sha256": "6b0ea80d312d038a09ee38bc029d55e27c441b989f3741cc7d4ca11f6766ac6a"
+    },
+    "iam-v1-qualification/profile.json": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "68de171fe7b7263b55115e40d3f0caab5e18d5ff",
+      "sha256": "a375c173bc0da8fb3f930686b2e6c044dbb4cf7e1cc21a167a3a8c9502c8fd26"
+    },
+    "iam-v1-rescreen/verify.py": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "671a6e8bd5a415e12b088ce49d8633f864824108",
+      "sha256": "b7f4c2edf5357faf2120a4c1088008745e59379a60cc1fcd3d6e71b789364396"
+    },
+    "iam-v1-rescreen/SCREENING.csv": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "da1fe1ffe752f982faee5efe2f8156057dddef5b",
+      "sha256": "17ef13f01810e997453c63ef96b5a999b0737e7b246877e9ea1ad24e9f00bcca"
+    },
+    "iam-v1-rescreen/V1-COVERAGE.csv": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "b2511626b9ae30a0cd842bdfd8238440c0edab5c",
+      "sha256": "9f44e7098f2083b12d8a0611831d33b25e8c7df3d0116a897f7159e32ee1a93a"
+    },
+    "iam-v1-rescreen/LEGACY-COVERAGE.csv": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "4fd99dd25c39712f556a3e754ea701ff5406150d",
+      "sha256": "8ff174b8d218fdf2d5068a6816133dda3eaa5a35852c02108c0200031a863a43"
+    },
+    "iam-v1-rescreen/HISTORICAL-MAP.csv": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "4ac819b729281a1342498c51afdd3aa48774670a",
+      "sha256": "6e2d0a829670929a6ec6def8d67ce62f3b8f2d2d702549e18ecf5dc7cd9df939"
+    },
+    "reports/IAM-01R.md": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "ac2500d8e4c66f6f739cd4dc5c63514258855b19",
+      "sha256": "1716d562c1b0990b05ecab2ce48dcd3d2515ce76b6d82e629c24a66a21b1438e"
+    },
+    "reports/IAM-02.md": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "d0a7df3d146ade2482c1ae7612f0697aa277fa55",
+      "sha256": "e3771cdd3b988e68fcc0721855f94972a289a34cba5f092b9646745f121db9b3"
+    },
+    "reports/IAM-02R.md": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "36704c11e693b48439d6674cfe43ec4e4b25ff01",
+      "sha256": "b739647f809b82d2dcc0cd52870fb3e7af91a2cfbdf68b7a3657659985e5f284"
+    },
+    "reports/IAM-SEC-FINAL.md": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "8e29c439be97043eae8080975569ef66df880032",
+      "sha256": "ac4f2facd09fe0a329581af51e2389819da9724e57cb043e342a5da48e4c7838"
+    },
+    "reports/IAM-KEYCLOAK-FINAL.md": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "c8e777157f52be9b18071670565a563fe6225f95",
+      "sha256": "7e7178a63ca56e9d31c1a89f57c9d0942944f021f775b9a5015570456cdcaffa"
+    },
+    "reports/IAM-V1-QUALIFICATION.md": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "a51f3e6b9fb242f9fb3bbed09b9f36d8b43fb7c6",
+      "sha256": "e328d3ac0e69efe524968a66c394ea438304ad0e4cf485ed37e5fec2fbc1a7cf"
+    },
+    "reports/IAM-V1-QUALIFICATION-review.md": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "87a0f23f4a5cd7e66621889708d154f778b0b2c6",
+      "sha256": "9b8363f3c75f6cf57eb723c1e9c679d77f92c4999c3850f81ea813a318845773"
+    },
+    "harness/checks.py": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "f72e2e398eba5614e1774f732e2967a85ec52215",
+      "sha256": "c439645c151d61bd76b8e106fa77a1d2b914da11f757429f8b5a1712ebfd3f3f"
+    },
+    "harness/identity.py": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "d99314b08ba613ddcda97298abbeabaeba761349",
+      "sha256": "fa9d79039b699d468caf30a48e5795bdfeb46e10de700b8543b2aefb95d0fd2e"
+    },
+    "harness/lab.py": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "7235e28b8ddbb46ec8d0ee8d1f0486ff42a9be24",
+      "sha256": "0dd03d6125b3212e2c706e949edd231d66ea5dba114da6724d0b9890ac5187a8"
+    },
+    "harness/providers.py": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "98c269fac6dd7550048c350c31d0b395f42b96a8",
+      "sha256": "0f0d54e64bff892ac7059a4ecd3a0d811eb72718ba0a3c9a7fed436316507e6e"
+    },
+    "harness/resource.py": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "946fb5f4e090ccb122dfc06e5bec3fbaa1b7259b",
+      "sha256": "d0bd6384de0a571d8a03c4b745c26656e00bb4b391dad19ed5a95a141620cde2"
+    },
+    "harness/run.py": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "8848b833d01181c96b3dcb8a37b1e9456c3af348",
+      "sha256": "e4300fa1b335f406e0f6fa30e4bfd385b43dadc8979d48cbfb53037bccf83c1f"
+    },
+    "harness/scenarios.py": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "1ea100c7a72c79c8076f5466bd3234144f671f1c",
+      "sha256": "73fabfe62cfcc147e53084b321907088e9d911ac8bef33ce939e9386b225049e"
+    },
+    "harness/setup_clients.py": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "42a1a257e8d58afeee58af7da34243ddfdb4c348",
+      "sha256": "66428491ec2ab16b29cae13948b9290fcc9dadda6305d9a59eb394d31e69aab3"
+    },
+    "iam-02/experiment.py": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "4d417307066c61d451edc19e7c0c15de6a93d216",
+      "sha256": "b7e3df74185349ebe1e4118dc4056070b85339850ac34fc99ba8cc69eddc3a49"
+    },
+    "iam-02/probes.py": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "dbafb86188edb13fc65501d64f261010faf09136",
+      "sha256": "08e8b18ceb2c73c7150d9eb9edbea0ed4c2e172149c61dfb89dd07a46131689f"
+    },
+    "iam-02/stack.py": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "04e136c6b44c6b6886f4341b6d457bbe97b4e771",
+      "sha256": "ca1fba6497c65e9b71c504b0afd51424483c5ebbfcd76da690a9b7b4a104cc52"
+    },
+    "iam-02/transport.py": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "b2e04254e28faa7095f1195c6fbe4a95d2f2260c",
+      "sha256": "086ec3d72355ef3060c654c1076845f1b9849811f3f26116a1c1ae40c4f4ef06"
+    },
+    "iam-02s/controls_s.py": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "461d6ae1797ced5aec63493272292cbdfe9f722a",
+      "sha256": "fc0f946d0c3d47ce19083089b355d6674a6019a17e142639c4855a14a1f3a717"
+    },
+    "iam-02s/gateway_s.py": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "f610756434fe48215cecf227ceb34a4a784a8906",
+      "sha256": "8e04f893a08376cbc0b619cca41b26b8109ec4dbdaf5f66a6c881576e2a61ca0"
+    },
+    "iam-02s/grants_s.py": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "24c400745924b14158984d830dbc18a3927456a1",
+      "sha256": "7b1657b2b2d7cc0b27013d849dadb3cfe25e484ae95daa2e6580d12887cb31c5"
+    },
+    "iam-02s/ledger_s.py": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "98856c8c948eef4b6ead9f65b58c19055ecae58f",
+      "sha256": "560bfc4744241380f3c5d72db371cf34eaf88b2b0658da265b25e16e6d357232"
+    },
+    "iam-02s/sdk_check.py": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "88bcb2215d8b94f2b25dabb9c3d7558719dfde84",
+      "sha256": "1d053787300204e6954321c1929065a6e08d74faf15a64c11169eb85808c0632"
+    },
+    "iam-02s/security.py": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "c87033ff28fcea46406cee74146bd59c549391c3",
+      "sha256": "15f4558f74fb858f3457db95e69e4650ce90cfa38352a6e4d73d433952e46f73"
+    },
+    "iam-v1-qualification/accounts.py": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "e9083a608162503a81a0b9f64c97993ccf7e1923",
+      "sha256": "5dd813f3e4f88a2700c2cac4279b0705a6d3a64a704fe05e227f08ea1d8d6d86"
+    },
+    "iam-v1-qualification/controls_v1.py": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "7a796b1772827658cb84051b76e33d04f4e47ab5",
+      "sha256": "1d6cecaa12d323a3cab69693133abde0e56a25562c88e712b4614a9f52351f15"
+    },
+    "iam-v1-qualification/model_checks.py": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "e84cf046e269e86ae72c51e0e1157d9bb5412944",
+      "sha256": "fcf5fe9f3063b59da1bdda8bb5fdd54418e23a919efb4c07440e6a335a7177c3"
+    },
+    "iam-v1-qualification/provider_v1.py": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "c29e7b11cadcb3cc53b6e2286815de6fea068824",
+      "sha256": "80609333bbc03b0738ff1571816c918ff3815babd656f5d09843ccc57af9d48e"
+    },
+    "iam-v1-qualification/read_gateway.py": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "9cdab432d44a98a26427f7e5d0e9c31fccfa523b",
+      "sha256": "f70a843691159850e97fd77003219cffdf4c94c3e3c92f09088d7b2b58f12296"
+    },
+    "iam-v1-qualification/run.py": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "3d39655935c34c6174b40f1d2a7b6bd635b51dfa",
+      "sha256": "ce6c5bbd89a94a35906426c384c157aa81acfe494dbd18bb752d965aef54a5e5"
+    },
+    "iam-v1-qualification/sdk_login.py": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "a48ec47ad0a041ed24cd1bc21325faf58788dea8",
+      "sha256": "8e91be5f11ac5c0923f91071bec48afff69b135d66dce314066d1612c8c13773"
+    },
+    "iam-v1-qualification/test_client.py": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "9ae3d0514ff764dad6cb2ba4847b53e5c2527d84",
+      "sha256": "f77f4cd6bdf7f76638f06aaef82f1f94ddfb882fc367b90377026bb1de56ec5e"
+    },
+    "iam-v1-qualification/test_local.py": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "1b8fd123ab59fd7fc24eadb4ce6be7357f90e433",
+      "sha256": "bd0e86674c1888db2559823a233266f033082f27e8d65d626cd5a78320c6b30a"
+    },
+    "iam-v1-qualification/verify.py": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "33afa0177d3f9ee4fa1f268d73c4077a07cf8c16",
+      "sha256": "62099a76c3ccd9ff1df11def8245e521a4d60ac03ad86427a55de4d93d3d659c"
+    },
+    "runs/iamr-a6-39b201e344/manifest.json": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "a84aa557646635510e66ca415b8da05d3baf8a24",
+      "sha256": "1365cd41fc8ec9549da70e4fe2d962f156bc3fe3f11cabee8698f2c44758b048"
+    },
+    "runs/iamr-a6-39b201e344/cases.json": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "759e1eba6feedee7455c1d9535a72f5ead6234be",
+      "sha256": "f798467670d38d7a3122a0e5597fdf23cb908ad99f2ff08ec0d8e59fb095bbfe"
+    },
+    "runs/iamr-a6-6a3dca6d70/manifest.json": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "4adc0cdf39ea7898696fecba178b24b554ed63ea",
+      "sha256": "d121a3c5eace61c1de863de832bbec173f8e38d19d4eed5b49730daa551a4051"
+    },
+    "runs/iamr-a6-6a3dca6d70/cases.json": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "4153a343c61fc144ed4fee0cdb33bd403cf64595",
+      "sha256": "bd17ed70720d4c3c55b612ad21bcc9175418fd2ce5adf463d11bdae25c66dc2a"
+    },
+    "runs/iam01-a9-7fcd70539f/manifest.json": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "6292f2a4d2286a67a0aa527735a8165c1ecc8caf",
+      "sha256": "8e2a00107c9c1e0d18b7567ee945c5921486f74e858e78c41a2891ebce9d3abc"
+    },
+    "runs/iam01-a9-7fcd70539f/cases.json": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "f12d4195a58a3e46a15e74523638103184fdf354",
+      "sha256": "1a20bdaf2b8bdf96ed2f16b501572e2598ab08d1f14dc78884575637c31b81db"
+    },
+    "runs/iam01-a9-ea22e34185/manifest.json": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "935bf04c100dc519ecd769ee57251ca93c9ccd16",
+      "sha256": "36e1e9225e19c48527a87f4fc6263b5de1d2091d7252c146886a7aa38e2fc9ac"
+    },
+    "runs/iam01-a9-ea22e34185/cases.json": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "f12d4195a58a3e46a15e74523638103184fdf354",
+      "sha256": "1a20bdaf2b8bdf96ed2f16b501572e2598ab08d1f14dc78884575637c31b81db"
+    },
+    "runs/iamv1q-resource-8dadd5d3e9/manifest.json": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "26423104d460d5d536a580e2becb801525e3c439",
+      "sha256": "cc58eb601fcf07c7afc3357a48488094b6abea060d9140ed6ee0f0a31cc961b6"
+    },
+    "runs/iamv1q-resource-8dadd5d3e9/cases.json": {
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+      "git_blob": "d9d50e680690ecaf74226edf454ef71d7725c676",
+      "sha256": "5314165e8a0bae014e995437fca6b153c416800eceac19c5108a4d30f14e9b94"
+    }
+  },
+  "integrity": {
+    "command": "python -B iam-v1-rescreen/verify.py",
+    "exit_code": 0,
+    "output": "Verified 172 inputs, 1010 raw observations (43 FAIL), 11 candidates, 16 configurations,\r\n144 S, 320 V and 1008 legacy mappings. No runtime results or independent review.",
+    "limit": "Archive consistency only. Not security or runtime review."
+  },
+  "previous_attempt_inputs": {
+    "iamr-a6-39b201e344": {
+      "harness_commit": "bc6ee338aa94b771d27651a9d8cba8f2c3d45f1b",
+      "verified": {
+        "harness/checks.py": true,
+        "harness/identity.py": true,
+        "harness/lab.py": true,
+        "harness/providers.py": true,
+        "harness/resource.py": true,
+        "harness/run.py": true,
+        "harness/scenarios.py": true,
+        "harness/setup_clients.py": true,
+        "iam-00/CASES.json": true,
+        "iam-00/D0.json": true,
+        "iam-01/images.json": true,
+        "iam-01/profile.json": true,
+        "PROTOCOL.md": true,
+        "iam-01r/recheck.py": true,
+        "iam-02/experiment.py": true,
+        "iam-02/probes.py": true,
+        "iam-02/stack.py": true,
+        "iam-02/transport.py": true
+      }
+    },
+    "iamr-a6-6a3dca6d70": {
+      "harness_commit": "bc6ee338aa94b771d27651a9d8cba8f2c3d45f1b",
+      "verified": {
+        "harness/checks.py": true,
+        "harness/identity.py": true,
+        "harness/lab.py": true,
+        "harness/providers.py": true,
+        "harness/resource.py": true,
+        "harness/run.py": true,
+        "harness/scenarios.py": true,
+        "harness/setup_clients.py": true,
+        "iam-00/CASES.json": true,
+        "iam-00/D0.json": true,
+        "iam-01/images.json": true,
+        "iam-01/profile.json": true,
+        "PROTOCOL.md": true,
+        "iam-01r/recheck.py": true,
+        "iam-02/experiment.py": true,
+        "iam-02/probes.py": true,
+        "iam-02/stack.py": true,
+        "iam-02/transport.py": true
+      }
+    }
+  },
+  "public_documents": {
+    "standard-chat": {
+      "url": "https://developers.openai.com/plugins/build/auth",
+      "retrieved": "2026-12-16T08:23:17+00:00",
+      "previous_sha256": "a621622f2376e8ca5c69fef1237d1de89ce4168489c3a42a30bf9f0349fac16c",
+      "status": 200,
+      "sha256": "7bbce963d66a6b6575a146fe238e3a701f435b8a75533df889eeb6dcf886067d",
+      "same_bytes": false,
+      "same_cleaned_text": true
+    },
+    "standard-codex-mcp": {
+      "url": "https://developers.openai.com/codex/mcp/",
+      "retrieved": "2026-12-16T08:23:17+00:00",
+      "previous_sha256": "eb4e89109b1082235a534ef03a3830468977d349c1636ae4d7d8cd6de7e0eff5",
+      "status": 200,
+      "sha256": "1cd1c8b490ebdccfbbe2a16f1d19384ee29faf3f9087e2af01df554306a4ac23",
+      "same_bytes": false,
+      "same_cleaned_text": true
+    },
+    "standard-mcp": {
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization",
+      "retrieved": "2026-12-16T08:23:17+00:00",
+      "previous_sha256": "1a1e6ebc301b01701c5f320f15204f945bf55b693b90cf224a3a109a041a6201",
+      "status": 200,
+      "sha256": "1a1e6ebc301b01701c5f320f15204f945bf55b693b90cf224a3a109a041a6201",
+      "same_bytes": true
+    },
+    "standard-mcp-latest": {
+      "url": "https://modelcontextprotocol.io/specification/latest/basic/authorization",
+      "retrieved": "2026-12-16T08:23:17+00:00",
+      "previous_sha256": "1a1e6ebc301b01701c5f320f15204f945bf55b693b90cf224a3a109a041a6201",
+      "status": 200,
+      "sha256": "1a1e6ebc301b01701c5f320f15204f945bf55b693b90cf224a3a109a041a6201",
+      "same_bytes": true
+    },
+    "standard-oidc": {
+      "url": "https://openid.net/specs/openid-connect-core-1_0.html",
+      "retrieved": "2026-12-16T08:23:17+00:00",
+      "previous_sha256": "4d016752a645e8a3c259baa4173b5a90cb6c82898ce868fc8444adde262a5aed",
+      "status": 200,
+      "sha256": "4d016752a645e8a3c259baa4173b5a90cb6c82898ce868fc8444adde262a5aed",
+      "same_bytes": true
+    },
+    "standard-oidc-discovery": {
+      "url": "https://openid.net/specs/openid-connect-discovery-1_0.html",
+      "retrieved": "2026-12-16T08:23:17+00:00",
+      "previous_sha256": "0401a07b35de50e914e195aa2c3c64cc4f6542464381c885d24a2623fbf75ec2",
+      "status": 200,
+      "sha256": "0401a07b35de50e914e195aa2c3c64cc4f6542464381c885d24a2623fbf75ec2",
+      "same_bytes": true
+    },
+    "standard-draft-current": {
+      "url": "https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/",
+      "retrieved": "2026-12-16T08:23:19+00:00",
+      "previous_sha256": "2de9c9633160386fb58bde5c45f7da37123c13a784059bfb486a55f803e274a3",
+      "status": 200,
+      "sha256": "af43d888e65c2093829321154b16741bf6f7bdcbc0db21a61528335701ada673",
+      "same_bytes": false,
+      "same_cleaned_text": true
+    },
+    "standard-draft": {
+      "url": "https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-18",
+      "retrieved": "2026-12-16T08:23:20+00:00",
+      "previous_sha256": "4bfc099d679bb581b6bc59690f636330e057de140e38e43ce0937bb0d9ad6672",
+      "status": 200,
+      "sha256": "ca7b3fc4572e45f515936eca16afa340f93267988f01a5fc246f14121d7daf31",
+      "same_bytes": false,
+      "same_cleaned_text": true
+    },
+    "standard-rfc6749": {
+      "url": "https://www.rfc-editor.org/rfc/rfc6749.html",
+      "retrieved": "2026-12-16T08:23:23+00:00",
+      "previous_sha256": "535362fa3b4ca668d4734c244c6ed8c811f2ccd7ea1612a4201e5d8922a74b4e",
+      "status": 200,
+      "sha256": "535362fa3b4ca668d4734c244c6ed8c811f2ccd7ea1612a4201e5d8922a74b4e",
+      "same_bytes": true
+    },
+    "standard-rfc6750": {
+      "url": "https://www.rfc-editor.org/rfc/rfc6750.html",
+      "retrieved": "2026-12-16T08:23:24+00:00",
+      "previous_sha256": "c458bb43ff32efb811466120efdec411010cdde537e59948342240a32dcd5a1c",
+      "status": 200,
+      "sha256": "c458bb43ff32efb811466120efdec411010cdde537e59948342240a32dcd5a1c",
+      "same_bytes": true
+    },
+    "standard-rfc7009": {
+      "url": "https://www.rfc-editor.org/rfc/rfc7009.html",
+      "retrieved": "2026-12-16T08:23:25+00:00",
+      "previous_sha256": "af01723527d58beb02d56c236d4cec1e9b702da239e9a91920e9ecc839c01d8f",
+      "status": 200,
+      "sha256": "af01723527d58beb02d56c236d4cec1e9b702da239e9a91920e9ecc839c01d8f",
+      "same_bytes": true
+    },
+    "standard-rfc7636": {
+      "url": "https://www.rfc-editor.org/rfc/rfc7636.html",
+      "retrieved": "2026-12-16T08:25:39+00:00",
+      "previous_sha256": "1dd39bd17081e0ed18c2cf304b87c79061c51e505d2ff5e12ffbd0d182fe5b20",
+      "status": 200,
+      "sha256": "1dd39bd17081e0ed18c2cf304b87c79061c51e505d2ff5e12ffbd0d182fe5b20",
+      "same_bytes": true
+    },
+    "standard-rfc8252": {
+      "url": "https://www.rfc-editor.org/rfc/rfc8252.html",
+      "retrieved": "2026-12-16T08:23:27+00:00",
+      "previous_sha256": "fdda8f9e27f3bb4bb119742f4752df5bdfa9f8d9d3a6595ea0c3f581e13bfc79",
+      "status": 200,
+      "sha256": "fdda8f9e27f3bb4bb119742f4752df5bdfa9f8d9d3a6595ea0c3f581e13bfc79",
+      "same_bytes": true
+    },
+    "standard-rfc8414": {
+      "url": "https://www.rfc-editor.org/rfc/rfc8414.html",
+      "retrieved": "2026-12-16T08:23:28+00:00",
+      "previous_sha256": "05083c732395b4499316f5d030f2f86cc203f9ac8a455af7efb3f27a29b57697",
+      "status": 200,
+      "sha256": "05083c732395b4499316f5d030f2f86cc203f9ac8a455af7efb3f27a29b57697",
+      "same_bytes": true
+    },
+    "standard-rfc8707": {
+      "url": "https://www.rfc-editor.org/rfc/rfc8707.html",
+      "retrieved": "2026-12-16T08:23:28+00:00",
+      "previous_sha256": "d085d9b8e5665995a3c9702ffb1458ac93c51855624f1109e2c81e467f3e82dd",
+      "status": 200,
+      "sha256": "d085d9b8e5665995a3c9702ffb1458ac93c51855624f1109e2c81e467f3e82dd",
+      "same_bytes": true
+    },
+    "standard-rfc8725": {
+      "url": "https://www.rfc-editor.org/rfc/rfc8725.html",
+      "retrieved": "2026-12-16T08:23:31+00:00",
+      "previous_sha256": "7f93df8a106c14e2c9394bd3fc12a488266477c89a1fe2f9182cf0bdb02d7ce0",
+      "status": 200,
+      "sha256": "7f93df8a106c14e2c9394bd3fc12a488266477c89a1fe2f9182cf0bdb02d7ce0",
+      "same_bytes": true
+    },
+    "standard-rfc9207": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9207.html",
+      "retrieved": "2026-12-16T08:23:31+00:00",
+      "previous_sha256": "482fca2e2591ac8b30566f952112bfb19887f186c5140251ccd4948a64a3be85",
+      "status": 200,
+      "sha256": "482fca2e2591ac8b30566f952112bfb19887f186c5140251ccd4948a64a3be85",
+      "same_bytes": true
+    },
+    "standard-rfc9700": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9700.html",
+      "retrieved": "2026-12-16T08:23:33+00:00",
+      "previous_sha256": "c00e2234fcd79581bc29669c60d693afaa42f67d9205bddee848f757ae975419",
+      "status": 200,
+      "sha256": "c00e2234fcd79581bc29669c60d693afaa42f67d9205bddee848f757ae975419",
+      "same_bytes": true
+    },
+    "standard-rfc9728": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9728.html",
+      "retrieved": "2026-12-16T08:23:33+00:00",
+      "previous_sha256": "e395d326c517f89bd926930defb1b4bbd2ea2d5203b692ab582ae457846f700e",
+      "status": 200,
+      "sha256": "e395d326c517f89bd926930defb1b4bbd2ea2d5203b692ab582ae457846f700e",
+      "same_bytes": true
+    },
+    "A1-release": {
+      "url": "https://api.github.com/repos/keycloak/keycloak/releases/latest",
+      "retrieved": "2026-12-16T08:23:35+00:00",
+      "previous_sha256": "6c431d218aab23edc9daf4d61509f331f51ecebf1535f85f7578b9572cb454bd",
+      "status": 200,
+      "sha256": "04ff484f7acb761995f021409fd46e949e0419922494f1089768e683b7e9ad04",
+      "same_bytes": false,
+      "observed_tag": "26.8.3",
+      "published": "2026-12-15T15:53:20Z"
+    },
+    "A1-adv": {
+      "url": "https://api.github.com/repos/keycloak/keycloak/security-advisories?per_page=100",
+      "retrieved": "2026-12-16T08:23:36+00:00",
+      "previous_sha256": "8a7187064c12529063f02f867c13250e552556f21b6986c9e66fdaaf8621208b",
+      "status": 200,
+      "sha256": "8a7187064c12529063f02f867c13250e552556f21b6986c9e66fdaaf8621208b",
+      "same_bytes": true,
+      "public_count": 84,
+      "new_ids": []
+    },
+    "A9-release": {
+      "url": "https://api.github.com/repos/AuthPlane/authserver/releases/latest",
+      "retrieved": "2026-12-16T08:23:36+00:00",
+      "previous_sha256": "cfbe243b3ab9bb82ec349e5f339e03263e139ac4d8c97c37fcc89010dd306f96",
+      "status": 200,
+      "sha256": "cfbe243b3ab9bb82ec349e5f339e03263e139ac4d8c97c37fcc89010dd306f96",
+      "same_bytes": true,
+      "observed_tag": "v0.2.5",
+      "published": "2026-12-14T21:14:44Z"
+    },
+    "A9-adv": {
+      "url": "https://api.github.com/repos/AuthPlane/authserver/security-advisories?per_page=100",
+      "retrieved": "2026-12-16T08:23:36+00:00",
+      "previous_sha256": "7afa5487c5eb82aa05d53191e74aee6ce559010ad6d183d6277fe45e3b22dcfc",
+      "status": 200,
+      "sha256": "7afa5487c5eb82aa05d53191e74aee6ce559010ad6d183d6277fe45e3b22dcfc",
+      "same_bytes": true,
+      "public_count": 3,
+      "new_ids": []
+    },
+    "A6-release": {
+      "url": "https://api.github.com/repos/sebadob/rauthy/releases/latest",
+      "retrieved": "2026-12-16T08:23:37+00:00",
+      "previous_sha256": "ea74825fbb20dfe8e9b5fbbe7ddd75c50e49608093e8e0c8baddc79aafbcf1f2",
+      "status": 200,
+      "sha256": "ea74825fbb20dfe8e9b5fbbe7ddd75c50e49608093e8e0c8baddc79aafbcf1f2",
+      "same_bytes": true,
+      "observed_tag": "v0.38.4",
+      "published": "2026-12-15T16:21:33Z"
+    },
+    "A6-adv": {
+      "url": "https://api.github.com/repos/sebadob/rauthy/security-advisories?per_page=100",
+      "retrieved": "2026-12-16T08:23:38+00:00",
+      "previous_sha256": "654566c676adc19780439708b186f139d9b830cfbc234b1aaa03d2a5777c8a22",
+      "status": 200,
+      "sha256": "654566c676adc19780439708b186f139d9b830cfbc234b1aaa03d2a5777c8a22",
+      "same_bytes": true,
+      "public_count": 16,
+      "new_ids": []
+    },
+    "A1-maint": {
+      "url": "https://www.keycloak.org/security",
+      "retrieved": "2026-12-16T08:23:38+00:00",
+      "previous_sha256": "b8066a4db4764825b828b9a20f34b2f7da3c4c3b90cc2cc5ec9420b97d218831",
+      "status": 200,
+      "sha256": "b8066a4db4764825b828b9a20f34b2f7da3c4c3b90cc2cc5ec9420b97d218831",
+      "same_bytes": true
+    },
+    "A1-notes": {
+      "url": "https://www.keycloak.org/2026/12/keycloak-2683-released",
+      "retrieved": "2026-12-16T08:23:38+00:00",
+      "previous_sha256": "6350a3bfcf8ab9d36c76083b8cb5373d824c280966c5f1be2a3218d310f4d430",
+      "status": 200,
+      "sha256": "6350a3bfcf8ab9d36c76083b8cb5373d824c280966c5f1be2a3218d310f4d430",
+      "same_bytes": true
+    },
+    "A1-d1": {
+      "url": "https://www.keycloak.org/securing-apps/mcp-authz-server",
+      "retrieved": "2026-12-16T08:23:38+00:00",
+      "previous_sha256": "3a239897020d1a4ab834949e1df36c80da427c6f9716976258d3b817098366e1",
+      "status": 200,
+      "sha256": "3a239897020d1a4ab834949e1df36c80da427c6f9716976258d3b817098366e1",
+      "same_bytes": true
+    }
+  },
+  "selected_upstream": {
+    "A1-license": {
+      "path": "LICENSE.txt",
+      "commit": "877a59c2b810b774b743818e805d132983803b0c",
+      "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "lines": [
+        [
+          1,
+          45
+        ]
+      ],
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/LICENSE.txt",
+      "deep_link": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/LICENSE.txt#L1-L45",
+      "verified": "2026-12-16T08:28:14+00:00"
+    },
+    "A1-readme": {
+      "path": "README.md",
+      "commit": "877a59c2b810b774b743818e805d132983803b0c",
+      "git_blob": "7fb6e8054e969370aec2e0518be50d2cf06c3947",
+      "sha256": "5a5b61cb4caa1e113cc53fd07794fc8b78cafce254761ab6c690dcfb7355879c",
+      "lines": [
+        [
+          11,
+          18
+        ],
+        [
+          42,
+          47
+        ],
+        [
+          84,
+          87
+        ]
+      ],
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/README.md",
+      "deep_link": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/README.md#L11-L18",
+      "verified": "2026-12-16T08:28:14+00:00"
+    },
+    "A1-policy": {
+      "path": "SECURITY.md",
+      "commit": "877a59c2b810b774b743818e805d132983803b0c",
+      "git_blob": "1ec3ec73a7ae4ce8e727e41380e64538eacbda5d",
+      "sha256": "6cf860dc3da4d560281a5381f7890e03ab070ddeacba2d301b55e49b03effa88",
+      "lines": [
+        [
+          2,
+          11
+        ],
+        [
+          14,
+          21
+        ],
+        [
+          24,
+          32
+        ],
+        [
+          35,
+          66
+        ],
+        [
+          74,
+          77
+        ],
+        [
+          85,
+          88
+        ]
+      ],
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/SECURITY.md",
+      "deep_link": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/SECURITY.md#L2-L11",
+      "verified": "2026-12-16T08:28:14+00:00"
+    },
+    "A6-license": {
+      "path": "LICENSE",
+      "commit": "92871be3c3bd478d9e6e003acfe079aeb2750813",
+      "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "lines": [
+        [
+          1,
+          45
+        ]
+      ],
+      "url": "https://github.com/sebadob/rauthy/blob/92871be3c3bd478d9e6e003acfe079aeb2750813/LICENSE",
+      "deep_link": "https://github.com/sebadob/rauthy/blob/92871be3c3bd478d9e6e003acfe079aeb2750813/LICENSE#L1-L45",
+      "verified": "2026-12-16T08:28:14+00:00"
+    },
+    "A6-readme": {
+      "path": "README.md",
+      "commit": "92871be3c3bd478d9e6e003acfe079aeb2750813",
+      "git_blob": "61190c9e93822d6c7f1238516b87df0f877e7327",
+      "sha256": "caf4290109edc5e1a509267bfa7387d646fbaef3454144e80ccb89d837427895",
+      "lines": [
+        [
+          4,
+          8
+        ],
+        [
+          17,
+          20
+        ],
+        [
+          26,
+          29
+        ],
+        [
+          62,
+          74
+        ],
+        [
+          77,
+          80
+        ],
+        [
+          87,
+          90
+        ],
+        [
+          126,
+          129
+        ],
+        [
+          131,
+          136
+        ],
+        [
+          139,
+          142
+        ],
+        [
+          169,
+          176
+        ],
+        [
+          188,
+          194
+        ],
+        [
+          217,
+          221
+        ],
+        [
+          237,
+          240
+        ],
+        [
+          243,
+          248
+        ]
+      ],
+      "url": "https://github.com/sebadob/rauthy/blob/92871be3c3bd478d9e6e003acfe079aeb2750813/README.md",
+      "deep_link": "https://github.com/sebadob/rauthy/blob/92871be3c3bd478d9e6e003acfe079aeb2750813/README.md#L4-L8",
+      "verified": "2026-12-16T08:28:14+00:00"
+    },
+    "A6-policy": {
+      "path": "SECURITY.md",
+      "commit": "92871be3c3bd478d9e6e003acfe079aeb2750813",
+      "git_blob": "da1453db08b85e46fdf92831446847cec8604d7f",
+      "sha256": "e8ee8ce83fef688d19102e623a4d4fcbacc099e297928eee0bc397cc57934058",
+      "lines": [
+        [
+          11,
+          25
+        ],
+        [
+          32,
+          35
+        ],
+        [
+          43,
+          54
+        ],
+        [
+          56,
+          59
+        ]
+      ],
+      "url": "https://github.com/sebadob/rauthy/blob/92871be3c3bd478d9e6e003acfe079aeb2750813/SECURITY.md",
+      "deep_link": "https://github.com/sebadob/rauthy/blob/92871be3c3bd478d9e6e003acfe079aeb2750813/SECURITY.md#L11-L25",
+      "verified": "2026-12-16T08:28:14+00:00"
+    },
+    "A9-license": {
+      "path": "LICENSE",
+      "commit": "55467ae2db051314cdc78d63b5124eb270881cd2",
+      "git_blob": "dba13ed2ddf783ee8118c6a581dbf75305f816a3",
+      "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6",
+      "lines": [
+        [
+          1,
+          45
+        ]
+      ],
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/LICENSE",
+      "deep_link": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/LICENSE#L1-L45",
+      "verified": "2026-12-16T08:28:14+00:00"
+    },
+    "A9-readme": {
+      "path": "README.md",
+      "commit": "55467ae2db051314cdc78d63b5124eb270881cd2",
+      "git_blob": "831a285ba97de610c3c25533c4ac05765b67dd8d",
+      "sha256": "2a7b8c9a135228f852af4c6a330c07a20b3666faaeabd8ac4d539b1aa062b25a",
+      "lines": [
+        [
+          4,
+          10
+        ],
+        [
+          15,
+          18
+        ],
+        [
+          24,
+          34
+        ],
+        [
+          38,
+          41
+        ],
+        [
+          45,
+          48
+        ],
+        [
+          52,
+          55
+        ],
+        [
+          58,
+          62
+        ],
+        [
+          70,
+          73
+        ],
+        [
+          76,
+          82
+        ],
+        [
+          85,
+          92
+        ],
+        [
+          106,
+          112
+        ],
+        [
+          114,
+          117
+        ],
+        [
+          119,
+          122
+        ],
+        [
+          126,
+          131
+        ]
+      ],
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/README.md",
+      "deep_link": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/README.md#L4-L10",
+      "verified": "2026-12-16T08:28:14+00:00"
+    },
+    "A9-policy": {
+      "path": "SECURITY.md",
+      "commit": "55467ae2db051314cdc78d63b5124eb270881cd2",
+      "git_blob": "86d235495769685bb29da5fcf25add3f910f6026",
+      "sha256": "6c3c1e4e59e50cb477af6a28b6c909af9a231ce746084b21391ea8122acaeed6",
+      "lines": [
+        [
+          2,
+          21
+        ],
+        [
+          34,
+          37
+        ],
+        [
+          56,
+          59
+        ],
+        [
+          62,
+          63
+        ]
+      ],
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/SECURITY.md",
+      "deep_link": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/SECURITY.md#L2-L21",
+      "verified": "2026-12-16T08:28:14+00:00"
+    },
+    "A1-FLAGS": {
+      "path": "common/src/main/java/org/keycloak/common/Profile.java",
+      "commit": "877a59c2b810b774b743818e805d132983803b0c",
+      "git_blob": "02d60d6a78bbbe0ae41d6deef9350419226f2e10",
+      "sha256": "93df273bd9b57b16d68baf26493f995e732d523bb34f18bd6b85162f7884ac68",
+      "lines": [
+        [
+          181,
+          181
+        ],
+        [
+          190,
+          190
+        ],
+        [
+          208,
+          208
+        ]
+      ],
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/common/src/main/java/org/keycloak/common/Profile.java",
+      "deep_link": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/common/src/main/java/org/keycloak/common/Profile.java#L181-L181",
+      "verified": "2026-12-16T08:28:14+00:00"
+    },
+    "A1-MCP": {
+      "path": "docs/guides/securing-apps/mcp-authz-server.adoc",
+      "commit": "877a59c2b810b774b743818e805d132983803b0c",
+      "git_blob": "f734864f598ffe2811500193c946ec832d05740a",
+      "sha256": "e41321b2dc1f87731c8b2f7edc16f96328bcc7c3637c485872f8a00dc6ff28ce",
+      "lines": [
+        [
+          8,
+          15
+        ],
+        [
+          78,
+          85
+        ],
+        [
+          117,
+          135
+        ],
+        [
+          164,
+          174
+        ],
+        [
+          186,
+          197
+        ]
+      ],
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/docs/guides/securing-apps/mcp-authz-server.adoc",
+      "deep_link": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/docs/guides/securing-apps/mcp-authz-server.adoc#L8-L15",
+      "verified": "2026-12-16T08:28:14+00:00"
+    },
+    "A1-TIME": {
+      "path": "docs/documentation/server_admin/topics/sessions/timeouts.adoc",
+      "commit": "877a59c2b810b774b743818e805d132983803b0c",
+      "git_blob": "31b630450edd848654f1c02e6a9287accabc5166",
+      "sha256": "ae5848e4bc2d6e092f0702c95106a551511518e9565b8af383354478f3f07783",
+      "lines": [
+        [
+          14,
+          46
+        ],
+        [
+          62,
+          76
+        ]
+      ],
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/docs/documentation/server_admin/topics/sessions/timeouts.adoc",
+      "deep_link": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/docs/documentation/server_admin/topics/sessions/timeouts.adoc#L14-L46",
+      "verified": "2026-12-16T08:28:14+00:00"
+    },
+    "A1-EXP": {
+      "path": "server-spi-private/src/main/java/org/keycloak/models/utils/SessionExpirationUtils.java",
+      "commit": "877a59c2b810b774b743818e805d132983803b0c",
+      "git_blob": "9e063b48966341c037b5687bc49dcbf33c0ea2e9",
+      "sha256": "f6851b4699f3ad13fe1185db15f90ceb90148305eb40e5224823378b443787ab",
+      "lines": [
+        [
+          43,
+          74
+        ],
+        [
+          77,
+          114
+        ],
+        [
+          127,
+          155
+        ]
+      ],
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/server-spi-private/src/main/java/org/keycloak/models/utils/SessionExpirationUtils.java",
+      "deep_link": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/server-spi-private/src/main/java/org/keycloak/models/utils/SessionExpirationUtils.java#L43-L74",
+      "verified": "2026-12-16T08:28:14+00:00"
+    },
+    "A1-RT": {
+      "path": "services/src/main/java/org/keycloak/protocol/oidc/refresh/DefaultRefreshTokenProvider.java",
+      "commit": "877a59c2b810b774b743818e805d132983803b0c",
+      "git_blob": "63c9eeb0f669b82b66abba23256dbed4e38eedad",
+      "sha256": "5295b437586412c0f0287d9a1e229029e9bfa1c9052983766a2e0a850c9182de",
+      "lines": [
+        [
+          49,
+          76
+        ],
+        [
+          99,
+          136
+        ],
+        [
+          153,
+          173
+        ],
+        [
+          49,
+          66
+        ]
+      ],
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/refresh/DefaultRefreshTokenProvider.java",
+      "deep_link": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/refresh/DefaultRefreshTokenProvider.java#L49-L76",
+      "verified": "2026-12-16T08:28:15+00:00"
+    },
+    "A1-ROT": {
+      "path": "services/src/main/java/org/keycloak/protocol/oidc/refresh/AbstractRefreshTokenProvider.java",
+      "commit": "877a59c2b810b774b743818e805d132983803b0c",
+      "git_blob": "2d00cc5f88e65fb2349da4387b206a3bfaed8e6b",
+      "sha256": "d967b02014c2d718c6f5ffd2f5466155afefc521ad95ac19d6e5821da070558c",
+      "lines": [
+        [
+          65,
+          102
+        ],
+        [
+          145,
+          176
+        ],
+        [
+          234,
+          259
+        ],
+        [
+          298,
+          319
+        ]
+      ],
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/refresh/AbstractRefreshTokenProvider.java",
+      "deep_link": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/refresh/AbstractRefreshTokenProvider.java#L65-L102",
+      "verified": "2026-12-16T08:28:15+00:00"
+    },
+    "A1-TOK": {
+      "path": "services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java",
+      "commit": "877a59c2b810b774b743818e805d132983803b0c",
+      "git_blob": "7119d4b3ca3d2c6d1f6c8f951d3d045577c33329",
+      "sha256": "7ec8b4c1c67f0e7c26acaa2bfc316ae8b69331ed8547a521b5a6fac7fe039c13",
+      "lines": [
+        [
+          130,
+          133
+        ],
+        [
+          715,
+          718
+        ],
+        [
+          1072,
+          1084
+        ],
+        [
+          1160,
+          1165
+        ],
+        [
+          1176,
+          1179
+        ],
+        [
+          1191,
+          1194
+        ],
+        [
+          1221,
+          1224
+        ],
+        [
+          1249,
+          1252
+        ],
+        [
+          1297,
+          1301
+        ],
+        [
+          1325,
+          1328
+        ],
+        [
+          1335,
+          1339
+        ],
+        [
+          1351,
+          1355
+        ],
+        [
+          1358,
+          1361
+        ],
+        [
+          1369,
+          1376
+        ]
+      ],
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java",
+      "deep_link": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java#L130-L133",
+      "verified": "2026-12-16T08:28:15+00:00"
+    },
+    "A1-URI": {
+      "path": "services/src/main/java/org/keycloak/protocol/oidc/utils/RedirectUtils.java",
+      "commit": "877a59c2b810b774b743818e805d132983803b0c",
+      "git_blob": "cbeb8ed1b368cff7155c1e0b4ef2e5a0e0fd2f23",
+      "sha256": "64c2d2ada30a6563e22f816d7b6172c824df304a434981dc31f23094cfb1a548",
+      "lines": [
+        [
+          91,
+          115
+        ],
+        [
+          126,
+          141
+        ]
+      ],
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/utils/RedirectUtils.java",
+      "deep_link": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/utils/RedirectUtils.java#L91-L115",
+      "verified": "2026-12-16T08:28:15+00:00"
+    },
+    "A1-EXCHANGE": {
+      "path": "services/src/main/java/org/keycloak/protocol/oidc/grants/AuthorizationCodeGrantType.java",
+      "commit": "877a59c2b810b774b743818e805d132983803b0c",
+      "git_blob": "9308d05a673fd5d0c73fee2b87737c72e24097d9",
+      "sha256": "ad5929a7f1014f48a6b1fd8b579b705ed064aa58dc30eea13ab61e31378931bf",
+      "lines": [
+        [
+          142,
+          145
+        ],
+        [
+          152,
+          159
+        ]
+      ],
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/grants/AuthorizationCodeGrantType.java",
+      "deep_link": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/grants/AuthorizationCodeGrantType.java#L142-L145",
+      "verified": "2026-12-16T08:28:15+00:00"
+    },
+    "A1-RENEW": {
+      "path": "services/src/main/java/org/keycloak/protocol/oidc/grants/RefreshTokenGrantType.java",
+      "commit": "877a59c2b810b774b743818e805d132983803b0c",
+      "git_blob": "60c561631243b91b562756239092991195520371",
+      "sha256": "1457bff97450aa345773aeaa46374e6bbffc462a21589f49f4606ba12e2723e3",
+      "lines": [
+        [
+          61,
+          92
+        ]
+      ],
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/grants/RefreshTokenGrantType.java",
+      "deep_link": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/grants/RefreshTokenGrantType.java#L61-L92",
+      "verified": "2026-12-16T08:28:15+00:00"
+    },
+    "A1-FEATURE": {
+      "path": "services/src/main/java/org/keycloak/protocol/oidc/resourceindicators/ResourceIndicatorsPostProcessorFactory.java",
+      "commit": "877a59c2b810b774b743818e805d132983803b0c",
+      "git_blob": "455d3ee6527924d643cd13601458408e880116f2",
+      "sha256": "5f6dca0a5b9cfef072b2eb62bc86e350310015f9506857472730fd3cda35c2c6",
+      "lines": [
+        [
+          22,
+          28
+        ]
+      ],
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/resourceindicators/ResourceIndicatorsPostProcessorFactory.java",
+      "deep_link": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/resourceindicators/ResourceIndicatorsPostProcessorFactory.java#L22-L28",
+      "verified": "2026-12-16T08:28:15+00:00"
+    },
+    "A1-RESOURCE": {
+      "path": "services/src/main/java/org/keycloak/protocol/oidc/resourceindicators/ResourceIndicatorsPostProcessor.java",
+      "commit": "877a59c2b810b774b743818e805d132983803b0c",
+      "git_blob": "bbb882e36354cf54bd1151e4cd92053bfadb2696",
+      "sha256": "743ddc9ce3145fbc3dbd40b380e1bcdfad4d7449d4fb43940c01a19570124703",
+      "lines": [
+        [
+          21,
+          53
+        ],
+        [
+          55,
+          74
+        ],
+        [
+          76,
+          111
+        ]
+      ],
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/resourceindicators/ResourceIndicatorsPostProcessor.java",
+      "deep_link": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/resourceindicators/ResourceIndicatorsPostProcessor.java#L21-L53",
+      "verified": "2026-12-16T08:28:15+00:00"
+    },
+    "A1-USER": {
+      "path": "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java",
+      "commit": "877a59c2b810b774b743818e805d132983803b0c",
+      "git_blob": "96805d9fad95995543fb25f179679f81b86040b3",
+      "sha256": "a3538886696f5ca6ce40a0be087f9f7dfcf4a640160c8976adcb5c198acf70e9",
+      "lines": [
+        [
+          16,
+          19
+        ],
+        [
+          68,
+          71
+        ],
+        [
+          92,
+          95
+        ],
+        [
+          112,
+          117
+        ],
+        [
+          144,
+          149
+        ],
+        [
+          151,
+          155
+        ],
+        [
+          167,
+          170
+        ],
+        [
+          173,
+          176
+        ],
+        [
+          206,
+          210
+        ],
+        [
+          252,
+          255
+        ],
+        [
+          549,
+          552
+        ],
+        [
+          573,
+          576
+        ],
+        [
+          666,
+          669
+        ],
+        [
+          673,
+          676
+        ]
+      ],
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/services/resources/admin/UserResource.java",
+      "deep_link": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/services/resources/admin/UserResource.java#L16-L19",
+      "verified": "2026-12-16T08:28:15+00:00"
+    },
+    "A1-REVOKE": {
+      "path": "services/src/main/java/org/keycloak/services/managers/UserConsentManager.java",
+      "commit": "877a59c2b810b774b743818e805d132983803b0c",
+      "git_blob": "6216135673651935e04df5725d45aea19fd2e4c2",
+      "sha256": "94f6652d19df9d4a8dc1d14e537ba72cbe741bb058f82d8ecf651869f6033ed4",
+      "lines": [
+        [
+          48,
+          59
+        ],
+        [
+          94,
+          101
+        ],
+        [
+          147,
+          153
+        ],
+        [
+          48,
+          63
+        ]
+      ],
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/services/managers/UserConsentManager.java",
+      "deep_link": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/services/managers/UserConsentManager.java#L48-L59",
+      "verified": "2026-12-16T08:28:15+00:00"
+    },
+    "A1-OFF": {
+      "path": "services/src/main/java/org/keycloak/services/managers/UserSessionManager.java",
+      "commit": "877a59c2b810b774b743818e805d132983803b0c",
+      "git_blob": "209ba405fcee0634e43e90b4618ae12c1fa65eed",
+      "sha256": "447ebda2f0b984d5a8272f7c4aad7b71247eefe0e353ba3016f41cc4f20a3335",
+      "lines": [
+        [
+          57,
+          78
+        ],
+        [
+          102,
+          129
+        ],
+        [
+          145,
+          154
+        ]
+      ],
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/services/managers/UserSessionManager.java",
+      "deep_link": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/services/managers/UserSessionManager.java#L57-L78",
+      "verified": "2026-12-16T08:28:15+00:00"
+    },
+    "A1-LOGOUT": {
+      "path": "services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java",
+      "commit": "877a59c2b810b774b743818e805d132983803b0c",
+      "git_blob": "d21d81ae3f70388bc8fd3a7f35e9fb5febaa3c8b",
+      "sha256": "f406fcb546d247566fa28928e0e3760ede36a8bea54b13073d60fdf039d378e7",
+      "lines": [
+        [
+          118,
+          123
+        ],
+        [
+          143,
+          146
+        ],
+        [
+          522,
+          525
+        ],
+        [
+          611,
+          614
+        ],
+        [
+          651,
+          654
+        ],
+        [
+          656,
+          659
+        ],
+        [
+          707,
+          710
+        ],
+        [
+          752,
+          755
+        ],
+        [
+          828,
+          835
+        ],
+        [
+          1001,
+          1004
+        ],
+        [
+          1191,
+          1194
+        ],
+        [
+          1775,
+          1778
+        ],
+        [
+          1788,
+          1791
+        ]
+      ],
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java",
+      "deep_link": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L118-L123",
+      "verified": "2026-12-16T08:28:15+00:00"
+    },
+    "A1-META": {
+      "path": "services/src/main/java/org/keycloak/protocol/oidc/OIDCWellKnownProvider.java",
+      "commit": "877a59c2b810b774b743818e805d132983803b0c",
+      "git_blob": "b39c516f97016ae8ce5bedfec5a063a5b2d822e9",
+      "sha256": "5c6decb254d9717b6475d581ffed8cabda910f75ba857301dac220a74951b4e3",
+      "lines": [
+        [
+          65,
+          68
+        ],
+        [
+          114,
+          118
+        ],
+        [
+          138,
+          141
+        ],
+        [
+          160,
+          163
+        ]
+      ],
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/OIDCWellKnownProvider.java",
+      "deep_link": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/OIDCWellKnownProvider.java#L65-L68",
+      "verified": "2026-12-16T08:28:15+00:00"
+    },
+    "A1-google": {
+      "path": "docs/documentation/server_admin/topics/identity-broker/social/google.adoc",
+      "commit": "877a59c2b810b774b743818e805d132983803b0c",
+      "git_blob": "630902caa340b838875f2738ed3a09c0fe255140",
+      "sha256": "d2919eb1ded7f6354d7c35e7b88d92cbc66dacc018aabecb7c16563fc6542332",
+      "lines": [
+        [
+          1,
+          27
+        ]
+      ],
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/docs/documentation/server_admin/topics/identity-broker/social/google.adoc",
+      "deep_link": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/docs/documentation/server_admin/topics/identity-broker/social/google.adoc#L1-L27",
+      "verified": "2026-12-16T08:28:16+00:00"
+    },
+    "A6-resource": {
+      "path": "book/src/work/resource_indicators.md",
+      "commit": "92871be3c3bd478d9e6e003acfe079aeb2750813",
+      "git_blob": "65f839e9cb81b63611ee532bac355da14be441a0",
+      "sha256": "370ed83387c1420fc22e727f5afd9eef6986f59ca6071ece56fc8b79f9e017bf",
+      "lines": [
+        [
+          12,
+          60
+        ],
+        [
+          64,
+          82
+        ],
+        [
+          125,
+          151
+        ]
+      ],
+      "url": "https://github.com/sebadob/rauthy/blob/92871be3c3bd478d9e6e003acfe079aeb2750813/book/src/work/resource_indicators.md",
+      "deep_link": "https://github.com/sebadob/rauthy/blob/92871be3c3bd478d9e6e003acfe079aeb2750813/book/src/work/resource_indicators.md#L12-L60",
+      "verified": "2026-12-16T08:28:16+00:00"
+    },
+    "A6-cfg": {
+      "path": "book/src/config/config.md",
+      "commit": "92871be3c3bd478d9e6e003acfe079aeb2750813",
+      "git_blob": "ebac78513462ee171178142dd65e76ac85cb9782",
+      "sha256": "7f3cb7ba633ef286a1186ade7fb731c27bf65331b24203629096f7383683ed83",
+      "lines": [
+        [
+          245,
+          267
+        ],
+        [
+          984,
+          1011
+        ],
+        [
+          2434,
+          2489
+        ]
+      ],
+      "url": "https://github.com/sebadob/rauthy/blob/92871be3c3bd478d9e6e003acfe079aeb2750813/book/src/config/config.md",
+      "deep_link": "https://github.com/sebadob/rauthy/blob/92871be3c3bd478d9e6e003acfe079aeb2750813/book/src/config/config.md#L245-L267",
+      "verified": "2026-12-16T08:28:16+00:00"
+    },
+    "A6-refresh": {
+      "path": "src/service/src/oidc/grant_types/refresh_token.rs",
+      "commit": "92871be3c3bd478d9e6e003acfe079aeb2750813",
+      "git_blob": "15a7742a42a4f60fa788eaa28fddbb31c9929b2d",
+      "sha256": "d7f7fabaa08271c5574f5cb13308cc666ac725b0809318ee1b3a4062e42c149f",
+      "lines": [
+        [
+          24,
+          58
+        ]
+      ],
+      "url": "https://github.com/sebadob/rauthy/blob/92871be3c3bd478d9e6e003acfe079aeb2750813/src/service/src/oidc/grant_types/refresh_token.rs",
+      "deep_link": "https://github.com/sebadob/rauthy/blob/92871be3c3bd478d9e6e003acfe079aeb2750813/src/service/src/oidc/grant_types/refresh_token.rs#L24-L58",
+      "verified": "2026-12-16T08:28:16+00:00"
+    },
+    "A6-scope": {
+      "path": "src/service/src/oidc/validation.rs",
+      "commit": "92871be3c3bd478d9e6e003acfe079aeb2750813",
+      "git_blob": "3accfcb47579b44f8ecd842f97a6eda0f540a001",
+      "sha256": "f8db4f660134821e94121b5b1d4ae3f8d9a9affcb06c4d3257ae232f24604e8c",
+      "lines": [
+        [
+          73,
+          89
+        ],
+        [
+          330,
+          379
+        ],
+        [
+          397,
+          431
+        ]
+      ],
+      "url": "https://github.com/sebadob/rauthy/blob/92871be3c3bd478d9e6e003acfe079aeb2750813/src/service/src/oidc/validation.rs",
+      "deep_link": "https://github.com/sebadob/rauthy/blob/92871be3c3bd478d9e6e003acfe079aeb2750813/src/service/src/oidc/validation.rs#L73-L89",
+      "verified": "2026-12-16T08:28:16+00:00"
+    },
+    "A6-consent": {
+      "path": "src/api/src/users.rs",
+      "commit": "92871be3c3bd478d9e6e003acfe079aeb2750813",
+      "git_blob": "9f367a489cdff4ab5d7d1aae1721dcdf40e6b0fa",
+      "sha256": "48d3071eb8440267b602daf78dba12a4cddc04b85fcdd43905cbf3bbf2cec2bd",
+      "lines": [
+        [
+          1229,
+          1263
+        ]
+      ],
+      "url": "https://github.com/sebadob/rauthy/blob/92871be3c3bd478d9e6e003acfe079aeb2750813/src/api/src/users.rs",
+      "deep_link": "https://github.com/sebadob/rauthy/blob/92871be3c3bd478d9e6e003acfe079aeb2750813/src/api/src/users.rs#L1229-L1263",
+      "verified": "2026-12-16T08:28:16+00:00"
+    },
+    "A6-id": {
+      "path": "book/src/auth_providers/index.md",
+      "commit": "92871be3c3bd478d9e6e003acfe079aeb2750813",
+      "git_blob": "62937733fdbada1184040c2b322e8fa5aee84a45",
+      "sha256": "cf13b54da324d53258470a0a6bc16d7d95a0be26a0437b2eedb92855cbd70dff",
+      "lines": [
+        [
+          9,
+          16
+        ],
+        [
+          22,
+          25
+        ],
+        [
+          27,
+          32
+        ],
+        [
+          55,
+          58
+        ],
+        [
+          76,
+          79
+        ],
+        [
+          103,
+          106
+        ]
+      ],
+      "url": "https://github.com/sebadob/rauthy/blob/92871be3c3bd478d9e6e003acfe079aeb2750813/book/src/auth_providers/index.md",
+      "deep_link": "https://github.com/sebadob/rauthy/blob/92871be3c3bd478d9e6e003acfe079aeb2750813/book/src/auth_providers/index.md#L9-L16",
+      "verified": "2026-12-16T08:28:16+00:00"
+    },
+    "A6-sessions": {
+      "path": "book/src/config/sessions.md",
+      "commit": "92871be3c3bd478d9e6e003acfe079aeb2750813",
+      "git_blob": "ffb73eba945e70123822840047d2f7ef54e052ca",
+      "sha256": "2f6fd5078fbcf3ac27300ee70e1514b8db592a5ee15fa572afa1f30be315dde6",
+      "lines": [
+        [
+          1,
+          11
+        ],
+        [
+          109,
+          112
+        ],
+        [
+          114,
+          130
+        ],
+        [
+          137,
+          144
+        ],
+        [
+          154,
+          162
+        ],
+        [
+          164,
+          167
+        ],
+        [
+          169,
+          201
+        ],
+        [
+          203,
+          213
+        ],
+        [
+          264,
+          271
+        ],
+        [
+          291,
+          293
+        ]
+      ],
+      "url": "https://github.com/sebadob/rauthy/blob/92871be3c3bd478d9e6e003acfe079aeb2750813/book/src/config/sessions.md",
+      "deep_link": "https://github.com/sebadob/rauthy/blob/92871be3c3bd478d9e6e003acfe079aeb2750813/book/src/config/sessions.md#L1-L11",
+      "verified": "2026-12-16T08:28:16+00:00"
+    },
+    "A9-login": {
+      "path": "docs/guides/federation/oidc.md",
+      "commit": "55467ae2db051314cdc78d63b5124eb270881cd2",
+      "git_blob": "3018fd2531d793e04c7e65765cd9768b21b9d425",
+      "sha256": "bec0e534073e4062c4657c5051bd42be9892a5737a2dda64f07bc14d88117e4c",
+      "lines": [
+        [
+          1,
+          32
+        ],
+        [
+          44,
+          64
+        ],
+        [
+          81,
+          90
+        ]
+      ],
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/docs/guides/federation/oidc.md",
+      "deep_link": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/docs/guides/federation/oidc.md#L1-L32",
+      "verified": "2026-12-16T08:28:16+00:00"
+    },
+    "A9-id": {
+      "path": "internal/services/oidc.go",
+      "commit": "55467ae2db051314cdc78d63b5124eb270881cd2",
+      "git_blob": "51e0f4f61fa0d9a57b36022bad33af54ec54fb9e",
+      "sha256": "6491746505e1114684e90b3a3e8b6ec4002f29d1c07e46a4132060b903486a35",
+      "lines": [
+        [
+          75,
+          111
+        ]
+      ],
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/internal/services/oidc.go",
+      "deep_link": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/internal/services/oidc.go#L75-L111",
+      "verified": "2026-12-16T08:28:16+00:00"
+    },
+    "A9-bind": {
+      "path": "internal/services/oidc_binding.go",
+      "commit": "55467ae2db051314cdc78d63b5124eb270881cd2",
+      "git_blob": "07efd594e39305418d829de201664d98e7f5b51c",
+      "sha256": "1c1fc0deed5e6f81353c312e91a0f24529e7bebc53aa261e5e867e3c2c0db946",
+      "lines": [
+        [
+          26,
+          44
+        ],
+        [
+          96,
+          108
+        ]
+      ],
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/internal/services/oidc_binding.go",
+      "deep_link": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/internal/services/oidc_binding.go#L26-L44",
+      "verified": "2026-12-16T08:28:16+00:00"
+    },
+    "A9-cli": {
+      "path": "docs/reference/cli.md",
+      "commit": "55467ae2db051314cdc78d63b5124eb270881cd2",
+      "git_blob": "ecc8ca0bf6fb51e417d2b814651e1f3e674dd803",
+      "sha256": "98b67eebaee51b75a58d02671824c7c01e2fd1554d722f6164a2139499c3f34b",
+      "lines": [
+        [
+          91,
+          123
+        ],
+        [
+          371,
+          410
+        ]
+      ],
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/docs/reference/cli.md",
+      "deep_link": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/docs/reference/cli.md#L91-L123",
+      "verified": "2026-12-16T08:28:16+00:00"
+    },
+    "A9-cfg": {
+      "path": "docs/reference/configuration.md",
+      "commit": "55467ae2db051314cdc78d63b5124eb270881cd2",
+      "git_blob": "52fe23bbbdb4e1c5dcf756f9a1f798e28c67c2c8",
+      "sha256": "116f8186e6348a829e79d87cc2cc16ee0ee82cac581546f2c359c8b956913156",
+      "lines": [
+        [
+          88,
+          106
+        ],
+        [
+          186,
+          207
+        ]
+      ],
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/docs/reference/configuration.md",
+      "deep_link": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/docs/reference/configuration.md#L88-L106",
+      "verified": "2026-12-16T08:28:16+00:00"
+    },
+    "A9-init": {
+      "path": "cmd/authserver/serve.go",
+      "commit": "55467ae2db051314cdc78d63b5124eb270881cd2",
+      "git_blob": "f07b247218c830e4b0903c4c59a8214dcedaf165",
+      "sha256": "b509341f9ccfa50b1e295d426d393865bb127cc2d6d2257079f461053c854e50",
+      "lines": [
+        [
+          477,
+          494
+        ],
+        [
+          981,
+          1003
+        ]
+      ],
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/cmd/authserver/serve.go",
+      "deep_link": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/cmd/authserver/serve.go#L477-L494",
+      "verified": "2026-12-16T08:28:17+00:00"
+    },
+    "A9-targets": {
+      "path": "internal/services/token.go",
+      "commit": "55467ae2db051314cdc78d63b5124eb270881cd2",
+      "git_blob": "a9777fdfcc57030eccb0e391b62edd8edba42b0a",
+      "sha256": "365219367557354c53ed9eb3256d6a4369e0b479f1b3f8992230716c859ef47b",
+      "lines": [
+        [
+          241,
+          266
+        ],
+        [
+          483,
+          555
+        ],
+        [
+          700,
+          721
+        ],
+        [
+          758,
+          779
+        ],
+        [
+          1022,
+          1040
+        ]
+      ],
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/internal/services/token.go",
+      "deep_link": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/internal/services/token.go#L241-L266",
+      "verified": "2026-12-16T08:28:17+00:00"
+    },
+    "A9-consent": {
+      "path": "internal/services/grant_admin.go",
+      "commit": "55467ae2db051314cdc78d63b5124eb270881cd2",
+      "git_blob": "5b8dcbd759e6a6a13b52d678587518e2ea8771c6",
+      "sha256": "45f7585d30df4627d0d47dca3836c1e967126a70027cf631c9cfa8d3cc7e02a9",
+      "lines": [
+        [
+          71,
+          90
+        ],
+        [
+          117,
+          162
+        ],
+        [
+          22,
+          30
+        ]
+      ],
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/internal/services/grant_admin.go",
+      "deep_link": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/internal/services/grant_admin.go#L71-L90",
+      "verified": "2026-12-16T08:28:17+00:00"
+    },
+    "A9-family": {
+      "path": "docs/concepts/tokens-and-claims.md",
+      "commit": "55467ae2db051314cdc78d63b5124eb270881cd2",
+      "git_blob": "d929d32ae727f52795d6029d46bd63dbfb9dcbdf",
+      "sha256": "cf20da5eb6b6b1c635f55e1a10dde402374e15ec8a93b30434d13e54c0eb8bad",
+      "lines": [
+        [
+          25,
+          37
+        ],
+        [
+          107,
+          149
+        ]
+      ],
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/docs/concepts/tokens-and-claims.md",
+      "deep_link": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/docs/concepts/tokens-and-claims.md#L25-L37",
+      "verified": "2026-12-16T08:28:17+00:00"
+    },
+    "A9-resource": {
+      "path": "docs/concepts/resources-and-scopes.md",
+      "commit": "55467ae2db051314cdc78d63b5124eb270881cd2",
+      "git_blob": "e3e6ea52a9e4b5390cc929e9af1c7d0f923e0a23",
+      "sha256": "b3ba31a6695a8361c60bd882f0c33eacc6b5f2c52f29b6ebb572156f1c1d568a",
+      "lines": [
+        [
+          38,
+          54
+        ],
+        [
+          135,
+          167
+        ]
+      ],
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/docs/concepts/resources-and-scopes.md",
+      "deep_link": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/docs/concepts/resources-and-scopes.md#L38-L54",
+      "verified": "2026-12-16T08:28:17+00:00"
+    },
+    "A9-deploy": {
+      "path": "docs/guides/deploy/backup-and-purge.md",
+      "commit": "55467ae2db051314cdc78d63b5124eb270881cd2",
+      "git_blob": "d90f55f6217f92a806dee404cac437b1225682b1",
+      "sha256": "7a2c3ffa48c26d42acbb23b0eb707bf2e0d3f964c816d9475cf0457c190bc0dc",
+      "lines": [
+        [
+          2,
+          7
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          92,
+          98
+        ],
+        [
+          107,
+          110
+        ],
+        [
+          137,
+          140
+        ],
+        [
+          151,
+          154
+        ],
+        [
+          177,
+          189
+        ],
+        [
+          195,
+          203
+        ],
+        [
+          205,
+          212
+        ],
+        [
+          216,
+          219
+        ],
+        [
+          221,
+          224
+        ],
+        [
+          230,
+          233
+        ],
+        [
+          243,
+          249
+        ]
+      ],
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/docs/guides/deploy/backup-and-purge.md",
+      "deep_link": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/docs/guides/deploy/backup-and-purge.md#L2-L7",
+      "verified": "2026-12-16T08:28:17+00:00"
+    },
+    "A9-static": {
+      "path": "cmd/authserver/admin_client.go",
+      "commit": "55467ae2db051314cdc78d63b5124eb270881cd2",
+      "git_blob": "44a49ccfcf128042d35f76dca7c4d2bccfd6fb48",
+      "sha256": "1d095ce9a735efce186b264e4c45b666900c26e27cdf47769c9c45f8eaca7fbe",
+      "lines": [
+        [
+          28,
+          42
+        ],
+        [
+          59,
+          70
+        ]
+      ],
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/cmd/authserver/admin_client.go",
+      "deep_link": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/cmd/authserver/admin_client.go#L28-L42",
+      "verified": "2026-12-16T08:28:17+00:00"
+    },
+    "A9-trust": {
+      "path": "docs/guides/deploy/hardened-deployment.md",
+      "commit": "55467ae2db051314cdc78d63b5124eb270881cd2",
+      "git_blob": "1fe706f8f69427d78c324432ed83ad113cb398f6",
+      "sha256": "a9561663cf695a738df841ce07456da28b5d1afe85fdee935615362b0d294bb6",
+      "lines": [
+        [
+          96,
+          116
+        ]
+      ],
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/docs/guides/deploy/hardened-deployment.md",
+      "deep_link": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/docs/guides/deploy/hardened-deployment.md#L96-L116",
+      "verified": "2026-12-16T08:28:17+00:00"
+    },
+    "A6-form": {
+      "path": "src/api/src/oidc.rs",
+      "commit": "92871be3c3bd478d9e6e003acfe079aeb2750813",
+      "git_blob": "d5de85041559426fb123bc870f8685ae732b5ccf",
+      "sha256": "3b7d36db38f17a8668a3d7834ba3a4c0d05870e9d8db6c361882224b8b8e2e20",
+      "lines": [
+        [
+          1342,
+          1389
+        ]
+      ],
+      "verified": "2026-12-16T08:28:17+00:00",
+      "url": "https://github.com/sebadob/rauthy/blob/92871be3c3bd478d9e6e003acfe079aeb2750813/src/api/src/oidc.rs"
+    },
+    "A6-dto": {
+      "path": "src/api_types/src/oidc.rs",
+      "commit": "92871be3c3bd478d9e6e003acfe079aeb2750813",
+      "git_blob": "c7d7f7328c3bc38df604505c2c55c3a6278dcaee",
+      "sha256": "3109f02f9832dad98fd47ce5a504e654ea07b5a45661f61deb3a3e1ac71a14ed",
+      "lines": [
+        [
+          449,
+          462
+        ],
+        [
+          532,
+          548
+        ]
+      ],
+      "verified": "2026-12-16T08:28:17+00:00",
+      "url": "https://github.com/sebadob/rauthy/blob/92871be3c3bd478d9e6e003acfe079aeb2750813/src/api_types/src/oidc.rs"
+    },
+    "A6-dispatch": {
+      "path": "src/service/src/oidc/mod.rs",
+      "commit": "92871be3c3bd478d9e6e003acfe079aeb2750813",
+      "git_blob": "9ababed85703c65033bad5e3ad7133ed42a78fed",
+      "sha256": "5d95f43584a374e7bda37a11018158eed3be8b50898e5eadad9431d36f8155b6",
+      "lines": [
+        [
+          26,
+          44
+        ]
+      ],
+      "verified": "2026-12-16T08:28:17+00:00",
+      "url": "https://github.com/sebadob/rauthy/blob/92871be3c3bd478d9e6e003acfe079aeb2750813/src/service/src/oidc/mod.rs"
+    },
+    "A6-effective": {
+      "path": "src/service/src/oidc/consent_grant.rs",
+      "commit": "92871be3c3bd478d9e6e003acfe079aeb2750813",
+      "git_blob": "67402b9c74b66c7195557bfb034ce1540ce03f09",
+      "sha256": "dd587c36c483df4e11df52dc21b50313fe74ae64ec2c21d120ac4be297717e65",
+      "lines": [
+        [
+          132,
+          145
+        ],
+        [
+          175,
+          200
+        ]
+      ],
+      "verified": "2026-12-16T08:28:17+00:00",
+      "url": "https://github.com/sebadob/rauthy/blob/92871be3c3bd478d9e6e003acfe079aeb2750813/src/service/src/oidc/consent_grant.rs"
+    },
+    "A6-renew": {
+      "path": "src/service/src/oidc/validation.rs",
+      "commit": "92871be3c3bd478d9e6e003acfe079aeb2750813",
+      "git_blob": "3accfcb47579b44f8ecd842f97a6eda0f540a001",
+      "sha256": "f8db4f660134821e94121b5b1d4ae3f8d9a9affcb06c4d3257ae232f24604e8c",
+      "lines": [
+        [
+          75,
+          101
+        ],
+        [
+          158,
+          169
+        ],
+        [
+          337,
+          381
+        ],
+        [
+          415,
+          430
+        ]
+      ],
+      "verified": "2026-12-16T08:28:17+00:00",
+      "url": "https://github.com/sebadob/rauthy/blob/92871be3c3bd478d9e6e003acfe079aeb2750813/src/service/src/oidc/validation.rs"
+    },
+    "A6-issue": {
+      "path": "src/service/src/token_set.rs",
+      "commit": "92871be3c3bd478d9e6e003acfe079aeb2750813",
+      "git_blob": "10772a77e754c1fe540919d9244f1425eda36c10",
+      "sha256": "c29671178c95f34acd5db34107cfc141754851eb06417b6303dff861aaafac55",
+      "lines": [
+        [
+          206,
+          228
+        ],
+        [
+          252,
+          271
+        ],
+        [
+          549,
+          588
+        ],
+        [
+          607,
+          640
+        ],
+        [
+          832,
+          854
+        ],
+        [
+          944,
+          998
+        ]
+      ],
+      "verified": "2026-12-16T08:28:17+00:00",
+      "url": "https://github.com/sebadob/rauthy/blob/92871be3c3bd478d9e6e003acfe079aeb2750813/src/service/src/token_set.rs"
+    },
+    "A6-duration": {
+      "path": "src/data/src/rauthy_config.rs",
+      "commit": "92871be3c3bd478d9e6e003acfe079aeb2750813",
+      "git_blob": "d7fc7556d9966cdc41b2fafd6b59005ae107ceca",
+      "sha256": "0b23408fcaddf169ba21a27729d20ba518f838394ada31fe8bc26a037f7cc08e",
+      "lines": [
+        [
+          60,
+          79
+        ],
+        [
+          672,
+          678
+        ],
+        [
+          3688,
+          3699
+        ],
+        [
+          5645,
+          5666
+        ]
+      ],
+      "verified": "2026-12-16T08:28:17+00:00",
+      "url": "https://github.com/sebadob/rauthy/blob/92871be3c3bd478d9e6e003acfe079aeb2750813/src/data/src/rauthy_config.rs"
+    },
+    "A9-account": {
+      "path": "docs/topologies/oidc-federated-login.md",
+      "commit": "55467ae2db051314cdc78d63b5124eb270881cd2",
+      "git_blob": "f23043f83d752b08bf07f161472ea9bf0631c8df",
+      "sha256": "ab6bd544df09e20defc9813b73cb9fbaf780b37043e88dff634e29bc556f5ea9",
+      "lines": [
+        [
+          141,
+          172
+        ]
+      ],
+      "verified": "2026-12-16T08:28:18+00:00",
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/docs/topologies/oidc-federated-login.md"
+    },
+    "A9-user": {
+      "path": "internal/services/oidc.go",
+      "commit": "55467ae2db051314cdc78d63b5124eb270881cd2",
+      "git_blob": "51e0f4f61fa0d9a57b36022bad33af54ec54fb9e",
+      "sha256": "6491746505e1114684e90b3a3e8b6ec4002f29d1c07e46a4132060b903486a35",
+      "lines": [
+        [
+          79,
+          140
+        ]
+      ],
+      "verified": "2026-12-16T08:28:18+00:00",
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/internal/services/oidc.go"
+    },
+    "A9-user_view": {
+      "path": "api/admin/dto.go",
+      "commit": "55467ae2db051314cdc78d63b5124eb270881cd2",
+      "git_blob": "02d36ad3574b8c347ad68ed504d8cea65495e0ce",
+      "sha256": "95f5b6c266619e4a93c1a03a70a4689add14ad556b85190ed3ea2a7d4fefc7e8",
+      "lines": [
+        [
+          125,
+          149
+        ]
+      ],
+      "verified": "2026-12-16T08:28:18+00:00",
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/api/admin/dto.go"
+    },
+    "A9-routes": {
+      "path": "api/admin/routes.go",
+      "commit": "55467ae2db051314cdc78d63b5124eb270881cd2",
+      "git_blob": "a2b7fe02d4583fa575f1f01d25017c940ef8bc13",
+      "sha256": "f34d3286d05d7788691b9959be89480523821038bb1e98670c0c5919e3efd8a3",
+      "lines": [
+        [
+          74,
+          102
+        ]
+      ],
+      "verified": "2026-12-16T08:28:18+00:00",
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/api/admin/routes.go"
+    },
+    "A9-grants": {
+      "path": "api/admin/grants.go",
+      "commit": "55467ae2db051314cdc78d63b5124eb270881cd2",
+      "git_blob": "1b31ac8667153b387856d3c5ea01b4d7b1c8182c",
+      "sha256": "8e0261c1b9e0d2fd7dfb3135c3516ac2310f9991fcdfd9fae4724ad15b9e88e3",
+      "lines": [
+        [
+          11,
+          70
+        ]
+      ],
+      "verified": "2026-12-16T08:28:18+00:00",
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/api/admin/grants.go"
+    },
+    "A9-modes": {
+      "path": "docs/reference/configuration.md",
+      "commit": "55467ae2db051314cdc78d63b5124eb270881cd2",
+      "git_blob": "52fe23bbbdb4e1c5dcf756f9a1f798e28c67c2c8",
+      "sha256": "116f8186e6348a829e79d87cc2cc16ee0ee82cac581546f2c359c8b956913156",
+      "lines": [
+        [
+          39,
+          49
+        ],
+        [
+          89,
+          113
+        ],
+        [
+          175,
+          207
+        ]
+      ],
+      "verified": "2026-12-16T08:28:18+00:00",
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/docs/reference/configuration.md"
+    }
+  },
+  "security": {
+    "A1": {
+      "source": "iam-v1-rescreen/SOURCES.json#security/A1",
+      "additional_published_ids": [],
+      "release": "26.8.3",
+      "limit": "Public advisory snapshot only. No conclusion of absence."
+    },
+    "A6": {
+      "source": "iam-v1-rescreen/SOURCES.json#security/A6",
+      "additional_published_ids": [],
+      "release": "v0.38.4",
+      "limit": "Public advisory snapshot only. No conclusion of absence."
+    },
+    "A9": {
+      "source": "iam-v1-rescreen/SOURCES.json#security/A9",
+      "additional_published_ids": [],
+      "release": "v0.2.5",
+      "limit": "Public advisory snapshot only. No conclusion of absence."
+    }
+  }
+}

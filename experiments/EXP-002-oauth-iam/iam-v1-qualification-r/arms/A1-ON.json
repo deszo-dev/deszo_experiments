@@ -1,0 +1,233 @@
+{
+  "stage": "IAM-V1-QUALIFICATION-R",
+  "revision": "qr1",
+  "track": "A",
+  "arm": "A1-ON",
+  "version": "26.8.3",
+  "edition": "Community / online / resource-indicators",
+  "release": {
+    "A1": {
+      "latest_public": "26.8.3",
+      "released_utc": "2026-12-15T15:53:20Z",
+      "commit": "877a59c2b810b774b743818e805d132983803b0c",
+      "release": "https://github.com/keycloak/keycloak/releases/tag/26.8.3"
+    }
+  },
+  "scope": "V02–V19 and applicable legacy; stop on proven mandatory incompatibility",
+  "authority": "Local disposable D0 only. No external account, paid work, public route, production grant or provider modification.",
+  "mode": "FULL_LOCAL_QUALIFICATION_CONDITIONAL",
+  "old_status": "SHORTLIST CANDIDATE",
+  "inputs_commit": "7b7eeab1d2331068687e367947361e8dd4a5a1d7",
+  "oracle": "iam-v1/CASES.json + iam-00/CASES.json / D0; v1 0.2.0 takes precedence. Union of forward and reverse links.",
+  "fixture": "iam-00/D0.json",
+  "policy": {
+    "requirements_unchanged": true,
+    "at_s": 300,
+    "rt_idle_s": 604800,
+    "rt_rotation": "strict_zero_reuse_public_mcp",
+    "resources_per_grant": 1,
+    "external_mcp_resources": 1,
+    "static_registration": true,
+    "ordinary_app_logout_disconnects_agents": false,
+    "read_only": true,
+    "paid": false,
+    "external": false,
+    "production": false,
+    "own_disposable_d0_only": true,
+    "approval_for_full_B_C_required": true,
+    "system_clock_change": false,
+    "no_unsupported_provider_modification": true
+  },
+  "budget": {
+    "vcpu": 4,
+    "ram_mib": 4096,
+    "disk_gib": 20,
+    "scope": "whole local stack, one arm at a time",
+    "long_runtime_separate_approval": true
+  },
+  "selection": "First complete valid series on frozen inputs, or first proven mandatory failure, superseding no earlier failure. Retain every attempt. Technical retry only after recorded changed prerequisite or harness correction. No pooling.",
+  "stop": "Stop at mandatory incompatibility, loss of isolation, budget overrun or external side effect. Unavailable proof BLOCKED. No V01/V20 or long timing.",
+  "config_source": "--features=resource-indicators, online, revokeRefreshToken=true, refreshTokenMaxReuse=0, AT 300 s, SSO и agent idle/max 604800/2592000 s, web 1800/28800 s. Static как q5. Без offline, CIMD и динамической регистрации в потоке.",
+  "images": {
+    "app": "A1",
+    "up": "A1",
+    "db": "db",
+    "gateway": "proxy"
+  },
+  "isolation": {
+    "vcpu": 4,
+    "ram_mib": 4096,
+    "disk_gib": 20,
+    "host_free_min_gib": 24,
+    "max_runtime_s": 1200,
+    "container_caps": {
+      "app": [
+        1.75,
+        1792
+      ],
+      "up": [
+        1.25,
+        1440
+      ],
+      "db": [
+        0.75,
+        640
+      ],
+      "gateway": [
+        0.25,
+        192
+      ]
+    },
+    "logs": "local 2 x 1 MiB per service",
+    "pull": "never",
+    "bind": "127.0.0.1",
+    "ports": [
+      443,
+      8765,
+      8766,
+      19443,
+      19444
+    ],
+    "tls": "ephemeral CA for HTTP clients and AS trust, per-run browser SPKI pin",
+    "clock_skew_allowance_s": 0
+  },
+  "requirements": "iam-02s/requirements.txt",
+  "tls": "Ephemeral CA, validated in HTTP clients and AS. Local browser pinned exclusively to run-specific leaf SPKI. No external DNS, no global ignore TLS.",
+  "timing": "Target values only. No clock changes. V09/V10 need separately supported equivalence or approved long observation.",
+  "features": [
+    "resource-indicators"
+  ],
+  "local_only": true,
+  "q5": {
+    "clients": {
+      "chat": {
+        "id": "deszo-chatgpt",
+        "target": "rs-a",
+        "registered": "https://client.iam.test/cb",
+        "callback": "https://client.iam.test/cb",
+        "mode": "online",
+        "auth": "none",
+        "idle_s": 604800,
+        "max_s": 2592000
+      },
+      "codex": {
+        "id": "deszo-codex",
+        "target": "rs-a",
+        "registered": "http://127.0.0.1/cb",
+        "callback": "http://127.0.0.1:8765/cb",
+        "alternate": "http://127.0.0.1:8766/cb",
+        "mode": "online",
+        "auth": "none",
+        "idle_s": 604800,
+        "max_s": 2592000
+      },
+      "web": {
+        "id": "deszo-web",
+        "target": "web-api",
+        "registered": "https://web.iam.test:19444/cb",
+        "callback": "https://web.iam.test:19444/cb",
+        "mode": "online",
+        "auth": "client_secret_post",
+        "idle_s": 1800,
+        "max_s": 28800
+      },
+      "control": {
+        "id": "d0-b",
+        "target": "rs-b",
+        "registered": "https://b.iam.test/cb",
+        "callback": "https://b.iam.test/cb",
+        "mode": "online",
+        "auth": "none",
+        "idle_s": 1800,
+        "max_s": 28800
+      }
+    },
+    "client_policy": {
+      "pkce": "S256",
+      "grant": "authorization_code",
+      "implicit": false,
+      "password": false,
+      "service_accounts": false,
+      "scope": "research:read",
+      "consent_for": [
+        "chat",
+        "codex",
+        "control"
+      ],
+      "allow_cimd": false,
+      "dynamic_registration_used": false,
+      "issuer_parameter": true,
+      "offline_only": [],
+      "agent_client_idle_s": 604800,
+      "offline_risk": "offline profile retired after canonical audience mismatch, no offline scope on any v1 client here.",
+      "admin_roles": [
+        "view-realm",
+        "view-clients",
+        "view-users",
+        "query-users",
+        "manage-users",
+        "view-events"
+      ],
+      "admin_use": "Temporary lab operator for synthetic user administration, audit and readback only. No admin scopes on business clients.",
+      "operator_default_scopes": [
+        "basic",
+        "roles",
+        "kc-admin-api"
+      ],
+      "createDefaultClientScopes": true,
+      "online_risk": "Shared AS SSO up to 30 days, 7 days idle. Global provider logout may close agents. BFF app local logout only. Re-consent at documented caps as applicable."
+    },
+    "realm": {
+      "accessTokenLifespan": 300,
+      "accessCodeLifespan": 60,
+      "revokeRefreshToken": true,
+      "refreshTokenMaxReuse": 0,
+      "ssoSessionMaxLifespan": 2592000,
+      "ssoSessionIdleTimeout": 604800,
+      "clientSessionIdleTimeout": 604800,
+      "clientSessionMaxLifespan": 2592000,
+      "rememberMe": false,
+      "offlineSessionIdleTimeout": 604800,
+      "clientOfflineSessionIdleTimeout": 604800,
+      "offlineSessionMaxLifespanEnabled": false,
+      "clientOfflineSessionMaxLifespan": 0,
+      "eventsEnabled": true,
+      "adminEventsEnabled": true,
+      "adminEventsDetailsEnabled": false
+    },
+    "resources": {
+      "rs-a": "https://a.iam.test/mcp",
+      "rs-b": "https://b.iam.test/mcp",
+      "web-api": "https://web.iam.test:19444/api"
+    },
+    "mcp": {
+      "version": "2026-07-28",
+      "sdk": "2.3.0",
+      "lock": "iam-02s/requirements.txt",
+      "read_tool": "research_list",
+      "execution": false,
+      "paid": false,
+      "passthrough": false
+    },
+    "discovery_methods": [
+      "client_secret_basic",
+      "client_secret_jwt",
+      "client_secret_post",
+      "private_key_jwt",
+      "tls_client_auth",
+      "none"
+    ],
+    "discovery_scopes": [
+      "openid",
+      "research:read"
+    ]
+  },
+  "method": [
+    "A0 effective online configuration, issuer, static registration and consent",
+    "A1.1 V08 public refresh, rejection of immediately retired handle, terminal family, bounded double submit and recovery within own fixture. Check protected web session separately.",
+    "A1.2 V06/V07 synthetic A and B controls, scope narrowing and non-expansion, token purpose and isolation",
+    "A1.3 V11–14/V16 whole group and owner controls, old session rejection, pending, reconnect and block",
+    "A1.4 exact short readback, provider cap and App logout. Long timing blocked unless equivalent.",
+    "A2 only after decisive gates. No aggregation from old q5."
+  ]
+}
