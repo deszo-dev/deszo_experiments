@@ -29,6 +29,9 @@ sys.path.insert(0, str(A))
 import fetch as transport
 
 sys.path.remove(str(A))
+sys.path.insert(0, str(ROOT.parent / "wda-01"))
+from robots_policy import check_once
+sys.path.pop(0)
 import psutil
 from lxml import html
 from pypdf import PdfReader
@@ -114,6 +117,12 @@ class Batch(transport.Batch):
         self.views = {}
         self.process = psutil.Process()
         self.ledger = {}
+
+    def robots(self, url, domains):
+        # The caller has already checked every requirement and allowed issuer.
+        if not any(within(url, domain) for domain in domains):
+            return "robots_unavailable", []
+        return check_once(url, UA, self.get, self.rules)
 
     def get(self, u, kind):
         if (

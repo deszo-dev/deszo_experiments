@@ -45,6 +45,8 @@ def manifest():
     items = [
         (p.relative_to(ROOT).as_posix() if p.parent == ROOT else "../reports/" + p.name, p) for p in files
     ]
+    for name in ("robots_policy.py", "results/robots.jsonl"):
+        items.append(("../wda-01/" + name, ROOT.parent / "wda-01" / name))
     return "".join(f"{sha(read(p))}  {name}\n" for name, p in sorted(items))
 
 
