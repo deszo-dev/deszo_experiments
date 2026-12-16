@@ -1,0 +1,534 @@
+{
+  "stage": "IAM-V1-RESCREEN",
+  "as_of": "2026-12-16",
+  "profile": "DESZO IAM v1 / 0.2.0",
+  "baseline": "0a2dcc0a6eeaa9dcf5b7f0fba524a8c63fd83785",
+  "inputs_commit": "b05e0d7fbf947bc467d4075709159f2ca20de182",
+  "status": "DOCUMENTARY COMPLETE / REVIEW PENDING",
+  "independent_review": "REVIEW PENDING",
+  "execution": "NOT RUN",
+  "runtime_pass": 0,
+  "owner_decision": "PENDING",
+  "production": "NOT APPROVED",
+  "gates": {
+    "G0": "per-arm prerequisites open",
+    "G1": "OPEN",
+    "G2-IAM": "OPEN",
+    "G2-MCP": "OPEN",
+    "G3": "BLOCKED",
+    "IAM-03": "BLOCKED",
+    "G4": "NOT RUN",
+    "V01": "EXTERNAL BLOCKED / NOT RUN",
+    "V20": "EXTERNAL BLOCKED / NOT RUN"
+  },
+  "prior": {
+    "Keycloak 26.8.2 stable": "NO GO",
+    "Keycloak 26.8.2 offline q3": "NO GO",
+    "Keycloak 26.8.2 online q5": "BLOCKED / REVIEW PENDING. 4 historical PASS, 16 BLOCKED."
+  },
+  "shortlist": [
+    "A1-ON",
+    "A8-E"
+  ],
+  "commercial_condition": {
+    "A8-E": "Paid self-hosted rights, feature set and budget require owner approval. No purchase."
+  },
+  "targeted": [
+    "A9-MINT"
+  ],
+  "coverage": {
+    "candidates": 11,
+    "arms": 16,
+    "criteria_per_arm": 9,
+    "iam_per_arm": 12,
+    "v_per_arm": 20,
+    "legacy_per_arm": 63,
+    "screening": 144,
+    "v1": 320,
+    "legacy": 1008,
+    "history": 2195,
+    "raw_observations": 1010,
+    "historical_raw_fail": 43,
+    "legacy_union": "V07 includes M04a from reverse mapping",
+    "decisions": {
+      "NO GO": 3,
+      "SHORTLIST CANDIDATE": 2,
+      "BLOCKED": 3,
+      "RESERVE": 4,
+      "HOLD": 3,
+      "TARGETED CHECK CANDIDATE": 1
+    },
+    "screening_results": {
+      "SUPPORTED CANDIDATE": 48,
+      "UNKNOWN": 93,
+      "INCOMPATIBLE": 3
+    }
+  },
+  "results": [
+    {
+      "id": "A1-BASE",
+      "candidate": "A1",
+      "product": "Keycloak",
+      "version": "26.8.3",
+      "edition": "Community / online / stable defaults",
+      "historical_version": "26.8.2",
+      "decision": "NO GO",
+      "rationale": "На этом теге Resource Indicators остаётся отключённой экспериментальной функцией. Выбранная конфигурация не реализует V06.",
+      "reentry_or_first_control": "Только при появлении стабильного поддерживаемого AS binding.",
+      "operations_estimate": "Средняя. Heap JVM, PG, ключи, конфигурация realm, совместимое восстановление БД при обновлении. Риск миграции экспериментальных настроек.",
+      "workdays_estimate": null,
+      "screening": {
+        "S01": "SUPPORTED CANDIDATE",
+        "S02": "UNKNOWN",
+        "S03": "SUPPORTED CANDIDATE",
+        "S04": "UNKNOWN",
+        "S05": "INCOMPATIBLE",
+        "S06": "UNKNOWN",
+        "S07": "SUPPORTED CANDIDATE",
+        "S08": "UNKNOWN",
+        "S09": "UNKNOWN"
+      }
+    },
+    {
+      "id": "A1-ON",
+      "candidate": "A1",
+      "product": "Keycloak",
+      "version": "26.8.3",
+      "edition": "Community / online / resource-indicators",
+      "historical_version": "26.8.2",
+      "decision": "SHORTLIST CANDIDATE",
+      "rationale": "Есть проверяемый путь ограничения цели, ротации и группового отзыва. Прежний online q5 только ориентир. Риск experimental не принят.",
+      "reentry_or_first_control": "Сначала прямой V08, затем V06/V07 на всех стадиях и V11–V16.",
+      "operations_estimate": "Средняя. Heap JVM, PG, ключи, конфигурация realm, совместимое восстановление БД при обновлении. Риск миграции экспериментальных настроек.",
+      "workdays_estimate": "3–5",
+      "screening": {
+        "S01": "SUPPORTED CANDIDATE",
+        "S02": "UNKNOWN",
+        "S03": "SUPPORTED CANDIDATE",
+        "S04": "UNKNOWN",
+        "S05": "SUPPORTED CANDIDATE",
+        "S06": "UNKNOWN",
+        "S07": "SUPPORTED CANDIDATE",
+        "S08": "SUPPORTED CANDIDATE",
+        "S09": "UNKNOWN"
+      }
+    },
+    {
+      "id": "A2-OSS",
+      "candidate": "A2",
+      "product": "Ory Hydra + Kratos",
+      "version": "v26.2.0 + v26.2.0",
+      "edition": "OSS self-host",
+      "historical_version": "v26.2.0 + v26.2.0",
+      "decision": "BLOCKED",
+      "rationale": "Публичная поставка есть. Не установлена готовая self-hosted связка с поддерживаемым согласием и полным управлением целью ресурса.",
+      "reentry_or_first_control": "Подтверждённая поставка UI/bridge, контракт фиксированного subject и V06 на OSS.",
+      "operations_estimate": "Высокая. Два хранилища состояния, согласование схем, secrets, политик, отзыва и восстановления.",
+      "workdays_estimate": null,
+      "screening": {
+        "S01": "UNKNOWN",
+        "S02": "UNKNOWN",
+        "S03": "SUPPORTED CANDIDATE",
+        "S04": "SUPPORTED CANDIDATE",
+        "S05": "UNKNOWN",
+        "S06": "UNKNOWN",
+        "S07": "UNKNOWN",
+        "S08": "UNKNOWN",
+        "S09": "UNKNOWN"
+      }
+    },
+    {
+      "id": "A2-OEL",
+      "candidate": "A2",
+      "product": "Ory Hydra + Kratos",
+      "version": "v26.4.30 (серия OEL)",
+      "edition": "Enterprise self-host, entitlement не подтверждён",
+      "historical_version": "v26.2.0 + v26.2.0",
+      "decision": "BLOCKED",
+      "rationale": "Публикация версии и документация Network не подтверждают конкретный коммерческий комплект и права на функции.",
+      "reentry_or_first_control": "Получить поддерживаемый состав, условия, идентификаторы сборок и контракт self-host. Покупка не разрешена.",
+      "operations_estimate": "Высокая. К ограничениям двух сервисов добавляются доступ к реестру, обновления и договор.",
+      "workdays_estimate": null,
+      "screening": {
+        "S01": "UNKNOWN",
+        "S02": "UNKNOWN",
+        "S03": "UNKNOWN",
+        "S04": "UNKNOWN",
+        "S05": "UNKNOWN",
+        "S06": "UNKNOWN",
+        "S07": "UNKNOWN",
+        "S08": "UNKNOWN",
+        "S09": "UNKNOWN"
+      }
+    },
+    {
+      "id": "A3-STATIC",
+      "candidate": "A3",
+      "product": "ZITADEL",
+      "version": "v4.22.0",
+      "edition": "Self-host OSS / Login V2",
+      "historical_version": "v4.22.0",
+      "decision": "RESERVE",
+      "rationale": "Старое ограничение DCR неприменимо напрямую. Нет достаточного контракта static resource, целевой аудитории и завершения семейства.",
+      "reentry_or_first_control": "Документированная обработка resource для static на трёх стадиях и подтверждение V08.",
+      "operations_estimate": "Средняя–высокая. Два согласованных образа, master key, миграции и восстановление базы с ключами.",
+      "workdays_estimate": null,
+      "screening": {
+        "S01": "SUPPORTED CANDIDATE",
+        "S02": "UNKNOWN",
+        "S03": "SUPPORTED CANDIDATE",
+        "S04": "UNKNOWN",
+        "S05": "UNKNOWN",
+        "S06": "SUPPORTED CANDIDATE",
+        "S07": "UNKNOWN",
+        "S08": "UNKNOWN",
+        "S09": "UNKNOWN"
+      }
+    },
+    {
+      "id": "A4-N",
+      "candidate": "A4",
+      "product": "authentik",
+      "version": "2026.11.0",
+      "edition": "OSS OAuth2 provider",
+      "historical_version": "2026.11.0",
+      "decision": "RESERVE",
+      "rationale": "Не подтверждена обработка RFC 8707 в базовом code/refresh. Есть новые параметры защиты семейства.",
+      "reentry_or_first_control": "Первичное свидетельство binding и нулевого окна в этой ветке.",
+      "operations_estimate": "Средняя–высокая. Worker, миграции, синхронный upgrade двух ролей. Сохранять PG, ключи и данные вне БД.",
+      "workdays_estimate": null,
+      "screening": {
+        "S01": "SUPPORTED CANDIDATE",
+        "S02": "UNKNOWN",
+        "S03": "SUPPORTED CANDIDATE",
+        "S04": "UNKNOWN",
+        "S05": "UNKNOWN",
+        "S06": "SUPPORTED CANDIDATE",
+        "S07": "UNKNOWN",
+        "S08": "UNKNOWN",
+        "S09": "UNKNOWN"
+      }
+    },
+    {
+      "id": "A4-L",
+      "candidate": "A4",
+      "product": "authentik",
+      "version": "2026.8.7",
+      "edition": "OSS OAuth2 provider",
+      "historical_version": "2026.11.0",
+      "decision": "RESERVE",
+      "rationale": "Не подтверждена обработка RFC 8707 в базовом code/refresh. Также нет основания переносить семейную защиту новой ветки.",
+      "reentry_or_first_control": "Первичное свидетельство binding и нулевого окна в этой ветке.",
+      "operations_estimate": "Средняя–высокая. Worker, миграции, синхронный upgrade двух ролей. Сохранять PG, ключи и данные вне БД.",
+      "workdays_estimate": null,
+      "screening": {
+        "S01": "SUPPORTED CANDIDATE",
+        "S02": "UNKNOWN",
+        "S03": "SUPPORTED CANDIDATE",
+        "S04": "UNKNOWN",
+        "S05": "UNKNOWN",
+        "S06": "SUPPORTED CANDIDATE",
+        "S07": "UNKNOWN",
+        "S08": "UNKNOWN",
+        "S09": "UNKNOWN"
+      }
+    },
+    {
+      "id": "A5-OSS",
+      "candidate": "A5",
+      "product": "Logto",
+      "version": "v1.47.0",
+      "edition": "Self-host OSS",
+      "historical_version": "v1.47.0",
+      "decision": "NO GO",
+      "rationale": "V08 несовместим. В штатной поставке фиксирован интервал повторного использования 3 с. Исторический O11 FAIL сохранён.",
+      "reentry_or_first_control": "Новый release или поддерживаемая настройка нуля плюс доказательства прекращения семейства. Не повторять логины.",
+      "operations_estimate": "Средняя. БД, ключи, параметры tenant и connector, проверка миграций и совместимого восстановления.",
+      "workdays_estimate": null,
+      "screening": {
+        "S01": "SUPPORTED CANDIDATE",
+        "S02": "UNKNOWN",
+        "S03": "SUPPORTED CANDIDATE",
+        "S04": "INCOMPATIBLE",
+        "S05": "UNKNOWN",
+        "S06": "UNKNOWN",
+        "S07": "UNKNOWN",
+        "S08": "SUPPORTED CANDIDATE",
+        "S09": "UNKNOWN"
+      }
+    },
+    {
+      "id": "A6-SINGLE",
+      "candidate": "A6",
+      "product": "Rauthy",
+      "version": "v0.38.4",
+      "edition": "OSS / single instance",
+      "historical_version": "v0.38.3",
+      "decision": "HOLD",
+      "rationale": "O10a в прежнем D0. Нет подтверждённого исправления сужения scope. Также открыты O06b, трактовка aud и прекращение семейства.",
+      "reentry_or_first_control": "Установить поддерживаемый способ сужения и применимость старого O10a. Затем отдельное решение по D0 и loopback.",
+      "operations_estimate": "Низкая по числу компонентов. Хранилище, ключи, перенос версии и восстановление снимка на одном узле. Отдельный HA-режим потребует переоценки.",
+      "workdays_estimate": null,
+      "screening": {
+        "S01": "SUPPORTED CANDIDATE",
+        "S02": "UNKNOWN",
+        "S03": "UNKNOWN",
+        "S04": "UNKNOWN",
+        "S05": "UNKNOWN",
+        "S06": "SUPPORTED CANDIDATE",
+        "S07": "SUPPORTED CANDIDATE",
+        "S08": "UNKNOWN",
+        "S09": "UNKNOWN"
+      }
+    },
+    {
+      "id": "A7-STATIC",
+      "candidate": "A7",
+      "product": "Casdoor",
+      "version": "v4.37.0",
+      "edition": "OSS / static",
+      "historical_version": "v4.37.0",
+      "decision": "HOLD",
+      "rationale": "I02 не снят. Не установлены прежнее значение опции и все способы связывания. O02/O15b и O13a/b открыты.",
+      "reentry_or_first_control": "Сначала установить прежнюю политику и подтверждение исправления. После решения владельца только узкий D0 по I02 и контракту клиента.",
+      "operations_estimate": "Средняя. SQL, конфигурация организации, сертификаты и восстановление политик linking.",
+      "workdays_estimate": null,
+      "screening": {
+        "S01": "SUPPORTED CANDIDATE",
+        "S02": "UNKNOWN",
+        "S03": "UNKNOWN",
+        "S04": "UNKNOWN",
+        "S05": "UNKNOWN",
+        "S06": "UNKNOWN",
+        "S07": "UNKNOWN",
+        "S08": "UNKNOWN",
+        "S09": "UNKNOWN"
+      }
+    },
+    {
+      "id": "A8-C",
+      "candidate": "A8",
+      "product": "FusionAuth",
+      "version": "1.72.0",
+      "edition": "Community self-host",
+      "historical_version": "1.72.0",
+      "decision": "NO GO",
+      "rationale": "Нет необходимого режима third-party с явным согласием. Смена способа регистрации не даёт права на эту функцию.",
+      "reentry_or_first_control": "Изменение условий поставки встроенного согласия и целевых scope.",
+      "operations_estimate": "Средняя. JVM, PG, tenant/application и signing keys. Нужна миграция БД, план возврата копии. Подтвердить database search и поддержку редакции.",
+      "workdays_estimate": null,
+      "screening": {
+        "S01": "SUPPORTED CANDIDATE",
+        "S02": "UNKNOWN",
+        "S03": "INCOMPATIBLE",
+        "S04": "UNKNOWN",
+        "S05": "UNKNOWN",
+        "S06": "UNKNOWN",
+        "S07": "UNKNOWN",
+        "S08": "UNKNOWN",
+        "S09": "UNKNOWN"
+      }
+    },
+    {
+      "id": "A8-E",
+      "candidate": "A8",
+      "product": "FusionAuth",
+      "version": "1.72.0",
+      "edition": "Essentials self-host",
+      "historical_version": "1.72.0",
+      "decision": "SHORTLIST CANDIDATE",
+      "rationale": "Условно. Прямые контракты на resource, zero grace, отзыв цепочки и группы. Подтвердить права на self-host и бюджет до любого старта.",
+      "reentry_or_first_control": "Только после подтверждения всех прав и одобрения стоимости. V08, V06/V07 включая дополнительный client_id, V11–V16.",
+      "operations_estimate": "Средняя. JVM, PG, tenant/application и signing keys. Нужна миграция БД, план возврата копии. Подтвердить database search и поддержку редакции.",
+      "workdays_estimate": "4–7",
+      "screening": {
+        "S01": "UNKNOWN",
+        "S02": "UNKNOWN",
+        "S03": "SUPPORTED CANDIDATE",
+        "S04": "SUPPORTED CANDIDATE",
+        "S05": "SUPPORTED CANDIDATE",
+        "S06": "SUPPORTED CANDIDATE",
+        "S07": "SUPPORTED CANDIDATE",
+        "S08": "SUPPORTED CANDIDATE",
+        "S09": "UNKNOWN"
+      }
+    },
+    {
+      "id": "A9-MINT",
+      "candidate": "A9",
+      "product": "AuthPlane + Keycloak",
+      "version": "0.2.5 + 26.8.3",
+      "edition": "OSS / Mint + Community upstream",
+      "historical_version": "v0.2.4",
+      "decision": "TARGETED CHECK CANDIDATE",
+      "rationale": "Предыдущая подготовка BLOCKED. Контракт Mint перспективен, но не доказаны безопасная локальная discovery, единая идентичность и граница App/AS.",
+      "reentry_or_first_control": "Только документированный bootstrap без обхода сетевой защиты, соответствие identity, статического клиента и TTL. При отсутствии пути сразу BLOCKED. Полная квалификация отдельно.",
+      "operations_estimate": "Высокая. Два контура и хранилища, сохранение upstream binding, ключей, идентичностей и связности при восстановлении.",
+      "workdays_estimate": "1–3",
+      "screening": {
+        "S01": "SUPPORTED CANDIDATE",
+        "S02": "SUPPORTED CANDIDATE",
+        "S03": "UNKNOWN",
+        "S04": "SUPPORTED CANDIDATE",
+        "S05": "SUPPORTED CANDIDATE",
+        "S06": "UNKNOWN",
+        "S07": "SUPPORTED CANDIDATE",
+        "S08": "SUPPORTED CANDIDATE",
+        "S09": "UNKNOWN"
+      }
+    },
+    {
+      "id": "A10-STATIC",
+      "candidate": "A10",
+      "product": "Authorizer",
+      "version": "2.5.2",
+      "edition": "OSS / static",
+      "historical_version": "2.5.2",
+      "decision": "HOLD",
+      "rationale": "Нет независимого подтверждения O02, исправления O10a, ограничения O13a/b, поддержки issuer O14 и ресурсного контракта для DESZO.",
+      "reentry_or_first_control": "Поддерживаемое решение старых ограничений и отдельная спецификация внешнего AS → RS.",
+      "operations_estimate": "Средняя, верхняя граница неизвестна. Согласованная копия базы, настроек и ключей. Проверить миграции и требования к состоянию.",
+      "workdays_estimate": null,
+      "screening": {
+        "S01": "SUPPORTED CANDIDATE",
+        "S02": "UNKNOWN",
+        "S03": "UNKNOWN",
+        "S04": "UNKNOWN",
+        "S05": "UNKNOWN",
+        "S06": "UNKNOWN",
+        "S07": "UNKNOWN",
+        "S08": "UNKNOWN",
+        "S09": "UNKNOWN"
+      }
+    },
+    {
+      "id": "A11-N",
+      "candidate": "A11",
+      "product": "QAuth",
+      "version": "0.3.0 + plugin-google 0.1.0",
+      "edition": "OSS / experimental plugin",
+      "historical_version": "v0.2.11",
+      "decision": "BLOCKED",
+      "rationale": "Таблица совместимости плагина ограничена линией 0.2. Не доказаны готовая связка для 0.3 и полнота IAM.",
+      "reentry_or_first_control": "Поддерживаемый комплект сервер + Google, подтверждённая платформа, стабильные linking, V11 и V16.",
+      "operations_estimate": "Высокая. Два stateful сервиса, порядок миграций, плагины, ключи, сохранение realm. Риск изменения API до 1.0.",
+      "workdays_estimate": null,
+      "screening": {
+        "S01": "UNKNOWN",
+        "S02": "UNKNOWN",
+        "S03": "SUPPORTED CANDIDATE",
+        "S04": "SUPPORTED CANDIDATE",
+        "S05": "UNKNOWN",
+        "S06": "SUPPORTED CANDIDATE",
+        "S07": "UNKNOWN",
+        "S08": "SUPPORTED CANDIDATE",
+        "S09": "UNKNOWN"
+      }
+    },
+    {
+      "id": "A11-L",
+      "candidate": "A11",
+      "product": "QAuth",
+      "version": "0.2.11 + plugin-google 0.1.0",
+      "edition": "OSS / experimental plugin",
+      "historical_version": "v0.2.11",
+      "decision": "RESERVE",
+      "rationale": "Попадает в таблицу плагина, но отсутствует подтверждение дальнейшей поддержки этой линии и зрелой федерации.",
+      "reentry_or_first_control": "Поддерживаемый комплект сервер + Google, подтверждённая платформа, стабильные linking, V11 и V16.",
+      "operations_estimate": "Высокая. Два stateful сервиса, порядок миграций, плагины, ключи, сохранение realm. Риск изменения API до 1.0.",
+      "workdays_estimate": null,
+      "screening": {
+        "S01": "UNKNOWN",
+        "S02": "UNKNOWN",
+        "S03": "SUPPORTED CANDIDATE",
+        "S04": "SUPPORTED CANDIDATE",
+        "S05": "UNKNOWN",
+        "S06": "SUPPORTED CANDIDATE",
+        "S07": "UNKNOWN",
+        "S08": "SUPPORTED CANDIDATE",
+        "S09": "UNKNOWN"
+      }
+    }
+  ],
+  "limits": [
+    "Official documentation, selected tagged code, manifest metadata and archived evidence only. No new runtime observation, no comprehensive source or security audit.",
+    "No purchase or commercial entitlement. Platform not confirmed on QAuth single manifests. Full-stack costs are estimates.",
+    "Unresolved criteria require direct evidence per arm. No selection of an IAM product."
+  ],
+  "next": "IAM-V1-QUALIFICATION-R-draft.md",
+  "evidence": {
+    "SOURCES.json": "ebe4299f05f56e37cdacd203c2805cc4207a214dfa1af33f2b341a4044b157e7",
+    "ARMS.json": "31f7f57c8cb9e4130e3bc2ba80da0efc022c9077334bf5067fb8e6c83c1ca200",
+    "SCREENING.csv": "17ef13f01810e997453c63ef96b5a999b0737e7b246877e9ea1ad24e9f00bcca",
+    "HISTORICAL-MAP.csv": "6e2d0a829670929a6ec6def8d67ce62f3b8f2d2d702549e18ecf5dc7cd9df939",
+    "V1-COVERAGE.csv": "9f44e7098f2083b12d8a0611831d33b25e8c7df3d0116a897f7159e32ee1a93a",
+    "LEGACY-COVERAGE.csv": "8ff174b8d218fdf2d5068a6816133dda3eaa5a35852c02108c0200031a863a43"
+  },
+  "policy_delta": {
+    "changed": [
+      "Один ресурс A, легитимный B проверяется независимо.",
+      "Отзыв пользователя и клиента вместо отдельной цепочки.",
+      "Скользящие 604800 с без обязательного абсолютного предела 24 ч.",
+      "Допустим static. Динамические режимы отложены, доступные маршруты должны быть защищены.",
+      "Только существующие данные, без записи и платных действий."
+    ],
+    "retained": [
+      "Прямые решения AS о цели и правах, отсутствие расширения scope.",
+      "Строгий zero reuse с прекращением всей семьи.",
+      "Достоверный issuer/subject без автоматической связи по email.",
+      "Точный callback, проверка issuer и PKCE.",
+      "Запрет возврата старых RT после переподключения, pending deny и блокировка аккаунта."
+    ],
+    "historical_status_unchanged": true,
+    "reference": "../iam-v1/PROFILE.md"
+  },
+  "cost": {
+    "currency": "USD",
+    "as_of": "2026-12-16",
+    "engineering_days_estimate": {
+      "A1-ON": [
+        3,
+        5
+      ],
+      "A8-E": [
+        4,
+        7
+      ],
+      "A9-MINT_limited": [
+        1,
+        3
+      ],
+      "without_paid_option": [
+        4,
+        8
+      ],
+      "including_paid_option": [
+        8,
+        15
+      ]
+    },
+    "scope": "Один инженер до первых решающих свидетельств. Без длительных ожиданий, полного регресса, ревью, закупок и G3/G4.",
+    "A8_public_example": {
+      "source": "A8-price",
+      "mau": 1000,
+      "monthly_floor_annual_billing": 2970,
+      "includes_hosting": true,
+      "self_host_quote": null
+    },
+    "measured": false,
+    "paid": false
+  },
+  "risks": {
+    "A1-ON": "Experimental feature, security policy and 30d maximum. V08 and V06/V07 still unproven.",
+    "A8-E": "Entitlement, extra client ID in aud, closed build, per-application overrides.",
+    "A9-MINT": "Bootstrap, safe issuer binding, reliable account mapping across issuers, non-atomic revocation."
+  },
+  "inputs_summary": {
+    "inputs": 172,
+    "oci": 21,
+    "code": 108,
+    "documents": 240,
+    "http_unavailable": 35,
+    "platform_verified": 17
+  }
+}

@@ -1,0 +1,950 @@
+{
+  "stage": "IAM-V1-RESCREEN",
+  "as_of": "2026-12-16",
+  "profile": "DESZO IAM v1 / 0.2.0",
+  "baseline": "0a2dcc0a6eeaa9dcf5b7f0fba524a8c63fd83785",
+  "inputs_commit": "b05e0d7fbf947bc467d4075709159f2ca20de182",
+  "scope": "Documentary candidate configurations. Values describe a target, not observed effective settings. License labels are descriptive. Dependencies are not a runtime lock.",
+  "shared": "Static code + PKCE S256, user consent, separate ChatGPT/Codex registrations, App/BFF, read-only A, separate B control, 300 s AT and 604800 s idle. No custom AS. Estimates include isolated TLS, local IdP equivalent, test client, resource servers, SDK and evidence collection.",
+  "budget": "Per arm 4 vCPU, 4 GiB RAM, 20 GiB disk. No admission or measurement.",
+  "estimate": "Engineering person-days for first decisive controls, not full qualification, licence negotiation, long timing or G3. Null = no work proposed.",
+  "arms": [
+    {
+      "id": "A1-BASE",
+      "candidate": "A1",
+      "product": "Keycloak",
+      "version": "26.8.3",
+      "edition": "Community / online / stable defaults",
+      "license": "Apache-2.0",
+      "historical_version": "26.8.2",
+      "release_refs": {
+        "A1": {
+          "latest_public": "26.8.3",
+          "released_utc": "2026-12-15T15:53:20Z",
+          "commit": "877a59c2b810b774b743818e805d132983803b0c",
+          "release": "https://github.com/keycloak/keycloak/releases/tag/26.8.3"
+        }
+      },
+      "oci": {
+        "A1": {
+          "tag": "quay.io/keycloak/keycloak:26.8.3",
+          "tag_digest": "sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222",
+          "index": "sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222",
+          "linux_amd64": "sha256:95de2c5998d1992acdaea863aa4c71054cce7ee2e07db80936c8785564308c4e"
+        }
+      },
+      "deployment": "Quarkus + PostgreSQL + proxy, встроенные login, consent и broker. Один realm, отдельные App, ChatGPT, Codex и контроль B.",
+      "features": "без дополнительных features, online, revokeRefreshToken=true, refreshTokenMaxReuse=0, AT 300 s, SSO и agent idle/max 604800/2592000 s, web 1800/28800 s. Static как q5. Без offline, CIMD и динамической регистрации в потоке.",
+      "availability": "Application manifest(s) verified. Complete dependencies, support scope and G0 still open.",
+      "operations_estimate": "Средняя. Heap JVM, PG, ключи, конфигурация realm, совместимое восстановление БД при обновлении. Риск миграции экспериментальных настроек.",
+      "maintenance": "Последний стабильный сервер 15.12, исправления безопасности в 26.8.3. Статус экспериментального модуля прежний. Отдельного SLA для него не установлено.",
+      "decision": "NO GO",
+      "rationale": "На этом теге Resource Indicators остаётся отключённой экспериментальной функцией. Выбранная конфигурация не реализует V06.",
+      "reentry_or_first_control": "Только при появлении стабильного поддерживаемого AS binding.",
+      "workdays_estimate": null,
+      "runtime": "NOT RUN",
+      "g0": "NOT CLEARED",
+      "screening": {
+        "S01": "SUPPORTED CANDIDATE",
+        "S02": "UNKNOWN",
+        "S03": "SUPPORTED CANDIDATE",
+        "S04": "UNKNOWN",
+        "S05": "INCOMPATIBLE",
+        "S06": "UNKNOWN",
+        "S07": "SUPPORTED CANDIDATE",
+        "S08": "UNKNOWN",
+        "S09": "UNKNOWN"
+      },
+      "open_documentary": {
+        "S02": "Не доказаны конфликты email, явное связывание, привилегии оператора и disable в новой версии.",
+        "S04": "Не доказаны терминальное действие для всей активной цепочки, конкурентный исход и восстановление после потерянного ответа.",
+        "S06": "Уточнить фактический отсчёт с последнего refresh, idle буфер, совместную SSO, повторный вход на max и остаточный exp.",
+        "S08": "Отдельная бизнес-проверка DESZO не компенсирует отсутствие S05.",
+        "S09": "Нужны проверка известных исправлений, совместимость миграций и замер полного стека."
+      },
+      "requires_runtime": "All applicable local cases remain unqualified. No runtime authorized. V01/V20 require separate G3."
+    },
+    {
+      "id": "A1-ON",
+      "candidate": "A1",
+      "product": "Keycloak",
+      "version": "26.8.3",
+      "edition": "Community / online / resource-indicators",
+      "license": "Apache-2.0",
+      "historical_version": "26.8.2",
+      "release_refs": {
+        "A1": {
+          "latest_public": "26.8.3",
+          "released_utc": "2026-12-15T15:53:20Z",
+          "commit": "877a59c2b810b774b743818e805d132983803b0c",
+          "release": "https://github.com/keycloak/keycloak/releases/tag/26.8.3"
+        }
+      },
+      "oci": {
+        "A1": {
+          "tag": "quay.io/keycloak/keycloak:26.8.3",
+          "tag_digest": "sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222",
+          "index": "sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222",
+          "linux_amd64": "sha256:95de2c5998d1992acdaea863aa4c71054cce7ee2e07db80936c8785564308c4e"
+        }
+      },
+      "deployment": "Quarkus + PostgreSQL + proxy, встроенные login, consent и broker. Один realm, отдельные App, ChatGPT, Codex и контроль B.",
+      "features": "--features=resource-indicators, online, revokeRefreshToken=true, refreshTokenMaxReuse=0, AT 300 s, SSO и agent idle/max 604800/2592000 s, web 1800/28800 s. Static как q5. Без offline, CIMD и динамической регистрации в потоке.",
+      "availability": "Application manifest(s) verified. Complete dependencies, support scope and G0 still open.",
+      "operations_estimate": "Средняя. Heap JVM, PG, ключи, конфигурация realm, совместимое восстановление БД при обновлении. Риск миграции экспериментальных настроек.",
+      "maintenance": "Последний стабильный сервер 15.12, исправления безопасности в 26.8.3. Статус экспериментального модуля прежний. Отдельного SLA для него не установлено.",
+      "decision": "SHORTLIST CANDIDATE",
+      "rationale": "Есть проверяемый путь ограничения цели, ротации и группового отзыва. Прежний online q5 только ориентир. Риск experimental не принят.",
+      "reentry_or_first_control": "Сначала прямой V08, затем V06/V07 на всех стадиях и V11–V16.",
+      "workdays_estimate": "3–5",
+      "runtime": "NOT RUN",
+      "g0": "OPEN",
+      "screening": {
+        "S01": "SUPPORTED CANDIDATE",
+        "S02": "UNKNOWN",
+        "S03": "SUPPORTED CANDIDATE",
+        "S04": "UNKNOWN",
+        "S05": "SUPPORTED CANDIDATE",
+        "S06": "UNKNOWN",
+        "S07": "SUPPORTED CANDIDATE",
+        "S08": "SUPPORTED CANDIDATE",
+        "S09": "UNKNOWN"
+      },
+      "open_documentary": {
+        "S02": "Не доказаны конфликты email, явное связывание, привилегии оператора и disable в новой версии.",
+        "S04": "Не доказаны терминальное действие для всей активной цепочки, конкурентный исход и восстановление после потерянного ответа.",
+        "S06": "Уточнить фактический отсчёт с последнего refresh, idle буфер, совместную SSO, повторный вход на max и остаточный exp.",
+        "S09": "Нужны проверка известных исправлений, совместимость миграций и замер полного стека."
+      },
+      "requires_runtime": "All applicable local cases remain unqualified. No runtime authorized. V01/V20 require separate G3."
+    },
+    {
+      "id": "A2-OSS",
+      "candidate": "A2",
+      "product": "Ory Hydra + Kratos",
+      "version": "v26.2.0 + v26.2.0",
+      "edition": "OSS self-host",
+      "license": "Apache-2.0 × 2",
+      "historical_version": "v26.2.0 + v26.2.0",
+      "release_refs": {
+        "A2": {
+          "latest_public": "v26.2.0",
+          "released_utc": "2026-03-20T13:23:08Z",
+          "commit": "0b84568fffccf151dc5e6c7955fdfb738555bf4b",
+          "release": "https://github.com/ory/hydra/releases/tag/v26.2.0"
+        },
+        "A2K": {
+          "latest_public": "v26.2.0",
+          "released_utc": "2026-03-20T14:10:32Z",
+          "commit": "9d7085948039ffb8960160d4979f71527b5cf4d5",
+          "release": "https://github.com/ory/kratos/releases/tag/v26.2.0"
+        }
+      },
+      "oci": {
+        "A2": {
+          "tag": "docker.io/oryd/hydra:v26.2.0",
+          "tag_digest": "sha256:ff67c7fb5f95074fa53374d41151713554960504b340cd3f95b09e65deaea2a9",
+          "index": "sha256:ff67c7fb5f95074fa53374d41151713554960504b340cd3f95b09e65deaea2a9",
+          "linux_amd64": "sha256:f59c2f7f4969269b154fa34c57bc4b849263ebedbcaf8114aaeb1658a3007b4b"
+        },
+        "A2K": {
+          "tag": "docker.io/oryd/kratos:v26.2.0",
+          "tag_digest": "sha256:2a13bb8d362c7a7ae33bd7c0f5168aee46921f15c916a06346db91c06dc76643",
+          "index": "sha256:2a13bb8d362c7a7ae33bd7c0f5168aee46921f15c916a06346db91c06dc76643",
+          "linux_amd64": "sha256:92eedc292ff8e1a918ac442c88ed0abe44610c75121700963114549908a45ac3"
+        }
+      },
+      "deployment": "Hydra + Kratos + PostgreSQL (раздельные данные), миграции обоих сервисов, login/consent bridge, UI и proxy. Готовый bridge для цели не подтверждён.",
+      "features": "Hydra issuer, отдельный Kratos identity, статические клиенты, rotation_grace_period=0s, только штатная интеграция.",
+      "availability": "Application manifest(s) verified. Complete dependencies, support scope and G0 still open.",
+      "operations_estimate": "Высокая. Два хранилища состояния, согласование схем, secrets, политик, отзыва и восстановления.",
+      "maintenance": "Обе публичные версии 20.03. OSS только актуальная ветка без SLA. Hydra GHSA-r9w3-57w2-gch2 указывает v26.2.0. API Kratos недоступен, HTML и Git доступны.",
+      "decision": "BLOCKED",
+      "rationale": "Публичная поставка есть. Не установлена готовая self-hosted связка с поддерживаемым согласием и полным управлением целью ресурса.",
+      "reentry_or_first_control": "Подтверждённая поставка UI/bridge, контракт фиксированного subject и V06 на OSS.",
+      "workdays_estimate": null,
+      "runtime": "NOT RUN",
+      "g0": "NOT CLEARED",
+      "screening": {
+        "S01": "UNKNOWN",
+        "S02": "UNKNOWN",
+        "S03": "SUPPORTED CANDIDATE",
+        "S04": "SUPPORTED CANDIDATE",
+        "S05": "UNKNOWN",
+        "S06": "UNKNOWN",
+        "S07": "UNKNOWN",
+        "S08": "UNKNOWN",
+        "S09": "UNKNOWN"
+      },
+      "open_documentary": {
+        "S01": "Не установлен штатный полный OSS комплект без разработки bridge.",
+        "S02": "Связь субъектов, защита от merge, disable и обработка обеих сессий не подтверждены.",
+        "S05": "Нет подтверждения идентичного режима OSS и confinement при обмене и обновлении.",
+        "S06": "Установить действующий предел AT, продление 168h и независимый logout App при двух сервисах.",
+        "S07": "Нужны доказательства прекращения всех RT, сохранности peer, согласованного disable и pending.",
+        "S08": "Нет готовой подтверждённой связки consent → scopes → A и актуальные права DESZO.",
+        "S09": "Не подтверждены доступность bridge, восстановление двух БД и размер совместной установки."
+      },
+      "requires_runtime": "All applicable local cases remain unqualified. No runtime authorized. V01/V20 require separate G3."
+    },
+    {
+      "id": "A2-OEL",
+      "candidate": "A2",
+      "product": "Ory Hydra + Kratos",
+      "version": "v26.4.30 (серия OEL)",
+      "edition": "Enterprise self-host, entitlement не подтверждён",
+      "license": "Ory Enterprise License, условия по договору",
+      "historical_version": "v26.2.0 + v26.2.0",
+      "release_refs": {
+        "A2E": {
+          "version": "v26.4.30",
+          "release": "https://changelog.ory.com/announcements/ory-network-ory-hydra-ory-kratos-ory-keto-ory-oathkeeper-ory-polis-v26-4-30-released",
+          "released": "2026-12-14"
+        }
+      },
+      "oci": {},
+      "deployment": "Hydra OEL + Kratos OEL + PG, UI/consent, proxy и migrations. Состав частной сборки не получен.",
+      "features": "Коммерческая связка Hydra issuer + Kratos, static. Точный build и доступные параметры закрыты.",
+      "availability": "Private build, support contract and digests unavailable",
+      "operations_estimate": "Высокая. К ограничениям двух сервисов добавляются доступ к реестру, обновления и договор.",
+      "maintenance": "Публичный changelog 14.12. Срок поддержки, включённые исправления и применимость к self-host не подтверждены.",
+      "decision": "BLOCKED",
+      "rationale": "Публикация версии и документация Network не подтверждают конкретный коммерческий комплект и права на функции.",
+      "reentry_or_first_control": "Получить поддерживаемый состав, условия, идентификаторы сборок и контракт self-host. Покупка не разрешена.",
+      "workdays_estimate": null,
+      "runtime": "NOT RUN",
+      "g0": "NOT CLEARED",
+      "screening": {
+        "S01": "UNKNOWN",
+        "S02": "UNKNOWN",
+        "S03": "UNKNOWN",
+        "S04": "UNKNOWN",
+        "S05": "UNKNOWN",
+        "S06": "UNKNOWN",
+        "S07": "UNKNOWN",
+        "S08": "UNKNOWN",
+        "S09": "UNKNOWN"
+      },
+      "open_documentary": {
+        "S01": "Подтвердить договор, версию, digest, UI и интеграционный комплект.",
+        "S02": "Интеграция Google и конфликт email в частной поставке не верифицированы.",
+        "S03": "Нет точного договора PKCE, методов, issuer, callbacks и consent выбранного пакета.",
+        "S04": "Zero grace и family в OEL не выводятся из открытой схемы Hydra.",
+        "S05": "Не подтверждено наличие и поведение этой опции в OEL self-host.",
+        "S06": "Недоступны фактические настройки и пределы выбранного комплекта.",
+        "S07": "Нет контракта прекращения RT, восстановления и изоляции двух сервисов данной версии.",
+        "S08": "Права и режим доступа в закрытом self-hosted пакете неизвестны.",
+        "S09": "Нет спецификации полного стека, цены, SLA и восстановления конкретного пакета."
+      },
+      "requires_runtime": "All applicable local cases remain unqualified. No runtime authorized. V01/V20 require separate G3."
+    },
+    {
+      "id": "A3-STATIC",
+      "candidate": "A3",
+      "product": "ZITADEL",
+      "version": "v4.22.0",
+      "edition": "Self-host OSS / Login V2",
+      "license": "AGPL-3.0, коммерческие условия отдельно",
+      "historical_version": "v4.22.0",
+      "release_refs": {
+        "A3": {
+          "latest_public": "v4.22.0",
+          "released_utc": "2026-12-09T10:30:51Z",
+          "commit": "f880ef0fb5d9036863b7ff8215fbf01ee90db53f",
+          "release": "https://github.com/zitadel/zitadel/releases/tag/v4.22.0"
+        }
+      },
+      "oci": {
+        "A3": {
+          "tag": "ghcr.io/zitadel/zitadel:v4.22.0",
+          "tag_digest": "sha256:03f2e7d52ca60eee277cc8938b2fe65c4d72c19fe86fa9bfc43710e92939d322",
+          "index": "sha256:03f2e7d52ca60eee277cc8938b2fe65c4d72c19fe86fa9bfc43710e92939d322",
+          "linux_amd64": "sha256:2fb7a51dae3234574acffd8c1d2aa8418712c0750ddb82e24248a7a58d60295d"
+        },
+        "A3ui": {
+          "tag": "ghcr.io/zitadel/zitadel-login:v4.22.0",
+          "tag_digest": "sha256:15f547506223991daf840057ab5e220e528e53576a8ce01f7178902901250d8f",
+          "index": "sha256:15f547506223991daf840057ab5e220e528e53576a8ce01f7178902901250d8f",
+          "linux_amd64": "sha256:3770fa8166e92782979d79db6a0e4adad071f24d24be2a0d309bb432755670c9"
+        }
+      },
+      "deployment": "ZITADEL core + zitadel-login + PostgreSQL + init/setup + proxy.",
+      "features": "Static OIDC apps с PKCE, собственный project, Login V2. Цели OIDCSettings AT 5m, RT idle 168h, cap 2160h с проверкой instance overrides.",
+      "availability": "Application manifest(s) verified. Complete dependencies, support scope and G0 still open.",
+      "operations_estimate": "Средняя–высокая. Два согласованных образа, master key, миграции и восстановление базы с ключами.",
+      "maintenance": "Публичный релиз 09.12. Поддержка функций GA, отдельные сроки для ветки не установлены. Сопоставить GHSA-8cr2-7rvm-hxq5 (4.20.8) со сборкой.",
+      "decision": "RESERVE",
+      "rationale": "Старое ограничение DCR неприменимо напрямую. Нет достаточного контракта static resource, целевой аудитории и завершения семейства.",
+      "reentry_or_first_control": "Документированная обработка resource для static на трёх стадиях и подтверждение V08.",
+      "workdays_estimate": null,
+      "runtime": "NOT RUN",
+      "g0": "NOT CLEARED",
+      "screening": {
+        "S01": "SUPPORTED CANDIDATE",
+        "S02": "UNKNOWN",
+        "S03": "SUPPORTED CANDIDATE",
+        "S04": "UNKNOWN",
+        "S05": "UNKNOWN",
+        "S06": "SUPPORTED CANDIDATE",
+        "S07": "UNKNOWN",
+        "S08": "UNKNOWN",
+        "S09": "UNKNOWN"
+      },
+      "open_documentary": {
+        "S02": "Нужны политика конфликтов, проверяемое связывание, disable и контроль admin.",
+        "S04": "Не доказаны нулевая терпимость, завершение активной цепочки и отказоустойчивость.",
+        "S05": "Требуется независимый контракт static code и renew для A с изоляцией других проектов.",
+        "S07": "Не доказано прекращение всех цепочек user/client с сохранением соседей.",
+        "S08": "Нужны однозначная цель A, purpose и проверка собственника в DESZO.",
+        "S09": "Открыты сроки, ограничения AGPL, резервирование и ресурсы стека."
+      },
+      "requires_runtime": "All applicable local cases remain unqualified. No runtime authorized. V01/V20 require separate G3."
+    },
+    {
+      "id": "A4-N",
+      "candidate": "A4",
+      "product": "authentik",
+      "version": "2026.11.0",
+      "edition": "OSS OAuth2 provider",
+      "license": "MIT для основной части, исключения в LICENSE, Enterprise исключён",
+      "historical_version": "2026.11.0",
+      "release_refs": {
+        "A4": {
+          "latest_public": "version/2026.11.0",
+          "released_utc": "2026-12-03T16:15:38Z",
+          "commit": "0973e7e14c9c021f68d9bd30abea6dceb076a70a",
+          "release": "https://github.com/goauthentik/authentik/releases/tag/version/2026.11.0"
+        }
+      },
+      "oci": {
+        "A4": {
+          "tag": "ghcr.io/goauthentik/server:2026.11.0",
+          "tag_digest": "sha256:2621c13c611ef730d1c8bbc807bd4d7e2e786738347352f1c9cc05dcbd005398",
+          "index": "sha256:2621c13c611ef730d1c8bbc807bd4d7e2e786738347352f1c9cc05dcbd005398",
+          "linux_amd64": "sha256:8c0a4d243e1edd6ecb31b3147e9b799a3a85ce8c4d675d1ef1a2de450dec14b1"
+        }
+      },
+      "deployment": "Server + worker из общего образа + PostgreSQL + proxy, flows, signing keys.",
+      "features": "Static OAuth2, явный consent, refresh_token_threshold=seconds=0. Проверяемая цель revoke_family_on_reuse=true и grace 0 s.",
+      "availability": "Application manifest(s) verified. Complete dependencies, support scope and G0 still open.",
+      "operations_estimate": "Средняя–высокая. Worker, миграции, синхронный upgrade двух ролей. Сохранять PG, ключи и данные вне БД.",
+      "maintenance": "Текущая ветка 03.12. Новые поля ротации. Проверить состав исправлений конкретного тега при G0.",
+      "decision": "RESERVE",
+      "rationale": "Не подтверждена обработка RFC 8707 в базовом code/refresh. Есть новые параметры защиты семейства.",
+      "reentry_or_first_control": "Первичное свидетельство binding и нулевого окна в этой ветке.",
+      "workdays_estimate": null,
+      "runtime": "NOT RUN",
+      "g0": "NOT CLEARED",
+      "screening": {
+        "S01": "SUPPORTED CANDIDATE",
+        "S02": "UNKNOWN",
+        "S03": "SUPPORTED CANDIDATE",
+        "S04": "UNKNOWN",
+        "S05": "UNKNOWN",
+        "S06": "SUPPORTED CANDIDATE",
+        "S07": "UNKNOWN",
+        "S08": "UNKNOWN",
+        "S09": "UNKNOWN"
+      },
+      "open_documentary": {
+        "S02": "Не подтверждены идентичность после смены email, безопасное сопоставление и disable для выбранной схемы.",
+        "S04": "Проверить поддержку и действие ровно 0 с для grace независимо от threshold, завершение семейства и конкурентность.",
+        "S05": "Для authorization code и refresh собственный контракт binding не подтверждён. Нельзя распространить оговорку автоматически.",
+        "S07": "Для группы нужны все сессии user/client, отдельный deny и проверка восстановления.",
+        "S08": "Нужны внешний A, изоляция purpose и пересечение с текущими правами.",
+        "S09": "Проверить миграции, backup PG и ключей, независимость worker, нагрузку."
+      },
+      "requires_runtime": "All applicable local cases remain unqualified. No runtime authorized. V01/V20 require separate G3."
+    },
+    {
+      "id": "A4-L",
+      "candidate": "A4",
+      "product": "authentik",
+      "version": "2026.8.7",
+      "edition": "OSS OAuth2 provider",
+      "license": "MIT для основной части, исключения в LICENSE, Enterprise исключён",
+      "historical_version": "2026.11.0",
+      "release_refs": {
+        "A4L": {
+          "tag": "version/2026.8.7",
+          "commit": "37f6d5ecba4c29ad63bb60b1f0fe742560dcb050",
+          "released_utc": "2026-11-25T18:44:08Z",
+          "release": "https://github.com/goauthentik/authentik/releases/tag/version/2026.8.7"
+        }
+      },
+      "oci": {
+        "A4L": {
+          "tag": "ghcr.io/goauthentik/server:2026.8.7",
+          "tag_digest": "sha256:1675a017c46ba7f4f15333aeafeeb64538c581673bcbcd36af872cdf7de4e7f7",
+          "index": "sha256:1675a017c46ba7f4f15333aeafeeb64538c581673bcbcd36af872cdf7de4e7f7",
+          "linux_amd64": "sha256:5112124f50967c64e8c6ea1a34c57fffec75de2adc379d3e2b7fea518792ca07"
+        }
+      },
+      "deployment": "Server + worker из общего образа + PostgreSQL + proxy, flows, signing keys.",
+      "features": "Static OAuth2, явный consent, refresh_token_threshold=seconds=0. Штатная ротация линии 2026.8 без переноса настроек 2026.11.",
+      "availability": "Application manifest(s) verified. Complete dependencies, support scope and G0 still open.",
+      "operations_estimate": "Средняя–высокая. Worker, миграции, синхронный upgrade двух ролей. Сохранять PG, ключи и данные вне БД.",
+      "maintenance": "Поддерживаемая предыдущая ветка 25.11. GHSA-jw8g-8f5p-9pwm указывает 2026.8.7. Проверить состав исправлений конкретного тега при G0.",
+      "decision": "RESERVE",
+      "rationale": "Не подтверждена обработка RFC 8707 в базовом code/refresh. Также нет основания переносить семейную защиту новой ветки.",
+      "reentry_or_first_control": "Первичное свидетельство binding и нулевого окна в этой ветке.",
+      "workdays_estimate": null,
+      "runtime": "NOT RUN",
+      "g0": "NOT CLEARED",
+      "screening": {
+        "S01": "SUPPORTED CANDIDATE",
+        "S02": "UNKNOWN",
+        "S03": "SUPPORTED CANDIDATE",
+        "S04": "UNKNOWN",
+        "S05": "UNKNOWN",
+        "S06": "SUPPORTED CANDIDATE",
+        "S07": "UNKNOWN",
+        "S08": "UNKNOWN",
+        "S09": "UNKNOWN"
+      },
+      "open_documentary": {
+        "S02": "Сопоставление при конфликте email и связывание с проверками не подтверждены.",
+        "S04": "Не доказаны немедленное прекращение действия предшественника, семейство и конкурентность.",
+        "S05": "Проверить static контракт V06 без переноса вывода с другого grant type.",
+        "S07": "Прекращение всех цепочек группы с сохранением соседей не установлено.",
+        "S08": "Не подтверждены внешний A, purpose, SDK и отзыв прав пользователя DESZO.",
+        "S09": "Оценить срок поддержки и восстановление на прежней версии."
+      },
+      "requires_runtime": "All applicable local cases remain unqualified. No runtime authorized. V01/V20 require separate G3."
+    },
+    {
+      "id": "A5-OSS",
+      "candidate": "A5",
+      "product": "Logto",
+      "version": "v1.47.0",
+      "edition": "Self-host OSS",
+      "license": "MPL-2.0",
+      "historical_version": "v1.47.0",
+      "release_refs": {
+        "A5": {
+          "latest_public": "v1.47.0",
+          "released_utc": "2026-12-07T07:20:52Z",
+          "commit": "19e6c8f689d560e129e86943cea870b6e74c2a24",
+          "release": "https://github.com/logto-io/logto/releases/tag/v1.47.0"
+        }
+      },
+      "oci": {
+        "A5": {
+          "tag": "ghcr.io/logto-io/logto:1.47.0",
+          "tag_digest": "sha256:178f43826ac7fca253e1bb730ad6b18a969bec17894fd462ad655f8de4cd8bbf",
+          "index": "sha256:178f43826ac7fca253e1bb730ad6b18a969bec17894fd462ad655f8de4cd8bbf",
+          "linux_amd64": "sha256:c978a471b214198592271e0f63c669ce2c87243f06481297ef9107e0ed68664f"
+        }
+      },
+      "deployment": "Logto Node + PostgreSQL + UI и admin + proxy, Google connector.",
+      "features": "Static third-party, штатная ротация и встроенное согласие. Без изменения кода.",
+      "availability": "Application manifest(s) verified. Complete dependencies, support scope and G0 still open.",
+      "operations_estimate": "Средняя. БД, ключи, параметры tenant и connector, проверка миграций и совместимого восстановления.",
+      "maintenance": "Тот же релиз 07.12. GHSA-h78h-2fqr-6p46 отмечает исправление core 1.47.0, без изменения условия O11.",
+      "decision": "NO GO",
+      "rationale": "V08 несовместим. В штатной поставке фиксирован интервал повторного использования 3 с. Исторический O11 FAIL сохранён.",
+      "reentry_or_first_control": "Новый release или поддерживаемая настройка нуля плюс доказательства прекращения семейства. Не повторять логины.",
+      "workdays_estimate": null,
+      "runtime": "NOT RUN",
+      "g0": "NOT CLEARED",
+      "screening": {
+        "S01": "SUPPORTED CANDIDATE",
+        "S02": "UNKNOWN",
+        "S03": "SUPPORTED CANDIDATE",
+        "S04": "INCOMPATIBLE",
+        "S05": "UNKNOWN",
+        "S06": "UNKNOWN",
+        "S07": "UNKNOWN",
+        "S08": "SUPPORTED CANDIDATE",
+        "S09": "UNKNOWN"
+      },
+      "open_documentary": {
+        "S02": "Не закрыты правила связывания, жизненный цикл и изоляция административного доступа.",
+        "S05": "Открытые M04b/M05a/b и purpose. Наблюдения за штатным AT и отказ RS недостаточны.",
+        "S06": "Нужно подтвердить отсчёт 168h от фактического renew, max и logout.",
+        "S07": "Проверить подтверждаемый групповой отзыв, старые RT после reconnect и pending. Историческая модель адаптера неприменима напрямую.",
+        "S09": "Срок сопровождения, полный backup и стоимость нового цикла неизвестны."
+      },
+      "requires_runtime": "All applicable local cases remain unqualified. No runtime authorized. V01/V20 require separate G3."
+    },
+    {
+      "id": "A6-SINGLE",
+      "candidate": "A6",
+      "product": "Rauthy",
+      "version": "v0.38.4",
+      "edition": "OSS / single instance",
+      "license": "Apache-2.0",
+      "historical_version": "v0.38.3",
+      "release_refs": {
+        "A6": {
+          "latest_public": "v0.38.4",
+          "released_utc": "2026-12-15T16:21:33Z",
+          "commit": "92871be3c3bd478d9e6e003acfe079aeb2750813",
+          "release": "https://github.com/sebadob/rauthy/releases/tag/v0.38.4"
+        }
+      },
+      "oci": {
+        "A6": {
+          "tag": "ghcr.io/sebadob/rauthy:0.38.4",
+          "tag_digest": "sha256:59681c630b6665947a28561fd25267741c6163663eb5ec7acd048bb2846fe51c",
+          "index": "sha256:59681c630b6665947a28561fd25267741c6163663eb5ec7acd048bb2846fe51c",
+          "linux_amd64": "sha256:f32ea90eb9915e6bd500228bc9c2d5b7d5e47c0b1365969a89ec0e1a2944d1ef"
+        }
+      },
+      "deployment": "Rust Rauthy с UI + локальное хранилище Hiqlite/SQLite + proxy. HA не включён.",
+      "features": "Один узел, CONSENT_ENABLE=true, allowed_resources=[A], default_aud=[], REFRESH_TOKEN_GRACE_TIME=0s, REFRESH_TOKEN_LIFETIME=7d как целевое значение. Без ослабления сетевой политики.",
+      "availability": "Application manifest(s) verified. Complete dependencies, support scope and G0 still open.",
+      "operations_estimate": "Низкая по числу компонентов. Хранилище, ключи, перенос версии и восстановление снимка на одном узле. Отдельный HA-режим потребует переоценки.",
+      "maintenance": "Pre-1.0, без LTS и backport. 15.12 удалён ATProto auto-link, изменены custom schemes. Байты трёх проверенных файлов обработки refresh и resource не менялись.",
+      "decision": "HOLD",
+      "rationale": "O10a в прежнем D0. Нет подтверждённого исправления сужения scope. Также открыты O06b, трактовка aud и прекращение семейства.",
+      "reentry_or_first_control": "Установить поддерживаемый способ сужения и применимость старого O10a. Затем отдельное решение по D0 и loopback.",
+      "workdays_estimate": null,
+      "runtime": "NOT RUN",
+      "g0": "NOT CLEARED",
+      "screening": {
+        "S01": "SUPPORTED CANDIDATE",
+        "S02": "UNKNOWN",
+        "S03": "UNKNOWN",
+        "S04": "UNKNOWN",
+        "S05": "UNKNOWN",
+        "S06": "SUPPORTED CANDIDATE",
+        "S07": "SUPPORTED CANDIDATE",
+        "S08": "UNKNOWN",
+        "S09": "UNKNOWN"
+      },
+      "open_documentary": {
+        "S02": "Проверить Google OIDC, конфликт одинакового email, link/unlink и disable по выбранной политике.",
+        "S03": "O06b открыт. O15a отдельно по клиенту. O10a требует обоснованного сужения без расширения scope.",
+        "S04": "Нужны подтверждение действия нуля, прекращение всей семьи, параллельность и восстановление.",
+        "S05": "Нужны изоляция других RS и независимое ревью aud. O10a не устранён доказательно. Три сверенных файла совпали.",
+        "S08": "Нужны проверяемый минимальный scope и независимое ограничение Gateway. Сокращение функций v1 не снимает O10a.",
+        "S09": "Уточнить стратегии восстановления и обновления, пригодность single node и будущий HA."
+      },
+      "requires_runtime": "All applicable local cases remain unqualified. No runtime authorized. V01/V20 require separate G3."
+    },
+    {
+      "id": "A7-STATIC",
+      "candidate": "A7",
+      "product": "Casdoor",
+      "version": "v4.37.0",
+      "edition": "OSS / static",
+      "license": "Apache-2.0",
+      "historical_version": "v4.37.0",
+      "release_refs": {
+        "A7": {
+          "latest_public": "v4.37.0",
+          "released_utc": "2026-12-12T07:14:28Z",
+          "commit": "b347f1a838ca50175a5d95be362cd6a7797c2ae6",
+          "release": "https://github.com/casdoor/casdoor/releases/tag/v4.37.0"
+        }
+      },
+      "oci": {
+        "A7": {
+          "tag": "docker.io/casbin/casdoor:v4.37.0",
+          "tag_digest": "sha256:b4b23adefe0e32cc15367a9ff4a0eb4d7eb5871659ba1bf4770d840a702edaea",
+          "index": "sha256:b4b23adefe0e32cc15367a9ff4a0eb4d7eb5871659ba1bf4770d840a702edaea",
+          "linux_amd64": "sha256:b51d84f6357dd205db4145f0deb4b1f6c0bee7ea6a3e90e5d076a4a6a6926594"
+        }
+      },
+      "deployment": "Casdoor + PostgreSQL + proxy, встроенные UI и Google provider.",
+      "features": "Static OAuth apps, enableLinkWithEmail=false как гипотеза, строгие зарегистрированные callbacks. Ограничение AT до 300 s требует подтверждения.",
+      "availability": "Application manifest(s) verified. Complete dependencies, support scope and G0 still open.",
+      "operations_estimate": "Средняя. SQL, конфигурация организации, сертификаты и восстановление политик linking.",
+      "maintenance": "Тот же релиз 12.12. Пустая публичная выдача advisory не подтверждает безопасность. Исправления наблюдавшегося I02 не установлено.",
+      "decision": "HOLD",
+      "rationale": "I02 не снят. Не установлены прежнее значение опции и все способы связывания. O02/O15b и O13a/b открыты.",
+      "reentry_or_first_control": "Сначала установить прежнюю политику и подтверждение исправления. После решения владельца только узкий D0 по I02 и контракту клиента.",
+      "workdays_estimate": null,
+      "runtime": "NOT RUN",
+      "g0": "NOT CLEARED",
+      "screening": {
+        "S01": "SUPPORTED CANDIDATE",
+        "S02": "UNKNOWN",
+        "S03": "UNKNOWN",
+        "S04": "UNKNOWN",
+        "S05": "UNKNOWN",
+        "S06": "UNKNOWN",
+        "S07": "UNKNOWN",
+        "S08": "UNKNOWN",
+        "S09": "UNKNOWN"
+      },
+      "open_documentary": {
+        "S02": "Прежняя настройка и все пути linking не установлены. Требуется доказательство конфликта без merge при повторном входе.",
+        "S03": "Нет независимого доказательства выдачи и пригодности, а также безопасного отказа. Проверить и O06b.",
+        "S04": "Не установлен zero reuse, terminal family и исход при параллельности.",
+        "S05": "Формат не доказывает решения по неизвестной цели, grant и неподходящему RS.",
+        "S06": "Установить поддержку точного ограничения без округления, idle 168h и независимый logout.",
+        "S07": "Группа, прекращение renew, локальная блокировка и подтверждение результата не закрыты.",
+        "S08": "Сначала устранить неопределённость идентичности, затем подтвердить владельца, права и отсутствие записей.",
+        "S09": "Нет подтверждения исправления блокеров, независимой проверки backup и ресурсоёмкости."
+      },
+      "requires_runtime": "All applicable local cases remain unqualified. No runtime authorized. V01/V20 require separate G3."
+    },
+    {
+      "id": "A8-C",
+      "candidate": "A8",
+      "product": "FusionAuth",
+      "version": "1.72.0",
+      "edition": "Community self-host",
+      "license": "Proprietary, бесплатный self-host по условиям лицензии",
+      "historical_version": "1.72.0",
+      "release_refs": {
+        "A8": {
+          "version": "1.72.0",
+          "release": "https://fusionauth.io/docs/release-notes",
+          "released": "2026-12-08"
+        }
+      },
+      "oci": {
+        "A8": {
+          "tag": "docker.io/fusionauth/fusionauth-app:1.72.0",
+          "tag_digest": "sha256:edb60152b0070e0ef445eb1846b33b0ced1842e0f64c6b6ce5f57ee06ee5571c",
+          "index": "sha256:edb60152b0070e0ef445eb1846b33b0ced1842e0f64c6b6ce5f57ee06ee5571c",
+          "linux_amd64": "sha256:8ccaef9a631ce19cc54d1092fbc05e521cb4f28e49aa288fe2bd6509665f8100"
+        }
+      },
+      "deployment": "FusionAuth App с UI + PostgreSQL + database search + proxy. Без отдельного поискового кластера в оценке.",
+      "features": "Static Community с базовыми возможностями, first-party implicit consent недостаточен. Требуемый набор параметров — authorizedResourceUris=[A], SlidingWindow 10080 min, One-time use, grace 0 s, revoke chain on reuse, JWT 300 s.",
+      "availability": "Application manifest(s) verified. Complete dependencies, support scope and G0 still open.",
+      "operations_estimate": "Средняя. JVM, PG, tenant/application и signing keys. Нужна миграция БД, план возврата копии. Подтвердить database search и поддержку редакции.",
+      "maintenance": "08.12. Исправления IdP validation, logout и API keys. Закрытая сборка. Точные SHA исходного кода недоступны.",
+      "decision": "NO GO",
+      "rationale": "Нет необходимого режима third-party с явным согласием. Смена способа регистрации не даёт права на эту функцию.",
+      "reentry_or_first_control": "Изменение условий поставки встроенного согласия и целевых scope.",
+      "workdays_estimate": null,
+      "runtime": "NOT RUN",
+      "g0": "NOT CLEARED",
+      "screening": {
+        "S01": "SUPPORTED CANDIDATE",
+        "S02": "UNKNOWN",
+        "S03": "INCOMPATIBLE",
+        "S04": "UNKNOWN",
+        "S05": "UNKNOWN",
+        "S06": "UNKNOWN",
+        "S07": "UNKNOWN",
+        "S08": "UNKNOWN",
+        "S09": "UNKNOWN"
+      },
+      "open_documentary": {
+        "S02": "Установить требования proof и безопасного unlink, доступность в редакции, назначение ролей и disable.",
+        "S04": "Применимость к Community самостоятельно не установлена. Проверить entitlement и overrides, прямое действие AS, конкурентность и восстановление.",
+        "S05": "Применимость к Community самостоятельно не установлена. Проверить состав aud, дополнительный client_id, неизвестную цель и B вне согласия, purpose и изоляцию.",
+        "S06": "Применимость к Community самостоятельно не установлена. Проверить фактический idle и пределы, отсутствие связи с logout локальной App, пограничное время.",
+        "S07": "Применимость к Community самостоятельно не установлена. Проверить все сессии, сохранность соседей, pending при ошибке и старые RT после нового подключения.",
+        "S08": "Не считать custom scope доступным в Community без подтверждения условий.",
+        "S09": "Затраты хоста и сопровождения остаются. Техническая экономия не устраняет невозможность S03."
+      },
+      "requires_runtime": "All applicable local cases remain unqualified. No runtime authorized. V01/V20 require separate G3."
+    },
+    {
+      "id": "A8-E",
+      "candidate": "A8",
+      "product": "FusionAuth",
+      "version": "1.72.0",
+      "edition": "Essentials self-host",
+      "license": "Proprietary, платное право не получено",
+      "historical_version": "1.72.0",
+      "release_refs": {
+        "A8": {
+          "version": "1.72.0",
+          "release": "https://fusionauth.io/docs/release-notes",
+          "released": "2026-12-08"
+        }
+      },
+      "oci": {
+        "A8": {
+          "tag": "docker.io/fusionauth/fusionauth-app:1.72.0",
+          "tag_digest": "sha256:edb60152b0070e0ef445eb1846b33b0ced1842e0f64c6b6ce5f57ee06ee5571c",
+          "index": "sha256:edb60152b0070e0ef445eb1846b33b0ced1842e0f64c6b6ce5f57ee06ee5571c",
+          "linux_amd64": "sha256:8ccaef9a631ce19cc54d1092fbc05e521cb4f28e49aa288fe2bd6509665f8100"
+        }
+      },
+      "deployment": "FusionAuth App с UI + PostgreSQL + database search + proxy. Без отдельного поискового кластера в оценке.",
+      "features": "Static third-party + explicit consent, custom research:read, Pending Link. Требуемый набор параметров — authorizedResourceUris=[A], SlidingWindow 10080 min, One-time use, grace 0 s, revoke chain on reuse, JWT 300 s.",
+      "availability": "Application manifest verified. Commercial feature entitlement open",
+      "operations_estimate": "Средняя. JVM, PG, tenant/application и signing keys. Нужна миграция БД, план возврата копии. Подтвердить database search и поддержку редакции.",
+      "maintenance": "08.12. Исправления IdP validation, logout и API keys. Закрытая сборка. Точные SHA исходного кода недоступны.",
+      "decision": "SHORTLIST CANDIDATE",
+      "rationale": "Условно. Прямые контракты на resource, zero grace, отзыв цепочки и группы. Подтвердить права на self-host и бюджет до любого старта.",
+      "reentry_or_first_control": "Только после подтверждения всех прав и одобрения стоимости. V08, V06/V07 включая дополнительный client_id, V11–V16.",
+      "workdays_estimate": "4–7",
+      "runtime": "NOT RUN",
+      "g0": "OPEN",
+      "screening": {
+        "S01": "UNKNOWN",
+        "S02": "UNKNOWN",
+        "S03": "SUPPORTED CANDIDATE",
+        "S04": "SUPPORTED CANDIDATE",
+        "S05": "SUPPORTED CANDIDATE",
+        "S06": "SUPPORTED CANDIDATE",
+        "S07": "SUPPORTED CANDIDATE",
+        "S08": "SUPPORTED CANDIDATE",
+        "S09": "UNKNOWN"
+      },
+      "open_documentary": {
+        "S01": "Проверить право self-host, активные платные возможности и ограничения договора. Ничего не приобреталось.",
+        "S02": "Установить требования proof и безопасного unlink, доступность в редакции, назначение ролей и disable.",
+        "S09": "Отдельно получить предложение на self-host и проверить восстановление. Публичная цена включает hosting."
+      },
+      "requires_runtime": "All applicable local cases remain unqualified. No runtime authorized. V01/V20 require separate G3."
+    },
+    {
+      "id": "A9-MINT",
+      "candidate": "A9",
+      "product": "AuthPlane + Keycloak",
+      "version": "0.2.5 + 26.8.3",
+      "edition": "OSS / Mint + Community upstream",
+      "license": "AGPL-3.0 + Apache-2.0",
+      "historical_version": "v0.2.4",
+      "release_refs": {
+        "A9": {
+          "latest_public": "v0.2.5",
+          "released_utc": "2026-12-14T21:14:44Z",
+          "commit": "55467ae2db051314cdc78d63b5124eb270881cd2",
+          "release": "https://github.com/AuthPlane/authserver/releases/tag/v0.2.5"
+        },
+        "A1": {
+          "latest_public": "26.8.3",
+          "released_utc": "2026-12-15T15:53:20Z",
+          "commit": "877a59c2b810b774b743818e805d132983803b0c",
+          "release": "https://github.com/keycloak/keycloak/releases/tag/26.8.3"
+        }
+      },
+      "oci": {
+        "A9": {
+          "tag": "docker.io/authplane/authserver:0.2.5",
+          "tag_digest": "sha256:49ca974896f9f1d422d0a1585c2e6b4a172f7cd6b5cb0da1056a1624b6e45a66",
+          "index": "sha256:49ca974896f9f1d422d0a1585c2e6b4a172f7cd6b5cb0da1056a1624b6e45a66",
+          "linux_amd64": "sha256:5f2217a01a24ce6861f37c6c088bbe3940b96f6f2ec6cb8f11cb13c2492db11a"
+        },
+        "A1": {
+          "tag": "quay.io/keycloak/keycloak:26.8.3",
+          "tag_digest": "sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222",
+          "index": "sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222",
+          "linux_amd64": "sha256:95de2c5998d1992acdaea863aa4c71054cce7ee2e07db80936c8785564308c4e"
+        }
+      },
+      "deployment": "AuthPlane + SQLite + Keycloak (без resource-indicators) + PostgreSQL + proxy. OIDC login у IdP, consent у AS.",
+      "features": "Один OIDC upstream Keycloak, только AuthPlane Mint для A, статические клиенты, без Broker, передачи внешних токенов и token exchange. Цель default_token_expiry=5m и default_refresh_expiry=168h. Применимость к static требует проверки.",
+      "availability": "Application manifest(s) verified. Complete dependencies, support scope and G0 still open.",
+      "operations_estimate": "Высокая. Два контура и хранилища, сохранение upstream binding, ключей, идентичностей и связности при восстановлении.",
+      "maintenance": "Pre-1.0. Поддержка последней minor. 14.12 изменения JWT bearer и привязки upstream. Нет подтверждения устранения старого ограничения локальной discovery.",
+      "decision": "TARGETED CHECK CANDIDATE",
+      "rationale": "Предыдущая подготовка BLOCKED. Контракт Mint перспективен, но не доказаны безопасная локальная discovery, единая идентичность и граница App/AS.",
+      "reentry_or_first_control": "Только документированный bootstrap без обхода сетевой защиты, соответствие identity, статического клиента и TTL. При отсутствии пути сразу BLOCKED. Полная квалификация отдельно.",
+      "workdays_estimate": "1–3",
+      "runtime": "NOT RUN",
+      "g0": "OPEN",
+      "screening": {
+        "S01": "SUPPORTED CANDIDATE",
+        "S02": "SUPPORTED CANDIDATE",
+        "S03": "UNKNOWN",
+        "S04": "SUPPORTED CANDIDATE",
+        "S05": "SUPPORTED CANDIDATE",
+        "S06": "UNKNOWN",
+        "S07": "SUPPORTED CANDIDATE",
+        "S08": "SUPPORTED CANDIDATE",
+        "S09": "UNKNOWN"
+      },
+      "open_documentary": {
+        "S03": "Нужны реальные методы, loopback, issuer, S256, пользовательское согласие и защита активных динамических маршрутов.",
+        "S06": "Сверить фактический static readback и ограничения провайдера, App logout и истечение.",
+        "S09": "Не проверены совместное восстановление, upgrade и полный бюджет."
+      },
+      "requires_runtime": "All applicable local cases remain unqualified. No runtime authorized. V01/V20 require separate G3."
+    },
+    {
+      "id": "A10-STATIC",
+      "candidate": "A10",
+      "product": "Authorizer",
+      "version": "2.5.2",
+      "edition": "OSS / static",
+      "license": "Apache-2.0",
+      "historical_version": "2.5.2",
+      "release_refs": {
+        "A10": {
+          "latest_public": "2.5.2",
+          "released_utc": "2026-12-07T09:23:43Z",
+          "commit": "00af521b85ac04ed1675f46b8979f83cb410464c",
+          "release": "https://github.com/authorizerdev/authorizer/releases/tag/2.5.2"
+        }
+      },
+      "oci": {
+        "A10": {
+          "tag": "quay.io/authorizer/authorizer:2.5.2",
+          "tag_digest": "sha256:a5d4f3d7a744a25b4699bd81bc48dd1dbbb0884f42b7c2267295dfc3d3b645df",
+          "index": "sha256:a5d4f3d7a744a25b4699bd81bc48dd1dbbb0884f42b7c2267295dfc3d3b645df",
+          "linux_amd64": "sha256:51a3cdeba1c689897d022b4d6ea5faf6ea2835dcd726f8ab02faf3f12ab89538"
+        }
+      },
+      "deployment": "Authorizer + PostgreSQL + UI + proxy. Проверить потребность в общем хранилище сессий для выбранного режима.",
+      "features": "Статический OAuth-клиент. Требуется отдельный внешний A, не встроенный MCP сервиса.",
+      "availability": "Application manifest(s) verified. Complete dependencies, support scope and G0 still open.",
+      "operations_estimate": "Средняя, верхняя граница неизвестна. Согласованная копия базы, настроек и ключей. Проверить миграции и требования к состоянию.",
+      "maintenance": "Тот же релиз 07.12. Поддерживается текущая major и предыдущая 6 месяцев после перехода. GHSA-cmgr-fmjj-8w7m указывает 2.5.1, не снимает исторические вопросы.",
+      "decision": "HOLD",
+      "rationale": "Нет независимого подтверждения O02, исправления O10a, ограничения O13a/b, поддержки issuer O14 и ресурсного контракта для DESZO.",
+      "reentry_or_first_control": "Поддерживаемое решение старых ограничений и отдельная спецификация внешнего AS → RS.",
+      "workdays_estimate": null,
+      "runtime": "NOT RUN",
+      "g0": "NOT CLEARED",
+      "screening": {
+        "S01": "SUPPORTED CANDIDATE",
+        "S02": "UNKNOWN",
+        "S03": "UNKNOWN",
+        "S04": "UNKNOWN",
+        "S05": "UNKNOWN",
+        "S06": "UNKNOWN",
+        "S07": "UNKNOWN",
+        "S08": "UNKNOWN",
+        "S09": "UNKNOWN"
+      },
+      "open_documentary": {
+        "S02": "Не установлен контракт устойчивого субъекта, безопасного связывания и disable.",
+        "S03": "HTTP 200 недостаточно для вывода о токене. Проверить confidential mode, сужение scope, issuer, O15a отдельно.",
+        "S04": "Не подтверждены нулевая толерантность, полный terminal outcome и параллельность.",
+        "S05": "Нужно доказательство для отдельного внешнего A на authorize, code, refresh, включая отрицательные решения.",
+        "S06": "Нужны фактический AT, sliding idle RT, cap и logout без потери агентов.",
+        "S07": "Не доказаны область user/client, все активные RT, отсутствие последующего восстановления и блокировка.",
+        "S08": "Нет доказательств контракта для DESZO, ограничения scope и независимого решения Gateway.",
+        "S09": "Не проверены переход версии, восстановление и цена эксплуатации согласованной связки."
+      },
+      "requires_runtime": "All applicable local cases remain unqualified. No runtime authorized. V01/V20 require separate G3."
+    },
+    {
+      "id": "A11-N",
+      "candidate": "A11",
+      "product": "QAuth",
+      "version": "0.3.0 + plugin-google 0.1.0",
+      "edition": "OSS / experimental plugin",
+      "license": "Apache-2.0, plugin Apache-2.0",
+      "historical_version": "v0.2.11",
+      "release_refs": {
+        "A11": {
+          "latest_public": "v0.3.0",
+          "released_utc": "2026-12-15T23:55:32Z",
+          "commit": "0776ee015a7a250f6e9f815b948740a43cfa8a02",
+          "release": "https://github.com/qauth-labs/qauth/releases/tag/v0.3.0"
+        },
+        "A11p": {
+          "tag": "v0.1.0",
+          "commit": "d38154020d43a858a39c81ae323b1b236ff67012",
+          "published": "2026-11-12T06:31:55.620Z",
+          "package": "@qauth-labs/plugin-google"
+        }
+      },
+      "oci": {
+        "A11": {
+          "tag": "ghcr.io/qauth-labs/qauth/auth-server:0.3.0",
+          "tag_digest": "sha256:a4a562742c66147968153bbae953eee29bccaeee7d5b1faeef9ab12af7cb37c8",
+          "single_manifest": "sha256:a4a562742c66147968153bbae953eee29bccaeee7d5b1faeef9ab12af7cb37c8",
+          "platform": "not independently confirmed from a single manifest"
+        },
+        "A11m": {
+          "tag": "ghcr.io/qauth-labs/qauth/migration-runner:0.3.0",
+          "tag_digest": "sha256:5edecdf467081ec2a39a0c918fb29e7f09417ef8de4059fe9a54b51f8766a399",
+          "single_manifest": "sha256:5edecdf467081ec2a39a0c918fb29e7f09417ef8de4059fe9a54b51f8766a399",
+          "platform": "not independently confirmed from a single manifest"
+        }
+      },
+      "deployment": "auth-server + migration-runner + PostgreSQL 18 + Redis 7 + proxy + штатный plugin layer. Проверить платформу и воспроизводимость комплекта.",
+      "features": "Статические клиенты, штатный OIDC preset через PLUGIN_API_ENABLED=true и @qauth-labs/plugin-google 0.1.0, SDK 0.2.3. Никаких своих модулей.",
+      "availability": "Server manifests verified. Plugin compatibility and platform open",
+      "operations_estimate": "Высокая. Два stateful сервиса, порядок миграций, плагины, ключи, сохранение realm. Риск изменения API до 1.0.",
+      "maintenance": "Последняя ветка 0.3, опубликована 15.12 UTC, changelog 16.12. Pre-1.0, внешний аудит не подтверждён.",
+      "decision": "BLOCKED",
+      "rationale": "Таблица совместимости плагина ограничена линией 0.2. Не доказаны готовая связка для 0.3 и полнота IAM.",
+      "reentry_or_first_control": "Поддерживаемый комплект сервер + Google, подтверждённая платформа, стабильные linking, V11 и V16.",
+      "workdays_estimate": null,
+      "runtime": "NOT RUN",
+      "g0": "NOT CLEARED",
+      "screening": {
+        "S01": "UNKNOWN",
+        "S02": "UNKNOWN",
+        "S03": "SUPPORTED CANDIDATE",
+        "S04": "SUPPORTED CANDIDATE",
+        "S05": "UNKNOWN",
+        "S06": "SUPPORTED CANDIDATE",
+        "S07": "UNKNOWN",
+        "S08": "SUPPORTED CANDIDATE",
+        "S09": "UNKNOWN"
+      },
+      "open_documentary": {
+        "S01": "Сборка с плагином для 0.3 и платформа обоих образов не подтверждены.",
+        "S02": "Не установлены production readiness плагина, безопасное связывание разных identity, disable и управление правами.",
+        "S05": "Проверить привязку A при каждом renew, scope и прямые отказы AS. Пример SDK не заменяет изоляцию.",
+        "S07": "Нужен точный групповой отзыв, сохранность peer, отсутствие оживления старых RT.",
+        "S09": "Проверить восстановление БД, Redis, совместимость и полноту IAM."
+      },
+      "requires_runtime": "All applicable local cases remain unqualified. No runtime authorized. V01/V20 require separate G3."
+    },
+    {
+      "id": "A11-L",
+      "candidate": "A11",
+      "product": "QAuth",
+      "version": "0.2.11 + plugin-google 0.1.0",
+      "edition": "OSS / experimental plugin",
+      "license": "Apache-2.0, plugin Apache-2.0",
+      "historical_version": "v0.2.11",
+      "release_refs": {
+        "A11L": {
+          "tag": "v0.2.11",
+          "commit": "ac940a8e89b011a156f92060b2c31372331cdbc7",
+          "released_utc": "2026-12-11T00:34:52Z",
+          "release": "https://github.com/qauth-labs/qauth/releases/tag/v0.2.11"
+        },
+        "A11p": {
+          "tag": "v0.1.0",
+          "commit": "d38154020d43a858a39c81ae323b1b236ff67012",
+          "published": "2026-11-12T06:31:55.620Z",
+          "package": "@qauth-labs/plugin-google"
+        }
+      },
+      "oci": {
+        "A11prev": {
+          "tag": "ghcr.io/qauth-labs/qauth/auth-server:0.2.11",
+          "tag_digest": "sha256:456f79fd7ffcdc40c32d39e9b9c5b1c290c7d091daabbc947cb4e40a8b97edfb",
+          "single_manifest": "sha256:456f79fd7ffcdc40c32d39e9b9c5b1c290c7d091daabbc947cb4e40a8b97edfb",
+          "platform": "not independently confirmed from a single manifest"
+        },
+        "A11mL": {
+          "tag": "ghcr.io/qauth-labs/qauth/migration-runner:0.2.11",
+          "tag_digest": "sha256:c99d02592b925e1e67eda9ad967a0c4a06acae82257583f1adc81c396d50f7cc",
+          "single_manifest": "sha256:c99d02592b925e1e67eda9ad967a0c4a06acae82257583f1adc81c396d50f7cc",
+          "platform": "not independently confirmed from a single manifest"
+        }
+      },
+      "deployment": "auth-server + migration-runner + PostgreSQL 18 + Redis 7 + proxy + штатный plugin layer. Проверить платформу и воспроизводимость комплекта.",
+      "features": "Статические клиенты, штатный OIDC preset через PLUGIN_API_ENABLED=true и @qauth-labs/plugin-google 0.1.0, SDK 0.2.3. Никаких своих модулей.",
+      "availability": "Server manifests verified. Plugin compatibility and platform open",
+      "operations_estimate": "Высокая. Два stateful сервиса, порядок миграций, плагины, ключи, сохранение realm. Риск изменения API до 1.0.",
+      "maintenance": "0.2.11 от 11.12 уже не последняя ветка. Текущая политика не гарантирует её поддержку. Pre-1.0, внешний аудит не подтверждён.",
+      "decision": "RESERVE",
+      "rationale": "Попадает в таблицу плагина, но отсутствует подтверждение дальнейшей поддержки этой линии и зрелой федерации.",
+      "reentry_or_first_control": "Поддерживаемый комплект сервер + Google, подтверждённая платформа, стабильные linking, V11 и V16.",
+      "workdays_estimate": null,
+      "runtime": "NOT RUN",
+      "g0": "NOT CLEARED",
+      "screening": {
+        "S01": "UNKNOWN",
+        "S02": "UNKNOWN",
+        "S03": "SUPPORTED CANDIDATE",
+        "S04": "SUPPORTED CANDIDATE",
+        "S05": "UNKNOWN",
+        "S06": "SUPPORTED CANDIDATE",
+        "S07": "UNKNOWN",
+        "S08": "SUPPORTED CANDIDATE",
+        "S09": "UNKNOWN"
+      },
+      "open_documentary": {
+        "S01": "Платформа, финальная сборка с preset и поддержка прежней ветки не подтверждены.",
+        "S02": "Нужен контракт сопоставления, конфликтов email, связывания и disable.",
+        "S05": "Подтвердить все решения по ресурсу и scope на AS, включая refresh.",
+        "S07": "Не установлен полный отзыв конкретной группы с сохранением соседей.",
+        "S09": "Нужны подтверждение актуальной поддержки и путь к совместимому серверу и preset."
+      },
+      "requires_runtime": "All applicable local cases remain unqualified. No runtime authorized. V01/V20 require separate G3."
+    }
+  ]
+}
