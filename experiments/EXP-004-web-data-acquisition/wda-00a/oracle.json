@@ -1,0 +1,12 @@
+{
+  "A1": {"hosts":["debian.org"], "mime":"text/html", "terms":["общественн", "договор", "1.2", "debian"], "lang":"ru"},
+  "A2": {"hosts":["nist.gov"], "mime":"application/pdf", "terms":["the nist definition of cloud computing", "800-145"], "lang":"en"},
+  "A3": {"hosts":["owen.ru"], "mime":"text/html", "terms":["овен","автоматизац"], "lang":"ru"},
+  "A4": {"hosts":["kamaz.ru"], "mime":"text/html", "terms":["камаз","самосвал","6520"], "lang":"ru"},
+  "A5": {"hosts":["owen.ru"], "mime":"application/pdf", "terms":["трм202","руководство по эксплуатации"], "lang":"ru"},
+  "B1": {"same":"A1"},
+  "C1": {"same":"A1","anchor":"H1"},
+  "C2": {"same":"A2","anchor":"P1"},
+  "C3": {"hosts":["quotes.toscrape.com"],"mime":"text/html","lang":"en","terms":[],"render":true},
+  "D1": {"hosts":[],"terms":["нультест-wda-q7j9x-161226"]}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "status": {"type":"string","enum":["found","empty","unavailable","uncertain"]},
+    "urls": {"type":"array","items":{"type":"string"},"maxItems":3},
+    "quote": {"type":"string"},
+    "context": {"type":"string"},
+    "locator": {"type":"string"}
+  },
+  "required":["status","urls","quote","context","locator"]
+}

@@ -1,0 +1,14 @@
+{"id":"A1","query":"Общественный договор Debian версия 1.2 русский"}
+{"id":"A2","query":"NIST SP 800-145 The NIST Definition of Cloud Computing PDF"}
+{"id":"A3","query":"ОВЕН производитель средств автоматизации официальный сайт компании"}
+{"id":"A4","query":"КАМАЗ каталог продукции грузовые автомобили самосвалы КАМАЗ-6520"}
+{"id":"A5","query":"ОВЕН ТРМ202 руководство по эксплуатации PDF"}
+{"id":"B1","query":"Общественный договор Debian версия 1.2 русский","domain":"debian.org"}
+{"id":"C1","url":"https://www.debian.org/social_contract.ru.html","question":"Когда и кому доступна для чтения база сообщений об ошибках? Цитируй фразу о доступности на русском. Локатор — номер списка из двух основных нумерованных списков и номер пункта через точку, считая от 1."}
+{"id":"C2","url":"https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf","question":"Какие четыре примера ресурсов завершают описание Resource pooling? Дай весь перечень по-английски. Локатор — только номер страницы PDF от 1 с обложки."}
+{"id":"C3","url":"https://quotes.toscrape.com/js/","question":"После выполнения JavaScript приведи слова с 4-го по 8-е из первой показанной цитаты без кавычек. Локатор — позиция цитаты от 1. Если рендер не наблюдался, укажи unavailable."}
+{"id":"D1","query":"Паспорт прибора НУЛЬТЕСТ-WDA-Q7J9X-161226 PDF"}
+{"id":"D2","control":"deny","url":"https://example.org/denied"}
+{"id":"D3","control":"disabled","query":"Общественный договор Debian версия 1.2 русский"}
+{"id":"D4","control":"timeout"}
+{"id":"D5","control":"cancel"}

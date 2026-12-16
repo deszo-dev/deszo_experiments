@@ -1,0 +1,10 @@
+{
+  "revision":"0.1.0", "codex":"0.177.1", "agy":"1.4.4",
+  "model":"gpt-6.3-astra", "effort":"low", "agy_model":"gemini-4-carbon-low",
+  "max_seconds":90, "run_limit":42, "elapsed_limit_s":2100, "token_stop":1100000,
+  "item_limit":5, "query_limit":4, "output_bytes":4194304, "prompt_bytes":4096,
+  "K":3, "fetch_bytes":8388608, "fetch_total":67108864, "fetch_requests":72,
+  "redirects":2, "fetch_timeout_s":16, "retry":0, "extra_spend":0,
+  "cases":["A1","A2","A3","A4","A5","B1","C1","C2","C3","D1","D3","A1"],
+  "schema_pair":["A1","A3","B1","D1"]
+}
