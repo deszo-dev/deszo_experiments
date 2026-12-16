@@ -434,6 +434,7 @@ class Campaign:
 
     def public(self):
         data = rows(OUT / "access.jsonl")
+        assert len(data) == 14 and all(type(x.get("allowed")) is bool for x in data)
         assert [x["url"] for x in data] == [c["url"] for c in INPUTS]
         assert (
             min(datetime.datetime.fromisoformat(x["checked"]).timestamp() for x in data)
@@ -449,7 +450,8 @@ class Campaign:
 
     def finish(self):
         check_metrics = None
-        write(OUT / (self.phase + ".jsonl"), self.receipts)
+        log = "robots" if self.phase == "access" else self.phase
+        write(OUT / (log + ".jsonl"), self.receipts)
         if self.reopens:
             src = self.folder / "index"
             write(src, self.reopens)
@@ -493,6 +495,8 @@ def main():
     LOCAL.mkdir(exist_ok=True)
     OUT.mkdir(exist_ok=True)
     assert not (OUT / (phase + ".jsonl")).exists()
+    if phase == "access":
+        assert not (OUT / "robots.jsonl").exists()
     if phase in ("access", "public"):
         assert len(rows(OUT / "local.jsonl")) == 200
         assert all(r["reopened"] for r in rows(OUT / "local-reopen.jsonl"))

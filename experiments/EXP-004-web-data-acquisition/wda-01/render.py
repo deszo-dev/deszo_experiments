@@ -68,9 +68,17 @@ async def main():
             (home / "root").write_bytes(await root[0].body())
             result["http"] = root[0].status
         save()
+        # Chromium download navigation can bypass context.route. Check the resolved anchor too.
+        anchor = page.locator("#file")
+        url = await anchor.evaluate("(a) => a.href")
+        if page.url != base + "/root" or url != base + "/download" or url not in urls:
+            raise PermissionError("unexpected download")
+        result["download_allowed"] = "/download"
         async with page.expect_download(timeout=6000) as event:
-            await page.locator("#file").click(timeout=4000)
+            await anchor.click(timeout=4000)
         d = await event.value
+        if d.url != url or d.suggested_filename != "sample.pdf":
+            raise PermissionError("download changed")
         await d.save_as(home / "pdf")
         result["download_ok"] = (await d.failure()) is None
         return page
