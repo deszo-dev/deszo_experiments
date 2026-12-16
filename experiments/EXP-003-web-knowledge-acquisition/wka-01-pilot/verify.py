@@ -94,6 +94,8 @@ def check_groups(groups):
 
 
 def verify():
+    from tables import sections
+
     expected = {p.relative_to(ROOT).as_posix() for p in HERE.iterdir() if p.is_file()}
     expected.update(
         p.relative_to(ROOT).as_posix()
@@ -104,8 +106,25 @@ def verify():
 
     check_sums(HERE / "freeze.sha256", set(sources()))
     data = read(RECEIPT)
+    technical = data["technical"]
+    check(
+        technical["verified_echoes"] == technical["authenticated_turns"] == data["sent"]
+        and data["events"]["userMessage"]
+        == data["events"]["agentMessage"]
+        == data["sent"],
+        "missing receipt",
+    )
+    check(
+        technical["preflight_only"] + data["sent"]
+        == sum(data["statuses"].values())
+        == 353 - data["unattempted"] + data["retries"],
+        "attempt coverage",
+    )
     check_groups(data["groups"])
     panel = recalculate(data)
+    report = (REPORTS / (STEM + ".md")).read_text("utf8")
+    for name, content in sections(panel).items():
+        check(report.count(content) == 1, "report table mismatch " + name)
     check(
         data["protocol"] == "5250c1c2bb06e80a6868d2ae2156f9f032c150cd", "registration"
     )

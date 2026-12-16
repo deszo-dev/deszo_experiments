@@ -335,6 +335,24 @@ def receipt(groups, frozen, seal):
         ),
         windows=sorted({r["window"] for r in logs if r.get("window")}),
         warnings=sum(r["events"].get("warning", 0) for r in logs),
+        retries=sum(r.get("attempt", 1) > 1 for r in logs),
+        technical=dict(
+            preflight_quota_error=sum(
+                "account/rateLimits/read: -32603" in r.get("errors", []) for r in logs
+            ),
+            preflight_only=sum(not r["sent"] for r in logs),
+            reconnect_attempts=sum("reconnect" in r.get("errors", []) for r in logs),
+            reconnect_events=sum(r.get("errors", []).count("reconnect") for r in logs),
+            failed_elapsed_ms=sum(
+                round(r["elapsed"] * 1000) for r in logs if r["status"] != "ok"
+            ),
+            authenticated_turns=sum(
+                r["sent"] and r.get("config", {}).get("auth") == "chatgpt" for r in logs
+            ),
+            verified_echoes=sum(
+                r["sent"] and r.get("echo") == r.get("request_sha") for r in logs
+            ),
+        ),
     )
     for s, scope, rows, modes in cohorts(anon):
         data["cohorts"][s + "_" + scope] = cohort(
@@ -370,7 +388,10 @@ def main():
     if args.queue:
         print("queue ready", utc(), round(monotonic() - start, 3))
         return
+    from review import NOTES, blinded, decisions_for
+
     decisions = load(DECISIONS.read_bytes())
+    check(decisions == decisions_for(blinded(cases), read(NOTES)), "vote drift")
     detail = review(groups, cases, decisions)
     stored(DETAIL, dump(detail) + b"\n", args.export)
     data = receipt(groups, frozen, seal)
