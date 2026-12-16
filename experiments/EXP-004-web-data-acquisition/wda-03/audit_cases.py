@@ -71,6 +71,10 @@ def test_cases(catalog, manifest):
             ),
             "pdf_link",
         )
+    old_link = keys["table", "lxml"] + "#b6"
+    check(query(keys["update", "lxml"] + "#b6")["block"]["text"] == "4", "new_link")
+    check(query(old_link)["block"]["text"] == "3", "prior_link")
+    out["changed_version"] = "old_link_3_new_link_4"
     http = get("table")
     test = copy.deepcopy(http)
     test["representation"]["sha256"] = "0" * 64

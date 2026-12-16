@@ -143,9 +143,14 @@ def locate(r, quote):
     return hits[0]
 
 
+def revoked_here():
+    acl = ROOT / "revoked.local.json"
+    return load(acl) if acl.exists() else []
+
+
 def fetch(key, revoked=()):
     d, v, rep = key.split("/")
-    check(v not in revoked, "access_revoked")
+    check(v not in revoked and v not in revoked_here(), "access_revoked")
     entry = load(ROOT / "catalog.json").get(key)
     check(entry, "not_available")
     m = load(ROOT / "manifest.json")[entry["id"]]
@@ -166,6 +171,22 @@ def query(address, revoked=()):
         t, i = map(int, fragment[4:].split("-"))
         blocks = context(r, t, i)
         check([t, i] in entry["accepted"], "not_verified")
+        # Do not trust a catalog claim without the independent, frozen reference.
+        from score import acceptance
+
+        split = load(ROOT / "manifest.json")[entry["id"]]["split"]
+        check(split in ("dev", "blind"), "not_verified")
+        source = ROOT / "gold" / (split + ".json")
+        check(
+            sha(source.read_bytes()) == load(ROOT / "freeze.json")[split], "gold_hash"
+        )
+        g = load(source)[entry["id"]]
+        check(
+            [t, i] in g["rows"]
+            and g["version"] == r["version_id"]
+            and acceptance(r, g, t, i) is None,
+            "not_verified",
+        )
         return dict(verification="original_and_oracle", address=address, blocks=blocks)
     if fragment:
         hit = next((b for b in r["blocks"] if b["id"] == fragment), None)
@@ -174,6 +195,7 @@ def query(address, revoked=()):
     return dict(
         id=entry["id"],
         tables=sorted({b["pos"][0] for b in r["blocks"] if "pos" in b}),
+        html_table_paths=r["representation"]["settings"].get("tables", []),
         links=[b for b in r["blocks"] if b["kind"] == "link"],
         losses=r["representation"]["losses"],
         rows=[key + f"#row-{t}-{i}" for t, i in entry["accepted"]],
@@ -181,8 +203,7 @@ def query(address, revoked=()):
 
 
 if __name__ == "__main__":
-    acl = ROOT / "revoked.local.json"
-    denied = load(acl) if acl.exists() else []
+    denied = revoked_here()
     if len(sys.argv) == 1:
         value = [
             dict(id=e["id"], engine=e["engine"], address=k)

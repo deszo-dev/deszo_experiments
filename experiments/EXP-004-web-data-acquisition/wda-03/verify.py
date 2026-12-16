@@ -241,6 +241,14 @@ def metrics(m, gold, series):
                     **g,
                 )
             )
+    for entry in catalog.values():
+        key = entry["id"]
+        if (
+            m[key]["split"] == "blind"
+            and fingerprints[entry["engine"], key, 1]
+            != fingerprints[entry["engine"], key, 2]
+        ):
+            entry["accepted"] = []
     rows04 = [
         o
         for o in rows04

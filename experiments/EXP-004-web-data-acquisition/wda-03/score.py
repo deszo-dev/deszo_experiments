@@ -139,7 +139,11 @@ def score(r, g):
         norm_edits=distance(test, norm),
         norm_chars=len(norm),
         ambiguity=abstain,
-        fingerprint=sha(encode([blocks, s, accepted, r["pages"]])) if r else None,
+        fingerprint=sha(
+            encode([blocks, s, accepted, r["pages"], r["representation"]["id"]])
+        )
+        if r
+        else None,
     )
 
 
