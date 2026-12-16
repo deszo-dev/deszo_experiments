@@ -1,0 +1,95 @@
+{
+  "stage": "IAM-V1-KEYCLOAK-CLOSE",
+  "date": "2026-12-16",
+  "base": "14a875ae2f1d77f140c578fef62151071ab8c08b",
+  "review_base": "fa49a334a868a2984e3c49121d357c81a9f8f93f",
+  "review_sha256_lf": "37a594017a34960938194f62eb9e7d20782218e8def3e4cc26c64b70ee05a393",
+  "profile": "DESZO IAM v1 / 0.2.0",
+  "arm": "A1-ON",
+  "version": "26.8.3",
+  "flags": [
+    "resource-indicators"
+  ],
+  "limits": {
+    "vcpu": 4,
+    "ram_mib": 4096,
+    "disk_gib": 20,
+    "host_free_min_gib": 24,
+    "max_runtime_s": 1200,
+    "container_caps": {
+      "app": [
+        1.75,
+        1792
+      ],
+      "up": [
+        1.25,
+        1440
+      ],
+      "db": [
+        0.75,
+        640
+      ],
+      "gateway": [
+        0.25,
+        192
+      ]
+    },
+    "logs": "local 2 x 1 MiB per service",
+    "pull": "never",
+    "bind": "127.0.0.1",
+    "ports": [
+      443,
+      8765,
+      8766,
+      19443,
+      19444
+    ],
+    "tls": "ephemeral CA for HTTP clients and AS trust, per-run browser SPKI pin",
+    "clock_skew_allowance_s": 0
+  },
+  "input_sha256_lf": {
+    "iam-v1-qualification-r/composition.py": "e2f3df930c2aa79d06eb9c22aa5d5f47d834501816417a08968abbebf949d9a2",
+    "iam-v1-qualification-r/keycloak_checks.py": "92637026c36a91bc253df207fe720d0afb1d5268d4970cb084ab1a8d12e71713",
+    "iam-v1-qualification-r/qualify.py": "00d560a830126155cf500b716a0a7df6ad81278f4294d9ac3e9efcc1af8bfcbd",
+    "iam-v1-qualification-r/verify.py": "1ae9504103e68788a1df1b180a73c92e573681bd160ea550526de39943e15b8c",
+    "iam-v1-qualification-r/SCOPE.json": "4a232bde8666752f7051eecb5c088d3048f58ff68731134995211307e750c394",
+    "iam-v1-qualification-r/arms/A1-ON.json": "764a4dd0e82934594e0904b4e3c7ff27b451558afa98f064e80d3043d9be5156",
+    "iam-v1-qualification-r/sources.json": "2300209cf88f1c425ee4c11c4a75a32fddf831b86bdafefef1fc397c375d195e",
+    "iam-v1-qualification-r/images.json": "39c23a1c568651c4dc1074d67cecde2146ea5ec2ba91a8df81ef3406daf25fa5",
+    "iam-v1-qualification-r/published-commits.json": "c8bbb212a497dac76c8ef3ca9c038d3ab14a6d9b7cad95726314cc97ef4be8b4",
+    "iam-v1-qualification-r/SCREENING.md": "49df59df2c9a21671ba104af055df66ef4ecbf0516e46f40bc56d7d785b8aa8c",
+    "reports/IAM-V1-QUALIFICATION-R.md": "4acf8e5fc320a94ac92a4e84ad693bd2a856533f61caf61c3270280b60d166f0",
+    "reports/IAM-V1-QUALIFICATION-R.json": "f0b5b4a2688e48d0844a15059a6d52fdf1010d3ed8852b39136cb05bf16758db",
+    "runs/iamv1qr-a-63ae0eac7a/cases.json": "3cea4490074bbe3799ef95ad4fbcf3d7f631f9224444755be19ff013cfa68821",
+    "runs/iamv1qr-a-63ae0eac7a/manifest.json": "77341e5811a1e3e1b114c027b24e33c8528a903ea8ace760096868cc321b87ce",
+    "iam-v1/profile.json": "a47f6320e7cf3d01ee42a00ded5bc1167805d5b5ea3d666cc284484f044d8d32",
+    "iam-v1/CASES.json": "fde02406b4dd67e3ac05d60cc94377b1bedcec9f8c3e92af3a5c3f25d452162d",
+    "iam-00/CASES.json": "4207dccc527f501a906d738014adb4555b2b099e1da3bc4e8b7b05eeb7d16c4c"
+  },
+  "harness": "iam-v1-qualification-r/qualify.py",
+  "run_scope": {
+    "K1": "Replay frozen A1-ON on a fresh D0. Check actual decisions independently against the seven reviewed properties. Same author, independent operator pending.",
+    "K2-K4": "Same exact release and realm, supplemental D0 for the remaining short checks irrespective of long-time gaps. No synthetic credential modification.",
+    "K5": "Diagnostic-only shortened timeouts, separate D0 and live clocks. No long experiment.",
+    "K6": "20 V and 63 legacy, support grouped by exact arm and scenario. No cross-version extrapolation."
+  },
+  "policy": {
+    "requirements_unchanged": true,
+    "at_s": 300,
+    "rt_idle_s": 604800,
+    "rt_rotation": "strict_zero_reuse_public_mcp",
+    "resources_per_grant": 1,
+    "external_mcp_resources": 1,
+    "static_registration": true,
+    "ordinary_app_logout_disconnects_agents": false,
+    "read_only": true,
+    "paid": false,
+    "external": false,
+    "production": false,
+    "own_disposable_d0_only": true,
+    "approval_for_full_B_C_required": true,
+    "system_clock_change": false,
+    "no_unsupported_provider_modification": true
+  },
+  "selection": "First complete valid series per block, preserve every attempt. Technical repeat only with an identified changed prerequisite. A confirmed mandatory contradiction stops the arm. Missing observation is BLOCKED. No external actions or commercial work."
+}
