@@ -1,0 +1,17 @@
+{"expected":"integrity","observed":"integrity","passed":true,"test":"empty"}
+{"expected":"integrity","observed":"integrity","passed":true,"test":"broken"}
+{"expected":"base64","observed":"base64","passed":true,"test":"bad64"}
+{"expected":"accepted","observed":"accepted","passed":true,"test":"once"}
+{"expected":"integrity","observed":"integrity","passed":true,"test":"wrong_sha_200"}
+{"expected":"placeholder","observed":"placeholder","passed":true,"test":"fake_200"}
+{"expected":"integrity","observed":"integrity","passed":true,"test":"stop"}
+{"expected":"conflict","observed":"conflict","passed":true,"test":"conflicting_replay"}
+{"passed":true,"test":"no_partial"}
+{"passed":true,"test":"replay"}
+{"passed":true,"test":"alias"}
+{"passed":true,"test":"old_version"}
+{"expected":true,"metrics":{"cpu_ms":0.0,"elapsed_ms":31.0,"exit":0,"peak_bytes":4263936,"remaining":0,"stop":null},"observed":{"bytes":264,"sha256":"09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6","verified":true},"passed":true,"test":"rust_valid"}
+{"expected":false,"metrics":{"cpu_ms":0.0,"elapsed_ms":0.0,"exit":0,"peak_bytes":2080768,"remaining":0,"stop":null},"observed":{"bytes":264,"sha256":"09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6","verified":false},"passed":true,"test":"rust_digest"}
+{"expected":false,"metrics":{"cpu_ms":15.625,"elapsed_ms":32.0,"exit":0,"peak_bytes":5787648,"remaining":0,"stop":null},"observed":{"bytes":264,"sha256":"09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6","verified":false},"passed":true,"test":"rust_truncated"}
+{"expected":"PermissionError","observed":"PermissionError","passed":true,"test":"revoked_cached"}
+{"expected":"PermissionError","observed":"PermissionError","passed":true,"test":"revoked_alias"}
