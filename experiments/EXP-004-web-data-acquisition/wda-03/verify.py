@@ -3,6 +3,7 @@
 import csv, io, sys, time
 from common import Path, check, encode, sha, seal, load, imports
 from reader import name, validate, query, context
+from reopen import audit_rows
 from score import score, aggregate, passed
 from audit_cases import test_cases
 
@@ -259,6 +260,39 @@ def metrics(m, gold, series):
             if d["series"] == m[o["id"]]["kind"] and d["engine"] == o["engine"]
         )
     ]
+    # Compare the same eight versions, never the intersection of successes.
+    for d in summary:
+        kind = d["series"]
+        baseline = {"html": "lxml", "digital": "plain", "scan": "all", "mixed": "all"}[
+            kind
+        ]
+
+        def costs(engine):
+            return {
+                r["version"]: r["wall_us"]
+                for r in detail
+                if r["series"] == kind
+                and r["run"] == d["run"]
+                and r["engine"] == engine
+            }
+
+        own, base = costs(d["engine"]), costs(baseline)
+        check(own.keys() == base.keys() and len(base) == 8, "paired versions")
+        d.update(
+            baseline=baseline,
+            delta_wall_us=sum(own.values()) - sum(base.values()),
+            faster=sum(own[k] < base[k] for k in own),
+            pairs=len(own),
+            cpu_per_version_us=round(d["cpu_us"] / d["versions"])
+            if d["versions"]
+            else None,
+            raw_per_version=round(d["raw_bytes"] / d["versions"])
+            if d["versions"]
+            else None,
+            record_per_version=round(d["record_bytes"] / d["versions"])
+            if d["versions"]
+            else None,
+        )
     return catalog, detail, ops, summary, rows04, blocks05
 
 
@@ -288,6 +322,13 @@ def verify(write):
     for p, h in files.items():
         check(sha(Path(p).read_bytes()) == h, "sealed " + p)
     catalog, detail, ops, summary, rows04, blocks05 = metrics(m, gold, series)
+    reopened = audit_rows(ops, detail, m, gold)
+    for d in summary:
+        d["reopened"] = sum(
+            all(item[k] == d[k] for k in ("engine", "series", "run"))
+            for item in reopened
+        )
+        check(d["reopened"] == d["ok"], "reopen mismatch")
     events = [
         dict(
             type="version_changed",
@@ -310,6 +351,7 @@ def verify(write):
     ]
     for p, ds in [
         ("operations", ops),
+        ("reopen", reopened),
         ("metrics", detail),
         ("wda-04", rows04),
         ("wda-05", blocks05),
@@ -352,6 +394,19 @@ def verify(write):
             d["warm_per_version_us"],
         )
     if not write:
+        import json
+
+        cli = load("checks/cli.json")
+        check(len(cli) == 8, "read cost receipts")
+        for r in cli:
+            response = (
+                json.dumps(query(r["address"]), ensure_ascii=False, indent=2) + "\n"
+            ).encode()
+            check(
+                len(response) == r["bytes"] and sha(response) == r["sha256"],
+                "CLI reply",
+            )
+        check(len(load("checks/render.json")) == 48, "visual inspection scope")
         for line in Path("SHA256SUMS").read_text(encoding="utf8").splitlines():
             h, ref = line.split("  ", 1)
             check(sha(Path(ref).read_bytes()) == h, "checksum " + ref)

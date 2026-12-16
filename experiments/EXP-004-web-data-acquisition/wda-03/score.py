@@ -169,7 +169,6 @@ def aggregate(rows):
         cer=d["edits"] / d["chars"],
         norm_cer=d["norm_edits"] / d["norm_chars"],
         ambiguous=sum(r["ambiguity"] == "ambiguous" for r in rows),
-        reopened=d["ok"],
     )
     return d
 
