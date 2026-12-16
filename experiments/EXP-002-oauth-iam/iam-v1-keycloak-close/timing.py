@@ -26,7 +26,7 @@ def configure(stack):
     )
     d.update(delta)
     CFG["realm"].update(delta)
-    for name in PLAN["clients"]:
+    for name in PLAN["clients"] + PLAN["subject_to_realm_limit"]:
         desc = CFG["clients"][name]
         desc.update(idle_s=TIMES["idle"], max_s=TIMES["maximum"])
         app = next(c for c in d["clients"] if c["clientId"] == desc["id"])
@@ -38,7 +38,7 @@ def configure(stack):
             }
         )
     lab.write(path, d)
-    return {"realm_delta": delta, "agent_delta": TIMES}
+    return {"realm_delta": delta, "agent_delta": TIMES, "auxiliary_client_delta": TIMES}
 
 
 class Driver(Controls):
@@ -149,7 +149,7 @@ class Driver(Controls):
 
     def evaluate(self):
         self.ids = readback(self.s, self.note("settings"))
-        for k in PLAN["clients"]:
+        for k in PLAN["clients"] + PLAN["subject_to_realm_limit"]:
             require(
                 int(self.rec["settings"]["clients"][k]["ttl"]) == TIMES["at"],
                 "lifetime",

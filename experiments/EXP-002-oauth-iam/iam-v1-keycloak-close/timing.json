@@ -15,7 +15,7 @@
     "chat",
     "codex"
   ],
-  "delta": "Realm online idle and session max, agent-specific idle/max and access token lifetimes only. AS and clients otherwise unchanged. The checked-in q5 files are never written.",
+  "delta": "Diagnostic only. Realm online idle / max and AT. Both agents plus web and control get the same 20/60/155 bounds to satisfy the realm client cap. No other configuration change.",
   "clock": "Zero verifier leeway. Sample relative to signed AT iat before and after. Different RTs for the two sides. No equality claim at exactly exp. Keep timings and wall/monotonic drift.",
   "selection": "One planned sample per stream at each offset. Failed or missed timing windows are retained. No product FAIL inferred from diagnostic configuration alone.",
   "groups": {
@@ -146,5 +146,10 @@
         ]
       ]
     }
-  }
+  },
+  "subject_to_realm_limit": [
+    "web",
+    "control"
+  ],
+  "revision": 3
 }
