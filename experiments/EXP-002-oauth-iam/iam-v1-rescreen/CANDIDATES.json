@@ -1,0 +1,558 @@
+{
+  "stage": "IAM-V1-RESCREEN",
+  "status": "PLANNED / NOT RUN",
+  "date": "2026-12-16",
+  "baseline_commit": "0a2dcc0a6eeaa9dcf5b7f0fba524a8c63fd83785",
+  "owner_profile": {
+    "path": "../iam-v1/profile.json",
+    "version": "0.2.0",
+    "git_blob": "8294052d81ca002de8a4009c09225014fda8d54c"
+  },
+  "oracle": {
+    "path": "../iam-v1/CASES.json",
+    "git_blob": "66a5495aa1c3a28bd99b4e81c91505b7311edca3",
+    "v1_cases": 20,
+    "legacy_cases": 63
+  },
+  "historical_registry": {
+    "path": "../iam-00/CANDIDATES.json",
+    "git_blob": "504cbfac255057adb9caefb395671fb433f69847"
+  },
+  "selection_policy": "SELECTION.md",
+  "criteria": [
+    {
+      "id": "S01",
+      "title": "Ready distribution / G0",
+      "requirements": [
+        "IAM-01"
+      ],
+      "v1": [],
+      "oracle": "Exact supported self-hosted release/edition, license, maintenance/advisories, OCI provenance, full composition, no custom AS.",
+      "mandatory": true,
+      "screening_status": "NOT RUN"
+    },
+    {
+      "id": "S02",
+      "title": "Identity",
+      "requirements": [
+        "IAM-02",
+        "IAM-12"
+      ],
+      "v1": [
+        "V01",
+        "V02",
+        "V16",
+        "V17"
+      ],
+      "oracle": "Google federation, stable verified identity, no silent merge, supported linking/disable/admin scope; local analog vs real Google distinguished.",
+      "mandatory": true,
+      "screening_status": "NOT RUN"
+    },
+    {
+      "id": "S03",
+      "title": "Static clients and OAuth contract",
+      "requirements": [
+        "IAM-03",
+        "IAM-04"
+      ],
+      "v1": [
+        "V03",
+        "V04",
+        "V05",
+        "V19",
+        "V20"
+      ],
+      "oracle": "Documented pre-registration, exact callback and actual client auth, PKCE S256, issuer/state/nonce, no unsafe grants, metadata; dynamic features not required but enabled routes must be safe.",
+      "mandatory": true,
+      "screening_status": "NOT RUN"
+    },
+    {
+      "id": "S04",
+      "title": "Strict RT rotation",
+      "requirements": [
+        "IAM-06"
+      ],
+      "v1": [
+        "V08"
+      ],
+      "oracle": "Zero predecessor reuse, family action, safe concurrency/lost-response recovery; preserve historical O11/O12/M14, documentary evidence not runtime proof.",
+      "mandatory": true,
+      "screening_status": "NOT RUN"
+    },
+    {
+      "id": "S05",
+      "title": "AS resource confinement and RS isolation",
+      "requirements": [
+        "IAM-07",
+        "IAM-04"
+      ],
+      "v1": [
+        "V06",
+        "V07"
+      ],
+      "oracle": "Canonical resource request in applicable flow; AS constrains issuance at authorize/code/refresh; unknown or outside-grant resource not granted. One external resource, independent B control. Proven client-id audience semantics only, no A+B requirement.",
+      "mandatory": true,
+      "screening_status": "NOT RUN"
+    },
+    {
+      "id": "S06",
+      "title": "Token lifetime and long-lived connections",
+      "requirements": [
+        "IAM-05",
+        "IAM-10"
+      ],
+      "v1": [
+        "V09",
+        "V10",
+        "V14",
+        "V15"
+      ],
+      "oracle": "AT 300s, RT idle 604800s, actual max disclosed; ordinary app logout independent; demonstrate no mandatory old 24h limits. Online/offline distinct.",
+      "mandatory": true,
+      "screening_status": "NOT RUN"
+    },
+    {
+      "id": "S07",
+      "title": "Group revoke, reconnect and block",
+      "requirements": [
+        "IAM-08",
+        "IAM-09",
+        "IAM-10"
+      ],
+      "v1": [
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15",
+        "V16"
+      ],
+      "oracle": "User/client-wide revocation, other apps and users unchanged; no old RT renewal after revoke/reconnect; pending deny and block; low-risk AT residual within original exp.",
+      "mandatory": true,
+      "screening_status": "NOT RUN"
+    },
+    {
+      "id": "S08",
+      "title": "Application policy / read-only",
+      "requirements": [
+        "IAM-11",
+        "IAM-12"
+      ],
+      "v1": [
+        "V07",
+        "V17",
+        "V18",
+        "V19"
+      ],
+      "oracle": "DESZO checks actual rights, object/tenant, purpose, no write or paid hidden actions, no token passthrough. Do not demand IAM business logic.",
+      "mandatory": true,
+      "screening_status": "NOT RUN"
+    },
+    {
+      "id": "S09",
+      "title": "Operational feasibility and maturity",
+      "requirements": [
+        "IAM-01"
+      ],
+      "v1": [],
+      "oracle": "Whole-stack resource estimate (not measurement), dependencies, license/paid feature availability, supported upgrade/backup and security lifecycle, experimental flags, integration/maintenance burden. G4 remains untested.",
+      "mandatory": false,
+      "screening_status": "NOT RUN"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "A1",
+      "product": "Keycloak",
+      "historical_version": "26.8.2",
+      "historical_release_url": "https://github.com/keycloak/keycloak/releases/tag/26.8.2",
+      "upstream_repository": "keycloak/keycloak",
+      "historical_license": "Apache-2.0",
+      "historical_stack": "Keycloak (Java/Quarkus), PostgreSQL; reverse proxy",
+      "historical_decision": "SHORTLIST",
+      "original_sources": [
+        "https://www.keycloak.org/securing-apps/mcp-authz-server",
+        "https://www.keycloak.org/docs/latest/server_admin/",
+        "https://www.keycloak.org/docs/latest/upgrading/"
+      ],
+      "lane": "ACTIVE_REEVALUATION",
+      "priority": "P0",
+      "reason": "Утверждённая v1 гранулярность user/client и один ресурс снимают прежние R16/A+B блокеры. Есть работающий online q5, но нет полного допуска.",
+      "retained": [
+        "K-STABLE-V1: NO GO (server-side resource binding unavailable in tested stable)",
+        "K-RESOURCE-V1 offline q3: NO GO for observed configuration (canonical URI audience changes to rs-a at refresh)",
+        "K-RESOURCE-V1 online q5: BLOCKED; strict rotation, old RT revocation, direct resource decisions, time and remaining mandatory cases"
+      ],
+      "questions": [
+        "Есть ли поддерживаемая stable реализация RFC 8707 в доступном новом релизе или по-прежнему необходим experimental feature?",
+        "Что известно о strict zero-reuse family action, concurrency, direct resource constraints and group revocation в точной версии?",
+        "Семидневный idle, online/offline и независимость обычного выхода; отдельно документировать caps и последствия общего SSO.",
+        "Нужна ли проверка допустимого однозначного audience mapping для offline? Не исправлять результат простой подстановкой aud."
+      ],
+      "evidence": [
+        "../reports/IAM-KEYCLOAK-FINAL.md",
+        "../reports/IAM-V1-QUALIFICATION.md",
+        "../iam-v1-qualification/ONLINE.md"
+      ],
+      "screening_status": "NOT RUN",
+      "selected_version": null,
+      "admission": "NOT DECIDED",
+      "evidence_new": []
+    },
+    {
+      "id": "A2",
+      "product": "Ory Hydra + Kratos OSS",
+      "historical_version": "v26.2.0 + v26.2.0",
+      "historical_release_url": "https://github.com/ory/hydra/releases/tag/v26.2.0",
+      "upstream_repository": "ory/hydra",
+      "historical_license": "Apache-2.0 (Hydra/Kratos core)",
+      "historical_stack": "Hydra + Kratos + PostgreSQL + login/consent UI/integration + reverse proxy",
+      "historical_decision": "RESERVE",
+      "original_sources": [
+        "https://www.ory.com/docs/guides/mcp/hydra-oauth",
+        "https://www.ory.com/docs/hydra/self-hosted/install",
+        "https://www.ory.com/open-source",
+        "https://changelog.ory.com/announcements/ory-network-ory-hydra-ory-kratos-ory-polis-v26-4-28-released",
+        "https://github.com/ory/kratos/releases/tag/v26.2.0",
+        "https://github.com/ory/kratos/blob/v26.2.0/LICENSE"
+      ],
+      "lane": "REOPEN_DOCUMENTARY",
+      "priority": "P1",
+      "reason": "Статические регистрации упрощают композицию; полноценный готовый AS + готовый IdP допустим по исходному мандату.",
+      "retained": [
+        "OSS vs managed/Enterprise feature and security maintenance unverified",
+        "Supported ready login/consent and identity composition unverified; full stack required"
+      ],
+      "questions": [
+        "RFC 8707 authorize/exchange/refresh и zero-grace rotation доступны именно в поддерживаемой self-hosted редакции Hydra?",
+        "Как штатно связать Kratos/готовый login/consent, Google и стабильную identity; как обеспечить отзыв user/client и независимость App?",
+        "Доступна ли готовая композиция с приемлемой лицензией и без собственной реализации протокола или выдачи токенов?"
+      ],
+      "evidence": [
+        "../reports/IAM-00.md"
+      ],
+      "screening_status": "NOT RUN",
+      "selected_version": null,
+      "admission": "NOT DECIDED",
+      "evidence_new": []
+    },
+    {
+      "id": "A3",
+      "product": "ZITADEL",
+      "historical_version": "v4.22.0",
+      "historical_release_url": "https://github.com/zitadel/zitadel/releases/tag/v4.22.0",
+      "upstream_repository": "zitadel/zitadel",
+      "historical_license": "AGPL-3.0 (tagged source; review commercial terms)",
+      "historical_stack": "Go service + PostgreSQL + supported login UI",
+      "historical_decision": "RESERVE IAM / EXCLUDE DOCUMENTED DCR ARM FROM P2",
+      "original_sources": [
+        "https://zitadel.com/docs/guides/integrate/dynamic-client-registration",
+        "https://zitadel.com/docs/self-hosting/deploy/overview"
+      ],
+      "lane": "REOPEN_DOCUMENTARY",
+      "priority": "P1",
+      "reason": "Историческое ограничение DCR не доказывает несовместимость отдельного static режима; DCR не нужен v1.",
+      "retained": [
+        "Documented DCR flow ignored resource/project-wide aud; static flow not demonstrated",
+        "AGPL/commercial terms and exact self-hosted edition require review"
+      ],
+      "questions": [
+        "Обрабатывает ли статическая регистрация canonical resource во всех трёх фазах; можно ли доказать невозможность выдачи вне grant?",
+        "Не является ли project-wide aud препятствием для одного разрешённого RS?",
+        "Strict rotation, idle, revoke group, Google and supported static client modes in selected edition."
+      ],
+      "evidence": [
+        "../reports/IAM-00.md"
+      ],
+      "screening_status": "NOT RUN",
+      "selected_version": null,
+      "admission": "NOT DECIDED",
+      "evidence_new": []
+    },
+    {
+      "id": "A4",
+      "product": "authentik",
+      "historical_version": "2026.11.0",
+      "historical_release_url": "https://github.com/goauthentik/authentik/releases/tag/version/2026.11.0",
+      "upstream_repository": "goauthentik/authentik",
+      "historical_license": "MIT core; separate enterprise license; docs CC-BY-SA",
+      "historical_stack": "server + worker + PostgreSQL; confirm dependencies from pinned compose",
+      "historical_decision": "RESERVE",
+      "original_sources": [
+        "https://docs.goauthentik.io/add-secure-apps/providers/oauth2/",
+        "https://docs.goauthentik.io/add-secure-apps/providers/oauth2/dynamic-client-registration/"
+      ],
+      "lane": "REOPEN_DOCUMENTARY",
+      "priority": "P1",
+      "reason": "Ранее ограничение unattended DCR/CIMD не решало судьбу обычного статического OIDC; v1 допускает static.",
+      "retained": [
+        "Resource binding at exact edition/tag unknown",
+        "Authenticated DCR is not proof of required static resource behavior"
+      ],
+      "questions": [
+        "Есть ли штатная обработка RFC 8707 для статических public clients, без протокольной самоделки?",
+        "Какая политика RT rotation/idle и grant revoke; связаны ли агенты с logout собственной App?",
+        "Точная OSS/Enterprise граница, полный stack and Google federation."
+      ],
+      "evidence": [
+        "../reports/IAM-00.md"
+      ],
+      "screening_status": "NOT RUN",
+      "selected_version": null,
+      "admission": "NOT DECIDED",
+      "evidence_new": []
+    },
+    {
+      "id": "A5",
+      "product": "Logto OSS",
+      "historical_version": "v1.47.0",
+      "historical_release_url": "https://github.com/logto-io/logto/releases/tag/v1.47.0",
+      "upstream_repository": "logto-io/logto",
+      "historical_license": "MPL-2.0 core; self-host Pro entitlements separate",
+      "historical_stack": "Node/TypeScript Logto + PostgreSQL + built-in UI; proxy",
+      "historical_decision": "SHORTLIST",
+      "original_sources": [
+        "https://docs.logto.io/integrate-logto/third-party-applications/dynamic-apps",
+        "https://docs.logto.io/use-cases/ai/mcp-server-enable-third-party-ai-agent-access",
+        "https://docs.logto.io/logto-cloud/logto-mcp-server",
+        "https://blog.logto.io/changelogs.2026-august",
+        "https://blog.logto.io/"
+      ],
+      "lane": "BLOCKER_RECHECK_ONLY",
+      "priority": "P0",
+      "reason": "Сняты абсолютные сроки и per-grant требование; функциональный интерес сохраняется. Строгая ротация не изменена.",
+      "retained": [
+        "v1.47.0: historical O11 FAIL; source-confirmed three-second predecessor reuse interval, no supported zero setting established",
+        "O11/O12/M14 family, M04b/M05a/M05b direct AS evidence incomplete"
+      ],
+      "questions": [
+        "Есть ли новая поддерживаемая версия или официальная настройка, устраняющая конкретный O11 blocker? Требуется ссылка на fix/config/code точной поставки.",
+        "Подтверждает ли новая реализация immediate predecessor invalidation and active family termination; no grace under v1?",
+        "Если blocker не снят — stop before runtime; не предлагать снижать требования ради продукта."
+      ],
+      "evidence": [
+        "../reports/IAM-01.md",
+        "../reports/IAM-02S.md",
+        "../reports/IAM-SEC-FINAL.md"
+      ],
+      "screening_status": "NOT RUN",
+      "selected_version": null,
+      "admission": "NOT DECIDED",
+      "evidence_new": []
+    },
+    {
+      "id": "A6",
+      "product": "Rauthy",
+      "historical_version": "v0.38.3",
+      "historical_release_url": "https://github.com/sebadob/rauthy/releases/tag/v0.38.3",
+      "upstream_repository": "sebadob/rauthy",
+      "historical_license": "Apache-2.0",
+      "historical_stack": "Rust Rauthy + embedded Hiqlite/SQLite/Raft storage; built-in UI",
+      "historical_decision": "SHORTLIST",
+      "original_sources": [
+        "https://sebadob.github.io/rauthy/config/config.html",
+        "https://github.com/sebadob/rauthy/releases"
+      ],
+      "lane": "ACTIVE_REEVALUATION",
+      "priority": "P0",
+      "reason": "Дополнительный aud идентификатор клиента документально/экспериментально объяснён; v1 допускает reviewed non-resource identifier. A+B и per-grant не нужны. Есть положительная MCP база.",
+      "retained": [
+        "O10a scope narrowing FAIL reproduced in IAM-01R",
+        "O06b native loopback and O15a draft-18 compatibility FAIL; actual v1 callback/applicability must be reviewed",
+        "Original M04a strict-singleton FAIL; semantic observation does not erase it",
+        "Federation/linking, strict rotation, AS resource negative decisions and app revoke/idle not closed"
+      ],
+      "questions": [
+        "Почему O10a сохранил execute после запроса read? Есть ли supported fix/config; verify no scope expansion independent of read-only Gateway.",
+        "Проверить exact resource audience + client ID semantics, one resource only; no other RS accepts AT. Запрет danger_* shortcuts.",
+        "Поддерживаются ли строгая ротация, отзыв всей группы, 7-day idle, independent app logout and Google mapping?",
+        "Реальный требуемый native callback (не автоматически требовать draft-18 behavior, если он не обязателен для фактического профиля)."
+      ],
+      "evidence": [
+        "../reports/IAM-01R.md",
+        "../reports/IAM-02.md",
+        "../reports/IAM-02R.md"
+      ],
+      "screening_status": "NOT RUN",
+      "selected_version": null,
+      "admission": "NOT DECIDED",
+      "evidence_new": []
+    },
+    {
+      "id": "A7",
+      "product": "Casdoor",
+      "historical_version": "v4.37.0",
+      "historical_release_url": "https://github.com/casdoor/casdoor/releases/tag/v4.37.0",
+      "upstream_repository": "casdoor/casdoor",
+      "historical_license": "Apache-2.0",
+      "historical_stack": "Go Casdoor + supported SQL DB (PostgreSQL preferred for common lab) + built-in UI",
+      "historical_decision": "SHORTLIST",
+      "original_sources": [
+        "https://casdoor.ai/docs/mcp-auth/overview/",
+        "https://casdoor.ai/docs/mcp-auth/third-party-integration/",
+        "https://casdoor.ai/docs/application/dynamic-client-registration/",
+        "https://casdoor.ai/docs/how-to-connect/oauth/"
+      ],
+      "lane": "BLOCKER_RECHECK_ONLY",
+      "priority": "P0",
+      "reason": "Готовая IAM с документированной MCP поддержкой заслуживает повторной проверки, но профиль 0.2.0 не отменяет identity/client security.",
+      "retained": [
+        "I02: distinct external identities with same verified email mapped to same internal (iss,sub); no silent merge remains forbidden",
+        "O02/O15b negative HTTP 200; actual token issuance/usability not established; R04/R05 open",
+        "O13a/b exceeded old 300s residual policy; new AT target is still 300s, verify supported cap"
+      ],
+      "questions": [
+        "Какая политика linking и настройки preventing silent merge? Проверить точный source/fix/config, а не прикладную модель, не знающую внешние identities.",
+        "Установить фактический confidential mode and redirect/client verification; distinguish suspicious status from issued token.",
+        "Точное поддерживаемое resource handling, strict RT rotation, idle/group revoke. До закрытия known blockers не допускать full qualification."
+      ],
+      "evidence": [
+        "../reports/IAM-01.md",
+        "../reports/IAM-01R.md"
+      ],
+      "screening_status": "NOT RUN",
+      "selected_version": null,
+      "admission": "NOT DECIDED",
+      "evidence_new": []
+    },
+    {
+      "id": "A8",
+      "product": "FusionAuth",
+      "historical_version": "1.72.0",
+      "historical_release_url": "https://fusionauth.io/docs/release-notes",
+      "upstream_repository": null,
+      "historical_license": "Proprietary distribution; Community/Enterprise terms; commercial terms not verified",
+      "historical_stack": "FusionAuth + supported database; search/index dependencies per selected deployment",
+      "historical_decision": "RESERVE PAID / STATIC ARM UNKNOWN",
+      "original_sources": [
+        "https://fusionauth.io/docs/release-notes",
+        "https://fusionauth.io/direct-download",
+        "https://fusionauth.io/docs/authentication/oauth/mcp-clients-claude-chatgpt",
+        "https://mta-sts.fusionauth.io/docs/lifecycle/authenticate-users/oauth/client-registration",
+        "https://fusionauth.io/docs/concepts/types/cimd-domains"
+      ],
+      "lane": "REOPEN_DOCUMENTARY",
+      "priority": "P1",
+      "reason": "Enterprise CIMD больше не обязательный функционал. Проверить достаточность Community self-hosted static MCP.",
+      "retained": [
+        "Proprietary terms and free edition resource entitlement unknown",
+        "No paid purchase or enterprise/cloud authorization"
+      ],
+      "questions": [
+        "Доступны ли static third-party MCP, resource binding and strict rotation в бесплатной поддерживаемой редакции?",
+        "Какие функции, лимиты и лицензия реально действуют для self-hosted production? Если обязательна paid edition — коммерческий вариант отдельно, не покупать.",
+        "Google, group revoke, idle and ordinary logout semantics."
+      ],
+      "evidence": [
+        "../reports/IAM-00.md"
+      ],
+      "screening_status": "NOT RUN",
+      "selected_version": null,
+      "admission": "NOT DECIDED",
+      "evidence_new": []
+    },
+    {
+      "id": "A9",
+      "product": "AuthPlane",
+      "historical_version": "v0.2.4",
+      "historical_release_url": "https://github.com/AuthPlane/authserver/releases/tag/v0.2.4",
+      "upstream_repository": "AuthPlane/authserver",
+      "historical_license": "AGPL-3.0 (tagged source)",
+      "historical_stack": "Go AuthPlane + SQLite/PostgreSQL + ready upstream IdP + proxy",
+      "historical_decision": "SHORTLIST CONDITIONAL SPECIALIST",
+      "original_sources": [
+        "https://github.com/AuthPlane/authserver",
+        "https://www.authplane.ai/"
+      ],
+      "lane": "COMPOSITION_REEVALUATION",
+      "priority": "P1",
+      "reason": "Допустимый specialist AS перед MCP при готовом upstream IdP. Упрощённый static профиль может снять часть сложностей интеграции.",
+      "retained": [
+        "Prior AuthPlane + Keycloak bootstrap BLOCKED, not functional FAIL",
+        "Pre-1.0 historic version; maturity, artifact, full stack and supported integration unverified"
+      ],
+      "questions": [
+        "Есть ли поддерживаемый bootstrap и готовый upstream IdP integration в текущей точной версии?",
+        "Собственный issuer и связка identity со всеми приложениями DESZO, static client registration, strict rotation, resource enforcement and group revoke.",
+        "Как обеспечиваются end-to-end block/revoke and independent logout across components? No custom AS or bearer passthrough."
+      ],
+      "evidence": [
+        "../reports/IAM-00.md",
+        "../reports/IAM-01.md"
+      ],
+      "screening_status": "NOT RUN",
+      "selected_version": null,
+      "admission": "NOT DECIDED",
+      "evidence_new": []
+    },
+    {
+      "id": "A10",
+      "product": "Authorizer",
+      "historical_version": "2.5.2",
+      "historical_release_url": "https://github.com/authorizerdev/authorizer/releases/tag/2.5.2",
+      "upstream_repository": "authorizerdev/authorizer",
+      "historical_license": "Apache-2.0 core",
+      "historical_stack": "Authorizer + supported DB; dependencies per deployment",
+      "historical_decision": "RESERVE SPECIALIST",
+      "original_sources": [
+        "https://docs.authorizer.dev/core/mcp/",
+        "https://docs.authorizer.dev/core/client-registry/",
+        "https://docs.authorizer.dev/enterprise/agent-identity"
+      ],
+      "lane": "BLOCKER_RECHECK_ONLY",
+      "priority": "P0",
+      "reason": "Статический MCP может быть проще, но предыдущие O02 и scope/TTL/issuer проблемы остаются предметом screening.",
+      "retained": [
+        "O02 negative HTTP 200 with confidential mode/token usability not independently established",
+        "O10a scope narrowing FAIL; O13a/b residual TTL issue; O14 issuer and O15a compatibility failures"
+      ],
+      "questions": [
+        "Подтверждены ли supported fixes/configurations for client authentication, no scope expansion, issuer binding, 300s AT?",
+        "Поддерживаемая статическая регистрация для независимых приложений, resource semantics, strict rotation, group revoke and federated IAM.",
+        "Не считать own vendor MCP server доказательством выдачи для произвольного protected resource."
+      ],
+      "evidence": [
+        "../reports/IAM-01.md",
+        "../reports/IAM-01R.md",
+        "../reports/IAM-00.md"
+      ],
+      "screening_status": "NOT RUN",
+      "selected_version": null,
+      "admission": "NOT DECIDED",
+      "evidence_new": []
+    },
+    {
+      "id": "A11",
+      "product": "QAuth",
+      "historical_version": "v0.2.11",
+      "historical_release_url": "https://github.com/qauth-labs/qauth/releases/tag/v0.2.11",
+      "upstream_repository": "qauth-labs/qauth",
+      "historical_license": "Apache-2.0 core",
+      "historical_stack": "ready QAuth service + DB; exact supported deployment unknown",
+      "historical_decision": "RESERVE SPECIALIST",
+      "original_sources": [
+        "https://github.com/qauth-labs/qauth",
+        "https://docs.qauth.dev/operate/upgrades/"
+      ],
+      "lane": "RESERVE_DOCUMENTARY",
+      "priority": "P2",
+      "reason": "Пересмотреть зрелость и релизные артефакты без автоматического запуска нового pre-1.0 продукта.",
+      "retained": [
+        "Historical pre-1.0; tagged ready distribution, audit/certification and complete IAM capabilities unverified"
+      ],
+      "questions": [
+        "Есть ли готовая reproducible self-hosted distribution and supported security maintenance?",
+        "Документированы ли exact static resource-bound AS, zero-grace rotation, Google/identity, user/client revoke and idle?",
+        "Возможна ли полноценная интеграция или поддерживаемая композиция без custom AS?"
+      ],
+      "evidence": [
+        "../reports/IAM-00.md"
+      ],
+      "screening_status": "NOT RUN",
+      "selected_version": null,
+      "admission": "NOT DECIDED",
+      "evidence_new": []
+    }
+  ],
+  "note": "Historical versions are not current/latest claims. Lane and priority describe documentary work only, not ranking, security acceptance, runtime admission or recommendation. No new measurement."
+}

@@ -1,6 +1,6 @@
 # EXP-002 — OAuth 2.1 & IAM: готовые решения
 
-**Статус** — утверждён [DESZO IAM v1 / 0.2.0](iam-v1/PROFILE.md). [IAM-V1-QUALIFICATION](reports/IAM-V1-QUALIFICATION.md) — BLOCKED / REVIEW PENDING. Keycloak stable остановлен на Q0, для online с resource-indicators выполнен локальный D0. Исторические [Logto NO GO 0.1.5](reports/IAM-SEC-FINAL.md) и [Keycloak NO GO 0.1.6](reports/IAM-KEYCLOAK-FINAL.md) сохранены. По 0.2.0 G0 PASS по поставке, G1 и G2 открыты, IAM-03 BLOCKED.
+**Статус** — утверждён [DESZO IAM v1 / 0.2.0](iam-v1/PROFILE.md), профиль не изменён. [Сравнительная стратегия](iam-v1-rescreen/SELECTION.md) и [IAM-V1-RESCREEN](reports/IAM-V1-RESCREEN-plan.md) — PLANNED / NOT RUN: возвращаем 11 кандидатов на документальную переоценку. [IAM-V1-QUALIFICATION](reports/IAM-V1-QUALIFICATION.md): stable NO GO, online Keycloak BLOCKED / REVIEW PENDING; G1/G2 открыты, IAM-03 BLOCKED. Исторические [Logto NO GO](reports/IAM-SEC-FINAL.md) и [Keycloak NO GO 0.1.6](reports/IAM-KEYCLOAK-FINAL.md) сохранены.
 
 **Редакция протокола:** 0.1.0 (исторический; неизменён)  
 **Действующий продуктовый профиль:** [0.2.0](iam-v1/PROFILE.md) — утверждён 2026-12-15  
@@ -37,6 +37,8 @@
 | IAM-KEYCLOAK-FINAL | Проверка готового Keycloak 26.8.2 по строгому профилю DESZO | [Задание](reports/IAM-KEYCLOAK-FINAL-plan.md) · [NO GO на K0](reports/IAM-KEYCLOAK-FINAL.md) · [Матрица](reports/IAM-KEYCLOAK-FINAL.csv) · [Воспроизведение](iam-keycloak-final/README.md). K1–K5 NOT RUN. IAM-03 BLOCKED |
 | DESZO IAM v1 | Утверждённый продуктовый профиль 0.2.0 | [Требования](iam-v1/PROFILE.md) · [JSON](iam-v1/profile.json) · [20 сценариев / legacy mapping](iam-v1/CASES.json) · OWNER APPROVED, квалификация BLOCKED |
 | IAM-V1-QUALIFICATION | Переоценка исторических доказательств, целевые проверки Keycloak и read-only MCP | [Задание](reports/IAM-V1-QUALIFICATION-plan.md) · [Отчёт](reports/IAM-V1-QUALIFICATION.md) · [Матрица](reports/IAM-V1-QUALIFICATION.csv) · [JSON](reports/IAM-V1-QUALIFICATION.json) · [Воспроизведение](iam-v1-qualification/README.md) · [REVIEW PENDING](reports/IAM-V1-QUALIFICATION-review.md). Stable NO GO, экспериментальный online BLOCKED |
+| IAM-V1-RESCREEN | Повторный документальный screening 11 кандидатов по неизменному 0.2.0 | [Стратегия](iam-v1-rescreen/SELECTION.md) · [Реестр и критерии](iam-v1-rescreen/CANDIDATES.json) · [Задание](reports/IAM-V1-RESCREEN-plan.md) · PLANNED / NOT RUN |
+| IAM-V1-QUALIFICATION-R | Сравнительные решающие локальные проверки жизнеспособных arm | DEFERRED до результатов rescreen и решения владельца; [порядок](iam-v1-rescreen/SELECTION.md) |
 | IAM-03 | Реальный ChatGPT / Codex / Google, только read-only по 0.2.0 после допуска | BLOCKED · V01/V20 NOT RUN · [новые условия](reports/IAM-V1-QUALIFICATION-plan.md#7-переход-к-iam-03-v1-только-предложение-не-запуск) · [исторический план 0.1.x](reports/IAM-03-plan.md) |
 | IAM-04 | Нагрузка, отказоустойчивость, backup/restore, обновления | NOT RUN |
 | IAM-05 | Сравнение стоимости, рисков и независимое итоговое ревью | NOT RUN |
