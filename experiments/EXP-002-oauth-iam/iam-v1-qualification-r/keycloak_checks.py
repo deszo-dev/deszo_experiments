@@ -6,7 +6,9 @@ from urllib.parse import parse_qs
 from checks import Flow, require, status, token_json
 from controls_v1 import Controls, readback, kc
 from provider_v1 import resource, CFG
-from transport import A, B, READ
+from transport import A, B, READ, Cache
+from accounts import Accounts
+from provider_v1 import lab
 
 UNKNOWN = "https://unregistered.iam.test/mcp"  # a resource identifier, never a network destination
 
@@ -121,23 +123,30 @@ class Decision(Controls):
             "duplicate_not_classified",
         )
         self.retired(c, ok[0]["refresh_token"], "double_family")
-        # A client with uncertain delivery discards the response, never retries
-        # for access, and uses fresh consent in a separate browser context.
+        # O12. Only the transport witness sees the undelivered successor. One
+        # retransmission of the original request before asking for new consent.
+        # No synthetic token or response is supplied back to the client.
         old = self.open("loss_login", "chat", user="u2")
         lost = self.note("lost_response")
-        result = self.refresh(old, old.tokens.pop("refresh_token"))
+        initial = old.tokens.pop("refresh_token")
+        result = self.refresh(old, initial)
         lost.update(as_result=status(result), response_discarded=True)
         require(result.ok and token_json(result).get("refresh_token"), "loss_control")
+        witness = token_json(result)["refresh_token"]
+        require(witness != initial, "loss_rotation")
         del result
+        self.retired(old, initial, "lost_retry")
+        self.retired(old, witness, "lost_family")
+        del witness, initial
         replacement = self.open("fresh_consent", "chat", user="u2")
         lost.update(
             recovery_read=self.read(replacement),
             fresh_subject_same=old.identity.subject == replacement.identity.subject,
-            unreceived_family_directly_proven_dead=False,
+            undelivered_successor_rejected_after_retry=True,
         )
         self.note(
             "V08_limit",
-            scope="Client discarded lost response. No observation of AS termination for an unreceived successor. Separate family and paired delivery controls only.",
+            scope="Transport witness checked the undelivered successor only after one retransmission. No silent expiry claim without detection.",
         )
 
     def resource_request(self, c, target):
@@ -172,6 +181,17 @@ class Decision(Controls):
             if result.status_code == 200:
                 self.fail(o, "inappropriate_token_accepted")
             require(result.status_code in (401, 403), "rs_control")
+        # A cold, empty trust source in the local verifier. Neither AS nor issued bytes change.
+        keys = self.server.verify.keys
+        try:
+            self.server.verify.keys = Cache(lambda: [])
+            o["no_verification_key"] = self.read(c)
+        finally:
+            self.server.verify.keys = keys
+        require(
+            o["no_verification_key"] == 401 and self.read(c) == 200,
+            "verification_control",
+        )
         for key, target in [("unknown", UNKNOWN), ("outside", B)]:
             # B is legitimately registered by a separate client. No A+B grant.
             a = self.note(key + "_authorize")
@@ -183,14 +203,28 @@ class Decision(Controls):
                 )
             except Exception as e:
                 a.update(inconclusive=type(e).__name__)
-            for point in ["code", "renew"]:
+            points = ["code", "renew"]
+            if a.get("code"):
+                points.insert(0, "same_target")
+            for point in points:
+                if point == "renew":
+                    active = self.open(key + "_fresh_A", "chat")
+                    require(
+                        active.tokens["refresh_token"] != c.tokens["refresh_token"],
+                        "independent_grant",
+                    )
                 o = self.note(key + "_" + point)
-                if point == "code":
+                if point == "same_target":
+                    r = auth.exchange(resource=target)
+                elif point == "code":
                     f = self.resource_request(c, A)
                     require("code" in f.callback, "baseline_authorization")
                     r = f.exchange(resource=target)
                 else:
-                    r = self.refresh(c, c.tokens["refresh_token"], resource=target)
+                    o["fresh_unspent_grant"] = True
+                    r = self.refresh(
+                        active, active.tokens.pop("refresh_token"), resource=target
+                    )
                 data = token_json(r)
                 o.update(
                     as_result=status(r),
@@ -259,6 +293,7 @@ class Decision(Controls):
 
     def groups_check(self):
         web = self.open("web", "web")
+        self.revoked_samples = []
         peer = self.open("lifecycle_codex", "codex", ctx=web.context)
         chat = self.open("lifecycle_chat", "chat", ctx=web.context)
         for name in ("chat", "codex"):
@@ -267,7 +302,18 @@ class Decision(Controls):
             twin = self.open(name + "_second", name)
             u2 = self.open(name + "_u2", name, "u2")
             old = [v.tokens["refresh_token"] for v in (first, twin)]
+            self.revoked_samples.append(twin)
             new = self.disconnect((first, twin), other, u2, web)
+            self.reopen()
+            event = self.note(
+                "restart_" + name,
+                old_reads=[self.read(c) for c in (first, twin)],
+                reconnected_read=self.read(new),
+            )
+            require(
+                event["old_reads"] == [403, 403] and event["reconnected_read"] == 200,
+                "restart_deny",
+            )
             for j, token in enumerate(old):
                 self.retired(first, token, f"{name}_old_{j}_after_reconnect")
             if name == "chat":
@@ -290,12 +336,118 @@ class Decision(Controls):
         for c in (chat, peer):
             self.retired(c, c.tokens["refresh_token"], "disabled_" + c.name)
         self.renew("unaffected_owner", u2)
+        self.expiry(u2)
         self.note(
             "timing",
             at_s=peer.identity.expires - peer.identity.issued,
             shortened_test=False,
             boundary_observed=False,
         )
+
+    def reopen(self):
+        self.accounts = self.server.accounts = Accounts(
+            self.lab.path / "pending.sqlite", lab.D0
+        )
+
+    def expiry(self, control):
+        exp = control.identity.expires
+        require(0 < exp - time.time() <= 300, "clock")
+        o = self.note("at_window", skew_s=0, ttl_s=exp - control.identity.issued)
+        time.sleep(max(0, exp - time.time() - 2))
+        o.update(
+            before_read=self.read(control),
+            before_remaining_ms=round((exp - time.time()) * 1000),
+        )
+        time.sleep(max(0, exp + 0.1 - time.time()))
+        o["after_offset_ms"] = round((time.time() - exp) * 1000)
+        o["after_read"] = self.read(control)
+        o["retired_at_end"] = [self.read(c) for c in self.revoked_samples]
+        if o["after_read"] == 200:
+            self.fail(o, "expired_read")
+        require(
+            o["before_remaining_ms"] > 0
+            and o["before_read"] == 200
+            and o["after_read"] == 401,
+            "expiry_control",
+        )
+        self.renew("active_after_at_exp", control)
+
+    def disconnect(self, twin, peer, other, web):
+        first, second = twin
+        name = first.name
+        key = (first.user, first.identity.client)
+        event = self.note(
+            "disconnect_" + name,
+            before=self.inspect_group(first),
+            before_reads=[self.read(c) for c in twin],
+        )
+        require(
+            event["before_reads"] == [200, 200] and event["before"]["online"] >= 2,
+            "group_setup",
+        )
+        event["fresh_remaining_ms"] = round(
+            1000 * (second.identity.expires - time.time())
+        )
+        t = time.monotonic()
+        seq = self.accounts.request(*key)
+        event["pending_reads"] = [self.read(c) for c in twin]
+        event["pending_checked_ms"] = round(1000 * (time.monotonic() - t))
+        event["unconfirmed_transition"] = self.accounts.finish(
+            *key, seq, False, int(time.time())
+        )
+        self.reopen()
+        event["pending_reopened"] = [self.read(c) for c in twin]
+        require(
+            not event["unconfirmed_transition"]
+            and event["pending_reopened"] == [403, 403],
+            "pending_state",
+        )
+        t0 = time.monotonic()
+        r = kc(
+            self.s,
+            "DELETE",
+            "users/" + first.identity.subject + "/consents/" + first.identity.client,
+        )
+        event["response"] = r.status_code
+        event["request_to_response_ms"] = round(1000 * (time.monotonic() - t0))
+        event["after"] = self.inspect_group(first)
+        t1 = time.monotonic()
+        event["request_to_readback_ms"] = round(1000 * (t1 - t0))
+        require(
+            r.status_code == 204
+            and event["after"] == dict(offline=0, online=0, consent=False),
+            "incomplete_group",
+        )
+        # Each still lives only in the lab. Observe both at the AS as well as
+        # after a new consent, never inferring termination from admin counts.
+        for j, x in enumerate(twin):
+            self.retired(x, x.tokens.pop("refresh_token"), f"{name}_old_{j}_at_ack")
+        t2 = time.monotonic()
+        event.update(
+            request_to_direct_confirmation_ms=round(1000 * (t2 - t0)),
+            intent_to_direct_confirmation_ms=round(1000 * (t2 - t)),
+        )
+        event["confirmed"] = self.accounts.finish(*key, seq, True, int(time.time()))
+        event["post_ack_reads"] = [self.read(c) for c in twin]
+        event["post_check_ms"] = round(1000 * (time.monotonic() - t2))
+        event["app_status"] = self.app_status(web)
+        require(
+            event["confirmed"]
+            and event["post_ack_reads"] == [403, 403]
+            and event["app_status"] == 200,
+            "group_check",
+        )
+        self.renew("other_client_after_" + name, peer)
+        self.renew("other_user_after_" + name, other)
+        time.sleep(1.25)
+        new = self.open("reconnect_" + name, name)
+        event["stale_transition"] = self.accounts.finish(
+            *key, seq, True, int(time.time())
+        )
+        event["new_read"] = self.read(new)
+        event["original_at_still_denied"] = [self.read(c) for c in twin]
+        self.renew("reconnected_renew_" + name, new)
+        return new
 
     def evaluate(self):
         self.ids = readback(self.s, self.note("settings"))
@@ -307,10 +459,15 @@ class Decision(Controls):
         for name in ("chat", "codex"):
             self.lifecycle(name)
         self.duplicate_delivery()
+        protected = self.open("web_protected", "web")
+        prior = protected.tokens["refresh_token"]
+        self.renew("web_rotate", protected)
+        self.retired(protected, prior, "web_previous")
+        self.retired(protected, protected.tokens.pop("refresh_token"), "web_family")
         self.resource_controls()
         self.groups_check()
         self.note(
             "gate",
             decision="BLOCKED",
-            reason="No exact timing boundaries or independent recovery evidence. Full A2 not admitted.",
+            reason="No equivalent seven-day or active >24h observation. Full A2 not admitted.",
         )
