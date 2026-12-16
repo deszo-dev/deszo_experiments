@@ -1,0 +1,1 @@
+{"type":"object","additionalProperties":false,"properties":{"ids":{"type":"array","maxItems":3,"items":{"type":"string"}}},"required":["ids"]}
