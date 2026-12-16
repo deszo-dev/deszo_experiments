@@ -331,7 +331,29 @@ def checks_b(c):
     assert c["unaffected_after_block"]["exchange"] == "200"
 
 
+def published_revisions():
+    # The publication excludes unrelated experiments. Each archived EXP-002
+    # tree must match its exact counterpart, including the superseded runners.
+    mapping = read(Q / "published-commits.json")
+    revisions = {}
+    for original, record in mapping.items():
+        published = record["published"]
+        tree = record["experiment_tree"]
+        assert all(re.fullmatch("[0-9a-f]{40}", v) for v in (original, published, tree))
+        assert git("rev-parse", published + ":./").decode().strip() == tree
+        if (
+            subprocess.run(
+                ["git", "cat-file", "-e", original], cwd=ROOT, stderr=subprocess.DEVNULL
+            ).returncode
+            == 0
+        ):
+            assert git("rev-parse", original + ":./").decode().strip() == tree
+        revisions[original] = published
+    return revisions
+
+
 def runs(report):
+    revisions = published_revisions()
     selected = {}
     latest = None
     images = read(Q / "images.json")["images"]
@@ -356,13 +378,14 @@ def runs(report):
             "ready_s",
         ):
             assert m[field] == summary[field]
+        revision = revisions[m["code_commit"]]
         for name in summary["method_files"]:
             assert sha(
-                git("show", m["code_commit"] + ":./iam-v1-qualification-r/" + name)
+                git("show", revision + ":./iam-v1-qualification-r/" + name)
             ) == digest(Q / name)
         for name, value in m["freeze"].items():
             assert (
-                sha(git("show", m["code_commit"] + ":./iam-v1-qualification-r/" + name))
+                sha(git("show", revision + ":./iam-v1-qualification-r/" + name))
                 == value
             )
             if summary["selected"]:
