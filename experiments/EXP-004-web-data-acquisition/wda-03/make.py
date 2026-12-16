@@ -235,12 +235,16 @@ def build(i, rand, preview):
         intro, _, pb, _ = specs[pg - 1]
 
         def label(t, x, y, fs, hidden=False):
+            if hidden:
+                c.saveState()
             tx = c.beginText(x, h - y)
             tx.setFont("F", fs)
             if hidden:
                 tx.setTextRenderMode(3)
             tx.textOut(t)
             c.drawText(tx)
+            if hidden:
+                c.restoreState()
 
         if bitmap:
             c.drawImage(ImageReader(bitmap), 0, 0, width=w, height=h)
