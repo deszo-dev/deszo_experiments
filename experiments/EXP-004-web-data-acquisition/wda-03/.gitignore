@@ -1,0 +1,4 @@
+.temp/
+.venv/
+__pycache__/
+target/
