@@ -109,7 +109,7 @@ def projections(runs, folder):
         assert ref["graph"] == r["graph"]
         delta = diff(ref, r)
         other = None
-        if r["depth"] > 1:
+        if r["depth"] > (2 if r["graph"].startswith("D3-") else 1):
             other = registry[pair[:-1]+str(r["depth"]-1)+"-"+r["adapter"]]
         reasons = Counter(e["reason"] for e in r["gate"] if e["decision"] == "deny")
         reasons.update(e["action"] for e in r["edges"] if e["action"] != "queue")
