@@ -7,3 +7,5 @@ reports/WKA-00.sha256 text eol=lf
 wka-00b/** text eol=lf
 wka-00b/corpus/original/* -text
 reports/WKA-00B* text eol=lf
+wka-01a/** text eol=lf
+reports/WKA-01A* text eol=lf

@@ -1,0 +1,16 @@
+beautifulsoup4==4.12.3
+lxml==5.2.2
+requests==2.33.1
+jsonschema==4.26.0
+pdfplumber==0.11.11
+pdfminer.six==20260107
+pypdfium2==5.15.2
+pillow==13.0.0
+# Optional for re-reading draft scans on Windows with the Russian OCR language pack.
+winrt-runtime==4.2.1 ; sys_platform == "win32"
+winrt-Windows.Media.Ocr==4!10.0.28000.3231 ; sys_platform == "win32"
+winrt-Windows.Globalization==4!10.0.28000.3231 ; sys_platform == "win32"
+winrt-Windows.Graphics.Imaging==4!10.0.28000.3231 ; sys_platform == "win32"
+winrt-Windows.Storage.Streams==4!10.0.28000.3231 ; sys_platform == "win32"
+winrt-Windows.Foundation==4!10.0.28000.3231 ; sys_platform == "win32"
+winrt-Windows.Foundation.Collections==4!10.0.28000.3231 ; sys_platform == "win32"

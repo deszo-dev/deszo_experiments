@@ -1,0 +1,23 @@
+{
+  "release": "ru-facts-v1",
+  "state": "READY",
+  "scope": "isolated local research on the supplied representations only",
+  "protocol": "1.0.0",
+  "protocol_sha256": "24c35783c3d62db8e7bacc1033132791fdfa44a77d0390902f54adc4f03ef93f",
+  "frozen_at": "2026-12-16T06:50:13.880052+00:00",
+  "handoff": "document-handoff/0.1.0",
+  "schema": "wka-01a/1.0.0",
+  "ai360": "bcfe01f95492357e2f43cfe7b5d431d7a533de42",
+  "python": "3.11.0",
+  "poppler": "26.11.0",
+  "ocr": "Windows.Media.Ocr ru-RU, 3 pixels/pt, winrt runtime 4.2.1",
+  "versions": {"article-dom":"1","balance-facts":"1"},
+  "dev": {"pdf":31,"html":17,"direct_pdf":186,"direct_html":85,"unique_pdf":126,"unique_html":85,"tasks":350,"links":1668},
+  "closed": {"pdf":13,"html":13,"direct_pdf":78,"direct_html":65,"unique_pdf":60,"unique_html":65,"tasks":182,"links":779},
+  "input_files":74,
+  "tasks":532,
+  "links":2447,
+  "upstream_qa_excluded":449,
+  "upstream_pdf_excluded":11,
+  "next_experiment_started":false
+}
