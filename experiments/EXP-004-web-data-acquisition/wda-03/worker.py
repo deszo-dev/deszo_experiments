@@ -14,6 +14,7 @@ import traceback
 from common import ROOT, Path, check, encode, load, seal
 
 attempts = []
+local_denials = []
 
 
 def audit(event, args):
@@ -25,6 +26,11 @@ def audit(event, args):
         "socket.gethostbyname",
         "socket.gethostbyaddr",
     ):
+        if event == "socket.bind" and args[1][:2] == ("::1", 0):
+            local_denials.append("denied_bind_ipv6_loopback_port_0")
+            raise PermissionError("network_disabled")
+        print("DENIED", event, file=sys.stderr, flush=True)
+        traceback.print_stack(limit=14, file=sys.stderr)
         attempts.append(event)
         raise PermissionError("network_disabled")
 
@@ -149,6 +155,7 @@ def control(kind):
 manifest = load("manifest.json")
 for line in sys.stdin.buffer:
     attempts.clear()
+    local_denials.clear()
     req = json.loads(line)
     try:
         if "probe" in req:
@@ -158,7 +165,7 @@ for line in sys.stdin.buffer:
     except Exception as exc:
         traceback.print_exc(file=sys.stderr)
         obj = dict(error=type(exc).__name__ + ":" + str(exc)[:240])
-    reply(dict(obj, network=attempts))
+    reply(dict(obj, network=attempts, denied_local=local_denials))
 if child:
     child.stdin.close()
     child.wait(timeout=3)

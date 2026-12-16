@@ -27,9 +27,7 @@ def disk(directory):
 
 
 def now():
-    return datetime.datetime.now(datetime.UTC).isoformat(
-        timespec="milliseconds"
-    )
+    return datetime.datetime.now(datetime.UTC).isoformat(timespec="milliseconds")
 
 
 def launch(engine, memory):
@@ -159,6 +157,7 @@ def batch(engine, inputs, limit=512 * MB, memory=6144 * MB, timeout=None):
                 io_read=read,
                 io_write=written,
                 network=obj.pop("network"),
+                denied_local=obj.pop("denied_local", []),
                 **req,
             )
             results.append((log, obj))
@@ -294,6 +293,7 @@ def run(stage, engines):
                     error=obj.get("error"),
                 )
                 if log["network"]:
+                    save(".temp/blocked-" + key + ".json.gz", rows)
                     raise RuntimeError("network event")
                 summary.append(log["error"] or len(obj["record"]["blocks"]))
             save(path, rows)

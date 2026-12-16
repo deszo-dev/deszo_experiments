@@ -100,6 +100,13 @@ def metrics(m, gold, series):
             )
             results = []
             for i, (log, obj) in enumerate(bundle):
+                check(
+                    all(
+                        v == "denied_bind_ipv6_loopback_port_0"
+                        for v in log.get("denied_local", [])
+                    ),
+                    "local denial",
+                )
                 k = log["id"]
                 doc = m[k]
                 r = obj.get("record")
