@@ -2,6 +2,7 @@
 from hashlib import sha256
 from pathlib import Path
 import json
+from functools import lru_cache
 
 HERE = Path(__file__).resolve().parent
 BASE = "http://127.0.0.1:8780"
@@ -32,6 +33,7 @@ def digest(b):
     return sha256(b).hexdigest()
 
 
+@lru_cache
 def original(name):
     data = (OLD / "fixtures" / name).read_bytes()
     src = [json.loads(s) for s in (OLD/"results/wda-03.jsonl").read_text().splitlines()]
@@ -40,11 +42,19 @@ def original(name):
     return data
 
 
-def page(*links, script=None, text="Index"):
+def page(*links, script=None, text="Document library"):
     anchors = "".join(f'<a href="{x}">Document {i}</a> ' for i, x in enumerate(links))
     tail = f'<script src="{script}"></script>' if script else ""
+    descriptions = {
+        "Document library": "This index lists the available workshop records, inventory tables and related technical documents.",
+        "Empty": "This section has no published records. There are no further documents available in this section.",
+        "Manufacturer": "The manufacturer publishes technical documentation in the equipment catalogue. Choose a product family there.",
+        "Catalogue": "This catalogue lists individual equipment models. Select a model to see its available documents.",
+        "Model": "The documentation section of this model lists manuals supplied by the manufacturer for individual variants.",
+    }
+    intro = descriptions.get(text, "This document preview includes a description of the model and lists the pages of the manual.")
     return ('<!doctype html><html><head><meta charset="utf-8"></head>'
-            f'<body><h1>{text}</h1>{anchors}{tail}</body></html>').encode()
+            f'<body><h1>{text}</h1><p>{intro}</p>{anchors}{tail}</body></html>').encode()
 
 
 def manual(model):
@@ -129,25 +139,26 @@ def graphs():
             [(table, "old-row")], [1], stop="/table" if name == "cancel" else None)
 
     for variant in ("static", "ready", "wrong", "guard"):
-        paths = {"/start": item(page("/catalog")), "/catalog": item(page("/card"))}
+        paths = {"/start": item(page("/catalog", text="Manufacturer")),
+                 "/catalog": item(page("/card", text="Catalogue"))}
         rules = {BASE: 0}
         if variant != "wrong":
             paths["/a.pdf"] = item(guide, PDF)
         if variant == "ready":
-            paths.update({"/card": item(page(script="/build.js")), "/build.js": ready("/a.pdf")})
+            paths.update({"/card": item(page(script="/build.js", text="Model")), "/build.js": ready("/a.pdf")})
         elif variant == "wrong":
-            paths.update({"/card": item(page("/b.pdf", "/c.pdf", "/mask.pdf")),
+            paths.update({"/card": item(page("/b.pdf", "/c.pdf", "/mask.pdf", text="Model")),
                           "/b.pdf": item(manual("QZ-721 A"), PDF),
                           "/c.pdf": item(manual("QZ-720 B"), PDF),
                           "/mask.pdf": item(page(text="User manual | QZ-720 A | Page 2"), PDF)})
         elif variant == "guard":
             paths.update({"/card": item(page("/a.pdf", "/alias.pdf", "/catalog#cycle",
-                                             "/go.pdf", SECOND+"/other.pdf")),
+                                             "/go.pdf", SECOND+"/other.pdf", text="Model")),
                           "/alias.pdf": item(guide, PDF), "/go.pdf": redirect("/private/hidden.pdf"),
                           "/private/hidden.pdf": item(guide, PDF), SECOND+"/other.pdf": item(guide, PDF)})
             rules[SECOND] = 2
         else:
-            paths["/card"] = item(page("/a.pdf"))
+            paths["/card"] = item(page("/a.pdf", text="Model"))
         add("D3-"+variant, ["/start"], paths, [(guide, "QZ-720 A / User manual / 2")], [2, 3], rules)
     return result, bodies
 

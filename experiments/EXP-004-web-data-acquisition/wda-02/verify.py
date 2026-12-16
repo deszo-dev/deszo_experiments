@@ -18,6 +18,7 @@ def checksums():
     files = sorted(p for p in HERE.iterdir()
                    if p.is_file() and p.name not in ("SHA256SUMS", ".gitignore"))
     files += sorted(p for p in OUT.rglob("*") if p.is_file())
+    files += sorted(p for p in (HERE/"v020").rglob("*") if p.is_file())
     files += [REPORT/"WDA-02.csv", REPORT/"WDA-02.md"]
     return "".join(f"{digest(normalized(p))}  " + (p.relative_to(HERE).as_posix() if HERE in p.parents
                    else "../reports/"+p.name)+"\n" for p in files)

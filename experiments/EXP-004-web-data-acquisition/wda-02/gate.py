@@ -77,7 +77,7 @@ class Gateway(BaseHTTPRequestHandler):
 
 class Control:
     def __init__(self, spec, graph):
-        self.run, self.graph = spec["run"], graph
+        self.run, self.graph = "v021."+spec["run"], graph
         self.nodes = graph["nodes"]
         self.cache, self.last, self.pending = {}, {}, {}
         self.log, self.errors, self.servers = [], [], []
