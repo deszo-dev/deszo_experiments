@@ -1,0 +1,2 @@
+-r ../wka-01a/requirements.txt
+numpy==2.4.4

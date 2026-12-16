@@ -1,0 +1,76 @@
+{
+  "release": "ru-facts-v2",
+  "date": "2026-12-16",
+  "status": "PILOT ONLY",
+  "access": "dev",
+  "protocol": "1.0.0",
+  "protocol_sha256": "fb127b9d573e2d44f31b1903cb071537939eef00fde09bae23343cec2ea238e0",
+  "selector_sha256": "76c534ed0c39127388066516cbf2fd2e34f3d42d687bab6e4cf2d0b25956012a",
+  "v1_checksums_sha256": "e63471072a4dc2ef9e7431a203e52eb9fd62d36e80fafb0ce677a82cf3c97ab1",
+  "schema": "document-handoff/0.1.0",
+  "versions": {
+    "python": "3.11.0",
+    "numpy": "2.4.4",
+    "lxml": "5.2.2",
+    "requests": "2.33.1",
+    "jsonschema": "4.26.0"
+  },
+  "documents": 81,
+  "families": 44,
+  "tasks": 622,
+  "initial": 627,
+  "excluded": 5,
+  "blind_sessions": 3,
+  "links": 2828,
+  "sets": 298,
+  "incompatible_pairs": 1179,
+  "requests": 1840,
+  "request_bytes": 9233818,
+  "max_request_bytes": 121904,
+  "model_runs_wka01": 0,
+  "dev": {
+    "documents": 51,
+    "families": 24,
+    "tasks": 402,
+    "links": 1914,
+    "supported": 314,
+    "refuted": 34,
+    "insufficient": 54
+  },
+  "closed": {
+    "documents": 30,
+    "families": 20,
+    "tasks": 220,
+    "links": 914,
+    "supported": 172,
+    "refuted": 16,
+    "insufficient": 32
+  },
+  "comparisons": {
+    "F": {
+      "AB": "BLOCKED",
+      "CD": "BLOCKED",
+      "AC": "PILOT ONLY",
+      "BD": "PILOT ONLY"
+    },
+    "I": {
+      "AB": "PILOT ONLY",
+      "CD": "PILOT ONLY",
+      "AC": "PILOT ONLY",
+      "BD": "PILOT ONLY"
+    },
+    "K": {
+      "AB": "BLOCKED",
+      "CD": "BLOCKED",
+      "AC": "BLOCKED",
+      "BD": "BLOCKED"
+    },
+    "L": {
+      "AB": "PILOT ONLY",
+      "CD": "PILOT ONLY",
+      "AC": "PILOT ONLY",
+      "BD": "PILOT ONLY"
+    }
+  },
+  "WKA01_closed": []
+}

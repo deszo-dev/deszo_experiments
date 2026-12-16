@@ -9,3 +9,5 @@ wka-00b/corpus/original/* -text
 reports/WKA-00B* text eol=lf
 wka-01a/** text eol=lf
 reports/WKA-01A* text eol=lf
+wka-01b/** text eol=lf
+reports/WKA-01B* text eol=lf
