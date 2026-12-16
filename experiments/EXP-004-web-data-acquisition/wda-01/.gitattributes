@@ -1,0 +1,4 @@
+* text eol=lf
+fixtures/*.pdf binary
+fixtures/*.dat binary
+fixtures/*.gz binary
