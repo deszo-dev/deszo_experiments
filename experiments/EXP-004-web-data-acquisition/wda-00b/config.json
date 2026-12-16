@@ -1,0 +1,8 @@
+{
+ "revision":"0.1.0","exe":"0.177.1","model":"gpt-6.3-astra","effort":"low","slots":3,"short":10,"long":40,"M":6,
+ "search_turns":19,"rank_turns":114,"parallel":3,"process_s":85,"wall_s":3000,"tokens":2100000,"extra_money":0,
+ "max_prompt_bytes":65536,"event_bytes":4194304,"max_local_bytes":402653184,
+ "fetch_requests":120,"fetch_bytes":12582912,"fetch_total":134217728,"fetch_timeout_s":16,"redirects":2,
+ "fetch_window":900,"min_pairs":10,"gain":0.16666666666666666,"max_group_loss":1,
+ "extra_seconds_per_case":25,"extra_tokens_per_case":18000,"alpha":0.05
+}
