@@ -26,7 +26,7 @@ def freeze(part, arm):
     if part == "K1":
         files += ["RETRY.md"]
     elif part == "K5":
-        files += ["timing.py", "timing.json"]
+        files += ["timing.py", "timing.json", "bootstrap.py", "K5-RETRY.md"]
     else:
         files += ["short.py", "assurance.py", "short.json"]
     if part != "K1":
@@ -103,7 +103,12 @@ def main(part):
         m["state"] = "FROZEN"
         lab.write(directory / "manifest.json", m)
         log.event("compose_start")
-        stack.start()
+        if part == "K5":
+            import bootstrap
+
+            bootstrap.start(stack, log)
+        else:
+            stack.start()
         qr.audit(stack, arm, m)
         log.event("readiness")
         stack.ready(lab.UP + "/realms/alpha" + qr.DISCOVERY, 420)
@@ -127,6 +132,13 @@ def main(part):
             for f in traceback.extract_tb(exc.__traceback__)
             if Path(f.filename).parent == HERE
         ][-5:]
+        if part == "K5" and stack and stack.started:
+            try:
+                import bootstrap
+
+                m["startup_signals"] = bootstrap.diagnostics(stack)
+            except Exception as detail:
+                m["diagnostic_error"] = type(detail).__name__
         print(m["error"], flush=True)
     finally:
         if stack and "ui" in stack.observed:
