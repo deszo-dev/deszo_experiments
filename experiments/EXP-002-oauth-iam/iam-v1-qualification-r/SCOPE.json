@@ -1,0 +1,229 @@
+{
+  "stage": "IAM-V1-QUALIFICATION-R",
+  "date": "2026-12-16",
+  "status": "PLANNED / NOT RUN",
+  "baseline_commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5",
+  "product_profile": {
+    "version": "0.2.0",
+    "path": "../iam-v1/profile.json",
+    "git_blob": "8294052d81ca002de8a4009c09225014fda8d54c",
+    "oracle_path": "../iam-v1/CASES.json",
+    "oracle_git_blob": "66a5495aa1c3a28bd99b4e81c91505b7311edca3",
+    "v1_cases": 20,
+    "legacy_cases": 63
+  },
+  "inputs": [
+    {
+      "path": "../reports/IAM-V1-QUALIFICATION-R-draft.md",
+      "git_blob": "ef8bcc69c2bf2d053d7468e9122d7e013c346172",
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5"
+    },
+    {
+      "path": "../reports/IAM-V1-RESCREEN.md",
+      "git_blob": "121406cddcaea8069a39cee811d403c06e0bd75a",
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5"
+    },
+    {
+      "path": "../iam-v1/profile.json",
+      "git_blob": "8294052d81ca002de8a4009c09225014fda8d54c",
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5"
+    },
+    {
+      "path": "../iam-v1/CASES.json",
+      "git_blob": "66a5495aa1c3a28bd99b4e81c91505b7311edca3",
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5"
+    },
+    {
+      "path": "../iam-v1-rescreen/ARMS.json",
+      "git_blob": "6c1f510ee42a4d4073338b3fe7c513a3681ee6ef",
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5"
+    },
+    {
+      "path": "../iam-v1-rescreen/SELECTION.md",
+      "git_blob": "2d05d7145d4ac6dd09c7745e6b19f6b30fdc94b8",
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5"
+    },
+    {
+      "path": "../iam-v1-rescreen/SOURCES.json",
+      "git_blob": "9faa5f5f3df236626155a6c0d30c2fe6a46962b0",
+      "commit": "e195bcc1065aa1b07edd2741d02a4bbabad114d5"
+    }
+  ],
+  "tracks": [
+    {
+      "track": "A",
+      "id": "A1-ON",
+      "product": "Keycloak",
+      "version": "26.8.3",
+      "mode": "FULL_LOCAL_QUALIFICATION_CONDITIONAL",
+      "admission": "R0 freeze and review; direct mandatory checks first; production experimental risk not accepted",
+      "max_scope": "V02–V19 and applicable legacy; stop on proven mandatory incompatibility",
+      "runtime": "NOT RUN",
+      "edition": "Community / online / resource-indicators",
+      "historical_rescreen_decision": "SHORTLIST CANDIDATE",
+      "oci": {
+        "A1": {
+          "tag": "quay.io/keycloak/keycloak:26.8.3",
+          "tag_digest": "sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222",
+          "index": "sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222",
+          "linux_amd64": "sha256:95de2c5998d1992acdaea863aa4c71054cce7ee2e07db80936c8785564308c4e"
+        }
+      },
+      "release_refs": {
+        "A1": {
+          "latest_public": "26.8.3",
+          "released_utc": "2026-12-15T15:53:20Z",
+          "commit": "877a59c2b810b774b743818e805d132983803b0c",
+          "release": "https://github.com/keycloak/keycloak/releases/tag/26.8.3"
+        }
+      },
+      "baseline_features": "--features=resource-indicators, online, revokeRefreshToken=true, refreshTokenMaxReuse=0, AT 300 s, SSO и agent idle/max 604800/2592000 s, web 1800/28800 s. Static как q5. Без offline, CIMD и динамической регистрации в потоке."
+    },
+    {
+      "track": "B",
+      "id": "A9-MINT",
+      "product": "AuthPlane + Keycloak",
+      "version": "0.2.5 + 26.8.3",
+      "mode": "TARGETED_COMPOSITION_ONLY",
+      "admission": "R0 then B0/B1 supported bootstrap, identity, static/TTL/resource and group control; no full qualification in this task",
+      "max_scope": "Targeted D0 feasibility; return to owner before full V02–V19",
+      "runtime": "NOT RUN",
+      "edition": "OSS / Mint + Community upstream",
+      "historical_rescreen_decision": "TARGETED CHECK CANDIDATE",
+      "oci": {
+        "A9": {
+          "tag": "docker.io/authplane/authserver:0.2.5",
+          "tag_digest": "sha256:49ca974896f9f1d422d0a1585c2e6b4a172f7cd6b5cb0da1056a1624b6e45a66",
+          "index": "sha256:49ca974896f9f1d422d0a1585c2e6b4a172f7cd6b5cb0da1056a1624b6e45a66",
+          "linux_amd64": "sha256:5f2217a01a24ce6861f37c6c088bbe3940b96f6f2ec6cb8f11cb13c2492db11a"
+        },
+        "A1": {
+          "tag": "quay.io/keycloak/keycloak:26.8.3",
+          "tag_digest": "sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222",
+          "index": "sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222",
+          "linux_amd64": "sha256:95de2c5998d1992acdaea863aa4c71054cce7ee2e07db80936c8785564308c4e"
+        }
+      },
+      "release_refs": {
+        "A9": {
+          "latest_public": "v0.2.5",
+          "released_utc": "2026-12-14T21:14:44Z",
+          "commit": "55467ae2db051314cdc78d63b5124eb270881cd2",
+          "release": "https://github.com/AuthPlane/authserver/releases/tag/v0.2.5"
+        },
+        "A1": {
+          "latest_public": "26.8.3",
+          "released_utc": "2026-12-15T15:53:20Z",
+          "commit": "877a59c2b810b774b743818e805d132983803b0c",
+          "release": "https://github.com/keycloak/keycloak/releases/tag/26.8.3"
+        }
+      },
+      "baseline_features": "Один OIDC upstream Keycloak, только AuthPlane Mint для A, статические клиенты, без Broker, передачи внешних токенов и token exchange. Цель default_token_expiry=5m и default_refresh_expiry=168h. Применимость к static требует проверки."
+    },
+    {
+      "track": "C",
+      "id": "A6-SINGLE",
+      "product": "Rauthy",
+      "version": "0.38.4",
+      "mode": "HOLD_DOCUMENTARY_FIRST",
+      "admission": "C0 must identify a supported route or specific plausible harness/config explanation for O10a; only then narrowly verify in own D0. If no supported route, HOLD/NO GO without deployment",
+      "max_scope": "Targeted resolution of historical blockers; no full V02–V19 until separately approved",
+      "runtime": "NOT RUN",
+      "edition": "OSS / single instance",
+      "historical_rescreen_decision": "HOLD",
+      "oci": {
+        "A6": {
+          "tag": "ghcr.io/sebadob/rauthy:0.38.4",
+          "tag_digest": "sha256:59681c630b6665947a28561fd25267741c6163663eb5ec7acd048bb2846fe51c",
+          "index": "sha256:59681c630b6665947a28561fd25267741c6163663eb5ec7acd048bb2846fe51c",
+          "linux_amd64": "sha256:f32ea90eb9915e6bd500228bc9c2d5b7d5e47c0b1365969a89ec0e1a2944d1ef"
+        }
+      },
+      "release_refs": {
+        "A6": {
+          "latest_public": "v0.38.4",
+          "released_utc": "2026-12-15T16:21:33Z",
+          "commit": "92871be3c3bd478d9e6e003acfe079aeb2750813",
+          "release": "https://github.com/sebadob/rauthy/releases/tag/v0.38.4"
+        }
+      },
+      "baseline_features": "Один узел, CONSENT_ENABLE=true, allowed_resources=[A], default_aud=[], REFRESH_TOKEN_GRACE_TIME=0s, REFRESH_TOKEN_LIFETIME=7d как целевое значение. Без ослабления сетевой политики."
+    }
+  ],
+  "deferred": [
+    {
+      "id": "A8-E",
+      "product": "FusionAuth Essentials",
+      "version": "1.72.0",
+      "decision": "COMMERCIAL_RESERVE",
+      "reason": "Entitlement and self-host price unknown. No purchase/trial activation under this task."
+    },
+    {
+      "id": "A8-C",
+      "decision": "HISTORICAL_NO_GO"
+    },
+    {
+      "id": "A5-OSS",
+      "decision": "HISTORICAL_NO_GO"
+    },
+    {
+      "id": "A1-BASE",
+      "decision": "HISTORICAL_NO_GO"
+    },
+    {
+      "id": "A7-STATIC",
+      "decision": "HOLD"
+    },
+    {
+      "id": "A10-STATIC",
+      "decision": "HOLD"
+    },
+    {
+      "ids": [
+        "A2-OSS",
+        "A2-OEL",
+        "A3-STATIC",
+        "A4-N",
+        "A4-L",
+        "A11-N",
+        "A11-L"
+      ],
+      "decision": "RETAIN_RESCREEN_DECISIONS"
+    }
+  ],
+  "policy": {
+    "requirements_unchanged": true,
+    "at_s": 300,
+    "rt_idle_s": 604800,
+    "rt_rotation": "strict_zero_reuse_public_mcp",
+    "resources_per_grant": 1,
+    "external_mcp_resources": 1,
+    "static_registration": true,
+    "ordinary_app_logout_disconnects_agents": false,
+    "read_only": true,
+    "paid": false,
+    "external": false,
+    "production": false,
+    "own_disposable_d0_only": true,
+    "approval_for_full_B_C_required": true,
+    "system_clock_change": false,
+    "no_unsupported_provider_modification": true
+  },
+  "budget": {
+    "vcpu": 4,
+    "ram_mib": 4096,
+    "disk_gib": 20,
+    "scope": "whole local stack, one arm at a time",
+    "long_runtime_separate_approval": true
+  },
+  "gates": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G2_IAM": "OPEN",
+    "G2_MCP": "OPEN",
+    "G3": "BLOCKED",
+    "G4": "NOT RUN"
+  },
+  "selection": "No predetermined winner. Preserve historical evidence; no cross-version or cross-arm pooling. New documentary or local observation cannot erase historical FAIL. A1 may complete local qualification; B/C are targeted and require separate owner decision for full follow-up.",
+  "plan": "../reports/IAM-V1-QUALIFICATION-R-plan.md"
+}
