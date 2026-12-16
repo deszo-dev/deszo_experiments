@@ -44,7 +44,12 @@ def rnd(x):
 
 
 def summed(rows, field):
-    return rnd(sum(x.get(field) or 0 for x in rows))
+    # Preserve the registered 3.11 addition order even on Python >= 3.12.
+    # Changing the rounding of each historical sample would change the record.
+    total = 0
+    for row in rows:
+        total += row.get(field) or 0
+    return rnd(total)
 
 
 def sign_test(w, losses):

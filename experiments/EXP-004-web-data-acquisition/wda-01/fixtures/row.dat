@@ -1,0 +1,1 @@
+window.addEventListener("load",()=>{document.getElementById("rows").innerHTML="<tr id=ready><td>DMU 50</td><td>3</td></tr>";});
