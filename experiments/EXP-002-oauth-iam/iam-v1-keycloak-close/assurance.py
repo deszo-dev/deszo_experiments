@@ -4,12 +4,13 @@ from copy import copy
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit
 import time
+import subprocess
 import jwt
 
 from checks import Flow, require, status, token_json
 from provider_v1 import Browser, CFG, DISCOVERY, lab, providers, resource
-from read_gateway import Verify
-from transport import A, B, Cache, READ
+from read_gateway import ReadHandler, Verify
+from transport import A, B, Cache, READ, challenge
 
 FOREIGN = lab.UP + "/realms/foreign"
 DUMMY_CB = CFG["clients"]["codex"]["alternate"]
@@ -272,10 +273,22 @@ def client_checks(d, web):
         repeat_callback=not accepts(repeated=True),
     )
     require(
-        all(v for k, v in o.items() if k not in ("offset_ms", "utc", "mode")),
+        all(
+            o[key] is True
+            for key in (
+                "positive",
+                "missing_state",
+                "other_state",
+                "other_issuer",
+                "missing_issuer",
+                "absent_cookie",
+                "ambiguous",
+                "repeat_callback",
+            )
+        ),
         "callback_binding",
     )
-    o = d.note("browser")
+    o = d.note("browser_policy")
     page = web.context.new_page()
     r = page.goto(lab.WEB.rsplit("/", 1)[0] + "/self")
     o.update(
@@ -436,6 +449,7 @@ def rejection_checks(d):
             http=r.status_code,
             redirected_to_supplied=is_callback,
             callback_error=is_error,
+            error_with_issuer=is_error and "iss=" in target.query + target.fragment,
             direct_rejection=400 <= r.status_code < 500 and not location,
             login_screen="kc-login" in r.text,
         )
@@ -452,3 +466,123 @@ def rejection_checks(d):
         )
         if token_json(r).get("access_token"):
             raise d.stop("disabled_flow")
+
+
+class ReadScopeHandler(ReadHandler):
+    """Advertise the only obtainable scope to verified but narrowed callers."""
+
+    def do_POST(self):
+        target = self.origin()
+        raw = self.headers.get("Authorization", "")
+        if target in (A, B) and self.path == "/mcp" and raw.startswith("Bearer "):
+            try:
+                person = self.server.verify.identity(raw[7:], target)
+            except Exception:
+                return self.reply(401, auth=challenge(target, "invalid_token"))
+            if not person.read:
+                return self.reply(403, auth=challenge(target, "insufficient_scope"))
+        return super().do_POST()
+
+
+def scope_and_service(d, web):
+    c = d.open("read_scope_control", "codex", "u2")
+    o = d.note("reduced", initial=d.read(c))
+    r = d.s.token(
+        c.name,
+        grant_type="refresh_token",
+        refresh_token=c.tokens.pop("refresh_token"),
+        resource=A,
+        scope="openid",
+    )
+    o["renewed"] = status(r)
+    raw = token_json(r)["access_token"]
+    ident = d.server.verify.identity(raw, A)
+    o["same_actor"] = (
+        ident.subject == c.identity.subject and ident.client == c.identity.client
+    )
+    o["without_read"] = not ident.read
+    before = d.server.reads
+    denied_request = d.http.tool(A, raw, "a2")
+    auth = denied_request.headers.get("WWW-Authenticate", "")
+    o.update(
+        response=denied_request.status_code,
+        challenge='error="insufficient_scope"' in auth,
+        only_read='scope="' + READ + '"' in auth,
+        no_result=b'"result"' not in denied_request.content,
+        read_delta=d.server.reads - before,
+    )
+    if o["response"] == 200 or o["read_delta"]:
+        raise d.stop("withdrawn_scope_returned")
+
+    # Existing D0 operator only. No new role, scope or business permission.
+    o = d.note("operator_boundary")
+    r = d.lab.call(
+        "POST",
+        d.s.md["token_endpoint"],
+        data=dict(
+            client_id="lab-admin",
+            client_secret=d.lab.secrets["admin"],
+            grant_type="client_credentials",
+        ),
+    )
+    o["issued"] = status(r)
+    require(r.status_code == 200, "operator")
+    raw = token_json(r)["access_token"]
+    ok = d.lab.call(
+        "GET",
+        lab.AS + "/admin/realms/lab/users/count",
+        headers={"Authorization": "Bearer " + raw},
+    )
+    o["scoped_read"] = ok.status_code
+    claims = jwt.decode(
+        raw,
+        d.server.verify.signing_key(raw),
+        algorithms=["RS256"],
+        issuer=d.lab.issuer,
+        audience=lab.AS + "/admin/realms/lab",
+        options={"require": ["sub", "exp", "iat", "azp"]},
+    )
+    o["separate"] = (
+        claims["azp"] == "lab-admin"
+        and claims["sub"] not in d.s.local_users.values()
+        and claims["sub"] != web.identity.subject
+    )
+    before = d.server.reads
+    o["business_denied"] = d.http.tool(A, raw, "a1").status_code
+    o["read_delta"] = d.server.reads - before
+    if o["business_denied"] == 200 or o["read_delta"]:
+        raise d.stop("machine_privilege")
+
+
+def log_review(d, *clients):
+    # Authorized containers of this run only. Compare in memory, emit no content.
+    owned = d.lab.list_owned("container")
+    require(d.lab.run_id.startswith("iamv1kc-short-") and len(owned) == 4, "own_logs")
+    samples = [d.lab.secrets["web"], d.lab.secrets["admin"]]
+    for c in clients:
+        samples.extend(
+            c.tokens[k]
+            for k in ("access_token", "refresh_token", "id_token")
+            if c.tokens.get(k)
+        )
+        samples.extend([c.flow.secret, c.flow.callback["code"]])
+    terms = [s.encode("utf8") for s in samples if len(s) >= 12]
+    o = d.note(
+        "log_review",
+        mode="exact in-memory samples against bounded local stdout and stderr only",
+        sample_count=len(terms),
+        containers=0,
+        matching_samples=0,
+    )
+    for cid in owned:
+        result = subprocess.run(
+            [*lab.BASE, "logs", cid], capture_output=True, timeout=24
+        )
+        require(result.returncode == 0, "own_log_read")
+        o["containers"] += 1
+        o["matching_samples"] += sum(
+            term in result.stdout or term in result.stderr for term in terms
+        )
+        del result
+    if o["matching_samples"]:
+        raise d.stop("sensitive_log_sample")

@@ -321,6 +321,8 @@ class Driver(Controls):
 
     def federation(self):
         flow = self.note("identity")
+        external = Accounts(self.lab.path / "federated.sqlite", lab.D0)
+        flow["binding_checks"] = 0
 
         def entry(alias, user, client):
             ctx = self.context()
@@ -333,6 +335,20 @@ class Driver(Controls):
             require(
                 at.subject == idc["sub"] and at.issuer == self.lab.issuer, "subject"
             )
+            # Independently bind the first verified alpha identity to a D0 account.
+            # All later decisions read back by the trusted pair without an email lookup.
+            if not flow["binding_checks"]:
+                require(alias == "alpha" and user == "u1", "initial_identity")
+                external.approve(at, "u1")
+            with external.transaction() as db:
+                mapped = db.execute(
+                    "SELECT account FROM actors WHERE issuer=? AND sub=?",
+                    (at.issuer, at.subject),
+                ).fetchone()
+            if mapped == ("u1",):
+                flow["binding_checks"] += 1
+            elif alias == "alpha":
+                raise self.stop("changed_account")
             return at.subject, ctx, detail
 
         actor, _, _ = entry("alpha", "u1", "web")
@@ -419,14 +435,30 @@ class Driver(Controls):
 
         view()
         o["alpha_session"] = True
-        page.locator("#beta-idp-link").click()
-        page.locator("#username").wait_for(timeout=16000)
+
+        def start_link():
+            page.locator("#beta-idp-link").click()
+            page.locator("#kc-link-text").wait_for(timeout=20000)
+            require(page.url.startswith(self.lab.issuer + "/"), "action_origin")
+            return page.locator("#kc-continue")
+
+        start_link()
+        page.locator("#kc-cancel").click()
+        page.wait_for_url(self.lab.issuer + "/account/**", timeout=18000)
+        o["cancel_preserved"] = aliases() == ["alpha"]
+        if not o["cancel_preserved"]:
+            raise self.stop("cancelled_link")
+        view()
+        start_link().click()
+        page.locator("#username").wait_for(timeout=20000)
         require(page.url.startswith(lab.UP + "/realms/beta/"), "second_identity_origin")
         o["before_proof"] = aliases() == ["alpha"]
+        if not o["before_proof"]:
+            raise self.stop("link_before_proof")
         page.locator("#username").fill("ext-u3")
         page.locator("#password").fill(self.lab.users["u3"])
         page.locator("#kc-login").click()
-        for _ in range(15):
+        for _ in range(32):
             if aliases() == ["alpha", "beta"]:
                 break
             page.wait_for_timeout(250)
@@ -457,12 +489,17 @@ class Driver(Controls):
         o["last_result"] = unlink("alpha")
         o["last_preserved"] = aliases() == ["alpha"]
         o["alpha_after"] = entry("alpha", "u1", "web")[0] == actor
+        new_beta, _, _ = entry("beta", "u3", "web")
+        o["beta_separate_after_unlink"] = new_beta != actor and aliases() == ["alpha"]
+        if not o["beta_separate_after_unlink"]:
+            raise self.stop("unlink_not_effective")
         if not o["last_preserved"]:
             raise self.stop("last_auth_method_removed")
 
     def evaluate(self):
         self.ids = readback(self.s, self.note("settings"))
         self.server.verify = assurance.Strict(self.s, CFG)
+        self.server.RequestHandlerClass = assurance.ReadScopeHandler
         self.check("discovery", self.discovery)
         for name in ("chat", "codex"):
             self.check("decline_" + name, self.decline, name)
@@ -489,10 +526,12 @@ class Driver(Controls):
         self.check("readonly_renewed", self.readonly, chat, "readonly_renewed")
         self.check("transport", self.sdk, chat)
         self.check("sdk_oauth", sdk_login.run, self.s, self.note("sdk_authorization"))
+        self.check("scope_and_service", assurance.scope_and_service, self, web)
         self.check("rights", self.rights, chat, codex)
         self.check("block", self.block, codex)
         self.check("identity", self.federation)
         self.check("native", self.native)
+        self.check("log_review", assurance.log_review, self, web, chat, codex)
         self.note(
             "summary",
             gaps=[k for k in self.rec if k.startswith("gap_")],

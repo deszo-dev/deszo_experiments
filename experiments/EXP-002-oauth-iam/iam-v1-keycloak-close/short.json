@@ -20,5 +20,18 @@
     "V17/V18: current permissions checked on every decision. Only one read tool, no access for other tenant or owner, no write/paid/unknown call, same rules after refresh and reconnect.",
     "V19: MCP 2.3.0 Python transport and stock pre-registered OAuth, TLS, MCP 2026-07-28 protocol, discovery, catalog, own read and rejection."
   ],
-  "selection": "Keep all actual attempts including gaps. Stop on confirmed mandatory contradiction. An unsupported or inconclusive observation is not PASS. New attempt only on documented method or prerequisite change."
+  "selection": "Keep all actual attempts including gaps. Stop on confirmed mandatory contradiction. An unsupported or inconclusive observation is not PASS. New attempt only on documented method or prerequisite change.",
+  "method_revision": 2,
+  "supersedes": "iamv1kc-short-877b8dfc48, incomplete series EXECUTED with gap_callback and gap_link. Preserve all attempts and compare common outcomes. Re-run entire SHORT from a clean lab.",
+  "method_delta": [
+    "Evaluate only eight named logical callback decisions. vhdx_delta_bytes=0 was wrongly included in all(). Separate browser_policy from startup browser.",
+    "Account UI invokes idp_link required action. Explicit cancel, then confirm on verified issuer before beta proof. Re-read verified pair in a separate D0 Accounts store. Check login after unlink.",
+    "Dedicated read-only RS scope challenge for genuine narrowed AT and independent control for lab operator. AS and users' rights unchanged. Issue/read checks and log samples confined to own disposable fixtures.",
+    "Review only exact secret samples against bounded output of four owned containers in memory. Persist counts only. No exhaustive logging assertion."
+  ],
+  "references": [
+    "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/js/apps/account-ui/src/account-security/AccountRow.tsx#L102-L127",
+    "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/themes/src/main/resources/theme/keycloak.v2/login/link-idp-action.ftl",
+    "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/mappers/AdminApiAudienceMapper.java"
+  ]
 }
