@@ -71,7 +71,7 @@ class Decision(Controls):
     def lifecycle(self, name):
         # No external inputs or saved tokens. One replacement, one stale local request,
         # then a check of the current session using the original client's own credentials.
-        c = self.open("login_" + name, name)
+        c = self.open("login_" + name, name, user="u2")
         original = c.tokens["refresh_token"]
         self.renew("rotate_" + name, c)
         t = time.monotonic()
@@ -167,7 +167,7 @@ class Decision(Controls):
             page.close()
 
     def resource_controls(self):
-        c = self.open("resource_login", "chat")
+        c = self.open("resource_login", "chat", user="u2")
         b = self.open("independent_B", "control", "u4")
         self.renew("independent_B_renew", b)
         o = self.note("isolation")
@@ -208,7 +208,7 @@ class Decision(Controls):
                 points.insert(0, "same_target")
             for point in points:
                 if point == "renew":
-                    active = self.open(key + "_fresh_A", "chat")
+                    active = self.open(key + "_fresh_A", "chat", user="u2")
                     require(
                         active.tokens["refresh_token"] != c.tokens["refresh_token"],
                         "independent_grant",
@@ -302,7 +302,7 @@ class Decision(Controls):
             twin = self.open(name + "_second", name)
             u2 = self.open(name + "_u2", name, "u2")
             old = [v.tokens["refresh_token"] for v in (first, twin)]
-            self.revoked_samples.append(twin)
+            self.revoked_samples.extend([first, twin])
             new = self.disconnect((first, twin), other, u2, web)
             self.reopen()
             event = self.note(
@@ -336,6 +336,7 @@ class Decision(Controls):
         for c in (chat, peer):
             self.retired(c, c.tokens["refresh_token"], "disabled_" + c.name)
         self.renew("unaffected_owner", u2)
+        self.disabled_samples = [chat, peer]
         self.expiry(u2)
         self.note(
             "timing",
@@ -361,7 +362,16 @@ class Decision(Controls):
         time.sleep(max(0, exp + 0.1 - time.time()))
         o["after_offset_ms"] = round((time.time() - exp) * 1000)
         o["after_read"] = self.read(control)
+        samples = self.revoked_samples + self.disabled_samples
+        latest = max(c.identity.expires for c in samples)
+        time.sleep(max(0, latest + 0.12 - time.time()))
         o["retired_at_end"] = [self.read(c) for c in self.revoked_samples]
+        o["disabled_at_end"] = [self.read(c) for c in self.disabled_samples]
+        o["min_past_exp_ms"] = round((time.time() - latest) * 1000)
+        require(
+            o["retired_at_end"] == [401] * 4 and o["disabled_at_end"] == [401] * 2,
+            "expiry_after_revoke",
+        )
         if o["after_read"] == 200:
             self.fail(o, "expired_read")
         require(
@@ -382,9 +392,13 @@ class Decision(Controls):
             before_reads=[self.read(c) for c in twin],
         )
         require(
-            event["before_reads"] == [200, 200] and event["before"]["online"] >= 2,
+            event["before_reads"] == [200, 200]
+            and event["before"] == dict(online=2, offline=0, consent=True)
+            and first.context is not second.context
+            and first.tokens["refresh_token"] != second.tokens["refresh_token"],
             "group_setup",
         )
+        event["complete_inventory"] = True
         event["fresh_remaining_ms"] = round(
             1000 * (second.identity.expires - time.time())
         )
@@ -459,7 +473,7 @@ class Decision(Controls):
         for name in ("chat", "codex"):
             self.lifecycle(name)
         self.duplicate_delivery()
-        protected = self.open("web_protected", "web")
+        protected = self.open("web_protected", "web", user="u2")
         prior = protected.tokens["refresh_token"]
         self.renew("web_rotate", protected)
         self.retired(protected, prior, "web_previous")
