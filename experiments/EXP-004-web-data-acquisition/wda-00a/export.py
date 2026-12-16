@@ -216,6 +216,10 @@ def export():
     first = js(FIRST)
     dl = lines(DOCS)
     docs = {r["url"]: r for r in dl if r["kind"] == "document"}
+    review = js(ROOT / "context-review.json")
+    for d in docs.values():
+        if any(v.get("relevant") for v in d["verdicts"].values()):
+            d["context_review"] = review[d["sha256"]]
     assert min(x["started"] for x in docs.values()) >= first["at"]
     url_rows = []
     items = [
@@ -277,6 +281,8 @@ def export():
         )
         if eligible:
             rec = docs[u]
+            if not rec["sha256"] or rec["http"] != 200:
+                continue
             url_rows.append(
                 dict(
                     source_id=sid,
@@ -284,7 +290,11 @@ def export():
                     origins=uses,
                     final=rec["final"],
                     status=rec["status"],
+                    context_sufficient=rec.get("context_review", {}).get("sufficient"),
                     version=rec["sha256"],
+                    bytes=rec["bytes"],
+                    retrieved_at=next(g["ended"] for g in dl if g.get("operation_id") == rec["trace"][-1]),
+                    usage="candidate_only_recheck_access",
                     http=rec["http"],
                     mime=rec["mime"],
                 )

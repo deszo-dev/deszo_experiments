@@ -1,6 +1,6 @@
 # WDA-00A · Web Search в Codex и Google Antigravity
 
-**Задание 0.1.0 от 2026-12-16** · Подготовлено, не запускалось · [EXP-004](../README.md) · [Обзор WDA-00](WDA-00-plan.md)
+**Задание 0.1.0 от 2026-12-16** · [Результаты от 16 декабря](WDA-00A.md) · REVIEW PENDING · [EXP-004](../README.md) · [Обзор WDA-00](WDA-00-plan.md)
 
 ## 1. Решение по итогам испытаний
 

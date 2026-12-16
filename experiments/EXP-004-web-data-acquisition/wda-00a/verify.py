@@ -130,13 +130,18 @@ def audit():
     need(len(m.docs) == len(m.by["document"]), "repeat document")
     allow = {x["source_id"]: x for x in m.by["selection"] if x["eligible"]}
     public = lines(ROOT / "urls.jsonl")
+    permitted = {k for k, d in m.docs.items() if d["http"] == 200 and d["sha256"]}
+    need(set(allow) == set(m.docs), "verification coverage")
     need(
-        len(public) == len(m.docs) and set(allow) == set(m.docs) == {r["source_id"] for r in public},
+        len(public) == len(permitted) and permitted == {r["source_id"] for r in public},
         "url union",
     )
     for item in public:
         key = item["source_id"]
         doc = m.docs[key]
+        if "context_review" in doc:
+            need(js(ROOT / "context-review.json")[doc["sha256"]] == doc["context_review"], "context review")
+            need(item["context_sufficient"] == doc["context_review"]["sufficient"], "context decision")
         need("u-" + sha(item["url"])[:20] == key, "source id")
         need(doc["url"] == item["url"] == clean(item["url"]), "url")
         need(item["origins"] == allow[key]["origins"], "url origin")
@@ -144,6 +149,10 @@ def audit():
         need(all(z in m.get for z in doc["trace"]), "download trace")
         if doc["sha256"]:
             last = m.get[doc["trace"][-1]]
+            need(
+                item["bytes"] == last["bytes"] and item["retrieved_at"] == last["ended"],
+                "version provenance",
+            )
             need(
                 last["sha256"] == doc["sha256"]
                 and last["url"] == doc["final"]

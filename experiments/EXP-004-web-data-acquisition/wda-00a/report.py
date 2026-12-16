@@ -139,7 +139,9 @@ class Matrix:
         }
         relevant = {u for u, d in docs.items() if d["verdicts"].get(c, {}).get("relevant")}
         good = {
-            u: d["sha256"] for u, d in docs.items() if u in relevant and d["view"] and d["status"] == "ok"
+            u: d["sha256"]
+            for u, d in docs.items()
+            if u in relevant and d["view"] and d["status"] == "ok" and d["context_review"]["sufficient"]
         }
         event_good = {v for u, v in good.items() if u in search_picks}
         ids = (run, system)
@@ -395,7 +397,7 @@ class Matrix:
                 {
                     d["sha256"]
                     for d in self.docs.values()
-                    if d["view"] and any(v.get("relevant") for v in d["verdicts"].values())
+                    if d["view"] and d.get("context_review", {}).get("sufficient")
                 }
             ),
             price=None,
