@@ -1,0 +1,150 @@
+{
+  "stage": "IAM-V1-KEYCLOAK-CLOSE",
+  "scope": "K5-DIAGNOSTIC only. Short intervals, real time, no shift of clocks. No inference of V09/V10 PASS.",
+  "target": {
+    "at": 300,
+    "idle": 604800,
+    "maximum": 2592000
+  },
+  "diagnostic": {
+    "at": 20,
+    "idle": 60,
+    "maximum": 155
+  },
+  "clients": [
+    "chat",
+    "codex"
+  ],
+  "delta": "Realm online idle and session max, agent-specific idle/max and access token lifetimes only. AS and clients otherwise unchanged. The checked-in q5 files are never written.",
+  "clock": "Zero verifier leeway. Sample relative to signed AT iat before and after. Different RTs for the two sides. No equality claim at exactly exp. Keep timings and wall/monotonic drift.",
+  "selection": "One planned sample per stream at each offset. Failed or missed timing windows are retained. No product FAIL inferred from diagnostic configuration alone.",
+  "groups": {
+    "early": {
+      "client": "chat",
+      "user": "u1",
+      "schedule": [
+        [
+          52,
+          true
+        ]
+      ]
+    },
+    "idle": {
+      "client": "chat",
+      "user": "u1",
+      "schedule": [
+        [
+          68,
+          false
+        ]
+      ]
+    },
+    "reset_before": {
+      "client": "chat",
+      "user": "u1",
+      "schedule": [
+        [
+          24,
+          true
+        ],
+        [
+          76,
+          true
+        ]
+      ]
+    },
+    "reset_after": {
+      "client": "chat",
+      "user": "u1",
+      "schedule": [
+        [
+          24,
+          true
+        ],
+        [
+          92,
+          false
+        ]
+      ]
+    },
+    "coupled_idle": {
+      "client": "chat",
+      "user": "u1",
+      "schedule": [
+        [
+          68,
+          false
+        ]
+      ]
+    },
+    "coupled_active": {
+      "client": "codex",
+      "user": "u1",
+      "share": "coupled_idle",
+      "schedule": [
+        [
+          26,
+          true
+        ],
+        [
+          49,
+          true
+        ],
+        [
+          76,
+          true
+        ],
+        [
+          107,
+          true
+        ],
+        [
+          131,
+          true
+        ],
+        [
+          147,
+          true
+        ],
+        [
+          163,
+          false
+        ]
+      ]
+    },
+    "active": {
+      "client": "chat",
+      "user": "u2",
+      "schedule": [
+        [
+          26,
+          true
+        ],
+        [
+          49,
+          true
+        ],
+        [
+          76,
+          true
+        ],
+        [
+          107,
+          true
+        ],
+        [
+          131,
+          true
+        ],
+        [
+          147,
+          true
+        ],
+        [
+          163,
+          false
+        ]
+      ]
+    }
+  }
+}
