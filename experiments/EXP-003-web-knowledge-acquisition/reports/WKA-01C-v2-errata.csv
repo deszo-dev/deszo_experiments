@@ -1,0 +1,13 @@
+release,series,part,metric,pair,published,recomputed,denominator,reason,verification
+ru-facts-v2,F,dev,pair_proofs,AC,186,186,186,selected_used_for_full,sealed_payloads_and_private_map
+ru-facts-v2,F,dev,pair_proofs,BD,186,186,186,selected_control,sealed_payloads_and_private_map
+ru-facts-v2,F,closed,pair_proofs,AC,78,78,78,selected_used_for_full,sealed_payloads_and_private_map
+ru-facts-v2,F,closed,pair_proofs,BD,78,78,78,selected_control,sealed_payloads_and_private_map
+ru-facts-v2,I,dev,pair_proofs,AC,60,75,75,selected_used_for_full,sealed_payloads_and_private_map
+ru-facts-v2,I,dev,pair_proofs,BD,60,60,75,selected_control,sealed_payloads_and_private_map
+ru-facts-v2,I,closed,pair_proofs,AC,46,56,56,selected_used_for_full,sealed_payloads_and_private_map
+ru-facts-v2,I,closed,pair_proofs,BD,46,46,56,selected_control,sealed_payloads_and_private_map
+ru-facts-v2,L,dev,pair_proofs,AC,11,12,12,selected_used_for_full,sealed_payloads_and_private_map
+ru-facts-v2,L,dev,pair_proofs,BD,11,11,12,selected_control,sealed_payloads_and_private_map
+ru-facts-v2,L,closed,pair_proofs,AC,15,15,15,selected_used_for_full,sealed_payloads_and_private_map
+ru-facts-v2,L,closed,pair_proofs,BD,15,15,15,selected_control,sealed_payloads_and_private_map
