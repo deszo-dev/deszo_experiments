@@ -537,7 +537,7 @@ oidc:
         self.log.event(
             "gate",
             decision="BLOCKED",
-            reason="No proven external identity binding or partial-cascade reconciliation. No full qualification.",
+            reason="No proven external identity binding. No full qualification.",
         )
 
     def revoke(self, chat, chat2, codex, third, actor):
@@ -563,12 +563,45 @@ oidc:
                 active=sum(not v.get("revoked_at") for v in rows),
             )
 
+        def inventory():
+            # Only a quiescent 2-family synthetic group. Never accept a partial page.
+            r = self.admin(
+                "GET", "tokens", params={"user_id": uid, "client_id": cid, "limit": 50}
+            )
+            require(r.status_code == 200, "family_status")
+            d = r.json()
+            rows = d["tokens"]
+            require(
+                len(rows) == d["total"] == 2
+                and all(
+                    x["user_id"] == uid
+                    and x["client_id"] == cid
+                    and x["type"] == "authorization_code"
+                    and x["resource"] == A
+                    and x["scope"].split() == [READ]
+                    for x in rows
+                ),
+                "group_boundaries",
+            )
+            states = {x["jti"]: x["status"] for x in rows}
+            require(len(states) == 2 and all(states), "family_keys")
+            return states, any(x.get("expires_at") is not None for x in rows)
+
         pending = grants()
         require(len(pending) == 1, "grant_key")
         gid = pending[0]["id"]
+        prior, expiry = inventory()
+        require(set(prior.values()) == {"active"}, "family_setup")
+        old = issuances()
         before = self.read(chat), self.read(chat2)
         self.log.event(
-            "group", active_grants=len(pending), read=before, inventory=issuances()
+            "group",
+            active_grants=len(pending),
+            read=before,
+            inventory=old,
+            active_families=len(prior),
+            full_page=True,
+            family_expiry_reported=expiry,
         )
         require(before == (200, 200), "group_setup")
         rev = self.local.request("u1", cid)
@@ -586,7 +619,35 @@ oidc:
             deny_after=self.read(chat),
         )
         require(r.status_code == 204, "grant_delete")
+        # Control-plane interruption AFTER the real 204. No fabricated response.
+        self.compose("stop", "--timeout", "8", "app", timeout=50)
+        unavailable = self.admin(
+            "GET", "tokens", params={"user_id": uid, "client_id": cid}
+        )
+        self.local = self.rs.accounts = Accounts(self.path / "pending.sqlite", lab.D0)
+        gap = self.log.event(
+            "confirmation_interrupted",
+            lookup=unavailable.status_code,
+            pending_after_reopen=[self.read(chat), self.read(chat2)],
+            peer_read=self.read(codex),
+            transitioned=self.local.finish("u1", cid, rev, False, int(time.time())),
+        )
+        require(
+            unavailable.status_code >= 500
+            and gap["pending_after_reopen"] == [403, 403]
+            and gap["peer_read"] == 200
+            and not gap["transitioned"],
+            "pending_on_outage",
+        )
+        self.compose("start", "app", timeout=55)
+        require(self.ready(META)["issuer"] == lab.AS, "resume")
         event.update(active_grants=len(grants()), inventory=issuances())
+        current, _ = inventory()
+        event.update(
+            same_families=prior.keys() == current.keys(),
+            revoked_state_count=sum(x == "revoked" for x in current.values()),
+        )
+
         for _ in range(5):
             records = self.admin("GET", "audit").json()
             relevant = [
@@ -616,6 +677,33 @@ oidc:
             )
         self.renew("chat", chat, "after_revoke_1", True)
         self.renew("chat", chat2, "after_revoke_2", True)
+        final, _ = inventory()
+        # Listed states, audit and denial for each independent pre-existing RT
+        # must agree. Missing or inconsistent proof keeps the row pending.
+        closed = (
+            event["active_grants"] == 0
+            and event["same_families"]
+            and final == current
+            and event["revoked_state_count"] == 2
+            and event["matching_audit"] == 1
+            and not event.get("issuance_failure", True)
+            and not event.get("family_failure", True)
+            and event.get("revoked_families") == 2
+            and old.get("active", 0) > 0
+            and event.get("revoked_issuances") == old["active"]
+            and event["inventory"].get("active") == 0
+            and old["total"] == event["inventory"].get("total")
+        )
+        transitioned = self.local.finish("u1", cid, rev, closed, int(time.time()))
+        self.log.event(
+            "confirmation",
+            matched_all=closed,
+            transitioned=transitioned,
+            still_denied=self.read(chat),
+            direct_rejections=2,
+            scope="known two-family fixture, no concurrent grant creation",
+            intra_cascade_error_injected=False,
+        )
         codex = self.renew("codex", codex, "other_client")
         third = self.renew("chat", third, "other_user")
         self.log.event(

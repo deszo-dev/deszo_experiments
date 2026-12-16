@@ -1,0 +1,176 @@
+{
+  "checked": "2026-12-16T08:56:12+00:00",
+  "reason": "Supported token family inventory, audit and static expiry contract discovered during review of B1",
+  "commit": "55467ae2db051314cdc78d63b5124eb270881cd2",
+  "files": {
+    "api/admin/handlers.go": {
+      "sha256": "59e89169ef00d57dd5fa028ab6eb348e37c608e114032152e3d65830a8e5f632",
+      "git_blob": "b772737708e4865d7f9599685d27617adbf779f6",
+      "lines": [
+        [
+          192,
+          233
+        ],
+        [
+          407,
+          459
+        ]
+      ],
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/api/admin/handlers.go"
+    },
+    "api/admin/routes.go": {
+      "sha256": "f34d3286d05d7788691b9959be89480523821038bb1e98670c0c5919e3efd8a3",
+      "git_blob": "a2b7fe02d4583fa575f1f01d25017c940ef8bc13",
+      "lines": [
+        [
+          78,
+          94
+        ],
+        [
+          234,
+          251
+        ]
+      ],
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/api/admin/routes.go"
+    },
+    "internal/ports/input/admin.go": {
+      "sha256": "6dc08cf87830cd21eb80788b67d8bbc1ad8dc302fb7261aa70013ec233ee5742",
+      "git_blob": "2db1302d68dcea2113bd290ad510fd71123b35bb",
+      "lines": [
+        [
+          123,
+          138
+        ]
+      ],
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/internal/ports/input/admin.go"
+    },
+    "internal/adapters/sqlite/token.go": {
+      "sha256": "28d121dc43a0e58ef1cacf84dd80b2722eafd0a639af03abf91ad145f889933a",
+      "git_blob": "b06c170f1e706f44e77aa91da054774af735f986",
+      "lines": [
+        [
+          145,
+          164
+        ],
+        [
+          195,
+          235
+        ],
+        [
+          409,
+          464
+        ]
+      ],
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/internal/adapters/sqlite/token.go"
+    },
+    "internal/services/admin.go": {
+      "sha256": "ede7a494f360ce4dce935e6ac6e299f7ba857880cfe82195eac2ecc2fb9cb6a9",
+      "git_blob": "9b9ebba338f256dc83efbee8537c314e15fbfb6d",
+      "lines": [
+        [
+          539,
+          624
+        ],
+        [
+          643,
+          665
+        ]
+      ],
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/internal/services/admin.go"
+    },
+    "internal/services/grant_admin.go": {
+      "sha256": "45f7585d30df4627d0d47dca3836c1e967126a70027cf631c9cfa8d3cc7e02a9",
+      "git_blob": "5b8dcbd759e6a6a13b52d678587518e2ea8771c6",
+      "lines": [
+        [
+          117,
+          241
+        ],
+        [
+          244,
+          313
+        ]
+      ],
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/internal/services/grant_admin.go"
+    },
+    "internal/domain/token/entity.go": {
+      "sha256": "be23f693ace18f39ce5c4ef1703d98891c54de2f2b88ff2cccc6795d8886c874",
+      "git_blob": "4a38e071fff73afc274877e492a7db9649e652b7",
+      "lines": [
+        [
+          13,
+          62
+        ]
+      ],
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/internal/domain/token/entity.go"
+    },
+    "internal/services/token.go": {
+      "sha256": "365219367557354c53ed9eb3256d6a4369e0b479f1b3f8992230716c859ef47b",
+      "git_blob": "a9777fdfcc57030eccb0e391b62edd8edba42b0a",
+      "lines": [
+        [
+          187,
+          199
+        ],
+        [
+          357,
+          412
+        ],
+        [
+          486,
+          513
+        ],
+        [
+          564,
+          577
+        ],
+        [
+          667,
+          714
+        ],
+        [
+          1022,
+          1040
+        ]
+      ],
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/internal/services/token.go"
+    },
+    "cmd/authserver/serve.go": {
+      "sha256": "b509341f9ccfa50b1e295d426d393865bb127cc2d6d2257079f461053c854e50",
+      "git_blob": "f07b247218c830e4b0903c4c59a8214dcedaf165",
+      "lines": [
+        [
+          479,
+          514
+        ],
+        [
+          981,
+          1003
+        ]
+      ],
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/cmd/authserver/serve.go"
+    },
+    "internal/adapters/static/token_config_provider.go": {
+      "sha256": "bcbf5bcd5d15f976b24844a4aa74956c9604bf6744eae7aac4af53ddfee04482",
+      "git_blob": "08616814a514916cbc745248c78ef077a66cbcb2",
+      "lines": [
+        [
+          9,
+          22
+        ]
+      ],
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/internal/adapters/static/token_config_provider.go"
+    },
+    "internal/services/oidc.go": {
+      "sha256": "6491746505e1114684e90b3a3e8b6ec4002f29d1c07e46a4132060b903486a35",
+      "git_blob": "51e0f4f61fa0d9a57b36022bad33af54ec54fb9e",
+      "lines": [
+        [
+          79,
+          196
+        ]
+      ],
+      "url": "https://github.com/AuthPlane/authserver/blob/55467ae2db051314cdc78d63b5124eb270881cd2/internal/services/oidc.go"
+    }
+  }
+}
