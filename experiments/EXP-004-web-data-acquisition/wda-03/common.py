@@ -1,6 +1,8 @@
 """File formats shared with the standard-library reader. No candidate imports."""
 
-import json, hashlib, gzip
+import gzip
+import hashlib
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent

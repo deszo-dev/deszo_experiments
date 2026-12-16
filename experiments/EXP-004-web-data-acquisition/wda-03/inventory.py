@@ -1,6 +1,9 @@
 """Capture pinning information during preparation only."""
 
-import importlib.metadata as md, platform, sys
+import importlib.metadata as md
+import platform
+import sys
+
 from common import Path, save, seal
 
 

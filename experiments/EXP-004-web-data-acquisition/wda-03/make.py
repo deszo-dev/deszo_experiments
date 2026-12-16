@@ -1,15 +1,20 @@
 """Author fixtures and labels from typesetting instructions, never from a parser result."""
 
-import io, random, secrets, subprocess
+import io
+import random
+import secrets
+import subprocess
 from html import escape
 from urllib.parse import urljoin
-from reportlab.pdfgen.canvas import Canvas
-from reportlab.pdfbase import pdfmetrics as fm
-from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.lib.utils import ImageReader
+
 from PIL import Image
 from pypdf import PdfReader, PdfWriter
-from common import imports, seal, save, sha, check, Path
+from reportlab.lib.utils import ImageReader
+from reportlab.pdfbase import pdfmetrics as fm
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.pdfgen.canvas import Canvas
+
+from common import Path, check, imports, save, seal, sha
 
 # container, heading, labels, table axis (m=model, a=area, y=year), depth,
 # margin, pitch, page width, row height, physical rotation, narrow second column, duplicate overlay
