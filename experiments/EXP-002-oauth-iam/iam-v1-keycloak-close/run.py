@@ -58,6 +58,7 @@ def main(part):
         arm["isolation"].update(
             host_free_min_gib=capacity.MINIMUM,
             host_runtime_reserve_gib=capacity.RESERVE,
+            vhdx_growth_max_gib=capacity.MAX_GROWTH,
             guest_free_min_gib=24,
         )
 

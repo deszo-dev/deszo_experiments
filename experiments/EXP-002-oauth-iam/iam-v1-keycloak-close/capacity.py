@@ -10,8 +10,9 @@ from qualify import Log
 
 DISK = Path(os.environ["LOCALAPPDATA"]) / "Docker/wsl/disk/docker_data.vhdx"
 GIB = 1024**3
-MINIMUM = 21
-RESERVE = 20
+MINIMUM = 16
+RESERVE = 12
+MAX_GROWTH = 2
 
 
 def free():
@@ -69,9 +70,18 @@ def inventory():
 
 
 class Measured(Log):
+    def __init__(self, directory):
+        super().__init__(directory)
+        self.baseline = DISK.stat().st_size
+
     def event(self, phase, **entry):
         avail = free()
-        event = super().event(phase, host_free_bytes=avail, **entry)
+        growth = DISK.stat().st_size - self.baseline
+        event = super().event(
+            phase, host_free_bytes=avail, vhdx_delta_bytes=growth, **entry
+        )
+        if growth > MAX_GROWTH * GIB:
+            raise RuntimeError("vhdx_growth")
         if avail < RESERVE * GIB:
             raise RuntimeError("disk_reserve")
         return event
