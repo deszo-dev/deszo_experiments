@@ -1,0 +1,52 @@
+{
+  "type": "arithmetic only, no elapsed-time or session-store evidence",
+  "anchors": [
+    "ISSUE",
+    "SESSION",
+    "REALM",
+    "CLOCK",
+    "CHECK",
+    "EXP"
+  ],
+  "examples": {
+    "target": {
+      "initial_exp_s": 604800,
+      "neighbour_active_exp_s": 604800,
+      "renewed_at_s": 604799,
+      "renewed_exp_s": 1209599,
+      "late_join_s": 2591990,
+      "late_client_remaining_at_join_s": 10
+    },
+    "diagnostic": {
+      "initial_exp_s": 60,
+      "neighbour_active_exp_s": 60,
+      "renewed_at_s": 59,
+      "renewed_exp_s": 119,
+      "late_join_s": 145,
+      "late_client_remaining_at_join_s": 10
+    }
+  },
+  "regular": {
+    "period_hours": 6,
+    "permitted_by_formula": 119,
+    "remaining_s_at_hour": {
+      "18": 604800,
+      "24": 604800,
+      "30": 604800,
+      "552": 604800,
+      "558": 583200,
+      "714": 21600
+    },
+    "absolute_session_cutoff_hour": 720
+  },
+  "assumptions": [
+    "online",
+    "remember-me disabled",
+    "same existing SSO",
+    "unchanged permissions and keys",
+    "persistent sessions",
+    "no eviction or operator termination",
+    "no clock jumps"
+  ],
+  "limitation": "Source projection, no true 24h, 7d or 30d observation. Equality not sampled."
+}

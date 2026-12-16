@@ -1,0 +1,275 @@
+{
+  "version": "26.8.3",
+  "commit": "877a59c2b810b774b743818e805d132983803b0c",
+  "checked_utc": "2026-12-16T14:55:03+00:00",
+  "method": "git show, pinned Keycloak source. Runtime evidence in per-run records.",
+  "sources": [
+    {
+      "id": "FEATURE",
+      "path": "common/src/main/java/org/keycloak/common/Profile.java",
+      "lines": [
+        [
+          146,
+          146
+        ],
+        [
+          208,
+          208
+        ]
+      ],
+      "urls": [
+        "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/common/src/main/java/org/keycloak/common/Profile.java#L146-L146",
+        "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/common/src/main/java/org/keycloak/common/Profile.java#L208-L208"
+      ],
+      "sha256": "93df273bd9b57b16d68baf26493f995e732d523bb34f18bd6b85162f7884ac68",
+      "git_blob": "02d60d6a78bbbe0ae41d6deef9350419226f2e10",
+      "use": "Persistent sessions on by default, Resource Indicators experimental."
+    },
+    {
+      "id": "ISSUE",
+      "path": "services/src/main/java/org/keycloak/protocol/oidc/refresh/DefaultRefreshTokenProvider.java",
+      "lines": [
+        [
+          49,
+          76
+        ],
+        [
+          84,
+          88
+        ],
+        [
+          153,
+          172
+        ]
+      ],
+      "urls": [
+        "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/refresh/DefaultRefreshTokenProvider.java#L49-L76",
+        "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/refresh/DefaultRefreshTokenProvider.java#L84-L88",
+        "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/refresh/DefaultRefreshTokenProvider.java#L153-L172"
+      ],
+      "sha256": "5295b437586412c0f0287d9a1e229029e9bfa1c9052983766a2e0a850c9182de",
+      "git_blob": "63c9eeb0f669b82b66abba23256dbed4e38eedad",
+      "use": "Client timestamp and SSO last refresh, online expiration and minimum."
+    },
+    {
+      "id": "SESSION",
+      "path": "server-spi-private/src/main/java/org/keycloak/models/utils/SessionExpirationUtils.java",
+      "lines": [
+        [
+          77,
+          114
+        ],
+        [
+          127,
+          155
+        ],
+        [
+          189,
+          199
+        ]
+      ],
+      "urls": [
+        "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/server-spi-private/src/main/java/org/keycloak/models/utils/SessionExpirationUtils.java#L77-L114",
+        "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/server-spi-private/src/main/java/org/keycloak/models/utils/SessionExpirationUtils.java#L127-L155",
+        "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/server-spi-private/src/main/java/org/keycloak/models/utils/SessionExpirationUtils.java#L189-L199"
+      ],
+      "sha256": "f6851b4699f3ad13fe1185db15f90ceb90148305eb40e5224823378b443787ab",
+      "git_blob": "9e063b48966341c037b5687bc49dcbf33c0ea2e9",
+      "use": "Online client timeout precedence, cap bounded by SSO, separate coarse timestamps."
+    },
+    {
+      "id": "REALM",
+      "path": "server-spi-private/src/main/java/org/keycloak/models/utils/RealmExpiration.java",
+      "lines": [
+        [
+          78,
+          80
+        ],
+        [
+          99,
+          101
+        ],
+        [
+          109,
+          116
+        ]
+      ],
+      "urls": [
+        "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/server-spi-private/src/main/java/org/keycloak/models/utils/RealmExpiration.java#L78-L80",
+        "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/server-spi-private/src/main/java/org/keycloak/models/utils/RealmExpiration.java#L99-L101",
+        "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/server-spi-private/src/main/java/org/keycloak/models/utils/RealmExpiration.java#L109-L116"
+      ],
+      "sha256": "d6f50e264d4572bc06c8e212df11e23aed187abac7956dac2234ec8839d623c0",
+      "git_blob": "1faecba50f6408835e4cbddc4d51f85f004fa1c5",
+      "use": "Regular SSO deadline and remember-me distinction."
+    },
+    {
+      "id": "RENEW",
+      "path": "services/src/main/java/org/keycloak/protocol/oidc/grants/RefreshTokenGrantType.java",
+      "lines": [
+        [
+          80,
+          94
+        ]
+      ],
+      "urls": [
+        "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/grants/RefreshTokenGrantType.java#L80-L94"
+      ],
+      "sha256": "1457bff97450aa345773aeaa46374e6bbffc462a21589f49f4606ba12e2723e3",
+      "git_blob": "60c561631243b91b562756239092991195520371",
+      "use": "RT verification and provider dispatch."
+    },
+    {
+      "id": "REPLACE",
+      "path": "services/src/main/java/org/keycloak/protocol/oidc/refresh/AbstractRefreshTokenProvider.java",
+      "lines": [
+        [
+          95,
+          102
+        ],
+        [
+          149,
+          175
+        ]
+      ],
+      "urls": [
+        "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/refresh/AbstractRefreshTokenProvider.java#L95-L102",
+        "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/refresh/AbstractRefreshTokenProvider.java#L149-L175"
+      ],
+      "sha256": "d967b02014c2d718c6f5ffd2f5466155afefc521ad95ac19d6e5821da070558c",
+      "git_blob": "2d00cc5f88e65fb2349da4387b206a3bfaed8e6b",
+      "use": "Validated rotation takes the issuance path again."
+    },
+    {
+      "id": "CHECK",
+      "path": "services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java",
+      "lines": [
+        [
+          207,
+          219
+        ],
+        [
+          247,
+          261
+        ],
+        [
+          387,
+          409
+        ],
+        [
+          1375,
+          1389
+        ],
+        [
+          1548,
+          1553
+        ]
+      ],
+      "urls": [
+        "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java#L207-L219",
+        "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java#L247-L261",
+        "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java#L387-L409",
+        "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java#L1375-L1389",
+        "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java#L1548-L1553"
+      ],
+      "sha256": "7ec8b4c1c67f0e7c26acaa2bfc316ae8b69331ed8547a521b5a6fac7fe039c13",
+      "git_blob": "7119d4b3ca3d2c6d1f6c8f951d3d045577c33329",
+      "use": "Session checks, token validity, creation and remaining seconds."
+    },
+    {
+      "id": "CLOCK",
+      "path": "services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java",
+      "lines": [
+        [
+          209,
+          255
+        ]
+      ],
+      "urls": [
+        "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L209-L255"
+      ],
+      "sha256": "f406fcb546d247566fa28928e0e3760ede36a8bea54b13073d60fdf039d378e7",
+      "git_blob": "d21d81ae3f70388bc8fd3a7f35e9fb5febaa3c8b",
+      "use": "Strict inequalities for both sessions. Idle window depends on runtime features."
+    },
+    {
+      "id": "ACTIVE",
+      "path": "core/src/main/java/org/keycloak/TokenVerifier.java",
+      "lines": [
+        [
+          84,
+          96
+        ]
+      ],
+      "urls": [
+        "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/core/src/main/java/org/keycloak/TokenVerifier.java#L84-L96"
+      ],
+      "sha256": "ada1c497dd368e4de73c66ef83425778498297bd5723fe49d6b7295bafdbac9d",
+      "git_blob": "a9cb4b792eac52df7525e69849405ca3d59610a0",
+      "use": "Token active predicate."
+    },
+    {
+      "id": "EXP",
+      "path": "core/src/main/java/org/keycloak/representations/JsonWebToken.java",
+      "lines": [
+        [
+          93,
+          95
+        ],
+        [
+          126,
+          133
+        ]
+      ],
+      "urls": [
+        "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/core/src/main/java/org/keycloak/representations/JsonWebToken.java#L93-L95",
+        "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/core/src/main/java/org/keycloak/representations/JsonWebToken.java#L126-L133"
+      ],
+      "sha256": "6ff17558c96acf8efad153d72fad1761a3381bae4db3e16f341f78e76f572661",
+      "git_blob": "273feebbfb9907f4a5293f543d9c79f16d4f16ab",
+      "use": "Token time check alone is distinct from the session checks."
+    },
+    {
+      "id": "DOC",
+      "path": "docs/documentation/server_admin/topics/sessions/timeouts.adoc",
+      "lines": [
+        [
+          14,
+          32
+        ],
+        [
+          101,
+          105
+        ]
+      ],
+      "urls": [
+        "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/docs/documentation/server_admin/topics/sessions/timeouts.adoc#L14-L32",
+        "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/docs/documentation/server_admin/topics/sessions/timeouts.adoc#L101-L105"
+      ],
+      "sha256": "ae5848e4bc2d6e092f0702c95106a551511518e9565b8af383354478f3f07783",
+      "git_blob": "31b630450edd848654f1c02e6a9287accabc5166",
+      "use": "Client and SSO timers and conditional idle window."
+    },
+    {
+      "id": "LINK",
+      "path": "services/src/main/java/org/keycloak/services/resources/account/LinkedAccountsResource.java",
+      "lines": [
+        [
+          301,
+          335
+        ],
+        [
+          369,
+          373
+        ]
+      ],
+      "urls": [
+        "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/services/resources/account/LinkedAccountsResource.java#L301-L335",
+        "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/services/resources/account/LinkedAccountsResource.java#L369-L373"
+      ],
+      "sha256": "28b26e7651d3ddba0bce3426a1f93928d074205defacb96986ea749068ccb534",
+      "git_blob": "483cdc4af5e74b4051e23d5d3c487c78b5faf121",
+      "use": "Last linked method guard depends on remaining credentials and federation."
+    }
+  ]
+}

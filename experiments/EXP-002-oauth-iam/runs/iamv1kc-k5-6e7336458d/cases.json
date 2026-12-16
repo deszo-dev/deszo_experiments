@@ -1,0 +1,32 @@
+{
+  "configure": {
+    "utc": "2026-12-16T15:18:00.862+00:00",
+    "offset_ms": 2343,
+    "host_free_bytes": 24608477184,
+    "vhdx_delta_bytes": 0
+  },
+  "compose_start": {
+    "utc": "2026-12-16T15:18:04.447+00:00",
+    "offset_ms": 5937,
+    "host_free_bytes": 24608432128,
+    "vhdx_delta_bytes": 0
+  },
+  "upstream_start": {
+    "utc": "2026-12-16T15:18:04.725+00:00",
+    "offset_ms": 6203,
+    "host_free_bytes": 24608423936,
+    "vhdx_delta_bytes": 0
+  },
+  "upstream_ready": {
+    "utc": "2026-12-16T15:19:33.421+00:00",
+    "offset_ms": 94906,
+    "host_free_bytes": 24536793088,
+    "vhdx_delta_bytes": 0
+  },
+  "readiness": {
+    "utc": "2026-12-16T15:19:36.504+00:00",
+    "offset_ms": 97984,
+    "host_free_bytes": 24540921856,
+    "vhdx_delta_bytes": 0
+  }
+}

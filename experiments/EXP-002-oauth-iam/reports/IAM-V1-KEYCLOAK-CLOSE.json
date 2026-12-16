@@ -1,0 +1,367 @@
+{
+  "stage": "IAM-V1-KEYCLOAK-CLOSE",
+  "profile": "DESZO IAM v1 / 0.2.0",
+  "date": "2026-12-16",
+  "base": "14a875ae2f1d77f140c578fef62151071ab8c08b",
+  "arm": "A1-ON",
+  "version": "26.8.3",
+  "features": [
+    "resource-indicators"
+  ],
+  "standing": "EXPLORATORY / REVIEW PENDING",
+  "assessment": "BLOCKED",
+  "previous_review": "PASS with remarks for IAM-V1-QUALIFICATION-R research only",
+  "independent_replay": false,
+  "external_execution": "NOT RUN",
+  "production_approved": false,
+  "week_observed": false,
+  "over_24h_observed": false,
+  "acceleration_equivalence_accepted": false,
+  "selected": {
+    "K1": "iamv1qr-a-ffbc587827",
+    "SHORT": "iamv1kc-short-f22ebcb27f",
+    "K5": "iamv1kc-k5-0d9951dd41"
+  },
+  "attempts": [
+    {
+      "run_id": "iamv1qr-a-5b2564c6c8",
+      "arm": "A1-ON",
+      "code_commit": "a9dde6ec7159c5099066cea86a6aced29be37559",
+      "state": "BLOCKED",
+      "start": "2026-12-16T14:34:28+00:00",
+      "end": "2026-12-16T14:38:50+00:00",
+      "ready_s": null,
+      "elapsed_s": 262.032,
+      "remaining": {
+        "container": 0,
+        "volume": 0,
+        "network": 0
+      },
+      "cleanup": "owned ephemeral resources and temp files removed",
+      "cases_sha256": "05d21ede23c35ea30f306bdc0b4f34bd6ddc184ae317645b72eb0a3bf05b4c58",
+      "phase": "readiness",
+      "error": {
+        "kind": "RuntimeError",
+        "where": [
+          "qualify.py:255",
+          "lab.py:413"
+        ],
+        "reason": "readiness_http_502"
+      },
+      "stop": null,
+      "block": "K1",
+      "selected": false,
+      "manifest_sha256": "f693eaf33107bf7cef82b839b6df83b34d32e9f13292fde861a698c0680e19d0",
+      "gaps": [],
+      "free_start_bytes": 27328462848,
+      "min_host_free_sample_bytes": 27328462848,
+      "max_vhdx_growth_sample_bytes": null
+    },
+    {
+      "run_id": "iamv1qr-a-ffbc587827",
+      "arm": "A1-ON",
+      "code_commit": "1b3ef4f928d6b73ecacca7ef1142b7c36dbbe2fe",
+      "state": "EXECUTED",
+      "start": "2026-12-16T14:39:22+00:00",
+      "end": "2026-12-16T14:49:50+00:00",
+      "ready_s": 266.453,
+      "elapsed_s": 627.797,
+      "remaining": {
+        "container": 0,
+        "network": 0,
+        "volume": 0
+      },
+      "cleanup": "owned ephemeral resources and temp files removed",
+      "cases_sha256": "f64a43ae1a2d284ceb0ff3f0ec1f86c3f144679ee3206d1537f75b9bbc5cf689",
+      "phase": null,
+      "error": null,
+      "stop": null,
+      "block": "K1",
+      "selected": true,
+      "manifest_sha256": "5e48f3c2ca1fcb6580b366131137866d79a72bbdd6ec1896557fad0f486f4560",
+      "gaps": [],
+      "free_start_bytes": 26454601728,
+      "min_host_free_sample_bytes": 26454601728,
+      "max_vhdx_growth_sample_bytes": null
+    },
+    {
+      "run_id": "iamv1kc-short-fd0f1f5829",
+      "arm": "A1-ON",
+      "code_commit": "bbd814f4de3ef7888a8a73067c29ab944d4076ae",
+      "state": "BLOCKED",
+      "start": "2026-12-16T14:51:57+00:00",
+      "end": "2026-12-16T14:58:40+00:00",
+      "ready_s": 392.969,
+      "elapsed_s": 403.297,
+      "remaining": {
+        "container": 0,
+        "network": 0,
+        "volume": 0
+      },
+      "cleanup": "owned ephemeral resources and temp files removed",
+      "cases_sha256": "1bd67ce5b49314a12d6770298a146dd8048cf557e050b4fa8e1c7cc2f7970637",
+      "phase": "browser",
+      "error": {
+        "kind": "RuntimeError",
+        "where": [],
+        "reason": "disk_reserve",
+        "local_frames": [
+          "run.py:111",
+          "capacity.py:76"
+        ]
+      },
+      "stop": null,
+      "block": "SHORT",
+      "selected": false,
+      "manifest_sha256": "a4664fa85403957f4ef5990586209118b3a1c0637fb0d7d692f610f100b597d3",
+      "gaps": [],
+      "free_start_bytes": 23193190400,
+      "min_host_free_sample_bytes": 21453881344,
+      "max_vhdx_growth_sample_bytes": null
+    },
+    {
+      "run_id": "iamv1kc-short-877b8dfc48",
+      "arm": "A1-ON",
+      "code_commit": "678695af658a3f7fce21a981a5987d1b2b0895f6",
+      "state": "EXECUTED",
+      "start": "2026-12-16T14:59:36+00:00",
+      "end": "2026-12-16T15:04:51+00:00",
+      "ready_s": 223.625,
+      "elapsed_s": 314.922,
+      "remaining": {
+        "container": 0,
+        "network": 0,
+        "volume": 0
+      },
+      "cleanup": "owned ephemeral resources and temp files removed",
+      "cases_sha256": "cef16f3bf4cbda758a718417c8e61175a80d24b0dc6b74ad4feb0748b0684754",
+      "phase": null,
+      "error": null,
+      "stop": null,
+      "block": "SHORT",
+      "selected": false,
+      "manifest_sha256": "9719f8c9c88168aa3c2c17ed674e8f4a9be00445a825d16b67042a038e56b7c9",
+      "gaps": [
+        "gap_callback",
+        "gap_link"
+      ],
+      "free_start_bytes": 21480308736,
+      "min_host_free_sample_bytes": 21440122880,
+      "max_vhdx_growth_sample_bytes": 0
+    },
+    {
+      "run_id": "iamv1kc-k5-534b65891f",
+      "arm": "K5-DIAGNOSTIC",
+      "code_commit": "678695af658a3f7fce21a981a5987d1b2b0895f6",
+      "state": "BLOCKED",
+      "start": "2026-12-16T15:05:00+00:00",
+      "end": "2026-12-16T15:10:10+00:00",
+      "ready_s": null,
+      "elapsed_s": 310.047,
+      "remaining": {
+        "container": 0,
+        "network": 0,
+        "volume": 0
+      },
+      "cleanup": "owned ephemeral resources and temp files removed",
+      "cases_sha256": "37897ca787dcdb7c1de9cdb523f9660495d3a8afcb41e3ce68cd2acacfa9555e",
+      "phase": "readiness",
+      "error": {
+        "kind": "RuntimeError",
+        "where": [
+          "lab.py:411"
+        ],
+        "reason": "app_exited",
+        "local_frames": [
+          "run.py:110"
+        ]
+      },
+      "stop": null,
+      "block": "K5",
+      "selected": false,
+      "manifest_sha256": "d495c7e344e80d5d91e0de7d658612ac9db44178d2323721b20d1b96359285e9",
+      "gaps": [],
+      "free_start_bytes": 21439750144,
+      "min_host_free_sample_bytes": 21203128320,
+      "max_vhdx_growth_sample_bytes": 0
+    },
+    {
+      "run_id": "iamv1kc-short-f22ebcb27f",
+      "arm": "A1-ON",
+      "code_commit": "ff93e4fc1ad535efa6b20bce454fab265ed8651d",
+      "state": "EXECUTED",
+      "start": "2026-12-16T15:11:17+00:00",
+      "end": "2026-12-16T15:17:44+00:00",
+      "ready_s": 323.938,
+      "elapsed_s": 386.844,
+      "remaining": {
+        "container": 0,
+        "network": 0,
+        "volume": 0
+      },
+      "cleanup": "owned ephemeral resources and temp files removed",
+      "cases_sha256": "ccc8297560479892540bd2f3301dd4144c7d81e74d12a68754ef4fef29c7c23d",
+      "phase": null,
+      "error": null,
+      "stop": null,
+      "block": "SHORT",
+      "selected": true,
+      "manifest_sha256": "bba701d8b58000d9eb5ab7f6ef1846a346651249183a98cf83350652858f7d35",
+      "gaps": [],
+      "free_start_bytes": 20702244864,
+      "min_host_free_sample_bytes": 20694896640,
+      "max_vhdx_growth_sample_bytes": 0
+    },
+    {
+      "run_id": "iamv1kc-k5-6e7336458d",
+      "arm": "K5-DIAGNOSTIC",
+      "code_commit": "3e2c568887b7c71122368af188f60d877326b426",
+      "state": "BLOCKED",
+      "start": "2026-12-16T15:17:58+00:00",
+      "end": "2026-12-16T15:21:59+00:00",
+      "ready_s": null,
+      "elapsed_s": 241.281,
+      "remaining": {
+        "container": 0,
+        "network": 0,
+        "volume": 0
+      },
+      "cleanup": "owned ephemeral resources and temp files removed",
+      "cases_sha256": "1b425fb70c93775b1ac37ea73b6c04d5a5b7b98e6e0e5a6ab1482a51ff1a0119",
+      "phase": "readiness",
+      "error": {
+        "kind": "RuntimeError",
+        "where": [
+          "lab.py:411"
+        ],
+        "reason": "app_exited",
+        "local_frames": [
+          "run.py:115"
+        ]
+      },
+      "stop": null,
+      "block": "K5",
+      "selected": false,
+      "manifest_sha256": "78f88f4284cf8542bd546914caa7184186dd8842feaba62ac111cc15ed9578b7",
+      "gaps": [],
+      "free_start_bytes": 24608477184,
+      "min_host_free_sample_bytes": 24536793088,
+      "max_vhdx_growth_sample_bytes": 0
+    },
+    {
+      "run_id": "iamv1kc-k5-0d9951dd41",
+      "arm": "K5-DIAGNOSTIC",
+      "code_commit": "7d97e03039c6168173a018442261d03a64d9a26a",
+      "state": "EXECUTED",
+      "start": "2026-12-16T15:23:57+00:00",
+      "end": "2026-12-16T15:30:15+00:00",
+      "ready_s": 199.907,
+      "elapsed_s": 378.875,
+      "remaining": {
+        "container": 0,
+        "network": 0,
+        "volume": 0
+      },
+      "cleanup": "owned ephemeral resources and temp files removed",
+      "cases_sha256": "308d48f33a8dfe071cd933a19823d101518746c7ab7d9e24ec5c4cc3ac52428f",
+      "phase": null,
+      "error": null,
+      "stop": null,
+      "block": "K5",
+      "selected": true,
+      "manifest_sha256": "6171a83a41228908ee449f31895abd97699900f8d09a62df699250fc32575618",
+      "gaps": [],
+      "free_start_bytes": 24585175040,
+      "min_host_free_sample_bytes": 24574185472,
+      "max_vhdx_growth_sample_bytes": 0
+    }
+  ],
+  "counts": {
+    "v1": {
+      "execution": {
+        "NOT RUN": 2,
+        "PASS": 13,
+        "BLOCKED": 5
+      },
+      "assessment": {
+        "BLOCKED": 7,
+        "PASS": 13
+      }
+    },
+    "legacy": {
+      "execution": {
+        "PASS": 44,
+        "BLOCKED": 3,
+        "NOT RUN": 16
+      },
+      "assessment": {
+        "PASS": 44,
+        "BLOCKED": 8,
+        "NOT RUN": 11
+      }
+    }
+  },
+  "open": {
+    "G1": [
+      "V03",
+      "V09",
+      "V16"
+    ],
+    "G2-IAM": [
+      "V10",
+      "V16",
+      "V17"
+    ],
+    "G2-MCP": [
+      "V10",
+      "V17"
+    ],
+    "G3": [
+      "V01",
+      "V20"
+    ]
+  },
+  "gates": {
+    "G0": "PASS",
+    "G1": "BLOCKED",
+    "G2-IAM": "BLOCKED",
+    "G2-MCP": "BLOCKED",
+    "G3": "BLOCKED",
+    "G4": "NOT RUN",
+    "IAM-03": "BLOCKED"
+  },
+  "matrices": {
+    "v1": "reports/IAM-V1-KEYCLOAK-CLOSE.csv",
+    "legacy": "iam-v1-keycloak-close/legacy-coverage.csv"
+  },
+  "artifacts_sha256_lf": {
+    "iam-v1-keycloak-close/assurance.py": "e39fc61f5d089519ff133dbc619f605e90ad894e72140d025eef9784bf169048",
+    "iam-v1-keycloak-close/bootstrap.py": "b08f43d45c8687cf1b878fe4416d4109a13d758a7fd250ad460fc92f44db071e",
+    "iam-v1-keycloak-close/CAPACITY.md": "6f3c2f3975fa9b943d548ddb1f647663b96902bda69a0e3bdf76758206979e3f",
+    "iam-v1-keycloak-close/capacity.py": "7658089218e96aa13f54ad9e6f204c825dfac84f4e45428f067cc64e0323af9b",
+    "iam-v1-keycloak-close/K5-RETRY.md": "53db586f287f73216a938198c67a76174039e787f866e8e22925292a64d33d17",
+    "iam-v1-keycloak-close/legacy-coverage.csv": "677f787a1045b93eb9a0a851d90995fbe94494c3d8c6c5d312938be33d8e0cf2",
+    "iam-v1-keycloak-close/PLAN.md": "e804e1d4103398caa8d31db68c6eb49c738e4966021942f5798cd1d04f9ceea5",
+    "iam-v1-keycloak-close/README.md": "a4cec9072b2b954155dbf39c4a490530042fea8cb4417df462a183a888af50bf",
+    "iam-v1-keycloak-close/RETRY.md": "4a09742707642bce840e981623d49dd952f816ba983cf38a50531990bf164922",
+    "iam-v1-keycloak-close/run.py": "aaa476dbba541f2e5f7396cb37f2d350e742d18641616e5a2e823c7e6940a341",
+    "iam-v1-keycloak-close/SCOPE.json": "be6ea86f8c4d37418fd41e983a6017fa5244738d57b74cfdb2bd749c8d0bfdaf",
+    "iam-v1-keycloak-close/short.json": "dc9b531f419f104b04c5d52fd2765d9b7ae481c8118b4866ccc1edabb5e5b930",
+    "iam-v1-keycloak-close/short.py": "b55fe11ddd46fd877a11f04ef88e8f5017da4327e614b83a3d8ffc464e573922",
+    "iam-v1-keycloak-close/sources.json": "8e325bd12c9d52ccae1fdc70f44da358a53ff923a1bcf8f1c552d5cc0f61711d",
+    "iam-v1-keycloak-close/time-model.json": "573214a05265bf616ae303ec995a2ed0596923e188019671ac6ea93ea566f3bd",
+    "iam-v1-keycloak-close/TIME.md": "c0a6252076da5ac8af05e8db5f4902690f314205f23e24d9c98f6fbaa2c47758",
+    "iam-v1-keycloak-close/time_model.py": "df8088b56f307467f846cd2da9f253a05e928c3c5faf479fc00bc4533af7473d",
+    "iam-v1-keycloak-close/timing.csv": "1423e0d8694fe055be5bbae3daf6fbdc17ffc13f473383e1a4c3ece80bf02e6e",
+    "iam-v1-keycloak-close/timing.json": "df1d2b106310185b25538e68d64661a96bc70e1c99d0d9b94c08b63abdb327e5",
+    "iam-v1-keycloak-close/timing.py": "b359aed4611600809f2ba809497751f4e631c1ceaeb9fb04371928373be2f274",
+    "reports/IAM-V1-KEYCLOAK-CLOSE.csv": "e96e8e29ad7bfca32802268e70c2e89f1f55ced0df53b9c873304ee5e370101a"
+  },
+  "limitations": [
+    "single local D0 deployment",
+    "external clients, Google and production excluded",
+    "resource-indicators experimental",
+    "independent reproduction and equivalence review outstanding",
+    "no real duration beyond a day or a week"
+  ]
+}

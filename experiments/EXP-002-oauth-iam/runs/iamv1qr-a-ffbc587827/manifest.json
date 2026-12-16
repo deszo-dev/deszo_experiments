@@ -1,0 +1,124 @@
+{
+  "stage": "IAM-V1-KEYCLOAK-CLOSE",
+  "block": "K1",
+  "run_id": "iamv1qr-a-ffbc587827",
+  "arm": "A1-ON",
+  "version": "26.8.3",
+  "limits": {
+    "vcpu": 4,
+    "ram_mib": 4096,
+    "disk_gib": 20,
+    "host_free_min_gib": 24,
+    "max_runtime_s": 1200,
+    "container_caps": {
+      "app": [
+        1.75,
+        1792
+      ],
+      "up": [
+        1.25,
+        1440
+      ],
+      "db": [
+        0.75,
+        640
+      ],
+      "gateway": [
+        0.25,
+        192
+      ]
+    },
+    "logs": "local 2 x 1 MiB per service",
+    "pull": "never",
+    "bind": "127.0.0.1",
+    "ports": [
+      443,
+      8765,
+      8766,
+      19443,
+      19444
+    ],
+    "tls": "ephemeral CA for HTTP clients and AS trust, per-run browser SPKI pin",
+    "clock_skew_allowance_s": 0
+  },
+  "python": "3.11.0",
+  "start": "2026-12-16T14:39:22+00:00",
+  "state": "EXECUTED",
+  "cleanup": "owned ephemeral resources and temp files removed",
+  "code_commit": "1b3ef4f928d6b73ecacca7ef1142b7c36dbbe2fe",
+  "freeze": {
+    "iam-v1-keycloak-close/run.py": "8e8426e3270df51e53a5536d627c04b731afbab9e86c95b215b4e58f0932866f",
+    "iam-v1-keycloak-close/PLAN.md": "e804e1d4103398caa8d31db68c6eb49c738e4966021942f5798cd1d04f9ceea5",
+    "iam-v1-keycloak-close/SCOPE.json": "be6ea86f8c4d37418fd41e983a6017fa5244738d57b74cfdb2bd749c8d0bfdaf",
+    "iam-v1-keycloak-close/RETRY.md": "4a09742707642bce840e981623d49dd952f816ba983cf38a50531990bf164922"
+  },
+  "host": {
+    "context": "desktop-linux",
+    "engine": "29.9.3",
+    "platform": "linux/amd64",
+    "cpu": 8,
+    "ram": 8221057024,
+    "host": "Windows Docker Desktop WSL2",
+    "host_free": 26454601728,
+    "vhdx_length": 144082731008,
+    "compose": "5.7.0",
+    "engine_fingerprint": "68a397db041cf7a4",
+    "guest_free_kib": 894469612
+  },
+  "supplement": {
+    "unchanged_decision": true
+  },
+  "images": {
+    "up": "quay.io/keycloak/keycloak@sha256:95de2c5998d1992acdaea863aa4c71054cce7ee2e07db80936c8785564308c4e",
+    "db": "docker.io/library/postgres@sha256:d680ba94a0b8e53652a59432dd9af9a84cf5029b4c8501f509bcd1e8f4587f6c",
+    "app": "quay.io/keycloak/keycloak@sha256:95de2c5998d1992acdaea863aa4c71054cce7ee2e07db80936c8785564308c4e",
+    "gateway": "docker.io/library/caddy@sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424"
+  },
+  "actual_caps": {
+    "app": [
+      1.75,
+      1792
+    ],
+    "gateway": [
+      0.25,
+      192
+    ],
+    "db": [
+      0.75,
+      640
+    ],
+    "up": [
+      1.25,
+      1440
+    ]
+  },
+  "owned": {
+    "container": [
+      "7c6ecec8c8a3525d8c98f25dcc4cf42945e7cf692391b00c720291e3fba3b277",
+      "7a85ef40a6e59ad0b15223bbb0b18050a7f56a3cfc30149dd1373e1d7035a37d",
+      "242fa275c264bf49b2a1db43f2a12e63fe6ca6c9de2f42db2b6adca8de225000",
+      "e8c2710efd9ec79fae3c4013f9b04c9a15573a503587c8b44ea3d8cdde31dd40"
+    ],
+    "volume": [
+      "iamv1qr-a-ffbc587827_data"
+    ],
+    "network": [
+      "19c2aeffcd1a55d32f844b9e263342a40afcec41eedcbe98caacefbd0d76d2fb",
+      "d5f14b49a04a2ebb44fdcf5a08c04a117ee778ff52275614c2967499e016d093"
+    ]
+  },
+  "internal_backend": true,
+  "front": "127.0.0.1:19443",
+  "bounded_logs": true,
+  "ownership_label": "io.deszo.run",
+  "ready_s": 266.453,
+  "browser": "160.0.8195.19",
+  "cases_sha256": "f64a43ae1a2d284ceb0ff3f0ec1f86c3f144679ee3206d1537f75b9bbc5cf689",
+  "remaining": {
+    "container": 0,
+    "network": 0,
+    "volume": 0
+  },
+  "end": "2026-12-16T14:49:50+00:00",
+  "elapsed_s": 627.797
+}

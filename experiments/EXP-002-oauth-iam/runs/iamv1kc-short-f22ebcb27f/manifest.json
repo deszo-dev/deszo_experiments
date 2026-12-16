@@ -1,0 +1,133 @@
+{
+  "stage": "IAM-V1-KEYCLOAK-CLOSE",
+  "block": "SHORT",
+  "run_id": "iamv1kc-short-f22ebcb27f",
+  "arm": "A1-ON",
+  "version": "26.8.3",
+  "limits": {
+    "vcpu": 4,
+    "ram_mib": 4096,
+    "disk_gib": 20,
+    "host_free_min_gib": 16,
+    "max_runtime_s": 1200,
+    "container_caps": {
+      "app": [
+        1.75,
+        1792
+      ],
+      "up": [
+        1.25,
+        1440
+      ],
+      "db": [
+        0.75,
+        640
+      ],
+      "gateway": [
+        0.25,
+        192
+      ]
+    },
+    "logs": "local 2 x 1 MiB per service",
+    "pull": "never",
+    "bind": "127.0.0.1",
+    "ports": [
+      443,
+      8765,
+      8766,
+      19443,
+      19444
+    ],
+    "tls": "ephemeral CA for HTTP clients and AS trust, per-run browser SPKI pin",
+    "clock_skew_allowance_s": 0,
+    "host_runtime_reserve_gib": 12,
+    "vhdx_growth_max_gib": 2,
+    "guest_free_min_gib": 24
+  },
+  "python": "3.11.0",
+  "start": "2026-12-16T15:11:17+00:00",
+  "state": "EXECUTED",
+  "cleanup": "owned ephemeral resources and temp files removed",
+  "code_commit": "ff93e4fc1ad535efa6b20bce454fab265ed8651d",
+  "freeze": {
+    "iam-v1-keycloak-close/run.py": "a5df59e9288463af350d78a14a029a0280b96c5cb201874712d4e6aabbc7c418",
+    "iam-v1-keycloak-close/PLAN.md": "e804e1d4103398caa8d31db68c6eb49c738e4966021942f5798cd1d04f9ceea5",
+    "iam-v1-keycloak-close/SCOPE.json": "be6ea86f8c4d37418fd41e983a6017fa5244738d57b74cfdb2bd749c8d0bfdaf",
+    "iam-v1-keycloak-close/short.py": "b55fe11ddd46fd877a11f04ef88e8f5017da4327e614b83a3d8ffc464e573922",
+    "iam-v1-keycloak-close/assurance.py": "e39fc61f5d089519ff133dbc619f605e90ad894e72140d025eef9784bf169048",
+    "iam-v1-keycloak-close/short.json": "dc9b531f419f104b04c5d52fd2765d9b7ae481c8118b4866ccc1edabb5e5b930",
+    "iam-v1-keycloak-close/capacity.py": "7658089218e96aa13f54ad9e6f204c825dfac84f4e45428f067cc64e0323af9b",
+    "iam-v1-keycloak-close/CAPACITY.md": "6f3c2f3975fa9b943d548ddb1f647663b96902bda69a0e3bdf76758206979e3f"
+  },
+  "host": {
+    "context": "desktop-linux",
+    "engine": "29.9.3",
+    "platform": "linux/amd64",
+    "cpu": 8,
+    "ram": 8221057024,
+    "host": "Windows Docker Desktop WSL2",
+    "host_free": 20702244864,
+    "vhdx_length": 144082731008,
+    "compose": "5.7.0",
+    "cached_images_verified": true,
+    "engine_fingerprint": "68a397db041cf7a4",
+    "guest_free_kib": 892764620
+  },
+  "supplement": {
+    "extra_fixture": "foreign upstream realm for valid foreign ID and AT only",
+    "as_changes": false
+  },
+  "images": {
+    "up": "quay.io/keycloak/keycloak@sha256:95de2c5998d1992acdaea863aa4c71054cce7ee2e07db80936c8785564308c4e",
+    "db": "docker.io/library/postgres@sha256:d680ba94a0b8e53652a59432dd9af9a84cf5029b4c8501f509bcd1e8f4587f6c",
+    "app": "quay.io/keycloak/keycloak@sha256:95de2c5998d1992acdaea863aa4c71054cce7ee2e07db80936c8785564308c4e",
+    "gateway": "docker.io/library/caddy@sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424"
+  },
+  "actual_caps": {
+    "app": [
+      1.75,
+      1792
+    ],
+    "gateway": [
+      0.25,
+      192
+    ],
+    "db": [
+      0.75,
+      640
+    ],
+    "up": [
+      1.25,
+      1440
+    ]
+  },
+  "owned": {
+    "container": [
+      "4b1a4fe43b7cbb3437c196f19eff6f7170e8e4b3ec5b8dd6ed2d4b0f2a283569",
+      "2a63d845680f0ac8ca38e44565a17332b7589afb8ea8f5730bebe6161a9e205d",
+      "49d1891a96289aceb13abdce5354bbf1f8bf2aec05a2fdcc24425551634bc913",
+      "aff9a49976179eb2848c75b5d7721e29bac9a04f7831a91cd32110f529b617c5"
+    ],
+    "volume": [
+      "iamv1kc-short-f22ebcb27f_data"
+    ],
+    "network": [
+      "23b7b17a33632546e52119e0a403ad07031a75f662a35fd87c1b49af0bdbb6ec",
+      "8e18b9e0766616d2c3fab910c69d6bae1edaea7a3360f3e685eb8721fa6decf7"
+    ]
+  },
+  "internal_backend": true,
+  "front": "127.0.0.1:19443",
+  "bounded_logs": true,
+  "ownership_label": "io.deszo.run",
+  "ready_s": 323.938,
+  "browser": "160.0.8195.19",
+  "cases_sha256": "ccc8297560479892540bd2f3301dd4144c7d81e74d12a68754ef4fef29c7c23d",
+  "remaining": {
+    "container": 0,
+    "network": 0,
+    "volume": 0
+  },
+  "end": "2026-12-16T15:17:44+00:00",
+  "elapsed_s": 386.844
+}

@@ -1,0 +1,22 @@
+{
+  "configure": {
+    "utc": "2026-12-16T14:52:19.522+00:00",
+    "offset_ms": 22235,
+    "host_free_bytes": 23177699328
+  },
+  "compose_start": {
+    "utc": "2026-12-16T14:52:27.617+00:00",
+    "offset_ms": 30344,
+    "host_free_bytes": 23165906944
+  },
+  "readiness": {
+    "utc": "2026-12-16T14:53:33.581+00:00",
+    "offset_ms": 96297,
+    "host_free_bytes": 22899048448
+  },
+  "browser": {
+    "utc": "2026-12-16T14:58:30.242+00:00",
+    "offset_ms": 392969,
+    "host_free_bytes": 21453881344
+  }
+}

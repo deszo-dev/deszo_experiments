@@ -1,0 +1,141 @@
+{
+  "stage": "IAM-V1-KEYCLOAK-CLOSE",
+  "block": "SHORT",
+  "run_id": "iamv1kc-short-fd0f1f5829",
+  "arm": "A1-ON",
+  "version": "26.8.3",
+  "limits": {
+    "vcpu": 4,
+    "ram_mib": 4096,
+    "disk_gib": 20,
+    "host_free_min_gib": 21,
+    "max_runtime_s": 1200,
+    "container_caps": {
+      "app": [
+        1.75,
+        1792
+      ],
+      "up": [
+        1.25,
+        1440
+      ],
+      "db": [
+        0.75,
+        640
+      ],
+      "gateway": [
+        0.25,
+        192
+      ]
+    },
+    "logs": "local 2 x 1 MiB per service",
+    "pull": "never",
+    "bind": "127.0.0.1",
+    "ports": [
+      443,
+      8765,
+      8766,
+      19443,
+      19444
+    ],
+    "tls": "ephemeral CA for HTTP clients and AS trust, per-run browser SPKI pin",
+    "clock_skew_allowance_s": 0,
+    "host_runtime_reserve_gib": 20,
+    "guest_free_min_gib": 24
+  },
+  "python": "3.11.0",
+  "start": "2026-12-16T14:51:57+00:00",
+  "state": "BLOCKED",
+  "cleanup": "owned ephemeral resources and temp files removed",
+  "code_commit": "bbd814f4de3ef7888a8a73067c29ab944d4076ae",
+  "freeze": {
+    "iam-v1-keycloak-close/run.py": "24ddf255932539f49659e43323c8f630eb77e678efa13d3afd48ecaedc0021a8",
+    "iam-v1-keycloak-close/PLAN.md": "e804e1d4103398caa8d31db68c6eb49c738e4966021942f5798cd1d04f9ceea5",
+    "iam-v1-keycloak-close/SCOPE.json": "be6ea86f8c4d37418fd41e983a6017fa5244738d57b74cfdb2bd749c8d0bfdaf",
+    "iam-v1-keycloak-close/short.py": "dc65081a3d4f53ae1787dd9199e6410ecaa7bef8fbd820f389d7e8c138d2f772",
+    "iam-v1-keycloak-close/assurance.py": "37dd3a993cefa09fabfc1e6a5504145307d0896a60a82511137f61d579ad584c",
+    "iam-v1-keycloak-close/short.json": "71b6cec604d903700ffe92a3f10ac8009ddf0a6b59ebf89afcee782581124cad",
+    "iam-v1-keycloak-close/capacity.py": "bf50dd8e8bd4966ddc95dad251fa3eac3f00165ba65d9250ca2fe5c8d9c815a2",
+    "iam-v1-keycloak-close/CAPACITY.md": "ba5c244ae77023bc2eaf639046f0d891edb14e9921f17a90e6cac83dd12c121e"
+  },
+  "host": {
+    "context": "desktop-linux",
+    "engine": "29.9.3",
+    "platform": "linux/amd64",
+    "cpu": 8,
+    "ram": 8221057024,
+    "host": "Windows Docker Desktop WSL2",
+    "host_free": 23193190400,
+    "vhdx_length": 144082731008,
+    "compose": "5.7.0",
+    "cached_images_verified": true,
+    "engine_fingerprint": "68a397db041cf7a4",
+    "guest_free_kib": 894074928
+  },
+  "supplement": {
+    "extra_fixture": "foreign upstream realm for valid foreign ID and AT only",
+    "as_changes": false
+  },
+  "images": {
+    "up": "quay.io/keycloak/keycloak@sha256:95de2c5998d1992acdaea863aa4c71054cce7ee2e07db80936c8785564308c4e",
+    "db": "docker.io/library/postgres@sha256:d680ba94a0b8e53652a59432dd9af9a84cf5029b4c8501f509bcd1e8f4587f6c",
+    "app": "quay.io/keycloak/keycloak@sha256:95de2c5998d1992acdaea863aa4c71054cce7ee2e07db80936c8785564308c4e",
+    "gateway": "docker.io/library/caddy@sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424"
+  },
+  "actual_caps": {
+    "app": [
+      1.75,
+      1792
+    ],
+    "up": [
+      1.25,
+      1440
+    ],
+    "db": [
+      0.75,
+      640
+    ],
+    "gateway": [
+      0.25,
+      192
+    ]
+  },
+  "owned": {
+    "container": [
+      "941f6d0858459cc7342bc4662d9dec0fa685f77148854ab5cce9b1a11b87e7a3",
+      "7d0286b781326fb4e0170271aed86a972efd578548db6a6b12cdb75704bedc32",
+      "8b4a100f83e77bce4707d15bb94b6b8a470530f6049b1750ac18dbcd39492d9f",
+      "7f16b2130bcae4f95797a0676de8d7602cc037b907a62b718c1db2fa25426687"
+    ],
+    "volume": [
+      "iamv1kc-short-fd0f1f5829_data"
+    ],
+    "network": [
+      "9ddce701328f564ca3ab68dd3a88f1c490997172298616132b8510200f8da3bc",
+      "5a360ff5d097f38b3f821d29e74340aa37c2b2c6f43e89760e8812ebee570da2"
+    ]
+  },
+  "internal_backend": true,
+  "front": "127.0.0.1:19443",
+  "bounded_logs": true,
+  "ownership_label": "io.deszo.run",
+  "ready_s": 392.969,
+  "phase": "browser",
+  "error": {
+    "kind": "RuntimeError",
+    "where": [],
+    "reason": "disk_reserve",
+    "local_frames": [
+      "run.py:111",
+      "capacity.py:76"
+    ]
+  },
+  "cases_sha256": "1bd67ce5b49314a12d6770298a146dd8048cf557e050b4fa8e1c7cc2f7970637",
+  "remaining": {
+    "container": 0,
+    "network": 0,
+    "volume": 0
+  },
+  "end": "2026-12-16T14:58:40+00:00",
+  "elapsed_s": 403.297
+}

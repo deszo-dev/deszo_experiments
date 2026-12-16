@@ -1,0 +1,20 @@
+{
+  "configure": {
+    "utc": "2026-12-16T15:05:06.384+00:00",
+    "offset_ms": 6313,
+    "host_free_bytes": 21437583360,
+    "vhdx_delta_bytes": 0
+  },
+  "compose_start": {
+    "utc": "2026-12-16T15:05:13.330+00:00",
+    "offset_ms": 13250,
+    "host_free_bytes": 21429456896,
+    "vhdx_delta_bytes": 0
+  },
+  "readiness": {
+    "utc": "2026-12-16T15:05:52.400+00:00",
+    "offset_ms": 52328,
+    "host_free_bytes": 21203128320,
+    "vhdx_delta_bytes": 0
+  }
+}

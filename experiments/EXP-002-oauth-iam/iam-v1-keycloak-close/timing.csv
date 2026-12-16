@@ -1,0 +1,22 @@
+case_id,group,client,planned_offset_s,expected_success,offset_from_iat_s,idle_before_s,absolute_left_s,schedule_lag_s,as_result,response_ms,issued,replacement,same_sso,remaining_reported_s,at_s,own_read,outcome
+early_52,early,chat,52,True,52.0,52.0,103.0,0.0,200,59,True,True,True,60,20,200,AS EXPECTED
+idle_68,idle,chat,68,False,68.0,68.0,87.0,0.0,400/invalid_grant,14,False,False,,,,,AS EXPECTED
+reset_before_24,reset_before,chat,24,True,24.0,24.0,131.0,0.0,200,71,True,True,True,60,20,200,AS EXPECTED
+reset_before_76,reset_before,chat,76,True,76.001,52.001,78.999,0.001,200,57,True,True,True,60,20,200,AS EXPECTED
+reset_after_24,reset_after,chat,24,True,24.001,24.001,130.999,0.001,200,66,True,True,True,60,20,200,AS EXPECTED
+reset_after_92,reset_after,chat,92,False,92.0,68.0,63.0,0.0,400/invalid_grant,11,False,False,,,,,AS EXPECTED
+coupled_idle_68,coupled_idle,chat,68,False,68.001,68.001,86.999,0.001,400/invalid_grant,13,False,False,,,,,AS EXPECTED
+coupled_active_26,coupled_active,codex,26,True,26.0,26.0,129.0,0.0,200,57,True,True,True,60,20,200,AS EXPECTED
+coupled_active_49,coupled_active,codex,49,True,49.0,23.0,106.0,0.0,200,71,True,True,True,60,20,200,AS EXPECTED
+coupled_active_76,coupled_active,codex,76,True,76.0,27.0,79.0,0.0,200,59,True,True,True,60,20,200,AS EXPECTED
+coupled_active_107,coupled_active,codex,107,True,107.001,31.001,47.999,0.001,200,83,True,True,True,48,20,200,AS EXPECTED
+coupled_active_131,coupled_active,codex,131,True,131.0,24.0,24.0,0.0,200,45,True,True,True,24,20,200,AS EXPECTED
+coupled_active_147,coupled_active,codex,147,True,147.0,16.0,8.0,0.0,200,52,True,True,True,8,8,200,AS EXPECTED
+coupled_active_163,coupled_active,codex,163,False,163.001,16.001,-8.001,0.001,400/invalid_grant,11,False,False,,,,,AS EXPECTED
+active_26,active,chat,26,True,26.0,26.0,129.0,0.0,200,63,True,True,True,60,20,200,AS EXPECTED
+active_49,active,chat,49,True,49.001,23.001,105.999,0.001,200,65,True,True,True,60,20,200,AS EXPECTED
+active_76,active,chat,76,True,76.001,27.001,78.999,0.001,200,60,True,True,True,60,20,200,AS EXPECTED
+active_107,active,chat,107,True,107.001,31.001,47.999,0.001,200,56,True,True,True,48,20,200,AS EXPECTED
+active_131,active,chat,131,True,131.001,24.001,23.999,0.001,200,45,True,True,True,24,20,200,AS EXPECTED
+active_147,active,chat,147,True,147.0,16.0,8.0,0.0,200,54,True,True,True,8,8,200,AS EXPECTED
+active_163,active,chat,163,False,163.0,16.0,-8.0,0.0,400/invalid_grant,11,False,False,,,,,AS EXPECTED

@@ -1,0 +1,132 @@
+{
+  "stage": "IAM-V1-QUALIFICATION-R",
+  "run_id": "iamv1qr-a-5b2564c6c8",
+  "arm": "A1-ON",
+  "revision": "qr1",
+  "selection": "First complete valid series on frozen inputs, or first proven mandatory failure, superseding no earlier failure. Retain every attempt. Technical retry only after recorded changed prerequisite or harness correction. No pooling.",
+  "scope": "V02–V19 and applicable legacy; stop on proven mandatory incompatibility",
+  "code_commit": "a9dde6ec7159c5099066cea86a6aced29be37559",
+  "start": "2026-12-16T14:34:28+00:00",
+  "python": "3.11.0",
+  "freeze": {
+    "SCOPE.json": "4a232bde8666752f7051eecb5c088d3048f58ff68731134995211307e750c394",
+    "images.json": "39c23a1c568651c4dc1074d67cecde2146ea5ec2ba91a8df81ef3406daf25fa5",
+    "sources.json": "2300209cf88f1c425ee4c11c4a75a32fddf831b86bdafefef1fc397c375d195e",
+    "SCREENING.md": "49df59df2c9a21671ba104af055df66ef4ecbf0516e46f40bc56d7d785b8aa8c",
+    "arms/A1-ON.json": "764a4dd0e82934594e0904b4e3c7ff27b451558afa98f064e80d3043d9be5156",
+    "qualify.py": "00d560a830126155cf500b716a0a7df6ad81278f4294d9ac3e9efcc1af8bfcbd",
+    "keycloak_checks.py": "92637026c36a91bc253df207fe720d0afb1d5268d4970cb084ab1a8d12e71713"
+  },
+  "state": "BLOCKED",
+  "cleanup": "owned ephemeral resources and temp files removed",
+  "limits": {
+    "vcpu": 4,
+    "ram_mib": 4096,
+    "disk_gib": 20,
+    "host_free_min_gib": 24,
+    "max_runtime_s": 1200,
+    "container_caps": {
+      "app": [
+        1.75,
+        1792
+      ],
+      "up": [
+        1.25,
+        1440
+      ],
+      "db": [
+        0.75,
+        640
+      ],
+      "gateway": [
+        0.25,
+        192
+      ]
+    },
+    "logs": "local 2 x 1 MiB per service",
+    "pull": "never",
+    "bind": "127.0.0.1",
+    "ports": [
+      443,
+      8765,
+      8766,
+      19443,
+      19444
+    ],
+    "tls": "ephemeral CA for HTTP clients and AS trust, per-run browser SPKI pin",
+    "clock_skew_allowance_s": 0
+  },
+  "host": {
+    "context": "desktop-linux",
+    "engine": "29.9.3",
+    "platform": "linux/amd64",
+    "cpu": 8,
+    "ram": 8221057024,
+    "host": "Windows Docker Desktop WSL2",
+    "host_free": 27328462848,
+    "vhdx_length": 144082731008,
+    "compose": "5.7.0",
+    "engine_fingerprint": "68a397db041cf7a4",
+    "guest_free_kib": 894700068
+  },
+  "images": {
+    "up": "quay.io/keycloak/keycloak@sha256:95de2c5998d1992acdaea863aa4c71054cce7ee2e07db80936c8785564308c4e",
+    "db": "docker.io/library/postgres@sha256:d680ba94a0b8e53652a59432dd9af9a84cf5029b4c8501f509bcd1e8f4587f6c",
+    "app": "quay.io/keycloak/keycloak@sha256:95de2c5998d1992acdaea863aa4c71054cce7ee2e07db80936c8785564308c4e",
+    "gateway": "docker.io/library/caddy@sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424"
+  },
+  "actual_caps": {
+    "app": [
+      1.75,
+      1792
+    ],
+    "gateway": [
+      0.25,
+      192
+    ],
+    "up": [
+      1.25,
+      1440
+    ],
+    "db": [
+      0.75,
+      640
+    ]
+  },
+  "owned": {
+    "container": [
+      "3c41bcb5a86c0b6887ad00b6b5293bce7ec9bccf316c75aff566ec2991b2abfd",
+      "e4e12b2e78cfe8d34a5e8d7128da4eaf2a24097bc8ea4210d6430d3a4b1d9cf1",
+      "6e265b1ce0e7fc2f8101aa3d05ad96fa2f012377f261d19d92dba18726b9b33b",
+      "7cb55593437a59a4107797d7e6c4675379bda262823838786c044f6a28ba505e"
+    ],
+    "volume": [
+      "iamv1qr-a-5b2564c6c8_data"
+    ],
+    "network": [
+      "d33215bf8ee82e6118916994e232e5114464a44b0a7086ed77dac9e14a46f6d5",
+      "0a022782fd30b8cbecfd580d27a990983b38efba9c10c96abf8da0e114810a79"
+    ]
+  },
+  "internal_backend": true,
+  "front": "127.0.0.1:19443",
+  "bounded_logs": true,
+  "ownership_label": "io.deszo.run",
+  "phase": "readiness",
+  "error": {
+    "kind": "RuntimeError",
+    "where": [
+      "qualify.py:255",
+      "lab.py:413"
+    ],
+    "reason": "readiness_http_502"
+  },
+  "cases_sha256": "05d21ede23c35ea30f306bdc0b4f34bd6ddc184ae317645b72eb0a3bf05b4c58",
+  "remaining": {
+    "container": 0,
+    "volume": 0,
+    "network": 0
+  },
+  "end": "2026-12-16T14:38:50+00:00",
+  "elapsed_s": 262.032
+}

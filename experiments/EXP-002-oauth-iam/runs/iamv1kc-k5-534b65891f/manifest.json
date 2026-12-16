@@ -1,0 +1,151 @@
+{
+  "stage": "IAM-V1-KEYCLOAK-CLOSE",
+  "block": "K5",
+  "run_id": "iamv1kc-k5-534b65891f",
+  "arm": "K5-DIAGNOSTIC",
+  "version": "26.8.3",
+  "limits": {
+    "vcpu": 4,
+    "ram_mib": 4096,
+    "disk_gib": 20,
+    "host_free_min_gib": 16,
+    "max_runtime_s": 1200,
+    "container_caps": {
+      "app": [
+        1.75,
+        1792
+      ],
+      "up": [
+        1.25,
+        1440
+      ],
+      "db": [
+        0.75,
+        640
+      ],
+      "gateway": [
+        0.25,
+        192
+      ]
+    },
+    "logs": "local 2 x 1 MiB per service",
+    "pull": "never",
+    "bind": "127.0.0.1",
+    "ports": [
+      443,
+      8765,
+      8766,
+      19443,
+      19444
+    ],
+    "tls": "ephemeral CA for HTTP clients and AS trust, per-run browser SPKI pin",
+    "clock_skew_allowance_s": 0,
+    "host_runtime_reserve_gib": 12,
+    "vhdx_growth_max_gib": 2,
+    "guest_free_min_gib": 24
+  },
+  "python": "3.11.0",
+  "start": "2026-12-16T15:05:00+00:00",
+  "state": "BLOCKED",
+  "cleanup": "owned ephemeral resources and temp files removed",
+  "code_commit": "678695af658a3f7fce21a981a5987d1b2b0895f6",
+  "freeze": {
+    "iam-v1-keycloak-close/run.py": "a5df59e9288463af350d78a14a029a0280b96c5cb201874712d4e6aabbc7c418",
+    "iam-v1-keycloak-close/PLAN.md": "e804e1d4103398caa8d31db68c6eb49c738e4966021942f5798cd1d04f9ceea5",
+    "iam-v1-keycloak-close/SCOPE.json": "be6ea86f8c4d37418fd41e983a6017fa5244738d57b74cfdb2bd749c8d0bfdaf",
+    "iam-v1-keycloak-close/timing.py": "4e26351bf8b89561575087b06f1e681358200e257facee8861fd2a2444d94658",
+    "iam-v1-keycloak-close/timing.json": "053447bfcddf5cf82d4e608d8de1fffc4357af10560f73d4efcdfcd5a951755f",
+    "iam-v1-keycloak-close/capacity.py": "7658089218e96aa13f54ad9e6f204c825dfac84f4e45428f067cc64e0323af9b",
+    "iam-v1-keycloak-close/CAPACITY.md": "6f3c2f3975fa9b943d548ddb1f647663b96902bda69a0e3bdf76758206979e3f"
+  },
+  "host": {
+    "context": "desktop-linux",
+    "engine": "29.9.3",
+    "platform": "linux/amd64",
+    "cpu": 8,
+    "ram": 8221057024,
+    "host": "Windows Docker Desktop WSL2",
+    "host_free": 21439750144,
+    "vhdx_length": 144082731008,
+    "compose": "5.7.0",
+    "cached_images_verified": true,
+    "engine_fingerprint": "68a397db041cf7a4",
+    "guest_free_kib": 893586840
+  },
+  "supplement": {
+    "realm_delta": {
+      "accessTokenLifespan": 20,
+      "ssoSessionIdleTimeout": 60,
+      "clientSessionIdleTimeout": 60,
+      "ssoSessionMaxLifespan": 155,
+      "clientSessionMaxLifespan": 155
+    },
+    "agent_delta": {
+      "at": 20,
+      "idle": 60,
+      "maximum": 155
+    }
+  },
+  "images": {
+    "up": "quay.io/keycloak/keycloak@sha256:95de2c5998d1992acdaea863aa4c71054cce7ee2e07db80936c8785564308c4e",
+    "db": "docker.io/library/postgres@sha256:d680ba94a0b8e53652a59432dd9af9a84cf5029b4c8501f509bcd1e8f4587f6c",
+    "app": "quay.io/keycloak/keycloak@sha256:95de2c5998d1992acdaea863aa4c71054cce7ee2e07db80936c8785564308c4e",
+    "gateway": "docker.io/library/caddy@sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424"
+  },
+  "actual_caps": {
+    "app": [
+      1.75,
+      1792
+    ],
+    "up": [
+      1.25,
+      1440
+    ],
+    "db": [
+      0.75,
+      640
+    ],
+    "gateway": [
+      0.25,
+      192
+    ]
+  },
+  "owned": {
+    "container": [
+      "c34f645354bdb5359e26227a8af21162c71987b03b77603d107c5d5f421cd695",
+      "384df1db1c3950af85f6aa5d4cc0e0f58436a4b85fbfc4dced5270d46f2e3479",
+      "d37757168dd63d7737cb3dbeaf1f1bc4badea865684b3559758a214dc832b275",
+      "e1d15dc4c18a04c35bf3f5f62cac99ddee979ad26aee989da1aa2042fa73ff9e"
+    ],
+    "volume": [
+      "iamv1kc-k5-534b65891f_data"
+    ],
+    "network": [
+      "61ab3b9d9343988d96caadcca54df748ccdcddd81d97779c080ffa9d74663c47",
+      "2fa71e1bfdfa3cfb705327ef05eb4c503f8ebe50c2229c14b02c85046234b2e1"
+    ]
+  },
+  "internal_backend": true,
+  "front": "127.0.0.1:19443",
+  "bounded_logs": true,
+  "ownership_label": "io.deszo.run",
+  "phase": "readiness",
+  "error": {
+    "kind": "RuntimeError",
+    "where": [
+      "lab.py:411"
+    ],
+    "reason": "app_exited",
+    "local_frames": [
+      "run.py:110"
+    ]
+  },
+  "cases_sha256": "37897ca787dcdb7c1de9cdb523f9660495d3a8afcb41e3ce68cd2acacfa9555e",
+  "remaining": {
+    "container": 0,
+    "network": 0,
+    "volume": 0
+  },
+  "end": "2026-12-16T15:10:10+00:00",
+  "elapsed_s": 310.047
+}
