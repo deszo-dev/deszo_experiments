@@ -167,7 +167,7 @@ def live(cwd, case, system, log, row, mon):
     if system in ('S3','S5'):
         agy_guard(cwd)
         observe(cwd)
-        argv = ['agy','--sandbox','--disable-slash-commands','--model',C['agy_model'],
+        argv = ['agy','--settings',dump({'useG1Credits':False}),'--sandbox','--disable-slash-commands','--model',C['agy_model'],
                 '--output-format','stream-json','--print-timeout','75s',
                 '--log-file',str(Path(cwd)/'cli.log')]
         if system=='S5':
@@ -211,6 +211,16 @@ def live(cwd, case, system, log, row, mon):
             rpc.receive()
 
 
+def agy_quota():
+    try:
+        data = subprocess.run(['agy','usage','--json'],capture_output=True,timeout=35,check=True)
+        groups = json.loads(data.stdout)['command']['data']['groups']
+        return dict(time=now(), gemini=[r.get('remaining_fraction') for g in groups
+                    if g.get('name')=='Gemini Models' for r in g['buckets']])
+    except Exception as ex:
+        return dict(time=now(),gemini=None,reason=type(ex).__name__)
+
+
 def quota():
     with tempfile.TemporaryDirectory(prefix='wda-check-') as cwd:
         cfg = settings('A1')
@@ -219,7 +229,7 @@ def quota():
             check(guard(rpc,cwd,cfg)['auth']=='chatgpt','account')
             rl = rpc.call('account/rateLimits/read',{})['rateLimits']
             check(not (rl.get('credits') or {}).get('hasCredits'), 'credits')
-            return dict(time=now(), plan=rl.get('planType'), windows=windows(rl))
+            return dict(time=now(), plan=rl.get('planType'), windows=windows(rl), agy=agy_quota())
 
 
 def trial(job, freeze):
@@ -288,6 +298,8 @@ def queue(limit):
             row = dict(run_id=job[0],case_id=job[1],rep=job[2],system=job[3],status='skipped',
                        reason=reason,elapsed=0,tokens=0,freeze=frozen,errors=[],calls={},started=now())
         else:
+            name = 'agy' if family=='agy' else 'codex'
+            check(subprocess.check_output([name,'--version'],text=True,timeout=10).strip().split()[-1]==C[name],'version')
             claim = path.with_suffix('.started')
             with claim.open('x') as file:
                 file.write(now())

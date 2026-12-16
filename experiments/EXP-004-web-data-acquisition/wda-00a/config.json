@@ -1,5 +1,5 @@
 {
-  "revision":"0.1.0", "codex":"0.177.1", "agy":"1.4.4",
+  "revision":"0.1.1", "codex":"0.177.1", "agy":"1.5.31",
   "model":"gpt-6.3-astra", "effort":"low", "agy_model":"gemini-4-carbon-low",
   "max_seconds":90, "run_limit":42, "elapsed_limit_s":2100, "token_stop":1100000,
   "item_limit":5, "query_limit":4, "output_bytes":4194304, "prompt_bytes":4096,
