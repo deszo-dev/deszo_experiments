@@ -1,0 +1,24 @@
+{
+  "stage": "IAM-V1-KEYCLOAK-CLOSE",
+  "block": "K2-K4",
+  "profile": "A1-ON",
+  "oracle": "iam-v1/CASES.json + applicable iam-00/CASES.json using v1 product semantics",
+  "mode": "Synthetic D0 only, no real external IdP or accounts. No issuance by the client. Only supplementary checks on exact target.",
+  "server_change": "No change to lab AS or either broker. Extra isolated realm foreign on existing upstream service, only its independent local public client for valid negative RS inputs.",
+  "K2": [
+    "O01–09, O14–16: public and confidential code/S256, exact registered targets, consent and decline, transaction binding, discovery and disabled modes. Foreign return not followed. No password submissions outside ordinary fixture login.",
+    "DCR and CIMD not exercised as client modes. Inventory only, no assumption of restriction of advertised registration.",
+    "V07: valid foreign tokens and cross-resource, ID token, issuer/signing/purpose decisions must deny. Claims with fixed audience are pure local unit inputs only. JWKS cache outage is local simulation, no provider changes."
+  ],
+  "K3": [
+    "V02: repeat and cross-client subject, independent equal email challenge and change, two proofs and safe account console unlink with last method preserved.",
+    "I07: realm operator and ordinary reads, disposable user CRUD, audit. No grant to edit production clients or roles.",
+    "V16: active BFF and agents denied before provider action, durable pending, disable/logout, zero old issuance after reenable. New consent only, no recovery of old AT."
+  ],
+  "K4": [
+    "V04/V05: challenge, metadata, two clients, both consent outcomes, native port exception and read.",
+    "V17/V18: current permissions checked on every decision. Only one read tool, no access for other tenant or owner, no write/paid/unknown call, same rules after refresh and reconnect.",
+    "V19: MCP 2.3.0 Python transport and stock pre-registered OAuth, TLS, MCP 2026-07-28 protocol, discovery, catalog, own read and rejection."
+  ],
+  "selection": "Keep all actual attempts including gaps. Stop on confirmed mandatory contradiction. An unsupported or inconclusive observation is not PASS. New attempt only on documented method or prerequisite change."
+}

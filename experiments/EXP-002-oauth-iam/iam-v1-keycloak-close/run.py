@@ -29,6 +29,8 @@ def freeze(part, arm):
         files += ["timing.py", "timing.json"]
     else:
         files += ["short.py", "assurance.py", "short.json"]
+    if part != "K1":
+        files += ["capacity.py", "CAPACITY.md"]
     paths = [HERE / f for f in files]
     rev = qr.frozen(arm, paths)
     return dict(
@@ -46,7 +48,19 @@ def main(part):
     directory = ROOT / "runs" / run_id
     directory.mkdir()
     print(run_id, flush=True)
-    log = qr.Log(directory)
+    if part == "K1":
+        log = qr.Log(directory)
+    else:
+        import capacity
+
+        lab.preflight = capacity.inventory
+        log = capacity.Measured(directory)
+        arm["isolation"].update(
+            host_free_min_gib=capacity.MINIMUM,
+            host_runtime_reserve_gib=capacity.RESERVE,
+            guest_free_min_gib=24,
+        )
+
     m = dict(
         stage="IAM-V1-KEYCLOAK-CLOSE",
         block=part,
