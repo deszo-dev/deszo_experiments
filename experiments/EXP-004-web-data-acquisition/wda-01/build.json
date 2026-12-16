@@ -1,0 +1,17 @@
+{
+  "cmd": [
+    "cargo",
+    "build",
+    "--offline",
+    "--locked",
+    "-j",
+    "1",
+    "--manifest-path",
+    "rust/Cargo.toml"
+  ],
+  "elapsed_s": 139.375,
+  "cpu_sample_s": 88.797,
+  "peak_sample_bytes": 603246592,
+  "target_bytes": 281579567,
+  "exe_bytes": 3789312
+}

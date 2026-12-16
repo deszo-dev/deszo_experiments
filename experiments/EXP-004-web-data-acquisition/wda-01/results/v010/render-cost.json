@@ -1,0 +1,1 @@
+{"api_calls":0,"body_meter":2614,"controller_cpu_ms":3281.25,"elapsed_ms":10282.0,"end_utc":"2026-12-16T08:37:53.464+00:00","explicit_fees":0,"phase":"render","reader":{"cpu_ms":781.25,"elapsed_ms":860.0,"exit":0,"peak_bytes":66985984,"remaining":0,"stop":null},"source_calls":4,"start_utc":"2026-12-16T08:37:43.183+00:00","store_bytes":2280,"store_objects":2,"temp_deleted":true}
