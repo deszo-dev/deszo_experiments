@@ -117,7 +117,7 @@ def matrix():
         ("public", "T3b", "ABR"),
     ]:
         data = readset(ph)
-        inp = {r["case_id"]: r for r in rows("inputs.jsonl")}
+        inp = {r["case_id"]: r for r in rows(BASE / "inputs.jsonl")}
         if series in ("T3a", "T3b"):
             data = [r for r in data if series[-1] in inp[r["case_id"]]["sources"]]
         for tool in tools:
@@ -313,7 +313,7 @@ def costs():
 
 
 def targets():
-    inputs = {x["case_id"]: x for x in rows("inputs.jsonl")}
+    inputs = {x["case_id"]: x for x in rows(BASE / "inputs.jsonl")}
 
     def encode(seq):
         return "".join(dump(v) + "\n" for v in seq).encode()
