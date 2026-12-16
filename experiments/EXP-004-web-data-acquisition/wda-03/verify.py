@@ -4,6 +4,7 @@ import csv, io, sys, time
 from common import Path, check, encode, sha, seal, load, imports
 from reader import name, validate, query, context
 from reopen import audit_rows
+from publication import split_sample
 from score import score, aggregate, passed
 from audit_cases import test_cases
 
@@ -171,6 +172,10 @@ def metrics(m, gold, series):
                 else:
                     measurement = dict(accepted=[])
                 if r and n < 2:
+                    split_sample_pages = k == "sample" and engine == "docling"
+                    if split_sample_pages:
+                        r = split_sample(doc, obj)
+                        validate(doc, r)
                     key = name(r)
                     check(key not in catalog, "duplicate key")
                     catalog[key] = dict(
@@ -181,6 +186,8 @@ def metrics(m, gold, series):
                         sha256=digest,
                         accepted=measurement["accepted"],
                     )
+                    if split_sample_pages:
+                        catalog[key]["projection"] = "docling-charspan/1"
                     for t, y in measurement["accepted"]:
                         rows04.append(
                             dict(

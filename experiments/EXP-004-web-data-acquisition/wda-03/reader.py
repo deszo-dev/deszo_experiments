@@ -158,7 +158,13 @@ def fetch(key, revoked=()):
     path = (ROOT / entry["file"]).resolve()
     check(path.is_relative_to(ROOT / "results"), "invalid_result")
     check(sha(path.read_bytes()) == entry["sha256"], "result_hash")
-    r = load(path)[entry["index"]][1]["record"]
+    result = load(path)[entry["index"]][1]
+    r = result["record"]
+    if entry.get("projection") == "docling-charspan/1":
+        from publication import split_sample
+
+        validate(m, r)
+        r = split_sample(m, result)
     check(name(r) == key, "reference")
     validate(m, r)
     return r, entry

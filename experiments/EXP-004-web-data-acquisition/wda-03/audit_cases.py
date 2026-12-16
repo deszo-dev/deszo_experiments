@@ -71,6 +71,13 @@ def test_cases(catalog, manifest):
             ),
             "pdf_link",
         )
+    sample = get("sample", "docling")
+    check(
+        [(b["text"], b["page"]) for b in sample["blocks"][-2:]]
+        == [("Reference", 1), ("Notes: synthetic fixture, page two.", 2)],
+        "cross_page",
+    )
+    out["provenance"] = "separate_page_regions"
     old_link = keys["table", "lxml"] + "#b6"
     check(query(keys["update", "lxml"] + "#b6")["block"]["text"] == "4", "new_link")
     check(query(old_link)["block"]["text"] == "3", "prior_link")
