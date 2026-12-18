@@ -26,6 +26,13 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def input_hash(name):
+    data = (ROOT / name).read_bytes()
+    if name in ("../reports/WDA-04-plan.md", "../DOCUMENT_HANDOFF.md"):
+        data = data.replace(b"\r\n", b"\n")
+    return sha(data)
+
+
 def load(name):
     f = Path(name)
     b = f.read_bytes()

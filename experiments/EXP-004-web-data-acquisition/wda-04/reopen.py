@@ -56,9 +56,54 @@ def check_row(row, record, src, template):
     blocks = {b["id"]: b for b in src["blocks"]}
     fs = row["fields"]
     require(set(fs) == set(FIELDS), "fields")
+    rules = dict(
+        model="literal-linked-marker",
+        metric_raw="header-chain",
+        quantity=template["quantity_rule"],
+        unit="dictionary",
+        year="year-token",
+        notes="linked-notes",
+    )
+    statuses = {
+        "model": {"absent": {"missing_model"}, "ambiguous": {"missing_model"}},
+        "metric_raw": {
+            "incomplete": {"missing_header", "other_metric"},
+            "ambiguous": {"ambiguous_context"},
+        },
+        "year": {"absent": {"missing_year"}, "ambiguous": {"ambiguous_year"}},
+        "quantity": {
+            "absent": {"not_available", "dash"},
+            "ambiguous": {"range"},
+            "empty": {"empty"},
+            "unreadable": {"unreadable"},
+            "error": {"selector_mismatch"},
+        },
+        "unit": {
+            "absent": {"missing_unit"},
+            "ambiguous": {"ambiguous_context"},
+            "unreadable": {"unknown_unit"},
+        },
+        "notes": {
+            "absent": {"no_note"},
+            "incomplete": {"missing_note"},
+            "not_requested": {"not_requested"},
+        },
+    }
     all_links = defaultdict(list)
     for role in FIELDS:
         f = fs[role]
+        require(f["rule"] == rules[role], "rule")
+        if f["status"] == "value":
+            require(f["reason"] is None and f["value"] is not None, role + "_status")
+        else:
+            require(
+                f["reason"] in statuses[role].get(f["status"], ()), role + "_status"
+            )
+            require(
+                f["value"]
+                == ([] if role == "notes" and f["reason"] == "no_note" else None),
+                role + "_refusal",
+            )
         require(f["level"] == src["level"], "level")
         for ev in f["evidence"]:
             b = check_evidence(ev, record, blocks)
@@ -144,6 +189,18 @@ def check_row(row, record, src, template):
         require(
             q["value"] is None and q["status"] in ("empty", "error"), "empty_quantity"
         )
+    elif q["status"] != "error":
+        s = undecorated(number).strip()
+        why = "unreadable"
+        if not s:
+            why = "empty"
+        elif s in ("-", "–", "—", "−"):
+            why = "dash"
+        elif s.casefold() in {"н/д", "н.д.", "нет данных"}:
+            why = "not_available"
+        elif re.fullmatch(r"\d+\s*[–—-]\s*\d+", s):
+            why = "range"
+        require(q["reason"] == why, "quantity_refusal")
 
     for role in ("year", "unit"):
         refs = all_links[role]
@@ -195,11 +252,22 @@ def check_row(row, record, src, template):
     notes = fs["notes"]
     if "notes" not in template["required_fields"]:
         require(
-            notes["status"] == "not_requested" and not notes["evidence"], "note_request"
+            notes["status"] == "not_requested"
+            and not notes["evidence"]
+            and notes["raw"] is None,
+            "note_request",
         )
-    elif notes["status"] != "incomplete":
+    elif any(
+        b.get("note_error")
+        for b in [number, *all_links["model"], *all_links["year"], *all_links["unit"]]
+    ):
         require(
-            notes["raw"] == notes["value"] == [blocks[i]["text"] for i in expected],
+            notes["status"] == "incomplete" and notes["raw"] is None, "note_missing"
+        )
+    else:
+        require(
+            notes["status"] == ("value" if expected else "absent")
+            and notes["raw"] == notes["value"] == [blocks[i]["text"] for i in expected],
             "note_value",
         )
     if row["decision"] != "abstain":
@@ -221,7 +289,13 @@ def check_row(row, record, src, template):
                 "unconfirmed",
             )
     else:
-        require(row["reason"], "refusal")
+        causes = {f["reason"] for f in fs.values()} - {None, "no_note", "not_requested"}
+        require(
+            row["reason"] in causes
+            or src["incomplete"]
+            and row["reason"] == "incomplete_context",
+            "refusal",
+        )
     return sum(len(f["evidence"]) for f in fs.values())
 
 

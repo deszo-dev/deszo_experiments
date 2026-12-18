@@ -84,6 +84,19 @@ def validate(packet, revoked=()):
         a, z = b["range"]
         require(0 <= a <= z <= len(blob) and blob[a:z].decode() == b["text"], "range")
     seen = set()
+    expected_rows = {}
+    printed = []
+    for b in blocks:
+        if "pos" in b and "path" in b:
+            printed.append(
+                {key: b[key] for key in ("path", "pos", "span", "text", "kind")}
+            )
+        if b["kind"] == "cell":
+            t, r, _ = b["pos"]
+            for offset in range(b["span"][0]):
+                context = expected_rows.setdefault(f"{t}-{r + offset}", set())
+                context.update([b["id"], *b["headers"], *b["notes"]])
+    proof_hash = sha(dump(printed))
     for row in packet["rows"]:
         require(
             not {"accepted", "gold", "split", "oracle_verified", "correct"}
@@ -96,13 +109,19 @@ def validate(packet, revoked=()):
         seen.add(fragment)
         t, n = map(int, fragment.split("-"))
         require(row["level"] in LEVELS, "level")
+        proof = row["source_check"]
+        require(proof["hash"] is True, "source_hash")
+        require(
+            [b["id"] for b in row["blocks"]]
+            == [b["id"] for b in blocks if b["id"] in expected_rows.get(fragment, ())],
+            "candidate_context",
+        )
         if row["level"] == "source_verified":
-            proof = row["source_check"]
             require(
                 orig["kind"] in ("html", "dom")
-                and proof["match"]
-                and proof["method"]
-                and proof["receipt"]
+                and proof["match"] is True
+                and proof["method"] == "html.parser/1"
+                and proof["receipt"] == proof_hash
                 and not row["incomplete"],
                 "unproven_source",
             )
@@ -111,6 +130,7 @@ def validate(packet, revoked=()):
             if b["kind"] == "cell":
                 tab, r, _ = b["pos"]
                 require(tab == t and r <= n < r + b["span"][0], "foreign_row")
+    require(seen == set(expected_rows), "candidate_set")
     return index
 
 
