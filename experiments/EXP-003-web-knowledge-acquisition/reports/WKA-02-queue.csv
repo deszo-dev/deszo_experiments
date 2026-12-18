@@ -1,0 +1,10 @@
+series,mode,families,positions,unavailable,assessor,verifier
+F,A,5,186,3,0,183
+F,C,5,186,0,0,186
+I,A,16,111,7,92,104
+I,C,12,75,0,63,75
+valid,single,8,16,0,0,16
+mutant,single,6,27,3,0,24
+shared,single,1,6,0,0,6
+combined,single,1,1,0,0,1
+conflict,single,1,1,0,0,1
