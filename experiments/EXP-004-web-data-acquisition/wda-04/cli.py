@@ -137,6 +137,11 @@ def page(req, store, state):
 
 
 if __name__ == "__main__":
+    os.environ.update(
+        LITELLM_LOCAL_MODEL_COST_MAP="True",
+        HF_HUB_OFFLINE="1",
+        CRAWL4_AI_BASE_DIRECTORY=str(ROOT / ".temp"),
+    )
     offline()
     try:
         data = sys.stdin.buffer.read(65537)

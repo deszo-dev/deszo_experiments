@@ -51,6 +51,7 @@ def validate(packet, revoked=()):
     ver = rec["version_id"]
     require(ver not in revoked and packet["rights"] == RIGHTS, "access_revoked")
     require(rec["schema"] == "document-handoff/0.1.0", "contract")
+    require(rec["source"]["rights"] == RIGHTS, "access_revoked")
     data = source(packet)
     orig = rec["original"]
     require(
