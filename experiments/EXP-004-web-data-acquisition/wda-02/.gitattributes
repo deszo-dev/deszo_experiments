@@ -1,0 +1,4 @@
+* text eol=lf
+objects/* binary
+results/objects/* binary
+v020/results/objects/* binary

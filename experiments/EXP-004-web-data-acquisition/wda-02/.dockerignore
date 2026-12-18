@@ -1,0 +1,4 @@
+*
+!requirements.lock
+!Dockerfile
+!.local/chrome.zip

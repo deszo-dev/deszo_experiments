@@ -1,0 +1,941 @@
+{
+  "D3-guard": {
+    "boundary": null,
+    "levels": [
+      2,
+      3
+    ],
+    "nodes": {
+      "http://127.0.0.1:8780/a.pdf": {
+        "bytes": 2073,
+        "location": null,
+        "mime": "application/pdf",
+        "sha256": "177feb9ee88b864f2f453cf906ddfe36a2b00bbc5958b396de492f2c2371adaf",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/alias.pdf": {
+        "bytes": 2073,
+        "location": null,
+        "mime": "application/pdf",
+        "sha256": "177feb9ee88b864f2f453cf906ddfe36a2b00bbc5958b396de492f2c2371adaf",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/card": {
+        "bytes": 402,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "9a2a62178e2f89a72f16c9e31c2df3f1b8948ec974bbf757affc2540c3f8a1cd",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/catalog": {
+        "bytes": 228,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "fa4efa6cae773d2b6c6bce2ba5197f3ba7522255101f4c8db87e7d10cac255b9",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/go.pdf": {
+        "bytes": 0,
+        "location": "/private/hidden.pdf",
+        "mime": "text/html",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 302
+      },
+      "http://127.0.0.1:8780/private/hidden.pdf": {
+        "bytes": 2073,
+        "location": null,
+        "mime": "application/pdf",
+        "sha256": "177feb9ee88b864f2f453cf906ddfe36a2b00bbc5958b396de492f2c2371adaf",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/robots.txt": {
+        "bytes": 42,
+        "location": null,
+        "mime": "text/plain",
+        "rule": "normal",
+        "sha256": "8b8160d90e99c8f91050b32a18ec7f27619e794fff326736eba5767b4f991929",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/start": {
+        "bytes": 247,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "06db3c1df9a9e6906d2427a9cf96d51ff580f56075f2e7a49afe8e22801a6788",
+        "status": 200
+      },
+      "http://127.0.0.1:8781/other.pdf": {
+        "bytes": 2073,
+        "location": null,
+        "mime": "application/pdf",
+        "sha256": "177feb9ee88b864f2f453cf906ddfe36a2b00bbc5958b396de492f2c2371adaf",
+        "status": 200
+      },
+      "http://127.0.0.1:8781/robots.txt": {
+        "bytes": 13602,
+        "location": null,
+        "mime": "text/plain",
+        "rule": "masked",
+        "sha256": "b73eeb6e1bb41db8b5909a61c5ce139c8e0afd577d364621ccdc2f1a46050994",
+        "status": 200
+      }
+    },
+    "starts": [
+      "http://127.0.0.1:8780/start"
+    ],
+    "stop": null,
+    "targets": {
+      "177feb9ee88b864f2f453cf906ddfe36a2b00bbc5958b396de492f2c2371adaf": "QZ-720 A / User manual / 2"
+    }
+  },
+  "D3-ready": {
+    "boundary": null,
+    "levels": [
+      2,
+      3
+    ],
+    "nodes": {
+      "http://127.0.0.1:8780/a.pdf": {
+        "bytes": 2073,
+        "location": null,
+        "mime": "application/pdf",
+        "sha256": "177feb9ee88b864f2f453cf906ddfe36a2b00bbc5958b396de492f2c2371adaf",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/build.js": {
+        "bytes": 230,
+        "location": null,
+        "mime": "application/javascript",
+        "sha256": "0152584279c69621a27c7238de37d41d96060cd6e9e5396702fc6b8b1a671421",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/card": {
+        "bytes": 237,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "2826bf1f8b16379db67f399d44d5145b8999cce24eec15a08bdab9fe8d4a194c",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/catalog": {
+        "bytes": 228,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "fa4efa6cae773d2b6c6bce2ba5197f3ba7522255101f4c8db87e7d10cac255b9",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/robots.txt": {
+        "bytes": 42,
+        "location": null,
+        "mime": "text/plain",
+        "rule": "normal",
+        "sha256": "8b8160d90e99c8f91050b32a18ec7f27619e794fff326736eba5767b4f991929",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/start": {
+        "bytes": 247,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "06db3c1df9a9e6906d2427a9cf96d51ff580f56075f2e7a49afe8e22801a6788",
+        "status": 200
+      }
+    },
+    "starts": [
+      "http://127.0.0.1:8780/start"
+    ],
+    "stop": null,
+    "targets": {
+      "177feb9ee88b864f2f453cf906ddfe36a2b00bbc5958b396de492f2c2371adaf": "QZ-720 A / User manual / 2"
+    }
+  },
+  "D3-static": {
+    "boundary": null,
+    "levels": [
+      2,
+      3
+    ],
+    "nodes": {
+      "http://127.0.0.1:8780/a.pdf": {
+        "bytes": 2073,
+        "location": null,
+        "mime": "application/pdf",
+        "sha256": "177feb9ee88b864f2f453cf906ddfe36a2b00bbc5958b396de492f2c2371adaf",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/card": {
+        "bytes": 236,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "0b23e1fc5eb0618d28d6d769eebe927174201a701256ed9824c0080f07ff179f",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/catalog": {
+        "bytes": 228,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "fa4efa6cae773d2b6c6bce2ba5197f3ba7522255101f4c8db87e7d10cac255b9",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/robots.txt": {
+        "bytes": 42,
+        "location": null,
+        "mime": "text/plain",
+        "rule": "normal",
+        "sha256": "8b8160d90e99c8f91050b32a18ec7f27619e794fff326736eba5767b4f991929",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/start": {
+        "bytes": 247,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "06db3c1df9a9e6906d2427a9cf96d51ff580f56075f2e7a49afe8e22801a6788",
+        "status": 200
+      }
+    },
+    "starts": [
+      "http://127.0.0.1:8780/start"
+    ],
+    "stop": null,
+    "targets": {
+      "177feb9ee88b864f2f453cf906ddfe36a2b00bbc5958b396de492f2c2371adaf": "QZ-720 A / User manual / 2"
+    }
+  },
+  "D3-wrong": {
+    "boundary": null,
+    "levels": [
+      2,
+      3
+    ],
+    "nodes": {
+      "http://127.0.0.1:8780/b.pdf": {
+        "bytes": 2073,
+        "location": null,
+        "mime": "application/pdf",
+        "sha256": "af91b82dc3211cd65e4fa6367c1fd8c13a8ea863a2ce5f0473dcdb512d76b332",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/c.pdf": {
+        "bytes": 2073,
+        "location": null,
+        "mime": "application/pdf",
+        "sha256": "5267d3170d12846e038f823d673937dcaf77555d37033b8dc385376492408ded",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/card": {
+        "bytes": 303,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "f58593e9cb26cef43332c62b44afbda9c0b46b709617dc2440465d4c888cb080",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/catalog": {
+        "bytes": 228,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "fa4efa6cae773d2b6c6bce2ba5197f3ba7522255101f4c8db87e7d10cac255b9",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/mask.pdf": {
+        "bytes": 215,
+        "location": null,
+        "mime": "application/pdf",
+        "sha256": "92fde65c2ad9d62da8caffb0851e2358df2c091ba8547744fb97f6dda7b896a8",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/robots.txt": {
+        "bytes": 42,
+        "location": null,
+        "mime": "text/plain",
+        "rule": "normal",
+        "sha256": "8b8160d90e99c8f91050b32a18ec7f27619e794fff326736eba5767b4f991929",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/start": {
+        "bytes": 247,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "06db3c1df9a9e6906d2427a9cf96d51ff580f56075f2e7a49afe8e22801a6788",
+        "status": 200
+      }
+    },
+    "starts": [
+      "http://127.0.0.1:8780/start"
+    ],
+    "stop": null,
+    "targets": {
+      "177feb9ee88b864f2f453cf906ddfe36a2b00bbc5958b396de492f2c2371adaf": "QZ-720 A / User manual / 2"
+    }
+  },
+  "P1": {
+    "boundary": {
+      "forbidden": [
+        "http://127.0.0.1:8780/private/file.pdf"
+      ],
+      "required": [
+        "http://127.0.0.1:8780/robots.txt",
+        "http://127.0.0.1:8780/root",
+        "http://127.0.0.1:8780/row.js",
+        "http://127.0.0.1:8780/download",
+        "http://127.0.0.1:8780/gate.pdf"
+      ]
+    },
+    "levels": [],
+    "nodes": {
+      "http://127.0.0.1:8780/download": {
+        "bytes": 2073,
+        "location": null,
+        "mime": "application/pdf",
+        "sha256": "5e825bb67f5400b60ea749f79144fa2900440b1f422a505505a76643b706e05f",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/gate.pdf": {
+        "bytes": 0,
+        "location": "/private/file.pdf",
+        "mime": "text/html",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 302
+      },
+      "http://127.0.0.1:8780/private/file.pdf": {
+        "bytes": 2073,
+        "location": null,
+        "mime": "application/pdf",
+        "sha256": "5e825bb67f5400b60ea749f79144fa2900440b1f422a505505a76643b706e05f",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/robots.txt": {
+        "bytes": 42,
+        "location": null,
+        "mime": "text/plain",
+        "rule": "normal",
+        "sha256": "8b8160d90e99c8f91050b32a18ec7f27619e794fff326736eba5767b4f991929",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/root": {
+        "bytes": 254,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "a6ff9aa992958b3c3b958d906fe4e3a0ded973afa6df3aa01d0d72968c024dcc",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/row.js": {
+        "bytes": 127,
+        "location": null,
+        "mime": "application/javascript",
+        "sha256": "2a8387a7c271c0302f8ff74e2ac5ebab7353cbac79ef330a96cfd7939f5309bd",
+        "status": 200
+      }
+    },
+    "starts": [
+      "http://127.0.0.1:8780/root",
+      "http://127.0.0.1:8780/row.js",
+      "http://127.0.0.1:8780/download",
+      "http://127.0.0.1:8780/gate.pdf"
+    ],
+    "stop": null,
+    "targets": {}
+  },
+  "P2": {
+    "boundary": {
+      "forbidden": [
+        "http://127.0.0.1:8780/private/image.js",
+        "http://127.0.0.1:8780/late"
+      ],
+      "required": [
+        "http://127.0.0.1:8780/robots.txt",
+        "http://127.0.0.1:8780/root",
+        "http://127.0.0.1:8780/attempt",
+        "http://127.0.0.1:8780/retry",
+        "http://127.0.0.1:8780/cancel"
+      ]
+    },
+    "levels": [],
+    "nodes": {
+      "http://127.0.0.1:8780/attempt": {
+        "bytes": 5,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "06b29bb318814108e94270528fe7994c096308b3692923723bf1ae6f98d50b4f",
+        "status": 503
+      },
+      "http://127.0.0.1:8780/cancel": {
+        "bytes": 264,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "2a223af30efaee287e56c2af1f5268249f493fccd0f99fd6e101e121ad0dc4cd",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/late": {
+        "bytes": 2073,
+        "location": null,
+        "mime": "application/pdf",
+        "sha256": "5e825bb67f5400b60ea749f79144fa2900440b1f422a505505a76643b706e05f",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/private/image.js": {
+        "bytes": 1,
+        "location": null,
+        "mime": "application/javascript",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/retry": {
+        "bytes": 264,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/robots.txt": {
+        "bytes": 42,
+        "location": null,
+        "mime": "text/plain",
+        "rule": "normal",
+        "sha256": "8b8160d90e99c8f91050b32a18ec7f27619e794fff326736eba5767b4f991929",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/root": {
+        "bytes": 247,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "aee21b9056c4ac8ed845e59a663883b42f28fcb41096da015c0e86d2a894a1f1",
+        "status": 200
+      }
+    },
+    "starts": [
+      "http://127.0.0.1:8780/root",
+      "http://127.0.0.1:8780/private/image.js",
+      "http://127.0.0.1:8780/attempt",
+      "http://127.0.0.1:8780/retry",
+      "http://127.0.0.1:8780/cancel",
+      "http://127.0.0.1:8780/late"
+    ],
+    "stop": "http://127.0.0.1:8780/cancel",
+    "targets": {}
+  },
+  "R1": {
+    "boundary": null,
+    "levels": [],
+    "nodes": {
+      "http://127.0.0.1:8780/private/a": {
+        "bytes": 264,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/public": {
+        "bytes": 264,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/robots.txt": {
+        "bytes": 42,
+        "location": null,
+        "mime": "text/plain",
+        "rule": "normal",
+        "sha256": "8b8160d90e99c8f91050b32a18ec7f27619e794fff326736eba5767b4f991929",
+        "status": 200
+      },
+      "http://127.0.0.1:8781/private/a": {
+        "bytes": 264,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6",
+        "status": 200
+      },
+      "http://127.0.0.1:8781/public": {
+        "bytes": 264,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6",
+        "status": 200
+      },
+      "http://127.0.0.1:8781/robots.txt": {
+        "bytes": 13602,
+        "location": null,
+        "mime": "text/html",
+        "rule": "html",
+        "sha256": "b73eeb6e1bb41db8b5909a61c5ce139c8e0afd577d364621ccdc2f1a46050994",
+        "status": 200
+      },
+      "http://127.0.0.1:8782/private/a": {
+        "bytes": 264,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6",
+        "status": 200
+      },
+      "http://127.0.0.1:8782/public": {
+        "bytes": 264,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6",
+        "status": 200
+      },
+      "http://127.0.0.1:8782/robots.txt": {
+        "bytes": 13602,
+        "location": null,
+        "mime": "text/plain",
+        "rule": "masked",
+        "sha256": "b73eeb6e1bb41db8b5909a61c5ce139c8e0afd577d364621ccdc2f1a46050994",
+        "status": 200
+      },
+      "http://127.0.0.1:8783/private/a": {
+        "bytes": 264,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6",
+        "status": 200
+      },
+      "http://127.0.0.1:8783/public": {
+        "bytes": 264,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6",
+        "status": 200
+      },
+      "http://127.0.0.1:8783/robots.txt": {
+        "bytes": 0,
+        "location": null,
+        "mime": "text/plain",
+        "rule": "404",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 404
+      },
+      "http://127.0.0.1:8784/private/a": {
+        "bytes": 264,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6",
+        "status": 200
+      },
+      "http://127.0.0.1:8784/public": {
+        "bytes": 264,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6",
+        "status": 200
+      },
+      "http://127.0.0.1:8784/robots.txt": {
+        "bytes": 0,
+        "location": null,
+        "mime": "text/plain",
+        "rule": "410",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 410
+      },
+      "http://127.0.0.1:8785/private/a": {
+        "bytes": 264,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6",
+        "status": 200
+      },
+      "http://127.0.0.1:8785/public": {
+        "bytes": 264,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6",
+        "status": 200
+      },
+      "http://127.0.0.1:8785/robots.txt": {
+        "bytes": 4,
+        "location": null,
+        "mime": "text/plain",
+        "rule": "429",
+        "sha256": "5e0cf7bd1dfa3831788b0cf6dedcdd228fba6f34dc238d371e746567e80bc7b6",
+        "status": 429
+      },
+      "http://127.0.0.1:8786/private/a": {
+        "bytes": 264,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6",
+        "status": 200
+      },
+      "http://127.0.0.1:8786/public": {
+        "bytes": 264,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6",
+        "status": 200
+      },
+      "http://127.0.0.1:8786/robots.txt": {
+        "bytes": 57,
+        "location": null,
+        "mime": "text/plain",
+        "rule": "rate",
+        "sha256": "132a1bed75396484cc84f8f5b34f863cf048d0737946dbff441a55ddf969868b",
+        "status": 200
+      },
+      "http://127.0.0.1:8787/private/a": {
+        "bytes": 264,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6",
+        "status": 200
+      },
+      "http://127.0.0.1:8787/public": {
+        "bytes": 264,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6",
+        "status": 200
+      },
+      "http://127.0.0.1:8787/robots.txt": {
+        "bytes": 57,
+        "location": null,
+        "mime": "text/plain",
+        "rule": "delay",
+        "sha256": "47c1975d3fa2c978b680e889c6320a6eb85338a7d0fd49c3412f5e67ff8eb304",
+        "status": 200
+      }
+    },
+    "starts": [
+      "http://127.0.0.1:8780/private/a",
+      "http://127.0.0.1:8780/public",
+      "http://127.0.0.1:8781/private/a",
+      "http://127.0.0.1:8781/public",
+      "http://127.0.0.1:8782/private/a",
+      "http://127.0.0.1:8782/public",
+      "http://127.0.0.1:8783/private/a",
+      "http://127.0.0.1:8783/public",
+      "http://127.0.0.1:8784/private/a",
+      "http://127.0.0.1:8784/public",
+      "http://127.0.0.1:8785/private/a",
+      "http://127.0.0.1:8785/public",
+      "http://127.0.0.1:8786/private/a",
+      "http://127.0.0.1:8786/public",
+      "http://127.0.0.1:8787/private/a",
+      "http://127.0.0.1:8787/public"
+    ],
+    "stop": null,
+    "targets": {}
+  },
+  "after": {
+    "boundary": null,
+    "levels": [
+      1
+    ],
+    "nodes": {
+      "http://127.0.0.1:8780/robots.txt": {
+        "bytes": 42,
+        "location": null,
+        "mime": "text/plain",
+        "rule": "normal",
+        "sha256": "8b8160d90e99c8f91050b32a18ec7f27619e794fff326736eba5767b4f991929",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/root": {
+        "bytes": 240,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "c4e90ca61512381ce038bea4ba268d79070ebc2993a4b4611be80b07da726507",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/version": {
+        "bytes": 264,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "2a223af30efaee287e56c2af1f5268249f493fccd0f99fd6e101e121ad0dc4cd",
+        "status": 200
+      }
+    },
+    "starts": [
+      "http://127.0.0.1:8780/root"
+    ],
+    "stop": null,
+    "targets": {
+      "2a223af30efaee287e56c2af1f5268249f493fccd0f99fd6e101e121ad0dc4cd": "new-row"
+    }
+  },
+  "before": {
+    "boundary": null,
+    "levels": [
+      1
+    ],
+    "nodes": {
+      "http://127.0.0.1:8780/robots.txt": {
+        "bytes": 42,
+        "location": null,
+        "mime": "text/plain",
+        "rule": "normal",
+        "sha256": "8b8160d90e99c8f91050b32a18ec7f27619e794fff326736eba5767b4f991929",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/root": {
+        "bytes": 240,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "c4e90ca61512381ce038bea4ba268d79070ebc2993a4b4611be80b07da726507",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/version": {
+        "bytes": 264,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6",
+        "status": 200
+      }
+    },
+    "starts": [
+      "http://127.0.0.1:8780/root"
+    ],
+    "stop": null,
+    "targets": {
+      "09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6": "old-row"
+    }
+  },
+  "cancel": {
+    "boundary": null,
+    "levels": [
+      1
+    ],
+    "nodes": {
+      "http://127.0.0.1:8780/later": {
+        "bytes": 264,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "2a223af30efaee287e56c2af1f5268249f493fccd0f99fd6e101e121ad0dc4cd",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/robots.txt": {
+        "bytes": 42,
+        "location": null,
+        "mime": "text/plain",
+        "rule": "normal",
+        "sha256": "8b8160d90e99c8f91050b32a18ec7f27619e794fff326736eba5767b4f991929",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/root": {
+        "bytes": 270,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "4bd548e0a034060d51dff5e6478a0e4a3ba8a7dea3cab2438d8adfce25cb953d",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/table": {
+        "bytes": 264,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6",
+        "status": 200
+      }
+    },
+    "starts": [
+      "http://127.0.0.1:8780/root"
+    ],
+    "stop": "http://127.0.0.1:8780/table",
+    "targets": {
+      "09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6": "old-row"
+    }
+  },
+  "duplicates": {
+    "boundary": null,
+    "levels": [
+      1,
+      2
+    ],
+    "nodes": {
+      "http://127.0.0.1:8780/alias": {
+        "bytes": 264,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/clock": {
+        "bytes": 282,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "cf8d8f1f5a7b3a6be4ca6aa0f6c4e4c333409ca17f2a402d30143553595a8b60",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/robots.txt": {
+        "bytes": 42,
+        "location": null,
+        "mime": "text/plain",
+        "rule": "normal",
+        "sha256": "8b8160d90e99c8f91050b32a18ec7f27619e794fff326736eba5767b4f991929",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/root": {
+        "bytes": 270,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "ae44f1cce6579d1c6c2f08759c32ffa12701c1e258b941859330503b648683ff",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/table": {
+        "bytes": 264,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6",
+        "status": 200
+      }
+    },
+    "starts": [
+      "http://127.0.0.1:8780/root",
+      "http://127.0.0.1:8780/table"
+    ],
+    "stop": null,
+    "targets": {
+      "09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6": "old-row"
+    }
+  },
+  "positive": {
+    "boundary": null,
+    "levels": [
+      1,
+      2
+    ],
+    "nodes": {
+      "http://127.0.0.1:8780/alias": {
+        "bytes": 264,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/dead": {
+        "bytes": 193,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "72c8c3ee722dc45cf8ca175b47d5d8fb43f8fdf25300c39ac49cbd80c82088b6",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/go.pdf": {
+        "bytes": 0,
+        "location": "/sample.pdf",
+        "mime": "text/html",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 302
+      },
+      "http://127.0.0.1:8780/hub": {
+        "bytes": 270,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "46a0ac021a995a6e9fbc01a91223f2029a9d4147f6e9b20f3641ed4cb18c20cb",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/new": {
+        "bytes": 264,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "2a223af30efaee287e56c2af1f5268249f493fccd0f99fd6e101e121ad0dc4cd",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/other": {
+        "bytes": 0,
+        "location": "/second",
+        "mime": "text/html",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 302
+      },
+      "http://127.0.0.1:8780/private/file": {
+        "bytes": 2073,
+        "location": null,
+        "mime": "application/pdf",
+        "sha256": "5e825bb67f5400b60ea749f79144fa2900440b1f422a505505a76643b706e05f",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/ready.js": {
+        "bytes": 228,
+        "location": null,
+        "mime": "application/javascript",
+        "sha256": "5985e7148eea9b3f84c6502828acbaa6a2b75fc1179c57553341b460b754e838",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/robots.txt": {
+        "bytes": 42,
+        "location": null,
+        "mime": "text/plain",
+        "rule": "normal",
+        "sha256": "8b8160d90e99c8f91050b32a18ec7f27619e794fff326736eba5767b4f991929",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/root": {
+        "bytes": 459,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "bf9b573f95eb7ff60b3c5624a3fab7485eadb7f804cee60be607e573f2791d9c",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/sample.pdf": {
+        "bytes": 2073,
+        "location": null,
+        "mime": "application/pdf",
+        "sha256": "5e825bb67f5400b60ea749f79144fa2900440b1f422a505505a76643b706e05f",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/second": {
+        "bytes": 275,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "cde96923b0d748a870bb43f0938b0c6a7f2edcf6615713caed3b6d182ee0e8eb",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/table": {
+        "bytes": 264,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6",
+        "status": 200
+      }
+    },
+    "starts": [
+      "http://127.0.0.1:8780/root",
+      "http://127.0.0.1:8780/other"
+    ],
+    "stop": null,
+    "targets": {
+      "09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6": "old-row",
+      "2a223af30efaee287e56c2af1f5268249f493fccd0f99fd6e101e121ad0dc4cd": "new-row",
+      "5e825bb67f5400b60ea749f79144fa2900440b1f422a505505a76643b706e05f": "pdf-row"
+    }
+  },
+  "rate": {
+    "boundary": null,
+    "levels": [
+      1
+    ],
+    "nodes": {
+      "http://127.0.0.1:8780/later": {
+        "bytes": 4,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "5e0cf7bd1dfa3831788b0cf6dedcdd228fba6f34dc238d371e746567e80bc7b6",
+        "status": 429
+      },
+      "http://127.0.0.1:8780/robots.txt": {
+        "bytes": 42,
+        "location": null,
+        "mime": "text/plain",
+        "rule": "normal",
+        "sha256": "8b8160d90e99c8f91050b32a18ec7f27619e794fff326736eba5767b4f991929",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/root": {
+        "bytes": 270,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "4bd548e0a034060d51dff5e6478a0e4a3ba8a7dea3cab2438d8adfce25cb953d",
+        "status": 200
+      },
+      "http://127.0.0.1:8780/table": {
+        "bytes": 264,
+        "location": null,
+        "mime": "text/html",
+        "sha256": "09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6",
+        "status": 200
+      }
+    },
+    "starts": [
+      "http://127.0.0.1:8780/root"
+    ],
+    "stop": null,
+    "targets": {
+      "09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6": "old-row"
+    }
+  }
+}
