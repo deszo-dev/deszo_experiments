@@ -26,14 +26,18 @@
       "mixed": 84
     },
     "negatives": {
-      "html": 82,
-      "digital": 82,
-      "scan": 72,
-      "mixed": 72
+      "html": 84,
+      "digital": 84,
+      "scan": 74,
+      "mixed": 74
     },
     "visual_check_by_curator": {
       "digital_pages": 21,
       "bitmap_checks": 26
+    },
+    "years_per_format": {
+      "2024": 52,
+      "2023": 32
     }
   }
 }
