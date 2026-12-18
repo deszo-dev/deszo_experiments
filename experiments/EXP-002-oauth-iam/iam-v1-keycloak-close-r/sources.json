@@ -1,0 +1,196 @@
+{
+  "upstream_commit": "877a59c2b810b774b743818e805d132983803b0c",
+  "review": "local read-only Git mirror, SHA-256 of Git blob content",
+  "files": {
+    "ClientIdAndSecretAuthenticator.java": {
+      "path": "services/src/main/java/org/keycloak/authentication/authenticators/client/ClientIdAndSecretAuthenticator.java",
+      "lines": [
+        135,
+        255
+      ],
+      "blob": "e1222f078a24dbaf27fd1d1bff391e6655366b12",
+      "sha256": "dfa5aa83ce179ff409022b92da4095cceef59065180923a176f2ead284ffe5f7",
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/authentication/authenticators/client/ClientIdAndSecretAuthenticator.java#L135-L255"
+    },
+    "DefaultClientRegistrationPolicies.java": {
+      "path": "services/src/main/java/org/keycloak/services/clientregistration/policy/DefaultClientRegistrationPolicies.java",
+      "lines": [
+        68,
+        127
+      ],
+      "blob": "86744db0c17f6edf04ca26ad64eaaef5702e197d",
+      "sha256": "b76ff4aca652b76f757e199481b6fa17ba02ffb90fa250a89188e4616ef3d0d3",
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/services/clientregistration/policy/DefaultClientRegistrationPolicies.java#L68-L127"
+    },
+    "TrustedHostClientRegistrationPolicy.java": {
+      "path": "services/src/main/java/org/keycloak/services/clientregistration/policy/impl/TrustedHostClientRegistrationPolicy.java",
+      "lines": [
+        51,
+        154
+      ],
+      "blob": "c8adee33e0e65c8563c68417d4fb8200611570c7",
+      "sha256": "54c2709e3bf9229ee8a3486982ed43018760ad718c5c5eeddbe1070253b3ee9a",
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/services/clientregistration/policy/impl/TrustedHostClientRegistrationPolicy.java#L51-L154"
+    },
+    "ResourceIndicatorsPostProcessor.java": {
+      "path": "services/src/main/java/org/keycloak/protocol/oidc/resourceindicators/ResourceIndicatorsPostProcessor.java",
+      "lines": [
+        21,
+        75
+      ],
+      "blob": "bbb882e36354cf54bd1151e4cd92053bfadb2696",
+      "sha256": "743ddc9ce3145fbc3dbd40b380e1bcdfad4d7449d4fb43940c01a19570124703",
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/resourceindicators/ResourceIndicatorsPostProcessor.java#L21-L75"
+    },
+    "HttpAccessLogOptions.java": {
+      "path": "quarkus/config-api/src/main/java/org/keycloak/config/HttpAccessLogOptions.java",
+      "lines": [
+        6,
+        25
+      ],
+      "blob": "6a281cedc88277153239b6f563794f4a5d47194e",
+      "sha256": "c91f850fc5715672adb9194ce70168b8d57221ffe20ad340d6adcaa812ef25e7",
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/quarkus/config-api/src/main/java/org/keycloak/config/HttpAccessLogOptions.java#L6-L25"
+    },
+    "DefaultTokenManager.java": {
+      "path": "services/src/main/java/org/keycloak/jose/jws/DefaultTokenManager.java",
+      "lines": [
+        181,
+        218
+      ],
+      "blob": "37d06e83596b7dc021bda16c17a9fcdca7ef55ee",
+      "sha256": "dea84d59a2db0a35c83e631f0e325eb3d8b38b9cbb57e150a8d03822a92cf8e9",
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/jose/jws/DefaultTokenManager.java#L181-L218"
+    },
+    "RefreshToken.java": {
+      "path": "core/src/main/java/org/keycloak/representations/RefreshToken.java",
+      "lines": [
+        33,
+        75
+      ],
+      "blob": "750828645d57485aafc810d0241bd0b87ccc1f84",
+      "sha256": "e29414d323558224f3494f715b91cb0fa2473e6b0bd6177f1442b4c2111e1604",
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/core/src/main/java/org/keycloak/representations/RefreshToken.java#L33-L75"
+    },
+    "InfinispanUserSessionProviderFactory.java": {
+      "path": "model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/InfinispanUserSessionProviderFactory.java",
+      "lines": [
+        118,
+        170
+      ],
+      "blob": "5f426e593e8bef670a8a9c8739fa846fd8c91998",
+      "sha256": "c3eb98f9892c1a3f1fb3e1cbfe1036c7255c8078bbd4fe3e6e708fab5a489a65",
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/InfinispanUserSessionProviderFactory.java#L118-L170"
+    },
+    "PersistentUserSessionProvider.java": {
+      "path": "model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/PersistentUserSessionProvider.java",
+      "lines": [
+        225,
+        364
+      ],
+      "blob": "06923db2703acad80ec3457251e0057b9f5bd417",
+      "sha256": "4b7227d33ac632e5e2b0dd8a42eb3461ffef62b5b5513d35a4981f96be92b485",
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/PersistentUserSessionProvider.java#L225-L364"
+    },
+    "ExpirationTaskFactory.java": {
+      "path": "model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/expiration/ExpirationTaskFactory.java",
+      "lines": [
+        48,
+        101
+      ],
+      "blob": "bcba7f51ae60c67ff920e2654762cb407498c026",
+      "sha256": "5efc4ee1a0228ac61196b25b3f364a54ba2a57658e79398b3b93f19c3d5b392b",
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/expiration/ExpirationTaskFactory.java#L48-L101"
+    },
+    "AuthenticationManager.java": {
+      "path": "services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java",
+      "lines": [
+        209,
+        254
+      ],
+      "blob": "d21d81ae3f70388bc8fd3a7f35e9fb5febaa3c8b",
+      "sha256": "f406fcb546d247566fa28928e0e3760ede36a8bea54b13073d60fdf039d378e7",
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L209-L254"
+    },
+    "TokenManager.java": {
+      "path": "services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java",
+      "lines": [
+        191,
+        258
+      ],
+      "blob": "7119d4b3ca3d2c6d1f6c8f951d3d045577c33329",
+      "sha256": "7ec8b4c1c67f0e7c26acaa2bfc316ae8b69331ed8547a521b5a6fac7fe039c13",
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java#L191-L258"
+    },
+    "SessionExpirationUtils.java": {
+      "path": "server-spi-private/src/main/java/org/keycloak/models/utils/SessionExpirationUtils.java",
+      "lines": [
+        97,
+        154
+      ],
+      "blob": "9e063b48966341c037b5687bc49dcbf33c0ea2e9",
+      "sha256": "f6851b4699f3ad13fe1185db15f90ceb90148305eb40e5224823378b443787ab",
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/server-spi-private/src/main/java/org/keycloak/models/utils/SessionExpirationUtils.java#L97-L154"
+    },
+    "DefaultRefreshTokenProvider.java": {
+      "path": "services/src/main/java/org/keycloak/protocol/oidc/refresh/DefaultRefreshTokenProvider.java",
+      "lines": [
+        49,
+        172
+      ],
+      "blob": "63c9eeb0f669b82b66abba23256dbed4e38eedad",
+      "sha256": "5295b437586412c0f0287d9a1e229029e9bfa1c9052983766a2e0a850c9182de",
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/services/src/main/java/org/keycloak/protocol/oidc/refresh/DefaultRefreshTokenProvider.java#L49-L172"
+    },
+    "BaseExpirationTask.java": {
+      "path": "model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/expiration/BaseExpirationTask.java",
+      "lines": [
+        70,
+        124
+      ],
+      "blob": "693f617e762cc709a76dfa29e6f478f2889349a5",
+      "sha256": "4b0872d3372c5cb945b2522db1adb2f77add6c168eabe4efbb115787581a8f41",
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/expiration/BaseExpirationTask.java#L70-L124"
+    },
+    "JpaUserSessionPersisterProvider.java": {
+      "path": "model/jpa/src/main/java/org/keycloak/models/jpa/session/JpaUserSessionPersisterProvider.java",
+      "lines": [
+        273,
+        302
+      ],
+      "blob": "6b886b3b74b790b43cd02b74396213a6dceb795a",
+      "sha256": "4219b6b2227ab1894344daeed2efabd28447fe5b5d22ee0a66f354214f8e1161",
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/model/jpa/src/main/java/org/keycloak/models/jpa/session/JpaUserSessionPersisterProvider.java#L273-L302"
+    },
+    "UserSessionExpirationLogic.java": {
+      "path": "model/jpa/src/main/java/org/keycloak/models/jpa/session/UserSessionExpirationLogic.java",
+      "lines": [
+        115,
+        299
+      ],
+      "blob": "ac1fc59521b61b39d91f20eb172deff406bbe36b",
+      "sha256": "2bd5dd9693174c843bef45fa373366913d12fbfebbfc6b2fb1144fa3320bcab7",
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/model/jpa/src/main/java/org/keycloak/models/jpa/session/UserSessionExpirationLogic.java#L115-L299"
+    },
+    "SessionTimeoutHelper.java": {
+      "path": "server-spi-private/src/main/java/org/keycloak/models/utils/SessionTimeoutHelper.java",
+      "lines": [
+        25,
+        54
+      ],
+      "blob": "ccf46f6e4c4d42263998a413381c25f2afb36a68",
+      "sha256": "b484214655c17b92488482da9f8e763af3221f3525dbd1e7b0b144b955e234cc",
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/server-spi-private/src/main/java/org/keycloak/models/utils/SessionTimeoutHelper.java#L25-L54"
+    },
+    "PersistentUserSessionEntity.java": {
+      "path": "model/jpa/src/main/java/org/keycloak/models/jpa/session/PersistentUserSessionEntity.java",
+      "lines": [
+        85,
+        104
+      ],
+      "blob": "d92eae0803d9e78c64017adda37f5ec3b414cf06",
+      "sha256": "a60e06d8af93796b6fc5475aa3e8926f748eb00a540c90d93bb0ce6792077d78",
+      "url": "https://github.com/keycloak/keycloak/blob/877a59c2b810b774b743818e805d132983803b0c/model/jpa/src/main/java/org/keycloak/models/jpa/session/PersistentUserSessionEntity.java#L85-L104"
+    }
+  }
+}

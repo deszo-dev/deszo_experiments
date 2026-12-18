@@ -1,0 +1,188 @@
+{
+  "stage": "IAM-V1-KEYCLOAK-CLOSE-R",
+  "block": "CONFIRM",
+  "run_id": "iamv1qr-a-ea58d0c81e",
+  "arm": "CR-OPS",
+  "version": "26.8.3",
+  "limits": {
+    "vcpu": 4,
+    "ram_mib": 4096,
+    "disk_gib": 20,
+    "host_free_min_gib": 16,
+    "max_runtime_s": 1200,
+    "container_caps": {
+      "app": [
+        1.2,
+        1088
+      ],
+      "up": [
+        1.05,
+        960
+      ],
+      "db": [
+        0.5,
+        288
+      ],
+      "gateway": [
+        0.25,
+        96
+      ]
+    },
+    "logs": "local 2 x 1 MiB per service",
+    "pull": "never",
+    "bind": "127.0.0.1",
+    "ports": [
+      443,
+      8765,
+      8766,
+      19443,
+      19444
+    ],
+    "tls": "ephemeral CA for HTTP clients and AS trust, per-run browser SPKI pin",
+    "clock_skew_allowance_s": 0,
+    "host_runtime_reserve_gib": 12,
+    "guest_free_min_gib": 24,
+    "vhdx_growth_max_gib": 2,
+    "host_job_cpu": 1,
+    "host_job_mib": 1664
+  },
+  "python": "3.11.0",
+  "start": "2026-12-18T11:30:58+00:00",
+  "state": "EXECUTED",
+  "cleanup": "owned ephemeral resources and temp files removed",
+  "code_commit": "1c745457d9d02f8ce197bd6b01a099a39845e55d",
+  "freeze": {
+    "iam-v1-keycloak-close-r/run.py": "b50739506a8d85e08667c1edf3527a443f29f7f6c562f15989ab02cdcabe556c",
+    "iam-v1-keycloak-close-r/budget.py": "92243e229d2dfa5a3aae90263954d5c38c81de449f6e7960c548ea15dc8cd694",
+    "iam-v1-keycloak-close-r/SCOPE.json": "4b9006d79435b7f7d3c56686c5446bc37bf30f2f448e99f3788a6a7a96c17e68",
+    "iam-v1-keycloak-close-r/SERIES.md": "ed35907a662dd8e423e5b3aff938c187db32dcf515101beafcaf14c6e5339b64",
+    "iam-v1-keycloak-close-r/REPLAY.md": "c3e61d7bc648429a8ed08dd8346b35a0532df94181d70efe721cac61b1f16a60",
+    "iam-v1-keycloak-close-r/CONFIRM.md": "219b38a2e4876029d0d763a0d7ef76e19de74a22392bdcc367bff54ac225044f",
+    "iam-v1-keycloak-close-r/operators.py": "c8fc8a8eafa49d96365b8f3a40f59fc5d27188c7408efd62711264d432d15847",
+    "iam-v1-keycloak-close-r/matrix.py": "cfb0286754a8a0f2489acabcc7b2ae53e24deb7273556f3e7562e4657550c711",
+    "iam-v1-keycloak-close-r/main_checks.py": "fdc0528d52360d86e5e118ce737f213a7efc6c9136fca082a455e486f2940be3",
+    "iam-v1-keycloak-close-r/MAIN.md": "f06ac3066bc7d8ea767abee704c24a7da9fa3bc7c09af338414671eba0b48a41",
+    "iam-v1-keycloak-close-r/duration.py": "10ac488edf4a20c7928ff5235dabf94d45727401f608e31ba985da012bf687c2",
+    "reports/IAM-V1-KEYCLOAK-CLOSE-R-plan.md": "540519ea96416533c1317bb1278eba05a9ee1f13b542786347031b5e98a22bed",
+    "iam-v1-qualification-r/qualify.py": "00d560a830126155cf500b716a0a7df6ad81278f4294d9ac3e9efcc1af8bfcbd",
+    "iam-v1-qualification-r/keycloak_checks.py": "92637026c36a91bc253df207fe720d0afb1d5268d4970cb084ab1a8d12e71713",
+    "iam-v1-qualification-r/arms/A1-ON.json": "764a4dd0e82934594e0904b4e3c7ff27b451558afa98f064e80d3043d9be5156",
+    "iam-v1-qualification-r/sources.json": "2300209cf88f1c425ee4c11c4a75a32fddf831b86bdafefef1fc397c375d195e",
+    "iam-v1-qualification-r/images.json": "39c23a1c568651c4dc1074d67cecde2146ea5ec2ba91a8df81ef3406daf25fa5",
+    "iam-v1-keycloak-close/capacity.py": "7658089218e96aa13f54ad9e6f204c825dfac84f4e45428f067cc64e0323af9b",
+    "iam-v1-keycloak-close/bootstrap.py": "b08f43d45c8687cf1b878fe4416d4109a13d758a7fd250ad460fc92f44db071e",
+    "iam-v1-keycloak-close/short.py": "b55fe11ddd46fd877a11f04ef88e8f5017da4327e614b83a3d8ffc464e573922",
+    "iam-v1-keycloak-close/assurance.py": "e39fc61f5d089519ff133dbc619f605e90ad894e72140d025eef9784bf169048"
+  },
+  "host": {
+    "context": "desktop-linux",
+    "engine": "29.9.3",
+    "platform": "linux/amd64",
+    "cpu": 8,
+    "ram": 8221061120,
+    "host": "Windows Docker Desktop WSL2",
+    "host_free": 41254760448,
+    "vhdx_length": 144082731008,
+    "compose": "5.7.0",
+    "cached_images_verified": true,
+    "engine_fingerprint": "68a397db041cf7a4",
+    "guest_free_kib": 890954780
+  },
+  "supplement": {
+    "import_roles": {
+      "users": [
+        "manage-users"
+      ],
+      "config": [
+        "manage-clients"
+      ],
+      "realm": [
+        "manage-realm"
+      ],
+      "inspect": [
+        "view-realm",
+        "view-users",
+        "query-users",
+        "view-clients",
+        "view-events"
+      ],
+      "empty": []
+    },
+    "existing_operator_unchanged": true,
+    "business_clients_unchanged": true,
+    "extra_public": [
+      "ordinary_admin_audience",
+      "unlisted_read_control"
+    ],
+    "base": "A1-ON",
+    "feature_args": [
+      "--features=resource-indicators"
+    ],
+    "access_diagnostics": "admin only, request tag, method, status, path",
+    "extra_upstream": "foreign as in SHORT"
+  },
+  "role": "author confirmation, same CR-OPS import as MAIN",
+  "images": {
+    "up": "quay.io/keycloak/keycloak@sha256:95de2c5998d1992acdaea863aa4c71054cce7ee2e07db80936c8785564308c4e",
+    "db": "docker.io/library/postgres@sha256:d680ba94a0b8e53652a59432dd9af9a84cf5029b4c8501f509bcd1e8f4587f6c",
+    "app": "quay.io/keycloak/keycloak@sha256:95de2c5998d1992acdaea863aa4c71054cce7ee2e07db80936c8785564308c4e",
+    "gateway": "docker.io/library/caddy@sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424"
+  },
+  "actual_caps": {
+    "app": [
+      1.2,
+      1088
+    ],
+    "gateway": [
+      0.25,
+      96
+    ],
+    "db": [
+      0.5,
+      288
+    ],
+    "up": [
+      1.049999936,
+      960
+    ]
+  },
+  "owned": {
+    "container": [
+      "7eae6681b10b6ec75fd13ae923fbe6067d418e0885c2eb0e559d932c44b15a72",
+      "55576b490d8db08778c0c0ca3ec2d3498019beebe2edabe859b53ffe271f51f2",
+      "151031d23f0af48cde3b59b5e34c9a085934d515e5adcc9477f462778819da73",
+      "f58a5602235912c7ea1e2cdf5ddc226f6e505f9fbee0fb1a063b0e5e0a086f26"
+    ],
+    "volume": [
+      "iamv1qr-a-ea58d0c81e_data"
+    ],
+    "network": [
+      "ddd6cd129f97b53cee532c7f5dac7248acfdeec2a883514bb5a0aec764b885dd",
+      "be4d36983e9adf2a81edee1031cd9812507279603f69e1e55f1f6ec56ab8d989"
+    ]
+  },
+  "internal_backend": true,
+  "front": "127.0.0.1:19443",
+  "bounded_logs": true,
+  "ownership_label": "io.deszo.run",
+  "ready_s": 151.531,
+  "browser": "160.0.8195.19",
+  "cases_sha256": "c0068e08456d9897acc205266d9ba902b15d55ca930c15b7ecc2da2b03a2a485",
+  "remaining": {
+    "container": 0,
+    "network": 0,
+    "volume": 0
+  },
+  "host_job": {
+    "logical_processors": 8,
+    "cpu_rate_1e4": 1250,
+    "cpu_cap": 1.0,
+    "memory_limit_mib": 1664,
+    "peak_commit_bytes": 843685888,
+    "processes": 417,
+    "active": 1,
+    "cpu_seconds": 46.969
+  },
+  "end": "2026-12-18T11:39:02+00:00",
+  "elapsed_s": 483.313
+}

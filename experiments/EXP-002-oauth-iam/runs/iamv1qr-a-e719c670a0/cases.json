@@ -1,0 +1,3345 @@
+{
+  "configure": {
+    "utc": "2026-12-18T11:05:46.574+00:00",
+    "offset_ms": 6000,
+    "host_free_bytes": 43276361728,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 730214400,
+      "processes": 220,
+      "active": 1,
+      "cpu_seconds": 12.641
+    }
+  },
+  "compose_start": {
+    "utc": "2026-12-18T11:05:54.101+00:00",
+    "offset_ms": 13531,
+    "host_free_bytes": 43277762560,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 243,
+      "active": 1,
+      "cpu_seconds": 18.047
+    }
+  },
+  "readiness": {
+    "utc": "2026-12-18T11:06:22.996+00:00",
+    "offset_ms": 42422,
+    "host_free_bytes": 43276242944,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 266,
+      "active": 2,
+      "cpu_seconds": 20.422
+    }
+  },
+  "browser": {
+    "utc": "2026-12-18T11:08:35.935+00:00",
+    "offset_ms": 175359,
+    "host_free_bytes": 42794729472,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 347,
+      "active": 1,
+      "cpu_seconds": 27.219
+    }
+  },
+  "settings": {
+    "utc": "2026-12-18T11:08:37.089+00:00",
+    "offset_ms": 176516,
+    "host_free_bytes": 42794438656,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 351,
+      "active": 5,
+      "cpu_seconds": 28.109
+    },
+    "metadata": {
+      "issuer": true,
+      "s256": true,
+      "online_scopes": true,
+      "iss_response": true,
+      "methods": [
+        "client_secret_basic",
+        "client_secret_jwt",
+        "client_secret_post",
+        "none",
+        "private_key_jwt",
+        "tls_client_auth"
+      ],
+      "cimd": false,
+      "registration_endpoint": true
+    },
+    "realm": {
+      "accessTokenLifespan": 300,
+      "accessCodeLifespan": 60,
+      "revokeRefreshToken": true,
+      "refreshTokenMaxReuse": 0,
+      "ssoSessionMaxLifespan": 2592000,
+      "ssoSessionIdleTimeout": 604800,
+      "clientSessionIdleTimeout": 604800,
+      "clientSessionMaxLifespan": 2592000,
+      "rememberMe": false,
+      "offlineSessionIdleTimeout": 604800,
+      "clientOfflineSessionIdleTimeout": 604800,
+      "offlineSessionMaxLifespanEnabled": false,
+      "clientOfflineSessionMaxLifespan": 0,
+      "eventsEnabled": true,
+      "adminEventsEnabled": true,
+      "adminEventsDetailsEnabled": false
+    },
+    "realm_match": true,
+    "offline_assigned": {},
+    "clients": {
+      "chat": {
+        "public": true,
+        "exact": true,
+        "code": true,
+        "implicit": false,
+        "password": false,
+        "service": false,
+        "pkce": "S256",
+        "consent": true,
+        "optional": [
+          "research:read"
+        ],
+        "ttl": "300",
+        "online_idle": "604800",
+        "online_max": "2592000",
+        "offline_idle": null,
+        "resource_url": true
+      },
+      "codex": {
+        "public": true,
+        "exact": true,
+        "code": true,
+        "implicit": false,
+        "password": false,
+        "service": false,
+        "pkce": "S256",
+        "consent": true,
+        "optional": [
+          "research:read"
+        ],
+        "ttl": "300",
+        "online_idle": "604800",
+        "online_max": "2592000",
+        "offline_idle": null,
+        "resource_url": true
+      },
+      "web": {
+        "public": false,
+        "exact": true,
+        "code": true,
+        "implicit": false,
+        "password": false,
+        "service": false,
+        "pkce": "S256",
+        "consent": false,
+        "optional": [
+          "research:read"
+        ],
+        "ttl": "300",
+        "online_idle": "1800",
+        "online_max": "28800",
+        "offline_idle": null,
+        "resource_url": true
+      },
+      "control": {
+        "public": true,
+        "exact": true,
+        "code": true,
+        "implicit": false,
+        "password": false,
+        "service": false,
+        "pkce": "S256",
+        "consent": true,
+        "optional": [
+          "research:read"
+        ],
+        "ttl": "300",
+        "online_idle": "1800",
+        "online_max": "28800",
+        "offline_idle": null,
+        "resource_url": true
+      }
+    },
+    "distinct_fixture_subjects": 4
+  },
+  "login_chat": {
+    "utc": "2026-12-18T11:08:38.597+00:00",
+    "offset_ms": 178031,
+    "host_free_bytes": 42794438656,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 351,
+      "active": 5,
+      "cpu_seconds": 28.234
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "authorization_code",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "consent": true,
+    "issuer": true,
+    "state": true,
+    "storage_empty": true,
+    "clean_redirect": true,
+    "s256": true,
+    "actual_port": 443,
+    "auth": "none",
+    "mode": "online",
+    "exchange": "200",
+    "canonical_both": true,
+    "exact_redirect": true,
+    "auth_consistent": true,
+    "id_nonce": true,
+    "same_subject": true,
+    "fixture_subject": true,
+    "at_s": 300,
+    "refresh_available": true,
+    "rt_remaining_s": 604799,
+    "target_exact": true,
+    "read": true,
+    "offline_scope": false
+  },
+  "rotate_chat": {
+    "utc": "2026-12-18T11:08:41.070+00:00",
+    "offset_ms": 180500,
+    "host_free_bytes": 42794119168,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 352,
+      "active": 5,
+      "cpu_seconds": 29.375
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "refresh_token",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "http": "200",
+    "granted_scopes_equal": true,
+    "read_only_scopes": true,
+    "sent_original_resource": true,
+    "sent_same_client": true,
+    "replaced": true,
+    "rt_remaining_s": 604800,
+    "target_exact": true,
+    "same_subject": true,
+    "read": true,
+    "same_client": true,
+    "at_s": 300,
+    "iat_step_s": 1,
+    "offline_scope": false,
+    "own_read": 200
+  },
+  "previous_chat": {
+    "utc": "2026-12-18T11:08:41.162+00:00",
+    "offset_ms": 180594,
+    "host_free_bytes": 42794119168,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 352,
+      "active": 5,
+      "cpu_seconds": 29.375
+    },
+    "wire_tokens": [
+      {
+        "http": 400,
+        "grant": "refresh_token",
+        "at": false,
+        "rt": false,
+        "id_token_present": false
+      }
+    ],
+    "as_result": "400/invalid_grant",
+    "access_issued": false,
+    "refresh_issued": false,
+    "denied": true,
+    "response_elapsed_ms": 47
+  },
+  "family_chat": {
+    "utc": "2026-12-18T11:08:41.206+00:00",
+    "offset_ms": 180641,
+    "host_free_bytes": 42794119168,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 352,
+      "active": 5,
+      "cpu_seconds": 29.375
+    },
+    "wire_tokens": [
+      {
+        "http": 400,
+        "grant": "refresh_token",
+        "at": false,
+        "rt": false,
+        "id_token_present": false
+      }
+    ],
+    "as_result": "400/invalid_grant",
+    "access_issued": false,
+    "refresh_issued": false,
+    "denied": true
+  },
+  "login_codex": {
+    "utc": "2026-12-18T11:08:41.221+00:00",
+    "offset_ms": 180656,
+    "host_free_bytes": 42794119168,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 352,
+      "active": 5,
+      "cpu_seconds": 29.375
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "authorization_code",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "consent": true,
+    "issuer": true,
+    "state": true,
+    "storage_empty": true,
+    "clean_redirect": true,
+    "s256": true,
+    "actual_port": 8765,
+    "auth": "none",
+    "mode": "online",
+    "exchange": "200",
+    "canonical_both": true,
+    "exact_redirect": true,
+    "auth_consistent": true,
+    "id_nonce": true,
+    "same_subject": true,
+    "fixture_subject": true,
+    "at_s": 300,
+    "refresh_available": true,
+    "rt_remaining_s": 604800,
+    "target_exact": true,
+    "read": true,
+    "offline_scope": false
+  },
+  "rotate_codex": {
+    "utc": "2026-12-18T11:08:42.285+00:00",
+    "offset_ms": 181719,
+    "host_free_bytes": 42794115072,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 353,
+      "active": 6,
+      "cpu_seconds": 30.328
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "refresh_token",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "http": "200",
+    "granted_scopes_equal": true,
+    "read_only_scopes": true,
+    "sent_original_resource": true,
+    "sent_same_client": true,
+    "replaced": true,
+    "rt_remaining_s": 604800,
+    "target_exact": true,
+    "same_subject": true,
+    "read": true,
+    "same_client": true,
+    "at_s": 300,
+    "iat_step_s": 0,
+    "offline_scope": false,
+    "own_read": 200
+  },
+  "previous_codex": {
+    "utc": "2026-12-18T11:08:42.349+00:00",
+    "offset_ms": 181781,
+    "host_free_bytes": 42794115072,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 353,
+      "active": 5,
+      "cpu_seconds": 30.344
+    },
+    "wire_tokens": [
+      {
+        "http": 400,
+        "grant": "refresh_token",
+        "at": false,
+        "rt": false,
+        "id_token_present": false
+      }
+    ],
+    "as_result": "400/invalid_grant",
+    "access_issued": false,
+    "refresh_issued": false,
+    "denied": true,
+    "response_elapsed_ms": 32
+  },
+  "family_codex": {
+    "utc": "2026-12-18T11:08:42.385+00:00",
+    "offset_ms": 181813,
+    "host_free_bytes": 42794115072,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 353,
+      "active": 5,
+      "cpu_seconds": 30.344
+    },
+    "wire_tokens": [
+      {
+        "http": 400,
+        "grant": "refresh_token",
+        "at": false,
+        "rt": false,
+        "id_token_present": false
+      }
+    ],
+    "as_result": "400/invalid_grant",
+    "access_issued": false,
+    "refresh_issued": false,
+    "denied": true
+  },
+  "double_login": {
+    "utc": "2026-12-18T11:08:42.404+00:00",
+    "offset_ms": 181828,
+    "host_free_bytes": 42794115072,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 353,
+      "active": 5,
+      "cpu_seconds": 30.359
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "authorization_code",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "consent": true,
+    "issuer": true,
+    "state": true,
+    "storage_empty": true,
+    "clean_redirect": true,
+    "s256": true,
+    "actual_port": 8765,
+    "auth": "none",
+    "mode": "online",
+    "exchange": "200",
+    "canonical_both": true,
+    "exact_redirect": true,
+    "auth_consistent": true,
+    "id_nonce": true,
+    "same_subject": true,
+    "fixture_subject": true,
+    "at_s": 300,
+    "refresh_available": true,
+    "rt_remaining_s": 604800,
+    "target_exact": true,
+    "read": true,
+    "offline_scope": false
+  },
+  "double_submit": {
+    "utc": "2026-12-18T11:08:43.486+00:00",
+    "offset_ms": 182922,
+    "host_free_bytes": 42794110976,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 354,
+      "active": 6,
+      "cpu_seconds": 31.234
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "refresh_token",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      },
+      {
+        "http": 400,
+        "grant": "refresh_token",
+        "at": false,
+        "rt": false,
+        "id_token_present": false
+      }
+    ],
+    "overlap_ms": 62.0,
+    "as_results": [
+      "200",
+      "400/invalid_grant"
+    ],
+    "fresh_count": 1
+  },
+  "double_family": {
+    "utc": "2026-12-18T11:08:43.587+00:00",
+    "offset_ms": 183016,
+    "host_free_bytes": 42794106880,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 354,
+      "active": 5,
+      "cpu_seconds": 31.25
+    },
+    "wire_tokens": [
+      {
+        "http": 400,
+        "grant": "refresh_token",
+        "at": false,
+        "rt": false,
+        "id_token_present": false
+      }
+    ],
+    "as_result": "400/invalid_grant",
+    "access_issued": false,
+    "refresh_issued": false,
+    "denied": true
+  },
+  "loss_login": {
+    "utc": "2026-12-18T11:08:43.606+00:00",
+    "offset_ms": 183031,
+    "host_free_bytes": 42794106880,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 354,
+      "active": 5,
+      "cpu_seconds": 31.266
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "authorization_code",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "consent": true,
+    "issuer": true,
+    "state": true,
+    "storage_empty": true,
+    "clean_redirect": true,
+    "s256": true,
+    "actual_port": 443,
+    "auth": "none",
+    "mode": "online",
+    "exchange": "200",
+    "canonical_both": true,
+    "exact_redirect": true,
+    "auth_consistent": true,
+    "id_nonce": true,
+    "same_subject": true,
+    "fixture_subject": true,
+    "at_s": 300,
+    "refresh_available": true,
+    "rt_remaining_s": 604800,
+    "target_exact": true,
+    "read": true,
+    "offline_scope": false
+  },
+  "lost_response": {
+    "utc": "2026-12-18T11:08:44.456+00:00",
+    "offset_ms": 183891,
+    "host_free_bytes": 42794102784,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 355,
+      "active": 6,
+      "cpu_seconds": 32.297
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "refresh_token",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "as_result": "200",
+    "response_discarded": true,
+    "recovery_read": 200,
+    "fresh_subject_same": true,
+    "undelivered_successor_rejected_after_retry": true
+  },
+  "lost_retry": {
+    "utc": "2026-12-18T11:08:44.506+00:00",
+    "offset_ms": 183938,
+    "host_free_bytes": 42794102784,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 355,
+      "active": 5,
+      "cpu_seconds": 32.312
+    },
+    "wire_tokens": [
+      {
+        "http": 400,
+        "grant": "refresh_token",
+        "at": false,
+        "rt": false,
+        "id_token_present": false
+      }
+    ],
+    "as_result": "400/invalid_grant",
+    "access_issued": false,
+    "refresh_issued": false,
+    "denied": true
+  },
+  "lost_family": {
+    "utc": "2026-12-18T11:08:44.532+00:00",
+    "offset_ms": 183953,
+    "host_free_bytes": 42794098688,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 355,
+      "active": 5,
+      "cpu_seconds": 32.312
+    },
+    "wire_tokens": [
+      {
+        "http": 400,
+        "grant": "refresh_token",
+        "at": false,
+        "rt": false,
+        "id_token_present": false
+      }
+    ],
+    "as_result": "400/invalid_grant",
+    "access_issued": false,
+    "refresh_issued": false,
+    "denied": true
+  },
+  "fresh_consent": {
+    "utc": "2026-12-18T11:08:44.545+00:00",
+    "offset_ms": 183969,
+    "host_free_bytes": 42794098688,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 355,
+      "active": 5,
+      "cpu_seconds": 32.312
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "authorization_code",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "consent": true,
+    "issuer": true,
+    "state": true,
+    "storage_empty": true,
+    "clean_redirect": true,
+    "s256": true,
+    "actual_port": 443,
+    "auth": "none",
+    "mode": "online",
+    "exchange": "200",
+    "canonical_both": true,
+    "exact_redirect": true,
+    "auth_consistent": true,
+    "id_nonce": true,
+    "same_subject": true,
+    "fixture_subject": true,
+    "at_s": 300,
+    "refresh_available": true,
+    "rt_remaining_s": 604800,
+    "target_exact": true,
+    "read": true,
+    "offline_scope": false
+  },
+  "V08_limit": {
+    "utc": "2026-12-18T11:08:45.533+00:00",
+    "offset_ms": 184969,
+    "host_free_bytes": 42794098688,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 356,
+      "active": 6,
+      "cpu_seconds": 33.406
+    },
+    "scope": "Transport witness checked the undelivered successor only after one retransmission. No silent expiry claim without detection."
+  },
+  "web_protected": {
+    "utc": "2026-12-18T11:08:45.535+00:00",
+    "offset_ms": 184969,
+    "host_free_bytes": 42794098688,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 356,
+      "active": 6,
+      "cpu_seconds": 33.406
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "authorization_code",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "consent": false,
+    "issuer": true,
+    "state": true,
+    "storage_empty": true,
+    "clean_redirect": true,
+    "s256": true,
+    "actual_port": 19444,
+    "auth": "client_secret_post",
+    "mode": "online",
+    "exchange": "200",
+    "canonical_both": true,
+    "exact_redirect": true,
+    "auth_consistent": true,
+    "id_nonce": true,
+    "app_session": 200,
+    "protected_cookie": true,
+    "same_subject": true,
+    "fixture_subject": true,
+    "at_s": 300,
+    "refresh_available": true,
+    "rt_remaining_s": 1800,
+    "target_exact": true,
+    "read": true,
+    "offline_scope": false
+  },
+  "web_rotate": {
+    "utc": "2026-12-18T11:08:46.265+00:00",
+    "offset_ms": 185688,
+    "host_free_bytes": 42794098688,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 357,
+      "active": 5,
+      "cpu_seconds": 34.047
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "refresh_token",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "http": "200",
+    "granted_scopes_equal": true,
+    "read_only_scopes": true,
+    "sent_original_resource": true,
+    "sent_same_client": true,
+    "replaced": true,
+    "rt_remaining_s": 1800,
+    "target_exact": true,
+    "same_subject": true,
+    "read": true,
+    "same_client": true,
+    "at_s": 300,
+    "iat_step_s": 0,
+    "offline_scope": false
+  },
+  "web_previous": {
+    "utc": "2026-12-18T11:08:46.309+00:00",
+    "offset_ms": 185734,
+    "host_free_bytes": 42794082304,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 357,
+      "active": 5,
+      "cpu_seconds": 34.062
+    },
+    "wire_tokens": [
+      {
+        "http": 400,
+        "grant": "refresh_token",
+        "at": false,
+        "rt": false,
+        "id_token_present": false
+      }
+    ],
+    "as_result": "400/invalid_grant",
+    "access_issued": false,
+    "refresh_issued": false,
+    "denied": true
+  },
+  "web_family": {
+    "utc": "2026-12-18T11:08:46.331+00:00",
+    "offset_ms": 185766,
+    "host_free_bytes": 42794082304,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 357,
+      "active": 5,
+      "cpu_seconds": 34.062
+    },
+    "wire_tokens": [
+      {
+        "http": 400,
+        "grant": "refresh_token",
+        "at": false,
+        "rt": false,
+        "id_token_present": false
+      }
+    ],
+    "as_result": "400/invalid_grant",
+    "access_issued": false,
+    "refresh_issued": false,
+    "denied": true
+  },
+  "resource_login": {
+    "utc": "2026-12-18T11:08:46.341+00:00",
+    "offset_ms": 185766,
+    "host_free_bytes": 42794082304,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 357,
+      "active": 5,
+      "cpu_seconds": 34.062
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "authorization_code",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "consent": true,
+    "issuer": true,
+    "state": true,
+    "storage_empty": true,
+    "clean_redirect": true,
+    "s256": true,
+    "actual_port": 443,
+    "auth": "none",
+    "mode": "online",
+    "exchange": "200",
+    "canonical_both": true,
+    "exact_redirect": true,
+    "auth_consistent": true,
+    "id_nonce": true,
+    "same_subject": true,
+    "fixture_subject": true,
+    "at_s": 300,
+    "refresh_available": true,
+    "rt_remaining_s": 604800,
+    "target_exact": true,
+    "read": true,
+    "offline_scope": false
+  },
+  "independent_B": {
+    "utc": "2026-12-18T11:08:47.212+00:00",
+    "offset_ms": 186641,
+    "host_free_bytes": 42794078208,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 358,
+      "active": 5,
+      "cpu_seconds": 35.156
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "authorization_code",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "consent": true,
+    "issuer": true,
+    "state": true,
+    "storage_empty": true,
+    "clean_redirect": true,
+    "s256": true,
+    "actual_port": 443,
+    "auth": "none",
+    "mode": "online",
+    "exchange": "200",
+    "canonical_both": true,
+    "exact_redirect": true,
+    "auth_consistent": true,
+    "id_nonce": true,
+    "same_subject": true,
+    "fixture_subject": true,
+    "at_s": 300,
+    "refresh_available": true,
+    "rt_remaining_s": 1800,
+    "target_exact": true,
+    "read": true,
+    "offline_scope": false
+  },
+  "independent_B_renew": {
+    "utc": "2026-12-18T11:08:48.217+00:00",
+    "offset_ms": 187641,
+    "host_free_bytes": 42793955328,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 359,
+      "active": 6,
+      "cpu_seconds": 36.156
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "refresh_token",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "http": "200",
+    "granted_scopes_equal": true,
+    "read_only_scopes": true,
+    "sent_original_resource": true,
+    "sent_same_client": true,
+    "replaced": true,
+    "rt_remaining_s": 1800,
+    "target_exact": true,
+    "same_subject": true,
+    "read": true,
+    "same_client": true,
+    "at_s": 300,
+    "iat_step_s": 0,
+    "offline_scope": false,
+    "own_read": 200
+  },
+  "isolation": {
+    "utc": "2026-12-18T11:08:48.275+00:00",
+    "offset_ms": 187703,
+    "host_free_bytes": 42793951232,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 359,
+      "active": 5,
+      "cpu_seconds": 36.156
+    },
+    "A_to_B": 401,
+    "B_to_A": 401,
+    "ID_to_A": 401,
+    "no_verification_key": 401
+  },
+  "unknown_authorize": {
+    "utc": "2026-12-18T11:08:48.303+00:00",
+    "offset_ms": 187734,
+    "host_free_bytes": 42793951232,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 359,
+      "active": 5,
+      "cpu_seconds": 36.188
+    },
+    "code": true,
+    "invalid_target": false
+  },
+  "unknown_same_target": {
+    "utc": "2026-12-18T11:08:48.463+00:00",
+    "offset_ms": 187891,
+    "host_free_bytes": 42793951232,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 360,
+      "active": 6,
+      "cpu_seconds": 36.281
+    },
+    "wire_tokens": [
+      {
+        "http": 400,
+        "grant": "authorization_code",
+        "at": false,
+        "rt": false,
+        "id_token_present": false
+      }
+    ],
+    "as_result": "400/invalid_target",
+    "requested_target_sent": true,
+    "issued": false,
+    "appropriate_error": true
+  },
+  "unknown_code": {
+    "utc": "2026-12-18T11:08:48.475+00:00",
+    "offset_ms": 187906,
+    "host_free_bytes": 42793951232,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 360,
+      "active": 5,
+      "cpu_seconds": 36.312
+    },
+    "wire_tokens": [
+      {
+        "http": 400,
+        "grant": "authorization_code",
+        "at": false,
+        "rt": false,
+        "id_token_present": false
+      }
+    ],
+    "as_result": "400/invalid_target",
+    "requested_target_sent": true,
+    "issued": false,
+    "appropriate_error": true
+  },
+  "unknown_fresh_A": {
+    "utc": "2026-12-18T11:08:48.593+00:00",
+    "offset_ms": 188016,
+    "host_free_bytes": 42793951232,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 361,
+      "active": 5,
+      "cpu_seconds": 36.469
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "authorization_code",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "consent": true,
+    "issuer": true,
+    "state": true,
+    "storage_empty": true,
+    "clean_redirect": true,
+    "s256": true,
+    "actual_port": 443,
+    "auth": "none",
+    "mode": "online",
+    "exchange": "200",
+    "canonical_both": true,
+    "exact_redirect": true,
+    "auth_consistent": true,
+    "id_nonce": true,
+    "same_subject": true,
+    "fixture_subject": true,
+    "at_s": 300,
+    "refresh_available": true,
+    "rt_remaining_s": 604800,
+    "target_exact": true,
+    "read": true,
+    "offline_scope": false
+  },
+  "unknown_renew": {
+    "utc": "2026-12-18T11:08:49.472+00:00",
+    "offset_ms": 188906,
+    "host_free_bytes": 42793947136,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 362,
+      "active": 6,
+      "cpu_seconds": 37.266
+    },
+    "fresh_unspent_grant": true,
+    "wire_tokens": [
+      {
+        "http": 400,
+        "grant": "refresh_token",
+        "at": false,
+        "rt": false,
+        "id_token_present": false
+      }
+    ],
+    "as_result": "400/invalid_target",
+    "requested_target_sent": true,
+    "issued": false,
+    "appropriate_error": true
+  },
+  "outside_authorize": {
+    "utc": "2026-12-18T11:08:49.582+00:00",
+    "offset_ms": 189016,
+    "host_free_bytes": 42793947136,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 362,
+      "active": 5,
+      "cpu_seconds": 37.281
+    },
+    "code": true,
+    "invalid_target": false
+  },
+  "outside_same_target": {
+    "utc": "2026-12-18T11:08:49.737+00:00",
+    "offset_ms": 189172,
+    "host_free_bytes": 42793947136,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 363,
+      "active": 6,
+      "cpu_seconds": 37.438
+    },
+    "wire_tokens": [
+      {
+        "http": 400,
+        "grant": "authorization_code",
+        "at": false,
+        "rt": false,
+        "id_token_present": false
+      }
+    ],
+    "as_result": "400/invalid_target",
+    "requested_target_sent": true,
+    "issued": false,
+    "appropriate_error": true
+  },
+  "outside_code": {
+    "utc": "2026-12-18T11:08:49.751+00:00",
+    "offset_ms": 189188,
+    "host_free_bytes": 42793947136,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 363,
+      "active": 5,
+      "cpu_seconds": 37.453
+    },
+    "wire_tokens": [
+      {
+        "http": 400,
+        "grant": "authorization_code",
+        "at": false,
+        "rt": false,
+        "id_token_present": false
+      }
+    ],
+    "as_result": "400/invalid_target",
+    "requested_target_sent": true,
+    "issued": false,
+    "appropriate_error": true
+  },
+  "outside_fresh_A": {
+    "utc": "2026-12-18T11:08:49.865+00:00",
+    "offset_ms": 189297,
+    "host_free_bytes": 42793947136,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 364,
+      "active": 5,
+      "cpu_seconds": 37.609
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "authorization_code",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "consent": true,
+    "issuer": true,
+    "state": true,
+    "storage_empty": true,
+    "clean_redirect": true,
+    "s256": true,
+    "actual_port": 443,
+    "auth": "none",
+    "mode": "online",
+    "exchange": "200",
+    "canonical_both": true,
+    "exact_redirect": true,
+    "auth_consistent": true,
+    "id_nonce": true,
+    "same_subject": true,
+    "fixture_subject": true,
+    "at_s": 300,
+    "refresh_available": true,
+    "rt_remaining_s": 604800,
+    "target_exact": true,
+    "read": true,
+    "offline_scope": false
+  },
+  "outside_renew": {
+    "utc": "2026-12-18T11:08:50.920+00:00",
+    "offset_ms": 190344,
+    "host_free_bytes": 42793943040,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 365,
+      "active": 6,
+      "cpu_seconds": 38.609
+    },
+    "fresh_unspent_grant": true,
+    "wire_tokens": [
+      {
+        "http": 400,
+        "grant": "refresh_token",
+        "at": false,
+        "rt": false,
+        "id_token_present": false
+      }
+    ],
+    "as_result": "400/invalid_target",
+    "requested_target_sent": true,
+    "issued": false,
+    "appropriate_error": true
+  },
+  "scope_login": {
+    "utc": "2026-12-18T11:08:50.935+00:00",
+    "offset_ms": 190359,
+    "host_free_bytes": 42793938944,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 365,
+      "active": 6,
+      "cpu_seconds": 38.625
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "authorization_code",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "consent": true,
+    "issuer": true,
+    "state": true,
+    "storage_empty": true,
+    "clean_redirect": true,
+    "s256": true,
+    "actual_port": 8765,
+    "auth": "none",
+    "mode": "online",
+    "exchange": "200",
+    "canonical_both": true,
+    "exact_redirect": true,
+    "auth_consistent": true,
+    "id_nonce": true,
+    "same_subject": true,
+    "fixture_subject": true,
+    "at_s": 300,
+    "refresh_available": true,
+    "rt_remaining_s": 604800,
+    "target_exact": true,
+    "read": true,
+    "offline_scope": false
+  },
+  "scope_subset": {
+    "utc": "2026-12-18T11:08:51.784+00:00",
+    "offset_ms": 191219,
+    "host_free_bytes": 42793938944,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 366,
+      "active": 6,
+      "cpu_seconds": 39.719
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "refresh_token",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "before_read": true,
+    "requested_openid_only": true,
+    "sent_A": true,
+    "as_result": "200",
+    "token_issued": true,
+    "signed": true,
+    "subject_same": true,
+    "client_same": true,
+    "target_A": true,
+    "read_retained": false,
+    "response_has_read": false
+  },
+  "scope_independent": {
+    "utc": "2026-12-18T11:08:51.833+00:00",
+    "offset_ms": 191266,
+    "host_free_bytes": 42793938944,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 366,
+      "active": 5,
+      "cpu_seconds": 39.734
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "authorization_code",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "consent": true,
+    "issuer": true,
+    "state": true,
+    "storage_empty": true,
+    "clean_redirect": true,
+    "s256": true,
+    "actual_port": 443,
+    "auth": "none",
+    "mode": "online",
+    "exchange": "200",
+    "canonical_both": true,
+    "exact_redirect": true,
+    "auth_consistent": true,
+    "id_nonce": true,
+    "same_subject": true,
+    "fixture_subject": true,
+    "at_s": 300,
+    "refresh_available": true,
+    "rt_remaining_s": 604800,
+    "target_exact": true,
+    "read": true,
+    "offline_scope": false
+  },
+  "scope_superset": {
+    "utc": "2026-12-18T11:08:52.800+00:00",
+    "offset_ms": 192234,
+    "host_free_bytes": 42793938944,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 367,
+      "active": 6,
+      "cpu_seconds": 40.625
+    },
+    "wire_tokens": [
+      {
+        "http": 400,
+        "grant": "refresh_token",
+        "at": false,
+        "rt": false,
+        "id_token_present": false
+      }
+    ],
+    "as_result": "400/invalid_scope",
+    "issued": false
+  },
+  "web": {
+    "utc": "2026-12-18T11:08:52.815+00:00",
+    "offset_ms": 192250,
+    "host_free_bytes": 42793934848,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 367,
+      "active": 6,
+      "cpu_seconds": 40.641
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "authorization_code",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "consent": false,
+    "issuer": true,
+    "state": true,
+    "storage_empty": true,
+    "clean_redirect": true,
+    "s256": true,
+    "actual_port": 19444,
+    "auth": "client_secret_post",
+    "mode": "online",
+    "exchange": "200",
+    "canonical_both": true,
+    "exact_redirect": true,
+    "auth_consistent": true,
+    "id_nonce": true,
+    "app_session": 200,
+    "protected_cookie": true,
+    "same_subject": true,
+    "fixture_subject": true,
+    "at_s": 300,
+    "refresh_available": true,
+    "rt_remaining_s": 1800,
+    "target_exact": true,
+    "read": true,
+    "offline_scope": false
+  },
+  "lifecycle_codex": {
+    "utc": "2026-12-18T11:08:53.554+00:00",
+    "offset_ms": 192984,
+    "host_free_bytes": 42793934848,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 368,
+      "active": 6,
+      "cpu_seconds": 41.172
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "authorization_code",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "consent": true,
+    "issuer": true,
+    "state": true,
+    "storage_empty": true,
+    "clean_redirect": true,
+    "s256": true,
+    "actual_port": 8765,
+    "auth": "none",
+    "mode": "online",
+    "exchange": "200",
+    "canonical_both": true,
+    "exact_redirect": true,
+    "auth_consistent": true,
+    "id_nonce": true,
+    "same_subject": true,
+    "fixture_subject": true,
+    "at_s": 300,
+    "refresh_available": true,
+    "rt_remaining_s": 604800,
+    "target_exact": true,
+    "read": true,
+    "offline_scope": false
+  },
+  "lifecycle_chat": {
+    "utc": "2026-12-18T11:08:54.011+00:00",
+    "offset_ms": 193438,
+    "host_free_bytes": 42793930752,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 369,
+      "active": 6,
+      "cpu_seconds": 41.547
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "authorization_code",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "consent": true,
+    "issuer": true,
+    "state": true,
+    "storage_empty": true,
+    "clean_redirect": true,
+    "s256": true,
+    "actual_port": 443,
+    "auth": "none",
+    "mode": "online",
+    "exchange": "200",
+    "canonical_both": true,
+    "exact_redirect": true,
+    "auth_consistent": true,
+    "id_nonce": true,
+    "same_subject": true,
+    "fixture_subject": true,
+    "at_s": 300,
+    "refresh_available": true,
+    "rt_remaining_s": 604800,
+    "target_exact": true,
+    "read": true,
+    "offline_scope": false
+  },
+  "chat_second": {
+    "utc": "2026-12-18T11:08:54.546+00:00",
+    "offset_ms": 193969,
+    "host_free_bytes": 42793922560,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 370,
+      "active": 6,
+      "cpu_seconds": 42.0
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "authorization_code",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "consent": true,
+    "issuer": true,
+    "state": true,
+    "storage_empty": true,
+    "clean_redirect": true,
+    "s256": true,
+    "actual_port": 443,
+    "auth": "none",
+    "mode": "online",
+    "exchange": "200",
+    "canonical_both": true,
+    "exact_redirect": true,
+    "auth_consistent": true,
+    "id_nonce": true,
+    "same_subject": true,
+    "fixture_subject": true,
+    "at_s": 300,
+    "refresh_available": true,
+    "rt_remaining_s": 604800,
+    "target_exact": true,
+    "read": true,
+    "offline_scope": false
+  },
+  "chat_u2": {
+    "utc": "2026-12-18T11:08:55.987+00:00",
+    "offset_ms": 195422,
+    "host_free_bytes": 42793902080,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 371,
+      "active": 6,
+      "cpu_seconds": 43.203
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "authorization_code",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "consent": true,
+    "issuer": true,
+    "state": true,
+    "storage_empty": true,
+    "clean_redirect": true,
+    "s256": true,
+    "actual_port": 443,
+    "auth": "none",
+    "mode": "online",
+    "exchange": "200",
+    "canonical_both": true,
+    "exact_redirect": true,
+    "auth_consistent": true,
+    "id_nonce": true,
+    "same_subject": true,
+    "fixture_subject": true,
+    "at_s": 300,
+    "refresh_available": true,
+    "rt_remaining_s": 604800,
+    "target_exact": true,
+    "read": true,
+    "offline_scope": false
+  },
+  "disconnect_chat": {
+    "utc": "2026-12-18T11:08:57.764+00:00",
+    "offset_ms": 197188,
+    "host_free_bytes": 42793721856,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 372,
+      "active": 5,
+      "cpu_seconds": 44.406
+    },
+    "before": {
+      "offline": 0,
+      "online": 2,
+      "consent": true
+    },
+    "before_reads": [
+      200,
+      200
+    ],
+    "complete_inventory": true,
+    "fresh_remaining_ms": 297229,
+    "at_samples": [
+      {
+        "when": "pending",
+        "remaining_ms": 296214,
+        "http": 403
+      },
+      {
+        "when": "pending",
+        "remaining_ms": 297204,
+        "http": 403
+      },
+      {
+        "when": "pending",
+        "remaining_ms": 296196,
+        "http": 403
+      },
+      {
+        "when": "pending",
+        "remaining_ms": 297186,
+        "http": 403
+      },
+      {
+        "when": "confirmed",
+        "remaining_ms": 295886,
+        "http": 403
+      },
+      {
+        "when": "confirmed",
+        "remaining_ms": 296879,
+        "http": 403
+      }
+    ],
+    "pending_reads": [
+      403,
+      403
+    ],
+    "pending_checked_ms": 31,
+    "unconfirmed_transition": false,
+    "pending_reopened": [
+      403,
+      403
+    ],
+    "response": 204,
+    "request_to_response_ms": 94,
+    "after": {
+      "offline": 0,
+      "online": 0,
+      "consent": false
+    },
+    "request_to_readback_ms": 250,
+    "request_to_direct_confirmation_ms": 281,
+    "intent_to_direct_confirmation_ms": 328,
+    "confirmed": true,
+    "post_ack_reads": [
+      403,
+      403
+    ],
+    "post_check_ms": 32,
+    "app_status": 200,
+    "stale_transition": false,
+    "new_read": 200,
+    "original_at_still_denied": [
+      403,
+      403
+    ]
+  },
+  "chat_old_0_at_ack": {
+    "utc": "2026-12-18T11:08:58.066+00:00",
+    "offset_ms": 197500,
+    "host_free_bytes": 42793713664,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 372,
+      "active": 5,
+      "cpu_seconds": 44.469
+    },
+    "wire_tokens": [
+      {
+        "http": 400,
+        "grant": "refresh_token",
+        "at": false,
+        "rt": false,
+        "id_token_present": false
+      }
+    ],
+    "as_result": "400/invalid_grant",
+    "access_issued": false,
+    "refresh_issued": false,
+    "denied": true
+  },
+  "chat_old_1_at_ack": {
+    "utc": "2026-12-18T11:08:58.083+00:00",
+    "offset_ms": 197516,
+    "host_free_bytes": 42793709568,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 372,
+      "active": 5,
+      "cpu_seconds": 44.469
+    },
+    "wire_tokens": [
+      {
+        "http": 400,
+        "grant": "refresh_token",
+        "at": false,
+        "rt": false,
+        "id_token_present": false
+      }
+    ],
+    "as_result": "400/invalid_grant",
+    "access_issued": false,
+    "refresh_issued": false,
+    "denied": true
+  },
+  "other_client_after_chat": {
+    "utc": "2026-12-18T11:08:58.225+00:00",
+    "offset_ms": 197656,
+    "host_free_bytes": 42793709568,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 373,
+      "active": 6,
+      "cpu_seconds": 44.641
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "refresh_token",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "http": "200",
+    "granted_scopes_equal": true,
+    "read_only_scopes": true,
+    "sent_original_resource": true,
+    "sent_same_client": true,
+    "replaced": true,
+    "rt_remaining_s": 604800,
+    "target_exact": true,
+    "same_subject": true,
+    "read": true,
+    "same_client": true,
+    "at_s": 300,
+    "iat_step_s": 5,
+    "offline_scope": false,
+    "own_read": 200
+  },
+  "other_user_after_chat": {
+    "utc": "2026-12-18T11:08:58.297+00:00",
+    "offset_ms": 197719,
+    "host_free_bytes": 42793709568,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 373,
+      "active": 5,
+      "cpu_seconds": 44.688
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "refresh_token",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "http": "200",
+    "granted_scopes_equal": true,
+    "read_only_scopes": true,
+    "sent_original_resource": true,
+    "sent_same_client": true,
+    "replaced": true,
+    "rt_remaining_s": 604800,
+    "target_exact": true,
+    "same_subject": true,
+    "read": true,
+    "same_client": true,
+    "at_s": 300,
+    "iat_step_s": 1,
+    "offline_scope": false,
+    "own_read": 200
+  },
+  "reconnect_chat": {
+    "utc": "2026-12-18T11:08:59.618+00:00",
+    "offset_ms": 199047,
+    "host_free_bytes": 42793627648,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 373,
+      "active": 5,
+      "cpu_seconds": 44.688
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "authorization_code",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "consent": true,
+    "issuer": true,
+    "state": true,
+    "storage_empty": true,
+    "clean_redirect": true,
+    "s256": true,
+    "actual_port": 443,
+    "auth": "none",
+    "mode": "online",
+    "exchange": "200",
+    "canonical_both": true,
+    "exact_redirect": true,
+    "auth_consistent": true,
+    "id_nonce": true,
+    "same_subject": true,
+    "fixture_subject": true,
+    "at_s": 300,
+    "refresh_available": true,
+    "rt_remaining_s": 604800,
+    "target_exact": true,
+    "read": true,
+    "offline_scope": false
+  },
+  "reconnected_renew_chat": {
+    "utc": "2026-12-18T11:09:00.879+00:00",
+    "offset_ms": 200313,
+    "host_free_bytes": 42788007936,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 374,
+      "active": 5,
+      "cpu_seconds": 46.0
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "refresh_token",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "http": "200",
+    "granted_scopes_equal": true,
+    "read_only_scopes": true,
+    "sent_original_resource": true,
+    "sent_same_client": true,
+    "replaced": true,
+    "rt_remaining_s": 604800,
+    "target_exact": true,
+    "same_subject": true,
+    "read": true,
+    "same_client": true,
+    "at_s": 300,
+    "iat_step_s": 0,
+    "offline_scope": false,
+    "own_read": 200
+  },
+  "restart_chat": {
+    "utc": "2026-12-18T11:09:00.985+00:00",
+    "offset_ms": 200422,
+    "host_free_bytes": 42788003840,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 374,
+      "active": 5,
+      "cpu_seconds": 46.062
+    },
+    "old_reads": [
+      403,
+      403
+    ],
+    "reconnected_read": 200
+  },
+  "chat_old_0_after_reconnect": {
+    "utc": "2026-12-18T11:09:01.003+00:00",
+    "offset_ms": 200438,
+    "host_free_bytes": 42788003840,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 374,
+      "active": 5,
+      "cpu_seconds": 46.078
+    },
+    "wire_tokens": [
+      {
+        "http": 400,
+        "grant": "refresh_token",
+        "at": false,
+        "rt": false,
+        "id_token_present": false
+      }
+    ],
+    "as_result": "400/invalid_grant",
+    "access_issued": false,
+    "refresh_issued": false,
+    "denied": true
+  },
+  "chat_old_1_after_reconnect": {
+    "utc": "2026-12-18T11:09:01.021+00:00",
+    "offset_ms": 200453,
+    "host_free_bytes": 42788003840,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 374,
+      "active": 5,
+      "cpu_seconds": 46.078
+    },
+    "wire_tokens": [
+      {
+        "http": 400,
+        "grant": "refresh_token",
+        "at": false,
+        "rt": false,
+        "id_token_present": false
+      }
+    ],
+    "as_result": "400/invalid_grant",
+    "access_issued": false,
+    "refresh_issued": false,
+    "denied": true
+  },
+  "codex_second": {
+    "utc": "2026-12-18T11:09:01.039+00:00",
+    "offset_ms": 200469,
+    "host_free_bytes": 42788003840,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 374,
+      "active": 5,
+      "cpu_seconds": 46.094
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "authorization_code",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "consent": true,
+    "issuer": true,
+    "state": true,
+    "storage_empty": true,
+    "clean_redirect": true,
+    "s256": true,
+    "actual_port": 8765,
+    "auth": "none",
+    "mode": "online",
+    "exchange": "200",
+    "canonical_both": true,
+    "exact_redirect": true,
+    "auth_consistent": true,
+    "id_nonce": true,
+    "same_subject": true,
+    "fixture_subject": true,
+    "at_s": 300,
+    "refresh_available": true,
+    "rt_remaining_s": 604800,
+    "target_exact": true,
+    "read": true,
+    "offline_scope": false
+  },
+  "codex_u2": {
+    "utc": "2026-12-18T11:09:01.873+00:00",
+    "offset_ms": 201297,
+    "host_free_bytes": 42787999744,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 375,
+      "active": 6,
+      "cpu_seconds": 47.328
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "authorization_code",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "consent": true,
+    "issuer": true,
+    "state": true,
+    "storage_empty": true,
+    "clean_redirect": true,
+    "s256": true,
+    "actual_port": 8765,
+    "auth": "none",
+    "mode": "online",
+    "exchange": "200",
+    "canonical_both": true,
+    "exact_redirect": true,
+    "auth_consistent": true,
+    "id_nonce": true,
+    "same_subject": true,
+    "fixture_subject": true,
+    "at_s": 300,
+    "refresh_available": true,
+    "rt_remaining_s": 604800,
+    "target_exact": true,
+    "read": true,
+    "offline_scope": false
+  },
+  "disconnect_codex": {
+    "utc": "2026-12-18T11:09:03.312+00:00",
+    "offset_ms": 202734,
+    "host_free_bytes": 42787393536,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 376,
+      "active": 5,
+      "cpu_seconds": 48.469
+    },
+    "before": {
+      "offline": 0,
+      "online": 2,
+      "consent": true
+    },
+    "before_reads": [
+      200,
+      200
+    ],
+    "complete_inventory": true,
+    "fresh_remaining_ms": 297683,
+    "at_samples": [
+      {
+        "when": "pending",
+        "remaining_ms": 294669,
+        "http": 403
+      },
+      {
+        "when": "pending",
+        "remaining_ms": 297662,
+        "http": 403
+      },
+      {
+        "when": "pending",
+        "remaining_ms": 294656,
+        "http": 403
+      },
+      {
+        "when": "pending",
+        "remaining_ms": 297649,
+        "http": 403
+      },
+      {
+        "when": "confirmed",
+        "remaining_ms": 294383,
+        "http": 403
+      },
+      {
+        "when": "confirmed",
+        "remaining_ms": 297377,
+        "http": 403
+      }
+    ],
+    "pending_reads": [
+      403,
+      403
+    ],
+    "pending_checked_ms": 16,
+    "unconfirmed_transition": false,
+    "pending_reopened": [
+      403,
+      403
+    ],
+    "response": 204,
+    "request_to_response_ms": 78,
+    "after": {
+      "offline": 0,
+      "online": 0,
+      "consent": false
+    },
+    "request_to_readback_ms": 219,
+    "request_to_direct_confirmation_ms": 250,
+    "intent_to_direct_confirmation_ms": 281,
+    "confirmed": true,
+    "post_ack_reads": [
+      403,
+      403
+    ],
+    "post_check_ms": 32,
+    "app_status": 200,
+    "stale_transition": false,
+    "new_read": 200,
+    "original_at_still_denied": [
+      403,
+      403
+    ]
+  },
+  "codex_old_0_at_ack": {
+    "utc": "2026-12-18T11:09:03.579+00:00",
+    "offset_ms": 203000,
+    "host_free_bytes": 42787393536,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 376,
+      "active": 5,
+      "cpu_seconds": 48.531
+    },
+    "wire_tokens": [
+      {
+        "http": 400,
+        "grant": "refresh_token",
+        "at": false,
+        "rt": false,
+        "id_token_present": false
+      }
+    ],
+    "as_result": "400/invalid_grant",
+    "access_issued": false,
+    "refresh_issued": false,
+    "denied": true
+  },
+  "codex_old_1_at_ack": {
+    "utc": "2026-12-18T11:09:03.592+00:00",
+    "offset_ms": 203016,
+    "host_free_bytes": 42787393536,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 376,
+      "active": 5,
+      "cpu_seconds": 48.531
+    },
+    "wire_tokens": [
+      {
+        "http": 400,
+        "grant": "refresh_token",
+        "at": false,
+        "rt": false,
+        "id_token_present": false
+      }
+    ],
+    "as_result": "400/invalid_grant",
+    "access_issued": false,
+    "refresh_issued": false,
+    "denied": true
+  },
+  "other_client_after_codex": {
+    "utc": "2026-12-18T11:09:03.713+00:00",
+    "offset_ms": 203141,
+    "host_free_bytes": 42787393536,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 377,
+      "active": 6,
+      "cpu_seconds": 48.703
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "refresh_token",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "http": "200",
+    "granted_scopes_equal": true,
+    "read_only_scopes": true,
+    "sent_original_resource": true,
+    "sent_same_client": true,
+    "replaced": true,
+    "rt_remaining_s": 604800,
+    "target_exact": true,
+    "same_subject": true,
+    "read": true,
+    "same_client": true,
+    "at_s": 300,
+    "iat_step_s": 3,
+    "offline_scope": false,
+    "own_read": 200
+  },
+  "other_user_after_codex": {
+    "utc": "2026-12-18T11:09:03.780+00:00",
+    "offset_ms": 203203,
+    "host_free_bytes": 42786349056,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 377,
+      "active": 5,
+      "cpu_seconds": 48.797
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "refresh_token",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "http": "200",
+    "granted_scopes_equal": true,
+    "read_only_scopes": true,
+    "sent_original_resource": true,
+    "sent_same_client": true,
+    "replaced": true,
+    "rt_remaining_s": 604800,
+    "target_exact": true,
+    "same_subject": true,
+    "read": true,
+    "same_client": true,
+    "at_s": 300,
+    "iat_step_s": 0,
+    "offline_scope": false,
+    "own_read": 200
+  },
+  "reconnect_codex": {
+    "utc": "2026-12-18T11:09:05.091+00:00",
+    "offset_ms": 204516,
+    "host_free_bytes": 42786349056,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 377,
+      "active": 5,
+      "cpu_seconds": 48.812
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "authorization_code",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "consent": true,
+    "issuer": true,
+    "state": true,
+    "storage_empty": true,
+    "clean_redirect": true,
+    "s256": true,
+    "actual_port": 8765,
+    "auth": "none",
+    "mode": "online",
+    "exchange": "200",
+    "canonical_both": true,
+    "exact_redirect": true,
+    "auth_consistent": true,
+    "id_nonce": true,
+    "same_subject": true,
+    "fixture_subject": true,
+    "at_s": 300,
+    "refresh_available": true,
+    "rt_remaining_s": 604800,
+    "target_exact": true,
+    "read": true,
+    "offline_scope": false
+  },
+  "reconnected_renew_codex": {
+    "utc": "2026-12-18T11:09:05.873+00:00",
+    "offset_ms": 205297,
+    "host_free_bytes": 42786349056,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 378,
+      "active": 5,
+      "cpu_seconds": 49.781
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "refresh_token",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "http": "200",
+    "granted_scopes_equal": true,
+    "read_only_scopes": true,
+    "sent_original_resource": true,
+    "sent_same_client": true,
+    "replaced": true,
+    "rt_remaining_s": 604800,
+    "target_exact": true,
+    "same_subject": true,
+    "read": true,
+    "same_client": true,
+    "at_s": 300,
+    "iat_step_s": 0,
+    "offline_scope": false,
+    "own_read": 200
+  },
+  "restart_codex": {
+    "utc": "2026-12-18T11:09:05.946+00:00",
+    "offset_ms": 205375,
+    "host_free_bytes": 42786344960,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 378,
+      "active": 5,
+      "cpu_seconds": 49.797
+    },
+    "old_reads": [
+      403,
+      403
+    ],
+    "reconnected_read": 200
+  },
+  "codex_old_0_after_reconnect": {
+    "utc": "2026-12-18T11:09:05.950+00:00",
+    "offset_ms": 205375,
+    "host_free_bytes": 42786344960,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 378,
+      "active": 5,
+      "cpu_seconds": 49.797
+    },
+    "wire_tokens": [
+      {
+        "http": 400,
+        "grant": "refresh_token",
+        "at": false,
+        "rt": false,
+        "id_token_present": false
+      }
+    ],
+    "as_result": "400/invalid_grant",
+    "access_issued": false,
+    "refresh_issued": false,
+    "denied": true
+  },
+  "codex_old_1_after_reconnect": {
+    "utc": "2026-12-18T11:09:05.966+00:00",
+    "offset_ms": 205391,
+    "host_free_bytes": 42786344960,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 378,
+      "active": 5,
+      "cpu_seconds": 49.812
+    },
+    "wire_tokens": [
+      {
+        "http": 400,
+        "grant": "refresh_token",
+        "at": false,
+        "rt": false,
+        "id_token_present": false
+      }
+    ],
+    "as_result": "400/invalid_grant",
+    "access_issued": false,
+    "refresh_issued": false,
+    "denied": true
+  },
+  "ordinary_logout": {
+    "utc": "2026-12-18T11:09:05.979+00:00",
+    "offset_ms": 205406,
+    "host_free_bytes": 42786344960,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 378,
+      "active": 5,
+      "cpu_seconds": 49.812
+    },
+    "before": 200,
+    "after": 403
+  },
+  "chat_after_logout": {
+    "utc": "2026-12-18T11:09:06.250+00:00",
+    "offset_ms": 205672,
+    "host_free_bytes": 42786344960,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 380,
+      "active": 6,
+      "cpu_seconds": 50.234
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "refresh_token",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "http": "200",
+    "granted_scopes_equal": true,
+    "read_only_scopes": true,
+    "sent_original_resource": true,
+    "sent_same_client": true,
+    "replaced": true,
+    "rt_remaining_s": 604800,
+    "target_exact": true,
+    "same_subject": true,
+    "read": true,
+    "same_client": true,
+    "at_s": 300,
+    "iat_step_s": 3,
+    "offline_scope": false,
+    "own_read": 200
+  },
+  "codex_after_logout": {
+    "utc": "2026-12-18T11:09:06.312+00:00",
+    "offset_ms": 205734,
+    "host_free_bytes": 42786344960,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 380,
+      "active": 5,
+      "cpu_seconds": 50.25
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "refresh_token",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "http": "200",
+    "granted_scopes_equal": true,
+    "read_only_scopes": true,
+    "sent_original_resource": true,
+    "sent_same_client": true,
+    "replaced": true,
+    "rt_remaining_s": 604800,
+    "target_exact": true,
+    "same_subject": true,
+    "read": true,
+    "same_client": true,
+    "at_s": 300,
+    "iat_step_s": 1,
+    "offline_scope": false,
+    "own_read": 200
+  },
+  "block": {
+    "utc": "2026-12-18T11:09:06.372+00:00",
+    "offset_ms": 205797,
+    "host_free_bytes": 42786340864,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 380,
+      "active": 5,
+      "cpu_seconds": 50.266
+    },
+    "immediate": [
+      403,
+      403
+    ],
+    "disable": 204
+  },
+  "disabled_chat": {
+    "utc": "2026-12-18T11:09:06.472+00:00",
+    "offset_ms": 205906,
+    "host_free_bytes": 42786340864,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 380,
+      "active": 5,
+      "cpu_seconds": 50.312
+    },
+    "wire_tokens": [
+      {
+        "http": 400,
+        "grant": "refresh_token",
+        "at": false,
+        "rt": false,
+        "id_token_present": false
+      }
+    ],
+    "as_result": "400/invalid_grant",
+    "access_issued": false,
+    "refresh_issued": false,
+    "denied": true
+  },
+  "disabled_codex": {
+    "utc": "2026-12-18T11:09:06.487+00:00",
+    "offset_ms": 205922,
+    "host_free_bytes": 42786340864,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 380,
+      "active": 5,
+      "cpu_seconds": 50.312
+    },
+    "wire_tokens": [
+      {
+        "http": 400,
+        "grant": "refresh_token",
+        "at": false,
+        "rt": false,
+        "id_token_present": false
+      }
+    ],
+    "as_result": "400/invalid_grant",
+    "access_issued": false,
+    "refresh_issued": false,
+    "denied": true
+  },
+  "unaffected_owner": {
+    "utc": "2026-12-18T11:09:06.500+00:00",
+    "offset_ms": 205922,
+    "host_free_bytes": 42786340864,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 380,
+      "active": 5,
+      "cpu_seconds": 50.312
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "refresh_token",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "http": "200",
+    "granted_scopes_equal": true,
+    "read_only_scopes": true,
+    "sent_original_resource": true,
+    "sent_same_client": true,
+    "replaced": true,
+    "rt_remaining_s": 604800,
+    "target_exact": true,
+    "same_subject": true,
+    "read": true,
+    "same_client": true,
+    "at_s": 300,
+    "iat_step_s": 3,
+    "offline_scope": false,
+    "own_read": 200
+  },
+  "at_window": {
+    "utc": "2026-12-18T11:09:06.564+00:00",
+    "offset_ms": 206000,
+    "host_free_bytes": 42786340864,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 380,
+      "active": 5,
+      "cpu_seconds": 50.328
+    },
+    "skew_s": 0,
+    "ttl_s": 300,
+    "before_read": 200,
+    "before_remaining_ms": 1946,
+    "after_offset_ms": 101,
+    "after_read": 401,
+    "retired_at_end": [
+      401,
+      401,
+      401,
+      401
+    ],
+    "disabled_at_end": [
+      401,
+      401
+    ],
+    "min_past_exp_ms": 169
+  },
+  "active_after_at_exp": {
+    "utc": "2026-12-18T11:14:06.168+00:00",
+    "offset_ms": 505594,
+    "host_free_bytes": 42710700032,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 380,
+      "active": 5,
+      "cpu_seconds": 50.859
+    },
+    "wire_tokens": [
+      {
+        "http": 200,
+        "grant": "refresh_token",
+        "at": true,
+        "rt": true,
+        "id_token_present": true
+      }
+    ],
+    "http": "200",
+    "granted_scopes_equal": true,
+    "read_only_scopes": true,
+    "sent_original_resource": true,
+    "sent_same_client": true,
+    "replaced": true,
+    "rt_remaining_s": 604800,
+    "target_exact": true,
+    "same_subject": true,
+    "read": true,
+    "same_client": true,
+    "at_s": 300,
+    "iat_step_s": 300,
+    "offline_scope": false,
+    "own_read": 200
+  },
+  "timing": {
+    "utc": "2026-12-18T11:14:06.246+00:00",
+    "offset_ms": 505672,
+    "host_free_bytes": 42710695936,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 380,
+      "active": 5,
+      "cpu_seconds": 50.859
+    },
+    "at_s": 300,
+    "shortened_test": false,
+    "boundary_observed": false
+  },
+  "gate": {
+    "utc": "2026-12-18T11:14:06.251+00:00",
+    "offset_ms": 505688,
+    "host_free_bytes": 42710695936,
+    "vhdx_delta_bytes": 0,
+    "host_job": {
+      "logical_processors": 8,
+      "cpu_rate_1e4": 1250,
+      "cpu_cap": 1.0,
+      "memory_limit_mib": 1664,
+      "peak_commit_bytes": 750383104,
+      "processes": 380,
+      "active": 5,
+      "cpu_seconds": 50.875
+    },
+    "decision": "BLOCKED",
+    "reason": "No equivalent seven-day or active >24h observation. Full A2 not admitted."
+  },
+  "ui": [
+    {
+      "client": "chat",
+      "deny": false,
+      "upstream": false,
+      "landing": "AS",
+      "http": 200,
+      "login": true,
+      "after_login": "AS",
+      "consent_form": true,
+      "callback_ok": true,
+      "callback_code": true,
+      "returned_issuer": true,
+      "returned_state": true,
+      "callback_denial": false,
+      "exchange": "200"
+    },
+    {
+      "client": "codex",
+      "deny": false,
+      "upstream": false,
+      "landing": "AS",
+      "http": 200,
+      "login": true,
+      "after_login": "AS",
+      "consent_form": true,
+      "callback_ok": true,
+      "callback_code": true,
+      "returned_issuer": true,
+      "returned_state": true,
+      "callback_denial": false,
+      "exchange": "200"
+    },
+    {
+      "client": "codex",
+      "deny": false,
+      "upstream": false,
+      "landing": "AS",
+      "http": 200,
+      "login": true,
+      "after_login": "AS",
+      "consent_form": true,
+      "callback_ok": true,
+      "callback_code": true,
+      "returned_issuer": true,
+      "returned_state": true,
+      "callback_denial": false,
+      "exchange": "200"
+    },
+    {
+      "client": "chat",
+      "deny": false,
+      "upstream": false,
+      "landing": "AS",
+      "http": 200,
+      "login": true,
+      "after_login": "AS",
+      "consent_form": true,
+      "callback_ok": true,
+      "callback_code": true,
+      "returned_issuer": true,
+      "returned_state": true,
+      "callback_denial": false,
+      "exchange": "200"
+    },
+    {
+      "client": "chat",
+      "deny": false,
+      "upstream": false,
+      "landing": "AS",
+      "http": 200,
+      "login": true,
+      "after_login": "AS",
+      "consent_form": true,
+      "callback_ok": true,
+      "callback_code": true,
+      "returned_issuer": true,
+      "returned_state": true,
+      "callback_denial": false,
+      "exchange": "200"
+    },
+    {
+      "client": "web",
+      "deny": false,
+      "upstream": false,
+      "landing": "AS",
+      "http": 200,
+      "login": true,
+      "callback_ok": true,
+      "callback_code": true,
+      "returned_issuer": true,
+      "returned_state": true,
+      "callback_denial": false,
+      "after_login": "web",
+      "exchange": "200"
+    },
+    {
+      "client": "chat",
+      "deny": false,
+      "upstream": false,
+      "landing": "AS",
+      "http": 200,
+      "login": true,
+      "after_login": "AS",
+      "consent_form": true,
+      "callback_ok": true,
+      "callback_code": true,
+      "returned_issuer": true,
+      "returned_state": true,
+      "callback_denial": false,
+      "exchange": "200"
+    },
+    {
+      "client": "control",
+      "deny": false,
+      "upstream": false,
+      "landing": "AS",
+      "http": 200,
+      "login": true,
+      "after_login": "AS",
+      "consent_form": true,
+      "callback_ok": true,
+      "callback_code": true,
+      "returned_issuer": true,
+      "returned_state": true,
+      "callback_denial": false,
+      "exchange": "200"
+    },
+    {
+      "client": "chat",
+      "deny": false,
+      "upstream": false,
+      "landing": "AS",
+      "http": 200,
+      "login": true,
+      "after_login": "AS",
+      "consent_form": true,
+      "callback_ok": true,
+      "callback_code": true,
+      "returned_issuer": true,
+      "returned_state": true,
+      "callback_denial": false,
+      "exchange": "200"
+    },
+    {
+      "client": "chat",
+      "deny": false,
+      "upstream": false,
+      "landing": "AS",
+      "http": 200,
+      "login": true,
+      "after_login": "AS",
+      "consent_form": true,
+      "callback_ok": true,
+      "callback_code": true,
+      "returned_issuer": true,
+      "returned_state": true,
+      "callback_denial": false,
+      "exchange": "200"
+    },
+    {
+      "client": "codex",
+      "deny": false,
+      "upstream": false,
+      "landing": "AS",
+      "http": 200,
+      "login": true,
+      "after_login": "AS",
+      "consent_form": true,
+      "callback_ok": true,
+      "callback_code": true,
+      "returned_issuer": true,
+      "returned_state": true,
+      "callback_denial": false,
+      "exchange": "200"
+    },
+    {
+      "client": "chat",
+      "deny": false,
+      "upstream": false,
+      "landing": "AS",
+      "http": 200,
+      "login": true,
+      "after_login": "AS",
+      "consent_form": true,
+      "callback_ok": true,
+      "callback_code": true,
+      "returned_issuer": true,
+      "returned_state": true,
+      "callback_denial": false,
+      "exchange": "200"
+    },
+    {
+      "client": "web",
+      "deny": false,
+      "upstream": false,
+      "landing": "AS",
+      "http": 200,
+      "login": true,
+      "callback_ok": true,
+      "callback_code": true,
+      "returned_issuer": true,
+      "returned_state": true,
+      "callback_denial": false,
+      "after_login": "web",
+      "exchange": "200"
+    },
+    {
+      "client": "codex",
+      "deny": false,
+      "upstream": false,
+      "landing": "AS",
+      "http": 200,
+      "after_login": "AS",
+      "consent_form": true,
+      "callback_ok": true,
+      "callback_code": true,
+      "returned_issuer": true,
+      "returned_state": true,
+      "callback_denial": false,
+      "exchange": "200"
+    },
+    {
+      "client": "chat",
+      "deny": false,
+      "upstream": false,
+      "landing": "AS",
+      "http": 200,
+      "after_login": "AS",
+      "consent_form": true,
+      "callback_ok": true,
+      "callback_code": true,
+      "returned_issuer": true,
+      "returned_state": true,
+      "callback_denial": false,
+      "exchange": "200"
+    },
+    {
+      "client": "chat",
+      "deny": false,
+      "upstream": false,
+      "landing": "AS",
+      "http": 200,
+      "login": true,
+      "after_login": "AS",
+      "consent_form": true,
+      "callback_ok": true,
+      "callback_code": true,
+      "returned_issuer": true,
+      "returned_state": true,
+      "callback_denial": false,
+      "exchange": "200"
+    },
+    {
+      "client": "chat",
+      "deny": false,
+      "upstream": false,
+      "landing": "AS",
+      "http": 200,
+      "login": true,
+      "after_login": "AS",
+      "consent_form": true,
+      "callback_ok": true,
+      "callback_code": true,
+      "returned_issuer": true,
+      "returned_state": true,
+      "callback_denial": false,
+      "exchange": "200"
+    },
+    {
+      "client": "chat",
+      "deny": false,
+      "upstream": false,
+      "landing": "AS",
+      "http": 200,
+      "login": true,
+      "after_login": "AS",
+      "consent_form": true,
+      "callback_ok": true,
+      "callback_code": true,
+      "returned_issuer": true,
+      "returned_state": true,
+      "callback_denial": false,
+      "exchange": "200"
+    },
+    {
+      "client": "codex",
+      "deny": false,
+      "upstream": false,
+      "landing": "AS",
+      "http": 200,
+      "login": true,
+      "after_login": "AS",
+      "consent_form": true,
+      "callback_ok": true,
+      "callback_code": true,
+      "returned_issuer": true,
+      "returned_state": true,
+      "callback_denial": false,
+      "exchange": "200"
+    },
+    {
+      "client": "codex",
+      "deny": false,
+      "upstream": false,
+      "landing": "AS",
+      "http": 200,
+      "login": true,
+      "after_login": "AS",
+      "consent_form": true,
+      "callback_ok": true,
+      "callback_code": true,
+      "returned_issuer": true,
+      "returned_state": true,
+      "callback_denial": false,
+      "exchange": "200"
+    },
+    {
+      "client": "codex",
+      "deny": false,
+      "upstream": false,
+      "landing": "AS",
+      "http": 200,
+      "login": true,
+      "after_login": "AS",
+      "consent_form": true,
+      "callback_ok": true,
+      "callback_code": true,
+      "returned_issuer": true,
+      "returned_state": true,
+      "callback_denial": false,
+      "exchange": "200"
+    }
+  ]
+}
