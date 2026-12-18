@@ -47,7 +47,9 @@ wire.HERE = HERE
 wire.VAULT = VAULT
 wire.WEEK_STOP = THRESHOLD
 wire.SCHEMA = SCHEMA
-wire.OFF = [*wire.OFF, "unified_exec", "unified_exec_tty"]
+# The CLI keeps the executor backend on even when the shell tool is absent.
+# The frozen pilot guard independently checks shell_tool, code mode and MCP.
+wire.OFF = [*wire.OFF, "unified_exec_tty"]
 PROBE = VAULT / "probe"
 READY = VAULT / "probe.json"
 LOG = VAULT / "journal"
