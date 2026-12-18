@@ -197,7 +197,7 @@ class Operators:
         self.identities[role] = (client, claims["sub"])
         return raw
 
-    def api(self, role, method, path, data=None):
+    def api(self, role, method, path, data=None, *, correlation=None):
         require(
             not path.startswith("/") and ".." not in path and "://" not in path,
             "relative_admin",
@@ -210,7 +210,10 @@ class Operators:
         return self.d.lab.call(
             method,
             url,
-            headers={"Authorization": "Bearer " + self.principal(role)},
+            headers={
+                "Authorization": "Bearer " + self.principal(role),
+                **({"X-D0-Request": correlation} if correlation else {}),
+            },
             json=data,
         )
 

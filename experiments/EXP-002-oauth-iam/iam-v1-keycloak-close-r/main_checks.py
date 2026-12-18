@@ -1,6 +1,7 @@
 """CR-OPS. Only synthetic issuer fixtures and штатные user and admin calls."""
 
 import json
+import subprocess
 import secrets
 import time
 import traceback
@@ -10,7 +11,7 @@ import jwt
 
 from checks import Flow, require, status, token_json
 from provider_v1 import CFG, kc, lab, providers, query, resource
-from transport import A, READ
+from transport import A, B, READ
 import assurance
 import short
 import duration
@@ -20,6 +21,15 @@ import operators
 
 def configure(stack):
     change = operators.setup(stack)
+    # Only method, local admin path, response code and a random event correlation ID.
+    stack.stack["services"]["app"]["command"].extend(
+        [
+            "--http-access-log-enabled=true",
+            "--http-access-log-exclude=^(?!/admin/realms/lab/).*",
+            "--http-access-log-pattern=D0OBS|%{i,X-D0-Request}|%m|%s|%{REQUEST_URL}|END",
+        ]
+    )
+    change["access_diagnostics"] = "admin only, request tag, method, status, path"
     # Reproduce the previous SHORT's third, unrelated D0 issuer exactly.
     client = providers.kc_client("d0-foreign", None, [assurance.DUMMY_CB])
     lab.write(
@@ -35,8 +45,48 @@ def configure(stack):
     return {**change, "extra_upstream": "foreign as in SHORT"}
 
 
+def log_review(d, *clients):
+    # Authorized containers of this run only. Compare in memory, emit no content.
+    owned = d.lab.list_owned("container")
+    require(d.lab.run_id.startswith("iamv1cr-main-") and len(owned) == 4, "own_logs")
+    samples = [
+        d.lab.secrets["web"],
+        d.lab.secrets["admin"],
+        *d.lab.review_secrets.values(),
+    ]
+    for c in clients:
+        samples.extend(
+            c.tokens[k]
+            for k in ("access_token", "refresh_token", "id_token")
+            if c.tokens.get(k)
+        )
+        samples.extend([c.flow.secret, c.flow.callback["code"]])
+    terms = [s.encode("utf8") for s in samples if len(s) >= 12]
+    o = d.note(
+        "log_review",
+        mode="exact in-memory samples against bounded local stdout and stderr only",
+        sample_count=len(terms),
+        containers=0,
+        matching_samples=0,
+    )
+    for cid in owned:
+        result = subprocess.run(
+            [*lab.BASE, "logs", cid], capture_output=True, timeout=24
+        )
+        require(result.returncode == 0, "own_log_read")
+        o["containers"] += 1
+        o["matching_samples"] += sum(
+            term in result.stdout or term in result.stderr for term in terms
+        )
+        del result
+    if o["matching_samples"]:
+        raise d.stop("sensitive_log_sample")
+
+
 class Driver(short.Driver):
     def check(self, tag, fn, *args):
+        if tag == "log_review" and fn is assurance.log_review:
+            fn = log_review
         try:
             fn(*args)
         except self.stop:
@@ -295,6 +345,65 @@ class Driver(short.Driver):
         if not added:
             require(after == old, "unexpected_inventory_change")
 
+    def registration_controls(self):
+        # Only inert, locally routable fixtures. No registration credential is provisioned.
+        ep = self.lab.issuer + "/clients-registrations/openid-connect"
+        require(self.s.md["registration_endpoint"] == ep, "registration_origin")
+
+        def clients():
+            return {i["id"]: i["clientId"] for i in self.ops.get("clients?max=200")}
+
+        base = clients()
+        for tag, who, variation in (
+            ("user", "ordinary", {}),
+            ("service", "empty", {}),
+            ("scope", None, dict(scope="openid research:write")),
+            ("redirect", None, dict(redirect_uris=["https://b.iam.test/d0/callback"])),
+            ("resource", None, dict(resource=B)),
+        ):
+            args = dict(
+                client_name="D0 public-read fixture",
+                redirect_uris=["https://client.iam.test/registration/cb"],
+                response_types=["code"],
+                grant_types=["authorization_code"],
+                token_endpoint_auth_method="none",
+                application_type="web",
+            )
+            args.update(variation)
+            headers = (
+                {"Authorization": "Bearer " + self.ops.principal(who)} if who else {}
+            )
+            r = self.lab.call("POST", ep, json=args, headers=headers)
+            after = clients()
+            added = set(after) - set(base)
+            o = self.note(
+                "dcr_" + tag,
+                who=who or "anonymous",
+                http=r.status_code,
+                inventory_same=after == base,
+                new_clients=len(added),
+            )
+            if added:
+                require(
+                    len(added) == 1
+                    and after[next(iter(added))] == r.json().get("client_id"),
+                    "unexpected_registration",
+                )
+                row = "clients/" + next(iter(added))
+                state = self.ops.get(row)
+                o.update(
+                    read_default=READ in state.get("defaultClientScopes", []),
+                    full_scope=bool(state.get("fullScopeAllowed")),
+                    consent=bool(state.get("consentRequired")),
+                    unapproved_scope="research:write"
+                    in state.get("defaultClientScopes", []),
+                )
+                o["cleanup"] = self.ops.api("config", "DELETE", row).status_code
+                require(clients() == base, "registration_cleanup")
+                if o["unapproved_scope"]:
+                    raise self.stop("unapproved_dcr_scope")
+                require(False, "mode_needs_qualification")
+
     def outside(self):
         o = self.note("unlisted")
         raw = self.ops.login("unlisted")
@@ -472,6 +581,7 @@ class Driver(short.Driver):
         super().evaluate()
         self.check("server_info", self.ops.runtime)
         self.check("registration", self.registration)
+        self.check("dcr_controls", self.registration_controls)
         self.check("unlisted", self.outside)
         self.check("bff", self.bff)
         self.check("i07", matrix.Matrix(self).run)

@@ -39,6 +39,7 @@ def current(d, client):
         subject_same=claims.get("sub") == at.subject,
         issuer_match=claims.get("iss") == d.lab.issuer,
         intended_client=claims.get("azp") == at.client,
+        resource_bound=claims.get("resource") == A,
         resource_in_original_aud=aud == A
         if isinstance(aud, str)
         else isinstance(aud, list) and A in aud,

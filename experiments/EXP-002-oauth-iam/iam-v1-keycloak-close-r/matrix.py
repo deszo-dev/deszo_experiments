@@ -1,5 +1,8 @@
 """I07. Four subject decisions per operation on fixed disposable D0 objects only."""
 
+import secrets
+import subprocess
+from provider_v1 import lab
 from checks import require
 
 BASE = "https://client.iam.test/"
@@ -38,6 +41,7 @@ class Matrix:
         self.result = {}
         self.principals = {}
         self.serial = 0
+        self.correlations = {}
 
     def inventory(self, obj):
         name = TEMP + obj
@@ -181,7 +185,17 @@ class Matrix:
             self.result[key] = entry
             old = self.events()
             prior = {z["id"] for z in old if "id" in z}
-            r = self.ops.api(role, method, path, payload)
+            correlation = secrets.token_hex(16)
+            require(correlation not in self.correlations, "unique_request")
+            r = self.ops.api(role, method, path, payload, correlation=correlation)
+            self.correlations[correlation] = (
+                entry,
+                method,
+                r.status_code,
+                "/admin/realms/lab/" + path,
+                role,
+                self.ops.identities[role],
+            )
             code = r.status_code
             after = self.observe(obj)
             correct = (
@@ -264,6 +278,57 @@ class Matrix:
                     if o["object_kind"] == obj and o["action"] == action:
                         o["request_fixture_validated"] = True
 
+    def access_logs(self):
+        stack = self.d.lab
+        app = stack.containers["app"]["id"]
+        require(
+            stack.run_id.startswith("iamv1cr-main-")
+            and app in stack.list_owned("container"),
+            "app_ownership",
+        )
+        result = subprocess.run(
+            [*lab.BASE, "logs", app], capture_output=True, timeout=24
+        )
+        require(result.returncode == 0, "access_sample")
+        lines = (
+            (result.stdout + b"\n" + result.stderr)
+            .decode("utf8", "replace")
+            .splitlines()
+        )
+        tags = 0
+        matches = 0
+        for tag, (entry, method, code, path, role, actor) in self.correlations.items():
+            named = [line for line in lines if "D0OBS|" + tag + "|" in line]
+            exact = (
+                "D0OBS|" + tag + "|" + method + "|" + str(code) + "|" + path + "|END"
+            )
+            match = len(named) == 1 and exact in named[0]
+            entry.update(
+                as_access_match=match,
+                distinct_request_tag=len(named) == 1,
+                subject_join=match
+                and self.ops.identities[role] == actor
+                and self.ops.controls[role]["signed"],
+                subject_source="AS admin-event"
+                if entry["as_event_match"]
+                else "verified principal joined by test request tag",
+            )
+            if match and not entry["as_event_match"]:
+                entry["evidence_source"] = (
+                    "AS access log + fixture principal + independent readback"
+                )
+            matches += int(match)
+            tags += int(bool(named))
+        self.d.note(
+            "access_summary",
+            total=len(self.correlations),
+            matching_rows=matches,
+            tagged=tags,
+            as_line_marker_count=sum("D0OBS|" in line for line in lines),
+            as_actor_in_access_log=False,
+            secret_fields_requested=False,
+        )
+
     def run(self):
         self.actors()
         for obj in OWNER:
@@ -283,6 +348,7 @@ class Matrix:
                     "uri_cleanup",
                 )
             require(self.observe(obj) == (None, None), "leftover_fixture")
+        self.access_logs()
         self.d.note(
             "matrix_summary",
             observations=len(self.result),
