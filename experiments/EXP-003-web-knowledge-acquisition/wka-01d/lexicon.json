@@ -1,0 +1,175 @@
+{
+  "version": "1.0.0",
+  "roles": {
+    "balance_assets": [
+      "reporter"
+    ],
+    "balance_liabilities": [
+      "reporter"
+    ],
+    "balance_equity": [
+      "reporter"
+    ],
+    "sale": [
+      "seller",
+      "buyer"
+    ],
+    "supply": [
+      "supplier",
+      "recipient"
+    ],
+    "operation": [
+      "operator"
+    ],
+    "deployment": [
+      "operator",
+      "implementer"
+    ],
+    "start": [
+      "operator",
+      "implementer",
+      "producer"
+    ],
+    "completion": [
+      "operator",
+      "implementer",
+      "producer"
+    ],
+    "production": [
+      "producer"
+    ],
+    "purchase": [
+      "buyer"
+    ],
+    "investment": [
+      "investor",
+      "recipient"
+    ],
+    "vacancy": [
+      "employer"
+    ],
+    "staff": [
+      "employer"
+    ],
+    "capacity": [
+      "operator",
+      "producer"
+    ],
+    "measured_effect": [
+      "operator",
+      "producer",
+      "implementer"
+    ],
+    "target_effect": [
+      "operator",
+      "producer",
+      "implementer"
+    ],
+    "location": [
+      "subject"
+    ],
+    "name": [
+      "subject"
+    ],
+    "creation": [
+      "subject",
+      "founder"
+    ],
+    "participation": [
+      "participant"
+    ],
+    "description": [
+      "subject"
+    ],
+    "unknown": [
+      "unknown"
+    ]
+  },
+  "units": {
+    "RUB": [
+      "руб",
+      "руб.",
+      "рублей",
+      "российских рублей",
+      "₽"
+    ],
+    "USD": [
+      "долл.",
+      "долларов"
+    ],
+    "person": [
+      "чел.",
+      "человек",
+      "сотрудников"
+    ],
+    "unit": [
+      "шт",
+      "шт.",
+      "штук",
+      "единиц"
+    ],
+    "piece": [
+      "изделий"
+    ],
+    "%": [
+      "процент",
+      "процента",
+      "процентов"
+    ],
+    "kW": [
+      "кВт"
+    ],
+    "kWh": [
+      "кВт·ч"
+    ],
+    "kg": [
+      "кг"
+    ],
+    "m": [
+      "м"
+    ],
+    "m2": [
+      "м²",
+      "кв. м"
+    ],
+    "year": [
+      "год",
+      "лет"
+    ],
+    "day": [
+      "день",
+      "дней"
+    ]
+  },
+  "scales": [
+    "1",
+    "1000",
+    "1000000",
+    "1000000000"
+  ],
+  "examples": [
+    {
+      "text": "Мастерская продала станок.",
+      "relation": "sale",
+      "role": "seller",
+      "forbidden": "operation"
+    },
+    {
+      "text": "Планируют сократить брак на 7%.",
+      "relation": "target_effect",
+      "role": "operator",
+      "forbidden": "measured_effect"
+    },
+    {
+      "text": "После запуска выпуск достиг 45 штук.",
+      "relation": "production",
+      "role": "producer",
+      "forbidden": "target_effect"
+    },
+    {
+      "text": "До 3 млн рублей.",
+      "canonical": "upper inclusive 3000000 RUB",
+      "forbidden": "exact 3000000 RUB"
+    }
+  ]
+}
