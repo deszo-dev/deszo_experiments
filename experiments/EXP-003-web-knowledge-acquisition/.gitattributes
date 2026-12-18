@@ -17,5 +17,6 @@ wka-01-pilot/** text eol=lf
 reports/WKA-01-PILOT* text eol=lf
 wka-review/** text eol=lf
 reports/WKA-REVIEW-*.md text eol=lf
+reports/WKA-REVIEW-*.csv text eol=lf
 reports/WKA-01D* text eol=lf
 reports/WKA-02* text eol=lf

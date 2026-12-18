@@ -29,6 +29,23 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
+def check_slot(experiment, phase, slot):
+    if experiment == PILOT:
+        if phase == "probe":
+            require(slot in ("F", "I"), "pilot probe")
+        else:
+            group, mode, item = slot.split("-")
+            require(phase == mode and 1 <= int(group) <= 56
+                    and 1 <= int(item) <= (1 if mode == "C" else 6)
+                    and slot == f"{int(group):02d}-{mode}-{int(item)}", "pilot slot")
+    elif experiment == BLIND:
+        require(slot in (("probe0", "probe1") if phase == "probe" else range(364)),
+                "annotation slot")
+    else:
+        start = {"probe": 0, "controls": 2, "judge": 50, "dev": 205}[phase]
+        require(slot in range(start, start + PLAN[CHECK, phase]), "verification slot")
+
+
 def events(base):
     """Slot identities include the mode. The same packet may be assigned to A and H."""
     p = base / "wka-01-pilot-r"
@@ -54,16 +71,14 @@ def events(base):
     for path in sorted((base / "wka-02/log").glob("*.json")):
         row = read(path)
         i = row["index"]
-        require(0 <= i < 753, "verification index")
-        phase = "probe" if i < 2 else "controls" if i < 50 else "judge" if i < 205 else "dev"
-        require(phase == row["kind"], "verification order")
-        yield CHECK, phase, i, 73 if path.stem <= "0193-1" else 90, row
+        yield CHECK, row["kind"], i, 73 if path.stem <= "0193-1" else 90, row
 
 
 def count(records):
     slots, sessions = set(), set()
     counters = {key: Counter() for key in PLAN}
     for experiment, phase, slot, limit, event in records:
+        check_slot(experiment, phase, slot)
         row = counters[experiment, phase]
         row["attempts"] += 1
         if event["sent"] is False:
@@ -78,7 +93,8 @@ def count(records):
         require(key not in slots and session and session not in sessions, "duplicate call")
         slots.add(key)
         sessions.add(session)
-        require(event["completed"] and event["request_sha"] == event["echo"], "missing receipt")
+        require(event["completed"] and event["request_sha"]
+                and event["request_sha"] == event["echo"], "missing receipt")
         require(event["config"]["auth"] == "chatgpt" and not event["config"]["tools"],
                 "unexpected client")
         u = event["usage"]

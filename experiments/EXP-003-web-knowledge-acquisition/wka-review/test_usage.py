@@ -16,8 +16,8 @@ def send(session):
 
 class Accounting(TestCase):
     def test_repeat_is_distinct_and_cache_is_included(self):
-        rows = count([(PILOT, "A", "one", 90, send("a")),
-                      (PILOT, "H", "one", 90, send("b"))])
+        rows = count([(PILOT, "A", "01-A-1", 90, send("a")),
+                      (PILOT, "H", "01-H-1", 90, send("b"))])
         self.assertEqual(sum(r["tokens"] for r in rows.values()), 60)
         self.assertEqual(sum(r["cached"] for r in rows.values()), 20)
         self.assertEqual(sum(r["reasoning"] for r in rows.values()), 6)
@@ -35,14 +35,20 @@ class Accounting(TestCase):
     def test_repeated_slot_and_shared_session(self):
         first = (BLIND, "dev", 5, 90, send("a"))
         for second in ((BLIND, "dev", 5, 90, send("b")),
-                       (CHECK, "dev", 6, 90, send("a"))):
+                       (CHECK, "dev", 206, 90, send("a"))):
             with self.assertRaises(ValueError):
                 count([first, second])
 
     def test_limit_and_partial_receipt(self):
         for event in (dict(send("a"), quota=90), dict(send("b"), completed=False),
-                      dict(send("c"), echo="other")):
+                      dict(send("c"), echo="other"), dict(send("d"), request_sha="", echo="")):
             with self.assertRaises(ValueError):
-                count([(CHECK, "dev", 4, 90, event)])
+                count([(CHECK, "dev", 205, 90, event)])
         with self.assertRaises(ValueError):
-            count([(PILOT, "C", "one", 73, send("a"))])
+            count([(PILOT, "C", "01-C-1", 73, send("a"))])
+
+    def test_out_of_range_and_wrong_stage(self):
+        for key in ((PILOT, "C", "01-C-2"), (PILOT, "A", "01-H-2"),
+                    (BLIND, "dev", 364), (CHECK, "judge", 205), (CHECK, "dev", 753)):
+            with self.assertRaises(ValueError):
+                count([(*key, 90, send("a"))])
