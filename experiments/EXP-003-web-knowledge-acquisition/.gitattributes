@@ -19,3 +19,4 @@ wka-review/** text eol=lf
 reports/WKA-REVIEW-*.md text eol=lf
 reports/WKA-01D* text eol=lf
 reports/WKA-02* text eol=lf
+wka-01d/** text eol=lf
