@@ -1,0 +1,8 @@
+stage,series,attempts,sent,valid,input,cached,output,tokens,process_ms,turn_ms
+preflight,F,1,0,0,,,,,4109,0
+probe,F,1,1,1,6265,0,872,7137,25313,22094
+probe,I,1,1,1,6072,0,1157,7229,31516,28141
+checkpoint_A,F,6,6,6,37327,0,2686,40013,98969,78517
+checkpoint_C,F,1,1,1,6462,0,2392,8854,55094,51687
+checkpoint_A,I,2,2,2,13059,0,1027,14086,35000,28251
+checkpoint_C,I,1,1,1,6565,0,969,7534,26625,23375
