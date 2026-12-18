@@ -1,0 +1,101 @@
+{
+  "access": "dev",
+  "calls": {
+    "A": {
+      "bytes": 2279614,
+      "n": 418
+    },
+    "B": {
+      "bytes": 1442111,
+      "n": 325
+    },
+    "C": {
+      "bytes": 677788,
+      "n": 99
+    },
+    "D": {
+      "bytes": 473964,
+      "n": 99
+    }
+  },
+  "closed_scored": 0,
+  "conflicts": 783,
+  "decisions": 418,
+  "documents": 55,
+  "extractor_calls": 0,
+  "families": 28,
+  "links": 1991,
+  "max_bytes": 105627,
+  "release": "ru-facts-v3",
+  "request_bytes": 4873477,
+  "requests": 941,
+  "sets": 192,
+  "status": "PILOT ONLY",
+  "tasks": 418,
+  "as_of": "2026-12-16",
+  "protocol": "1.0.0",
+  "protocol_commit": "bc19f88f2c0ce54c0aa7715884fd10cfb364c969",
+  "protocol_sha256": "7d2bfcfe64722652213b0be759ef6ecb8f0703271d2e2fa46656e60c55f4a3d4",
+  "request_contract": "WKA-01B",
+  "schema_sha256": "1df51884d71ae30d95e47c0133678f18f4197c886b089f27a93e91093804dded",
+  "selector_sha256": "e46427669721e2bd5599a9528750609dcb211a6b2db7485c8f85d44622992eaa",
+  "v2_sha256": "964a81817bac0f4055f2b25d2d5d4d39232ada38239b5c1b32362f2721db5639",
+  "input_schema": "document-handoff/0.1.0",
+  "blind_sessions": 3,
+  "comparisons": {
+    "F": {
+      "AC": "PILOT ONLY",
+      "BD": "PILOT ONLY",
+      "AB": "BLOCKED",
+      "CD": "BLOCKED"
+    },
+    "I": {
+      "AC": "PILOT ONLY",
+      "BD": "PILOT ONLY",
+      "AB": "PILOT ONLY",
+      "CD": "PILOT ONLY"
+    },
+    "L": {
+      "AC": "PILOT ONLY",
+      "BD": "PILOT ONLY",
+      "AB": "PILOT ONLY",
+      "CD": "PILOT ONLY"
+    },
+    "K": {
+      "A": "PILOT ONLY",
+      "AC": "BLOCKED",
+      "BD": "BLOCKED",
+      "AB": "BLOCKED",
+      "CD": "BLOCKED"
+    }
+  },
+  "holdout": "sealed",
+  "closed_admission": [],
+  "real_client_test": "not run",
+  "sealed_candidates": {
+    "F": {
+      "candidates": 0,
+      "diagnostic": 0,
+      "possible_families": 0,
+      "possible_tasks": 0,
+      "tasks": 0
+    },
+    "I": {
+      "candidates": 9,
+      "diagnostic": 0,
+      "possible_families": 9,
+      "possible_tasks": 42,
+      "tasks": 42
+    },
+    "L": {
+      "candidates": 8,
+      "diagnostic": 2,
+      "possible_families": 6,
+      "possible_tasks": 24,
+      "tasks": 32
+    }
+  },
+  "new_banks": 0,
+  "blind_candidates": 492,
+  "source_versions": 72
+}

@@ -1,0 +1,146 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "as_of": {
+      "type": "string"
+    },
+    "answers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/answer"
+      }
+    },
+    "extras": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "version",
+    "as_of",
+    "answers",
+    "extras"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "answer": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "supported",
+            "refuted",
+            "insufficient"
+          ]
+        },
+        "subject": {
+          "type": "string"
+        },
+        "mention": {
+          "type": "string"
+        },
+        "identity": {
+          "type": "string",
+          "enum": [
+            "unresolved",
+            "explicit"
+          ]
+        },
+        "role": {
+          "type": "string"
+        },
+        "relation": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "scale": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "polarity": {
+          "type": "string",
+          "enum": [
+            "positive",
+            "negative",
+            "unknown"
+          ]
+        },
+        "modality": {
+          "type": "string"
+        },
+        "time": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "gap": {
+          "type": "string"
+        },
+        "limits": {
+          "type": "string"
+        },
+        "conflict": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "block": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "block",
+              "quote"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "id",
+        "decision",
+        "subject",
+        "mention",
+        "identity",
+        "role",
+        "relation",
+        "value",
+        "unit",
+        "scale",
+        "scope",
+        "polarity",
+        "modality",
+        "time",
+        "reason",
+        "gap",
+        "limits",
+        "conflict",
+        "evidence"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
