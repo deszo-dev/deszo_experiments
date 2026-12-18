@@ -1,0 +1,67 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "accept",
+        "reject",
+        "open"
+      ]
+    },
+    "closure": {
+      "type": "string",
+      "enum": [
+        "SATISFIED",
+        "EXPLICIT_NEGATIVE",
+        "UNRESOLVED",
+        "CONFLICT"
+      ]
+    },
+    "reason": {
+      "type": "string"
+    },
+    "field": {
+      "type": "string"
+    },
+    "gap": {
+      "type": "string"
+    },
+    "next": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "block": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "block",
+          "quote"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "version",
+    "decision",
+    "closure",
+    "reason",
+    "field",
+    "gap",
+    "next",
+    "evidence"
+  ],
+  "additionalProperties": false
+}
