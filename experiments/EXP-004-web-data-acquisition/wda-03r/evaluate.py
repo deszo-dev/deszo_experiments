@@ -12,6 +12,7 @@ from local import OLD, check, digest, jsonl, lines, load, save
 from reader import candidate, export, fetch, rows
 from source import receipt
 import seal
+from matrix import matrix
 
 
 def regression():
@@ -179,7 +180,7 @@ def score(write=False):
         ("judgements/A.jsonl", jsonl(a)),
         ("judgements/C.jsonl", jsonl(c)),
         ("judgements/losses.csv", csvdata(reasons)),
-        ("../reports/WDA-03R.csv", csvdata(summary)),
+        ("../reports/WDA-03R.csv", csvdata(matrix(a, summary))),
     ):
         p = Path(ref)
         if write:
