@@ -140,6 +140,37 @@ def published():
     return rows
 
 
+def table(name):
+    with (ROOT / "reports" / name).open(encoding="utf-8-sig", newline="") as stream:
+        yield from csv.DictReader(stream)
+
+
+def reconcile(rows):
+    """Compare the physical ledger with independently generated public tables."""
+    fields = ("attempts", "calls", "input", "cached", "output", "tokens")
+    expected = {key: Counter() for key in PLAN}
+
+    def add(key, record, **aliases):
+        expected[key].update({f: int(record[aliases.get(f, f)] or 0) for f in fields})
+
+    for r in table("WKA-01-PILOT-R-start.csv"):
+        if r["stage"] in ("preflight", "probe"):
+            add((PILOT, "probe"), r, calls="sent")
+    for r in table("WKA-01-PILOT-R-final.csv"):
+        if (r["split"], r["series"], r["view"]) == ("plan", "FI", "strict"):
+            add((PILOT, r["mode"]), r)
+    # The strategy H uses all C answers once, plus 42 fresh calls.
+    expected[PILOT, "H"].subtract(expected[PILOT, "C"])
+    for r in table("WKA-01D-costs.csv"):
+        phase = "probe" if r["arm"] == "probe" else "dev"
+        add((BLIND, phase), r, input="input_tokens", output="output_tokens", tokens="total")
+    for r in table("WKA-02-operations.csv"):
+        add((CHECK, r["phase"]), r)
+    for key, record in expected.items():
+        for field in fields:
+            require(rows[key][field] == record[field], f"{key} {field}: stage total mismatch")
+
+
 def sealed(base):
     require(read(base / "wka-01-pilot-r/segment-02/seal.json")["stopped"] is False,
             "unsealed pilot")
@@ -161,10 +192,12 @@ def main():
         actual = count(events(base))
         validate(actual)
         if args.publish:
+            reconcile(actual)
             with TARGET.open("xb") as stream:
                 stream.write(render(actual))
         require(render(actual) == TARGET.read_bytes(), "local ledger mismatch")
     rows = published()
+    reconcile(rows)
     for experiment in (PILOT, BLIND, CHECK, "all"):
         total = sum((v for (stage, _), v in rows.items()
                      if stage == experiment or experiment == "all"), Counter())

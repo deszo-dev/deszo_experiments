@@ -1,8 +1,10 @@
 """Synthetic accounting regressions, independent of confidential ledgers."""
 
+from collections import Counter
 from unittest import TestCase
+from unittest.mock import patch
 
-from usage import BLIND, CHECK, PILOT, count, validate
+from usage import BLIND, CHECK, PILOT, PLAN, count, reconcile, validate
 
 
 def send(session):
@@ -52,3 +54,27 @@ class Accounting(TestCase):
                     (BLIND, "dev", 364), (CHECK, "judge", 205), (CHECK, "dev", 753)):
             with self.assertRaises(ValueError):
                 count([(*key, 90, send("a"))])
+
+    def test_compare_physical_and_strategy_totals(self):
+        one = dict(attempts=1, calls=1, input=23, cached=3, output=7, tokens=30)
+        pilot = dict(split="plan", series="FI", view="strict")
+        tables = {
+            "WKA-01-PILOT-R-start.csv": [dict(one, stage="probe", sent=1)],
+            "WKA-01-PILOT-R-final.csv": [
+                dict(pilot, mode=mode, **{k: v * (2 if mode == "H" else 1) for k, v in one.items()})
+                for mode in "ACH"
+            ],
+            "WKA-01D-costs.csv": [
+                dict(arm=arm, input_tokens=23, cached=3, output_tokens=7, total=30, calls=1, attempts=1)
+                for arm in ("probe", "original")
+            ],
+            "WKA-02-operations.csv": [
+                dict(one, phase=phase) for phase in ("probe", "controls", "judge", "dev")
+            ],
+        }
+        rows = {k: Counter(one) for k in PLAN}
+        with patch("usage.table", side_effect=tables.__getitem__):
+            reconcile(rows)
+            rows[PILOT, "H"].update(rows[PILOT, "C"])
+            with self.assertRaises(ValueError):
+                reconcile(rows)
