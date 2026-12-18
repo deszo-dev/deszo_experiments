@@ -1,0 +1,73 @@
+arm,series,scope,pair,selector,tasks,families,compatible,informative,identical,full_bytes,selected_bytes,saved20,v3_left,v3_right,x_left,x_right,x_both,y_left,y_right,y_both,agreement,blockers,class_size,classification,forms_review,material,need_families,need_tasks,proof90,reduction80,signals,structural_flags
+original,F,planned,AC,full,126,5,29,29,29,10892,10892,,126,126,126,126,126,126,126,126,True,,False,BLOCKED,True,PILOT ONLY,0,0,True,,0,constant_class
+original,F,planned,BD,baseline,126,5,29,29,29,10892,10892,,126,126,126,126,126,126,126,126,True,,False,BLOCKED,True,PILOT ONLY,0,0,True,,0,constant_class
+original,F,planned,BD,current,126,5,29,29,29,10892,10892,,126,126,126,126,126,126,126,126,True,,False,BLOCKED,True,PILOT ONLY,0,0,True,,0,constant_class
+original,F,planned,AB,baseline,0,0,29,0,29,10892,10892,0,0,0,0,0,0,0,0,0,True,size|reduction,False,BLOCKED,True,BLOCKED,5,20,,False,0,constant_class
+original,F,planned,AB,current,0,0,29,0,29,10892,10892,0,0,0,0,0,0,0,0,0,True,size|reduction,False,BLOCKED,True,BLOCKED,5,20,,False,0,constant_class
+original,F,planned,CD,baseline,0,0,29,0,29,10892,10892,0,0,0,0,0,0,0,0,0,True,size|reduction,False,BLOCKED,True,BLOCKED,5,20,,False,0,constant_class
+original,F,planned,CD,current,0,0,29,0,29,10892,10892,0,0,0,0,0,0,0,0,0,True,size|reduction,False,BLOCKED,True,BLOCKED,5,20,,False,0,constant_class
+original,F,retained,AC,full,123,5,28,28,28,10485,10485,,123,123,123,123,123,123,123,123,True,,False,BLOCKED,True,PILOT ONLY,0,0,True,,0,constant_class
+original,F,retained,BD,baseline,123,5,28,28,28,10485,10485,,123,123,123,123,123,123,123,123,True,,False,BLOCKED,True,PILOT ONLY,0,0,True,,0,constant_class
+original,F,retained,BD,current,123,5,28,28,28,10485,10485,,123,123,123,123,123,123,123,123,True,,False,BLOCKED,True,PILOT ONLY,0,0,True,,0,constant_class
+original,F,retained,AB,baseline,0,0,28,0,28,10485,10485,0,0,0,0,0,0,0,0,0,True,size|reduction,False,BLOCKED,True,BLOCKED,5,20,,False,0,constant_class
+original,F,retained,AB,current,0,0,28,0,28,10485,10485,0,0,0,0,0,0,0,0,0,True,size|reduction,False,BLOCKED,True,BLOCKED,5,20,,False,0,constant_class
+original,F,retained,CD,baseline,0,0,28,0,28,10485,10485,0,0,0,0,0,0,0,0,0,True,size|reduction,False,BLOCKED,True,BLOCKED,5,20,,False,0,constant_class
+original,F,retained,CD,current,0,0,28,0,28,10485,10485,0,0,0,0,0,0,0,0,0,True,size|reduction,False,BLOCKED,True,BLOCKED,5,20,,False,0,constant_class
+original,I,planned,AC,full,75,12,25,25,25,94254,94254,,75,75,75,75,75,75,75,75,False,agreement,False,BLOCKED,True,BLOCKED,0,0,True,,0,form
+original,I,planned,BD,baseline,75,12,25,25,0,94254,58019,,59,59,48,48,48,46,46,46,False,proof|agreement,False,BLOCKED,True,BLOCKED,0,0,False,,0,form
+original,I,planned,BD,current,75,12,25,25,0,94254,60626,,58,58,49,49,49,48,48,48,False,proof|agreement,False,BLOCKED,True,BLOCKED,0,0,False,,0,form
+original,I,planned,AB,baseline,104,15,61,54,7,204719,142769,40,104,86,104,74,74,104,72,72,False,reduction|proof|agreement,False,BLOCKED,True,BLOCKED,0,0,False,False,0,form
+original,I,planned,AB,current,104,15,61,54,7,204719,147121,39,104,85,104,75,75,104,74,74,False,reduction|proof|agreement,False,BLOCKED,True,BLOCKED,0,0,False,False,0,form
+original,I,planned,CD,baseline,75,12,25,25,0,94254,58019,25,75,59,75,48,48,75,46,46,False,proof|agreement,False,BLOCKED,True,BLOCKED,0,0,False,True,0,form
+original,I,planned,CD,current,75,12,25,25,0,94254,60626,24,75,58,75,49,49,75,48,48,False,proof|agreement,False,BLOCKED,True,BLOCKED,0,0,False,True,0,form
+original,I,retained,AC,full,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,False,size|agreement,False,BLOCKED,True,BLOCKED,5,20,,,0,form
+original,I,retained,BD,baseline,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,False,size|agreement,False,BLOCKED,True,BLOCKED,5,20,,,0,form
+original,I,retained,BD,current,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,False,size|agreement,False,BLOCKED,True,BLOCKED,5,20,,,0,form
+original,I,retained,AB,baseline,2,2,2,2,0,6045,4131,1,2,2,2,2,2,2,2,2,False,size|reduction|agreement,False,BLOCKED,True,BLOCKED,3,18,True,False,0,form
+original,I,retained,AB,current,2,2,2,2,0,6045,4131,1,2,2,2,2,2,2,2,2,False,size|reduction|agreement,False,BLOCKED,True,BLOCKED,3,18,True,False,0,form
+original,I,retained,CD,baseline,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,False,size|agreement,False,BLOCKED,True,BLOCKED,5,20,,,0,form
+original,I,retained,CD,current,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,False,size|agreement,False,BLOCKED,True,BLOCKED,5,20,,,0,form
+original,L,planned,AC,full,28,7,7,7,7,288786,288786,,28,28,28,28,28,28,28,28,False,agreement,False,BLOCKED,True,BLOCKED,0,0,True,,0,constant_class
+original,L,planned,BD,baseline,28,7,7,7,0,288786,168864,,28,28,28,28,28,28,28,28,False,agreement,False,BLOCKED,True,BLOCKED,0,0,True,,0,constant_class
+original,L,planned,BD,current,28,7,7,7,0,288786,176824,,28,28,28,28,28,28,28,28,False,agreement,False,BLOCKED,True,BLOCKED,0,0,True,,0,constant_class
+original,L,planned,AB,baseline,28,7,7,7,0,288786,168864,7,28,28,28,28,28,28,28,28,False,agreement,False,BLOCKED,True,BLOCKED,0,0,True,True,0,constant_class
+original,L,planned,AB,current,28,7,7,7,0,288786,176824,7,28,28,28,28,28,28,28,28,False,agreement,False,BLOCKED,True,BLOCKED,0,0,True,True,0,constant_class
+original,L,planned,CD,baseline,28,7,7,7,0,288786,168864,7,28,28,28,28,28,28,28,28,False,agreement,False,BLOCKED,True,BLOCKED,0,0,True,True,0,constant_class
+original,L,planned,CD,current,28,7,7,7,0,288786,176824,7,28,28,28,28,28,28,28,28,False,agreement,False,BLOCKED,True,BLOCKED,0,0,True,True,0,constant_class
+original,L,retained,AC,full,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,False,size|agreement,False,BLOCKED,True,BLOCKED,5,20,,,0,constant_class
+original,L,retained,BD,baseline,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,False,size|agreement,False,BLOCKED,True,BLOCKED,5,20,,,0,constant_class
+original,L,retained,BD,current,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,False,size|agreement,False,BLOCKED,True,BLOCKED,5,20,,,0,constant_class
+original,L,retained,AB,baseline,1,1,1,1,0,22203,12247,1,1,1,1,1,1,1,1,1,False,size|agreement,False,BLOCKED,True,BLOCKED,4,19,True,True,0,constant_class
+original,L,retained,AB,current,1,1,1,1,0,22203,13186,1,1,1,1,1,1,1,1,1,False,size|agreement,False,BLOCKED,True,BLOCKED,4,19,True,True,0,constant_class
+original,L,retained,CD,baseline,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,False,size|agreement,False,BLOCKED,True,BLOCKED,5,20,,,0,constant_class
+original,L,retained,CD,current,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,False,size|agreement,False,BLOCKED,True,BLOCKED,5,20,,,0,constant_class
+original,K,planned,A,full,93,5,93,93,93,34845,34845,,93,93,93,93,93,93,93,93,False,agreement,True,BLOCKED,False,BLOCKED,0,0,True,,0,
+original,K,retained,A,full,44,5,44,44,44,16536,16536,,44,44,44,44,44,44,44,44,False,agreement|class_size,False,BLOCKED,False,BLOCKED,0,0,True,,0,
+which,I,planned,AC,full,75,12,25,25,25,94254,94254,,75,75,75,75,75,75,75,75,False,agreement,False,BLOCKED,True,BLOCKED,0,0,True,,0,
+which,I,planned,BD,baseline,75,12,25,25,0,94254,58068,,59,59,47,47,47,46,46,46,False,proof|agreement,False,BLOCKED,True,BLOCKED,0,0,False,,0,
+which,I,planned,BD,current,75,12,25,25,0,94254,60739,,59,59,48,48,48,47,47,47,False,proof|agreement,False,BLOCKED,True,BLOCKED,0,0,False,,0,
+which,I,planned,AB,baseline,104,15,61,54,7,204719,143297,40,104,86,104,73,73,104,73,73,False,reduction|proof|agreement,False,BLOCKED,True,BLOCKED,0,0,False,False,0,
+which,I,planned,AB,current,104,15,61,54,7,204719,146625,40,104,86,104,74,74,104,74,74,False,reduction|proof|agreement,False,BLOCKED,True,BLOCKED,0,0,False,False,0,
+which,I,planned,CD,baseline,75,12,25,25,0,94254,58068,25,75,59,75,47,47,75,46,46,False,proof|agreement,False,BLOCKED,True,BLOCKED,0,0,False,True,0,
+which,I,planned,CD,current,75,12,25,25,0,94254,60739,25,75,59,75,48,48,75,47,47,False,proof|agreement,False,BLOCKED,True,BLOCKED,0,0,False,True,0,
+which,I,retained,AC,full,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,False,size|agreement,False,BLOCKED,True,BLOCKED,5,20,,,0,
+which,I,retained,BD,baseline,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,False,size|agreement,False,BLOCKED,True,BLOCKED,5,20,,,0,
+which,I,retained,BD,current,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,False,size|agreement,False,BLOCKED,True,BLOCKED,5,20,,,0,
+which,I,retained,AB,baseline,1,1,1,1,0,4212,2500,1,1,1,1,1,1,1,1,1,False,size|agreement,False,BLOCKED,True,BLOCKED,4,19,True,True,0,
+which,I,retained,AB,current,1,1,1,1,0,4212,2500,1,1,1,1,1,1,1,1,1,False,size|agreement,False,BLOCKED,True,BLOCKED,4,19,True,True,0,
+which,I,retained,CD,baseline,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,False,size|agreement,False,BLOCKED,True,BLOCKED,5,20,,,0,
+which,I,retained,CD,current,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,False,size|agreement,False,BLOCKED,True,BLOCKED,5,20,,,0,
+confirmed,I,planned,AC,full,75,12,25,25,25,94254,94254,,75,75,75,75,75,75,75,75,False,agreement,False,BLOCKED,True,BLOCKED,0,0,True,,0,
+confirmed,I,planned,BD,baseline,75,12,25,25,0,94254,58447,,57,57,46,46,46,46,46,46,False,proof|agreement,False,BLOCKED,True,BLOCKED,0,0,False,,0,
+confirmed,I,planned,BD,current,75,12,25,25,0,94254,60542,,57,57,47,47,47,46,46,46,False,proof|agreement,False,BLOCKED,True,BLOCKED,0,0,False,,0,
+confirmed,I,planned,AB,baseline,104,15,61,54,7,204719,143746,40,104,84,104,72,72,104,73,73,False,reduction|proof|agreement,False,BLOCKED,True,BLOCKED,0,0,False,False,0,
+confirmed,I,planned,AB,current,104,15,61,54,7,204719,146333,40,104,84,104,73,73,104,73,73,False,reduction|proof|agreement,False,BLOCKED,True,BLOCKED,0,0,False,False,0,
+confirmed,I,planned,CD,baseline,75,12,25,25,0,94254,58447,25,75,57,75,46,46,75,46,46,False,proof|agreement,False,BLOCKED,True,BLOCKED,0,0,False,True,0,
+confirmed,I,planned,CD,current,75,12,25,25,0,94254,60542,25,75,57,75,47,47,75,46,46,False,proof|agreement,False,BLOCKED,True,BLOCKED,0,0,False,True,0,
+confirmed,I,retained,AC,full,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,False,size|agreement,False,BLOCKED,True,BLOCKED,5,20,,,0,
+confirmed,I,retained,BD,baseline,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,False,size|agreement,False,BLOCKED,True,BLOCKED,5,20,,,0,
+confirmed,I,retained,BD,current,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,False,size|agreement,False,BLOCKED,True,BLOCKED,5,20,,,0,
+confirmed,I,retained,AB,baseline,2,2,2,2,0,6045,4131,1,2,2,2,2,2,2,2,2,False,size|reduction|agreement,False,BLOCKED,True,BLOCKED,3,18,True,False,0,
+confirmed,I,retained,AB,current,2,2,2,2,0,6045,4131,1,2,2,2,2,2,2,2,2,False,size|reduction|agreement,False,BLOCKED,True,BLOCKED,3,18,True,False,0,
+confirmed,I,retained,CD,baseline,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,False,size|agreement,False,BLOCKED,True,BLOCKED,5,20,,,0,
+confirmed,I,retained,CD,current,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,False,size|agreement,False,BLOCKED,True,BLOCKED,5,20,,,0,

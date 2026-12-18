@@ -1,0 +1,270 @@
+{
+  "type": "object",
+  "properties": {
+    "rows": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/annotation"
+      }
+    }
+  },
+  "required": [
+    "rows"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "annotation": {
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "integer"
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "supported",
+            "refuted",
+            "insufficient"
+          ]
+        },
+        "mention": {
+          "type": "string"
+        },
+        "subject_kind": {
+          "type": "string",
+          "enum": [
+            "entity",
+            "group",
+            "brand",
+            "branch",
+            "local",
+            "unknown"
+          ]
+        },
+        "namespace": {
+          "type": "string",
+          "enum": [
+            "",
+            "inn",
+            "ogrn"
+          ]
+        },
+        "identifier": {
+          "type": "string"
+        },
+        "identity_block": {
+          "type": "integer"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "reporter",
+            "seller",
+            "buyer",
+            "supplier",
+            "recipient",
+            "operator",
+            "implementer",
+            "producer",
+            "investor",
+            "employer",
+            "subject",
+            "founder",
+            "participant",
+            "unknown"
+          ]
+        },
+        "relation": {
+          "type": "string",
+          "enum": [
+            "balance_assets",
+            "balance_liabilities",
+            "balance_equity",
+            "sale",
+            "supply",
+            "operation",
+            "deployment",
+            "start",
+            "completion",
+            "production",
+            "purchase",
+            "investment",
+            "vacancy",
+            "staff",
+            "capacity",
+            "measured_effect",
+            "target_effect",
+            "location",
+            "name",
+            "creation",
+            "participation",
+            "description",
+            "unknown"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "consolidated",
+            "entity",
+            "branch",
+            "project",
+            "site",
+            "product",
+            "article",
+            "unknown"
+          ]
+        },
+        "modality": {
+          "type": "string",
+          "enum": [
+            "actual",
+            "ongoing",
+            "plan",
+            "offer",
+            "conditional",
+            "unknown"
+          ]
+        },
+        "polarity": {
+          "type": "string",
+          "enum": [
+            "positive",
+            "negative",
+            "unknown"
+          ]
+        },
+        "event_at": {
+          "type": "string"
+        },
+        "event_end": {
+          "type": "string"
+        },
+        "observed_at": {
+          "type": "string"
+        },
+        "proposed": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "upper": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "scale": {
+          "type": "string",
+          "enum": [
+            "1",
+            "1000",
+            "1000000",
+            "1000000000"
+          ]
+        },
+        "qualifier": {
+          "type": "string",
+          "enum": [
+            "text",
+            "exact",
+            "le",
+            "lt",
+            "ge",
+            "gt",
+            "closed",
+            "open",
+            "left_open",
+            "right_open",
+            "unavailable"
+          ]
+        },
+        "condition": {
+          "type": "string"
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "focus": {
+          "type": "integer"
+        },
+        "missing": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "",
+            "absent",
+            "period",
+            "plan",
+            "scope",
+            "role",
+            "identity",
+            "precision",
+            "contradiction",
+            "incomplete"
+          ]
+        },
+        "coverage": {
+          "type": "string",
+          "enum": [
+            "",
+            "whole",
+            "limited"
+          ]
+        },
+        "checked": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "method": {
+          "type": "string",
+          "enum": [
+            "",
+            "read_all",
+            "read_context"
+          ]
+        }
+      },
+      "required": [
+        "index",
+        "outcome",
+        "mention",
+        "subject_kind",
+        "namespace",
+        "identifier",
+        "identity_block",
+        "role",
+        "relation",
+        "scope",
+        "modality",
+        "polarity",
+        "event_at",
+        "event_end",
+        "observed_at",
+        "proposed",
+        "value",
+        "upper",
+        "unit",
+        "scale",
+        "qualifier",
+        "condition",
+        "refs",
+        "focus",
+        "missing",
+        "reason",
+        "coverage",
+        "checked",
+        "method"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,8 @@
+series,action,reason,n
+F,preserve,typed_observation,186
+I,confirmed,paired_surface_form,111
+I,preserve,needs_semantic_annotation,111
+I,which,paired_surface_form,111
+K,preserve,needs_explicit_scan,31
+K,preserve,typed_observation,62
+L,preserve,needs_semantic_annotation,28

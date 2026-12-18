@@ -1,0 +1,7 @@
+arm,series,n,families,outcome,raw,normalized,invalid,gained_norm,lost_norm,retained,excluded,need_outcome,need_raw,old_complete,old_outcome,x_matches_v3,y_matches_v3
+original,F,186,5,186,180,180,0,0,0,180,6,0,0,186,186,186,186
+original,I,111,16,110,43,21,72,3,25,2,109,0,57,76,111,109,108
+original,L,28,7,28,7,4,20,0,3,1,27,0,19,25,28,28,28
+original,K,93,5,93,57,48,24,0,9,44,49,0,27,93,93,93,93
+which,I,111,16,111,38,16,73,1,23,1,110,0,62,76,111,108,108
+confirmed,I,111,16,111,33,17,73,0,16,2,109,0,67,76,111,109,109
