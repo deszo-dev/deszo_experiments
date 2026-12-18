@@ -84,4 +84,11 @@ def reproduce():
 
 
 if __name__ == "__main__":
-    save("checks/before.json", reproduce())
+    from local import encode
+
+    if "--counterfactual" in sys.argv:
+        sys.stdout.buffer.write(encode(extension()))
+    elif "--check" in sys.argv:
+        check(reproduce() == load("checks/before.json"), "baseline")
+    else:
+        save("checks/before.json", reproduce())
