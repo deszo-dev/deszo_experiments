@@ -1,0 +1,30 @@
+{
+  "source": "c3a5398294e34278580f9355d9152abf2c717500",
+  "sqlite": "3.55.0",
+  "catalog": 162,
+  "representations_with_blocks": 150,
+  "addresses": 3205,
+  "versions": 54,
+  "selected": 54,
+  "checked_addresses": 1229,
+  "status": {
+    "complete": 622,
+    "partial": 607
+  },
+  "cases": [
+    {
+      "query": "\"Блок-70\" AND \"2024\" AND \"11\"",
+      "blocks": 0,
+      "row_hits": 1,
+      "linked": [
+        "b11"
+      ]
+    },
+    {
+      "query": "\"Блок-70\" AND \"2024\" AND \"12\"",
+      "blocks": 0,
+      "row_hits": 1,
+      "linked": []
+    }
+  ]
+}
