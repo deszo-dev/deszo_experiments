@@ -1,0 +1,305 @@
+{
+  "blocked_probes": [
+    "offline verification forbids socket.__new__",
+    "offline verification forbids subprocess.Popen",
+    "offline verification forbids os.system",
+    "offline verification forbids os.fork"
+  ],
+  "environment": {
+    "distribution": "Ubuntu 22.04.5 LTS",
+    "machine": "x86_64",
+    "optimize": 0,
+    "python": "3.12.13",
+    "release": "6.6.87.2-microsoft-standard-WSL2",
+    "system": "Linux"
+  },
+  "ordering": {
+    "PurePosixPath": "c2f4a3d9e9f9168d5f5df0f0575a3908c19c06ff008b1d4f5fa4a85f370425fc",
+    "PureWindowsPath": "c2f4a3d9e9f9168d5f5df0f0575a3908c19c06ff008b1d4f5fa4a85f370425fc",
+    "shuffled_filesystem": "c2f4a3d9e9f9168d5f5df0f0575a3908c19c06ff008b1d4f5fa4a85f370425fc"
+  },
+  "other_cwd_unchanged": true,
+  "rejected": {
+    "-O": {
+      "location": "verify.py:23",
+      "reason": "ValueError: assertions required: disable -O and -OO",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "-OO": {
+      "location": "verify.py:23",
+      "reason": "ValueError: assertions required: disable -O and -OO",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "absent": {
+      "location": "verify.py:23",
+      "reason": "ValueError: inventory missing=['results/objects/09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6'] extra=[]",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "absolute": {
+      "location": "verify.py:23",
+      "reason": "ValueError: forbidden path /tmp/stale",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "backslash": {
+      "location": "verify.py:23",
+      "reason": "ValueError: invalid SHA256SUMS line 1",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "case_renamed": {
+      "location": "verify.py:23",
+      "reason": "ValueError: inventory missing=['audit.py'] extra=['AUDIT.PY']",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "case_report": {
+      "location": "verify.py:23",
+      "reason": "ValueError: missing or wrong case reports/WDA-02.csv",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "changed_digest": {
+      "location": "verify.py:23",
+      "reason": "ValueError: checksum mismatch .dockerignore",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "coordinated": {
+      "location": "verify.py:23",
+      "reason": "ValueError: untrusted SHA256SUMS",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "dependency": {
+      "location": "verify.py:23",
+      "reason": "ValueError: registered input mismatch ../wda-01/robots_policy.py",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "directory_link": {
+      "location": "verify.py:23",
+      "reason": "ValueError: link or reparse point results",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "dot": {
+      "location": "verify.py:23",
+      "reason": "ValueError: forbidden path results/./file",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "double_slash": {
+      "location": "verify.py:23",
+      "reason": "ValueError: forbidden path results//file",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "drive": {
+      "location": "verify.py:23",
+      "reason": "ValueError: invalid SHA256SUMS line 1",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "duplicate": {
+      "location": "verify.py:23",
+      "reason": "ValueError: duplicate path .dockerignore",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "duplicate_new_hash": {
+      "location": "verify.py:23",
+      "reason": "ValueError: duplicate path .dockerignore",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "extra": {
+      "location": "verify.py:23",
+      "reason": "ValueError: inventory missing=[] extra=['results/objects/extra']",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "file_link": {
+      "location": "verify.py:23",
+      "reason": "ValueError: link or reparse point audit.py",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "fixture_eol": {
+      "location": "verify.py:23",
+      "reason": "ValueError: registered input mismatch ../wda-01/fixtures/table.dat",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "flip ../reports/WDA-02.csv": {
+      "location": "verify.py:23",
+      "reason": "ValueError: checksum mismatch ../reports/WDA-02.csv",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "flip freeze.py": {
+      "location": "verify.py:23",
+      "reason": "ValueError: checksum mismatch freeze.py",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "flip inputs-registered.json": {
+      "location": "verify.py:23",
+      "reason": "ValueError: checksum mismatch inputs-registered.json",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "flip inputs.json": {
+      "location": "verify.py:23",
+      "reason": "ValueError: checksum mismatch inputs.json",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "flip report.py": {
+      "location": "verify.py:23",
+      "reason": "ValueError: checksum mismatch report.py",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "flip results/measure.jsonl": {
+      "location": "verify.py:23",
+      "reason": "ValueError: checksum mismatch results/measure.jsonl",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "flip results/objects/09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6": {
+      "location": "verify.py:23",
+      "reason": "ValueError: checksum mismatch results/objects/09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "flip results/wda-03.jsonl": {
+      "location": "verify.py:23",
+      "reason": "ValueError: checksum mismatch results/wda-03.jsonl",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "flip v020/results/objects/09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6": {
+      "location": "verify.py:23",
+      "reason": "ValueError: checksum mismatch v020/results/objects/09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "flip verify.py": {
+      "location": "verify.py:23",
+      "reason": "ValueError: checksum mismatch verify.py",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "ignore": {
+      "location": "verify.py:23",
+      "reason": "ValueError: changed .gitignore",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "missing_lf": {
+      "location": "verify.py:23",
+      "reason": "ValueError: missing final LF",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "new_directory": {
+      "location": "verify.py:23",
+      "reason": "ValueError: extra directory unknown",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "non_hex_digest": {
+      "location": "verify.py:23",
+      "reason": "ValueError: invalid SHA256SUMS line 1",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "object_eol": {
+      "location": "verify.py:23",
+      "reason": "ValueError: checksum mismatch results/objects/09e95498c284137ca9f9558cfcafc92d44a3b709e85ed431b67039da1c9228f6",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "omitted_line": {
+      "location": "verify.py:23",
+      "reason": "ValueError: inventory missing=[] extra=['.dockerignore']",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "reordered_manifest": {
+      "location": "verify.py:23",
+      "reason": "ValueError: untrusted SHA256SUMS",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "short_digest": {
+      "location": "verify.py:23",
+      "reason": "ValueError: invalid SHA256SUMS line 1",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "traversal": {
+      "location": "verify.py:23",
+      "reason": "ValueError: forbidden path ../wda-01/robots_policy.py",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "unlisted_report": {
+      "location": "verify.py:23",
+      "reason": "ValueError: forbidden path ../reports/other.md",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "uppercase_digest": {
+      "location": "verify.py:23",
+      "reason": "ValueError: invalid SHA256SUMS line 1",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "wrong_case": {
+      "location": "verify.py:23",
+      "reason": "ValueError: inventory missing=['.Dockerignore'] extra=['.dockerignore']",
+      "returncode": 1,
+      "status": "FAIL"
+    },
+    "wrong_separator": {
+      "location": "verify.py:23",
+      "reason": "ValueError: invalid SHA256SUMS line 1",
+      "returncode": 1,
+      "status": "FAIL"
+    }
+  },
+  "tests": 8,
+  "text_crlf": "PASS",
+  "verification": {
+    "canonical_sha256": "c2f4a3d9e9f9168d5f5df0f0575a3908c19c06ff008b1d4f5fa4a85f370425fc",
+    "commit": "01b50ee1db2ecbc77eda4d61d99b59ebddf512cc",
+    "entries": 104,
+    "historical": {
+      "control_gets": 72,
+      "gets": 490,
+      "objects": 39,
+      "pairs": 64,
+      "probes": 9,
+      "reads": 322,
+      "runs": 128
+    },
+    "inputs": 33,
+    "manifest_lf_sha256": "da5582e6e9136283e14bfcbff683f2c957af1303e1707788d12a95c25ccddaac",
+    "manifest_raw_sha256": "da5582e6e9136283e14bfcbff683f2c957af1303e1707788d12a95c25ccddaac",
+    "multiset_equal": true,
+    "new_gets": 0,
+    "projections_sha256": {
+      "../reports/WDA-02.csv": "ca1bb7b2887ef91da795a5611a550f45aee7db8211c010e43430fdc1955d7a8f",
+      "results/pairs.jsonl": "a1dfd5b12d4ba87c8fe7f4e92de352387f99dfd95f1b3728f2c25f9ec661433c",
+      "results/wda-03.jsonl": "702ad193f851a170d6df3043d4e20fd71f18b7ceaadb5a48649586dc4ffff70d"
+    },
+    "returncode": 0,
+    "status": "PASS"
+  },
+  "verifier_sha256": "71fcc315ac470fc4db72c2deff99c3092421d6bb99b6db7bf22b67e3c4e91257"
+}
