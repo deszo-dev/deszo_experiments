@@ -1,0 +1,9 @@
+series,raw,pilot,blind,adjudicated,count
+F,accept,accept,,accept,321
+F,missing,missing,,missing,3
+F,reject,reject,,reject,48
+I,accept,accept,,accept,24
+I,missing,missing,,missing,7
+I,reject,accept,accept,accept,150
+I,reject,accept,reject,disputed,2
+I,reject,reject,reject,reject,3

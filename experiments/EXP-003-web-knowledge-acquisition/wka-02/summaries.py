@@ -529,6 +529,8 @@ def verify_results():
                 REPORTS / "WKA-02-resume.sha256",
                 REPORTS / "WKA-02-start.md",
                 REPORTS / "WKA-02-context.md",
+                REPORTS / "WKA-02-control-sensitivity.csv",
+                REPORTS / "WKA-02-model.csv",
             ]
         ),
         "results inventory",
