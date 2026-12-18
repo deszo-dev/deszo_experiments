@@ -2,9 +2,10 @@
 
 import sys
 from pathlib import Path
+import sysconfig
 
 root = Path.cwd().resolve()
-stdlib = (Path(sys.base_prefix) / "Lib").resolve()
+stdlib = Path(sysconfig.get_path("stdlib")).resolve()
 allowed = {"reader.py", "source.py", "local.py", "catalog.json"}
 log = []
 denied = []
