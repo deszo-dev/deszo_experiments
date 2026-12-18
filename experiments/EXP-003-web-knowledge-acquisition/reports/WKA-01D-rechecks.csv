@@ -1,0 +1,105 @@
+arm,series,side,reason,n
+original,F,x,supported_cell,186
+original,F,y,supported_cell,186
+original,I,x,article_candidate,2
+original,I,x,class_changed,2
+original,I,x,contract:requires refutation review,1
+original,I,x,contract:role or relation,50
+original,I,x,contract:unmeasured effect,5
+original,I,x,contract:unregistered unit,7
+original,I,x,modality_or_polarity,2
+original,I,x,new_absence,2
+original,I,x,qualification,10
+original,I,x,relation_review,8
+original,I,x,subject_or_scope,5
+original,I,x,unresolved_gap_field,6
+original,I,x,value_or_precision,11
+original,I,y,article_candidate,3
+original,I,y,class_changed,3
+original,I,y,contract:mention,1
+original,I,y,contract:role or relation,48
+original,I,y,contract:unanchored,1
+original,I,y,contract:unmeasured effect,5
+original,I,y,contract:unregistered unit,9
+original,I,y,modality_or_polarity,1
+original,I,y,new_absence,2
+original,I,y,qualification,10
+original,I,y,relation_review,9
+original,I,y,subject_or_scope,6
+original,I,y,unresolved_gap_field,4
+original,I,y,value_or_precision,9
+original,L,x,article_candidate,1
+original,L,x,contract:role or relation,6
+original,L,x,contract:unregistered unit,4
+original,L,x,new_proof_path,5
+original,L,x,qualification,1
+original,L,x,subject_or_scope,7
+original,L,x,value_or_precision,4
+original,L,y,article_candidate,2
+original,L,y,contract:role or relation,8
+original,L,y,contract:unregistered unit,4
+original,L,y,new_proof_path,8
+original,L,y,subject_or_scope,5
+original,L,y,value_or_precision,1
+original,K,x,contract:spurious scan,13
+original,K,x,period_gap,14
+original,K,x,supported_cell,49
+original,K,x,supported_gap,17
+original,K,y,contract:spurious scan,21
+original,K,y,period_gap,12
+original,K,y,supported_cell,41
+original,K,y,supported_gap,19
+which,I,x,article_candidate,1
+which,I,x,class_changed,3
+which,I,x,contract:mention,1
+which,I,x,contract:role or relation,45
+which,I,x,contract:unmeasured effect,6
+which,I,x,contract:unregistered unit,9
+which,I,x,modality_or_polarity,1
+which,I,x,new_absence,2
+which,I,x,qualification,14
+which,I,x,relation_review,8
+which,I,x,subject_or_scope,5
+which,I,x,unresolved_gap_field,3
+which,I,x,value_or_precision,13
+which,I,y,article_candidate,3
+which,I,y,class_changed,3
+which,I,y,contract:role or relation,52
+which,I,y,contract:unmeasured effect,5
+which,I,y,contract:unregistered unit,9
+which,I,y,new_absence,2
+which,I,y,new_proof_path,1
+which,I,y,qualification,13
+which,I,y,relation_review,5
+which,I,y,subject_or_scope,4
+which,I,y,unresolved_gap_field,5
+which,I,y,value_or_precision,9
+confirmed,I,x,article_candidate,2
+confirmed,I,x,class_changed,2
+confirmed,I,x,contract:mention,1
+confirmed,I,x,contract:requires refutation review,1
+confirmed,I,x,contract:role or relation,53
+confirmed,I,x,contract:unmeasured effect,4
+confirmed,I,x,contract:unregistered unit,7
+confirmed,I,x,modality_or_polarity,1
+confirmed,I,x,new_absence,2
+confirmed,I,x,qualification,12
+confirmed,I,x,relation_review,7
+confirmed,I,x,subject_or_scope,3
+confirmed,I,x,unresolved_gap_field,4
+confirmed,I,x,value_or_precision,12
+confirmed,I,y,article_candidate,3
+confirmed,I,y,class_changed,2
+confirmed,I,y,contract:mention,1
+confirmed,I,y,contract:role or relation,47
+confirmed,I,y,contract:spurious scan,1
+confirmed,I,y,contract:unmeasured effect,6
+confirmed,I,y,contract:unregistered unit,9
+confirmed,I,y,modality_or_polarity,1
+confirmed,I,y,new_absence,1
+confirmed,I,y,new_proof_path,1
+confirmed,I,y,qualification,13
+confirmed,I,y,relation_review,8
+confirmed,I,y,subject_or_scope,5
+confirmed,I,y,unresolved_gap_field,3
+confirmed,I,y,value_or_precision,10

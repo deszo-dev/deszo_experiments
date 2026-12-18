@@ -163,10 +163,10 @@ def matrices(data, labels, review, packets):
                         c.update(
                             dict(
                                 compatible=1,
-                                identical=full == selected,
+                                identical=int(full == selected),
                                 full_bytes=g["full_bytes"],
                                 selected_bytes=size,
-                                reduction20=5 * size <= 4 * g["full_bytes"],
+                                reduction20=int(5 * size <= 4 * g["full_bytes"]),
                             )
                         )
                         if pair in ("AB", "CD") and full == selected:

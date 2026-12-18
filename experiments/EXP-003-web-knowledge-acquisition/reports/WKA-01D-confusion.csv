@@ -1,0 +1,17 @@
+arm,series,legacy,x,y,n
+original,F,supported,supported,supported,186
+original,I,insufficient,insufficient,insufficient,23
+original,I,refuted,refuted,supported,1
+original,I,refuted,supported,supported,2
+original,I,supported,supported,supported,85
+original,L,supported,supported,supported,28
+original,K,insufficient,insufficient,insufficient,31
+original,K,refuted,refuted,refuted,31
+original,K,supported,supported,supported,31
+which,I,insufficient,insufficient,insufficient,23
+which,I,refuted,supported,supported,3
+which,I,supported,supported,supported,85
+confirmed,I,insufficient,insufficient,insufficient,23
+confirmed,I,refuted,refuted,refuted,1
+confirmed,I,refuted,supported,supported,2
+confirmed,I,supported,supported,supported,85

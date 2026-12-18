@@ -1,0 +1,5 @@
+arm,series,side,n,outcome_changed,class_gain,class_loss,value_changed,scope_changed,time_changed
+which,I,x,111,1,0,1,5,7,0
+which,I,y,111,0,0,0,7,3,2
+confirmed,I,x,111,0,0,0,8,8,0
+confirmed,I,y,111,1,1,0,6,6,1

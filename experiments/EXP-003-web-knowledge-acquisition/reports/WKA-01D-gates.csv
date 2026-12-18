@@ -1,0 +1,17 @@
+arm,series,side,layer,n,missing,single_class_forms,affected,status
+original,F,x,visible,186,insufficient|refuted,1,186,BLOCKED
+original,F,y,visible,186,insufficient|refuted,1,186,BLOCKED
+original,I,x,visible,111,,8,48,BLOCKED
+original,I,y,visible,111,refuted,8,48,BLOCKED
+original,L,x,visible,28,insufficient|refuted,6,19,BLOCKED
+original,L,y,visible,28,insufficient|refuted,6,19,BLOCKED
+original,K,x,visible,93,,0,0,REVIEW_REQUIRED
+original,K,y,visible,93,,0,0,REVIEW_REQUIRED
+which,I,x,visible,111,refuted,0,0,BLOCKED
+which,I,x,embedded,111,refuted,8,48,BLOCKED
+which,I,y,visible,111,refuted,0,0,BLOCKED
+which,I,y,embedded,111,refuted,8,48,BLOCKED
+confirmed,I,x,visible,111,,0,0,REVIEW_REQUIRED
+confirmed,I,x,embedded,111,,8,48,BLOCKED
+confirmed,I,y,visible,111,,0,0,REVIEW_REQUIRED
+confirmed,I,y,embedded,111,,8,48,BLOCKED
