@@ -1,0 +1,68 @@
+{
+  "calculated": 104,
+  "calculated_positions": {
+    "Dockerfile": 3,
+    "audit.py": 6,
+    "v020/README.md": 75,
+    "v020/inputs.json": 76
+  },
+  "commit": "01b50ee1db2ecbc77eda4d61d99b59ebddf512cc",
+  "environment": {
+    "distribution": "Ubuntu 22.04.5 LTS",
+    "machine": "x86_64",
+    "optimize": 0,
+    "python": "3.12.13",
+    "release": "6.6.87.2-microsoft-standard-WSL2",
+    "system": "Linux"
+  },
+  "expected": 104,
+  "first_difference": {
+    "archived": "b229f6d2205e7ef9cbb4bccdd106bc9599666db927626dd4ac017f4e77a692d6  audit.py",
+    "calculated": "be934314e4071465d6450318c79e8f5a63eccfacba8480c16e2571143d3fce90  Dockerfile",
+    "line": 3
+  },
+  "manifest_sha256": "da5582e6e9136283e14bfcbff683f2c957af1303e1707788d12a95c25ccddaac",
+  "multiset_equal": true,
+  "original_positions": {
+    "Dockerfile": 6,
+    "audit.py": 3,
+    "v020/README.md": 76,
+    "v020/inputs.json": 75
+  },
+  "registration": {
+    "argv": [
+      "python3",
+      "-B",
+      "-S",
+      "freeze.py",
+      "check"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "WDA-02 fixed inputs OK\n"
+  },
+  "tests": {
+    "argv": [
+      "python3",
+      "-B",
+      "-S",
+      "-m",
+      "unittest",
+      "discover"
+    ],
+    "returncode": 0,
+    "stderr": ".................\n----------------------------------------------------------------------\nRan 17 tests in 0.059s\n\nOK\n",
+    "stdout": ""
+  },
+  "verification": {
+    "argv": [
+      "python3",
+      "-B",
+      "-S",
+      "verify.py"
+    ],
+    "returncode": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"<wda-02>/verify.py\", line 107, in <module>\n    assert (HERE/\"SHA256SUMS\").read_text(encoding=\"utf-8\") == checksums()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+    "stdout": ""
+  }
+}

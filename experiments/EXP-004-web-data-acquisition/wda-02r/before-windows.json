@@ -1,0 +1,64 @@
+{
+  "calculated": 104,
+  "calculated_positions": {
+    "Dockerfile": 6,
+    "audit.py": 3,
+    "v020/README.md": 76,
+    "v020/inputs.json": 75
+  },
+  "commit": "01b50ee1db2ecbc77eda4d61d99b59ebddf512cc",
+  "environment": {
+    "build": 26300,
+    "machine": "AMD64",
+    "nt_version": "10.0.26300",
+    "optimize": 0,
+    "python": "3.11.0",
+    "system": "Windows"
+  },
+  "expected": 104,
+  "first_difference": null,
+  "manifest_sha256": "da5582e6e9136283e14bfcbff683f2c957af1303e1707788d12a95c25ccddaac",
+  "multiset_equal": true,
+  "original_positions": {
+    "Dockerfile": 6,
+    "audit.py": 3,
+    "v020/README.md": 76,
+    "v020/inputs.json": 75
+  },
+  "registration": {
+    "argv": [
+      "python.exe",
+      "-B",
+      "-S",
+      "freeze.py",
+      "check"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "WDA-02 fixed inputs OK\n"
+  },
+  "tests": {
+    "argv": [
+      "python.exe",
+      "-B",
+      "-S",
+      "-m",
+      "unittest",
+      "discover"
+    ],
+    "returncode": 0,
+    "stderr": ".................\n----------------------------------------------------------------------\nRan 17 tests in 0.144s\n\nOK\n",
+    "stdout": ""
+  },
+  "verification": {
+    "argv": [
+      "python.exe",
+      "-B",
+      "-S",
+      "verify.py"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "WDA-02 OK {\"control_gets\": 72, \"gets\": 490, \"objects\": 39, \"pairs\": 64, \"probes\": 9, \"reads\": 322, \"runs\": 128}\n"
+  }
+}
