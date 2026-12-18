@@ -1,0 +1,8 @@
+{
+  "revision": "wda-03r/1",
+  "engines": {"html":["lxml","rust"],"dom":["lxml","rust"],"digital":["plain"],"scan":["all"],"mixed":["select"]},
+  "selection": {"html":"rust","digital":"plain","scan":"all","mixed":"select"},
+  "ocr": {"dpi":216,"language":"rus+eng","min_alnum":12,"beam":"LSTM_ONLY","psm":"SINGLE_LINE/SPARSE_TEXT"},
+  "network":false,"scripts":false,"weight_source":"tessdata_fast",
+  "resources":{"cpus":4,"memory":6442450944,"temporary":536870912,"timeout_seconds":120,"timeout_ocr":300}
+}
