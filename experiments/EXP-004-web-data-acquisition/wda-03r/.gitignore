@@ -1,0 +1,6 @@
+.venv/
+.temp/
+__pycache__/
+*.pyc
+revoked.local.json
+.ruff_cache/

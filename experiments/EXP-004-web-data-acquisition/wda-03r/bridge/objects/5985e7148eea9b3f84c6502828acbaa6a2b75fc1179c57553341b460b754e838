@@ -1,0 +1,1 @@
+window.addEventListener("load",()=>{setTimeout(()=>{const a=document.createElement("a");a.href="/new";a.textContent="Document";a.id="ready";document.body.appendChild(a);document.dispatchEvent(new Event("catalog-ready"));},25)});

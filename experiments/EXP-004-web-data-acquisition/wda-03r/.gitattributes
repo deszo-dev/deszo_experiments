@@ -1,0 +1,10 @@
+* text eol=lf
+*.pdf binary
+*.gz binary
+*.zip binary
+*.png binary
+*.html binary
+*.bin binary
+**/objects/* binary
+closed/corpus/** binary
+*.dat binary

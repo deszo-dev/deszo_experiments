@@ -1,0 +1,22 @@
+{
+  "contract_commit": "a6afc045998b0c63eec5b4eb166de1a491661b87",
+  "schema_sha256": "71f4c87b7bf0f67c22121563e8a1f6a9461cf678316af6ad7b2ffeebeb316273",
+  "profiles_sha256": "b6b0b2992e982e32aaec391b2ea228f0dbb95d832c19ac9c2b77ba4d92c4e34a",
+  "code_digests": "freeze.json",
+  "predictions_commit": "21b01b088d2e74b3ddac67e08973e444f497482d",
+  "R2": "PASS",
+  "R3": "PASS",
+  "scope": "Candidate reading on explicit synthetic tables, no automatic OCR confirmation",
+  "controls": "checks/controls.json",
+  "isolated": "checks/isolated.json",
+  "formats": {
+    "html": {"decision": "PASS", "rows_per_pass": 54, "total": 54},
+    "digital": {"decision": "PASS", "rows_per_pass": 54, "total": 54},
+    "scan": {"decision": "PARTIAL GO", "rows_per_pass": 36, "total": 54},
+    "mixed": {"decision": "PARTIAL GO", "rows_per_pass": 45, "total": 54}
+  },
+  "source_verified_C": 0,
+  "false_upgrades_C": 0,
+  "reopened_C": 486,
+  "next": "WDA-04 may run through run.py ingest on new manifests and reader.py, preserving levels and all failures."
+}
