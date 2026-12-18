@@ -1,0 +1,22 @@
+{
+  "html": [
+    "lxml",
+    "rust",
+    "crawl"
+  ],
+  "digital": [
+    "plain",
+    "pdfium",
+    "docling"
+  ],
+  "scan": [
+    "plain",
+    "all",
+    "select"
+  ],
+  "mixed": [
+    "plain",
+    "all",
+    "select"
+  ]
+}
