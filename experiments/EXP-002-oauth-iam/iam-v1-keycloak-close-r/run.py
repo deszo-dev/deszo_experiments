@@ -23,7 +23,7 @@ lab = qr.lab
 require = qr.require
 STAGE = "IAM-V1-KEYCLOAK-CLOSE-R"
 PLAN = ROOT / "reports" / (STAGE + "-plan.md")
-PROFILES = {"K1": "A1-ON", "MAIN": "CR-OPS", "KEYS": "CR-KEYS"}
+PROFILES = {"K1": "A1-ON", "CONFIRM": "CR-OPS", "MAIN": "CR-OPS", "KEYS": "CR-KEYS"}
 
 
 def freeze(part, arm):
@@ -43,6 +43,15 @@ def freeze(part, arm):
     )
     extra = {
         "K1": ["REPLAY.md"],
+        "CONFIRM": [
+            "REPLAY.md",
+            "CONFIRM.md",
+            "operators.py",
+            "matrix.py",
+            "main_checks.py",
+            "MAIN.md",
+            "duration.py",
+        ],
         "MAIN": [
             "operators.py",
             "matrix.py",
@@ -159,7 +168,7 @@ def main(part):
     arm = qr.read(Q / "arms/A1-ON.json")
     frozen = freeze(part, arm)
     run_id = (
-        "iamv1qr-a-" if part == "K1" else "iamv1cr-" + part.lower() + "-"
+        "iamv1qr-a-" if part in ("K1", "CONFIRM") else "iamv1cr-" + part.lower() + "-"
     ) + secrets.token_hex(5)
     directory = ROOT / "runs" / run_id
     directory.mkdir()
@@ -208,12 +217,17 @@ def main(part):
                 "role": "independent review agent, separate context, same workstation",
             }
         else:
-            if part == "MAIN":
+            if part in ("MAIN", "CONFIRM"):
                 import main_checks as adapter
             else:
                 import keycycle as adapter
             m["supplement"] = adapter.configure(stack)
-            Driver = adapter.Driver
+            if part == "CONFIRM":
+                from keycloak_checks import Decision as Driver
+
+                m["role"] = "author confirmation, same CR-OPS import as MAIN"
+            else:
+                Driver = adapter.Driver
         observe(stack, log)
         m["images"] = {**stack.images, "gateway": lab.IMAGES["proxy"]["image"]}
         require(
@@ -234,7 +248,7 @@ def main(part):
         with qr.Browser(stack, md) as s:
             m["browser"] = stack.observed["browser"]
             driver = Driver(s, log, qr.Stop)
-            if part == "K1":
+            if part in ("K1", "CONFIRM"):
                 remaining_observer(driver, log)
             try:
                 driver.evaluate()

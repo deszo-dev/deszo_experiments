@@ -30,7 +30,11 @@ OUTSIDE = "d0-unlisted-read"
 
 def setup(stack, keys=False):
     require(
-        stack.run_id.startswith("iamv1cr-" + ("keys-" if keys else "main-"))
+        (
+            stack.run_id.startswith("iamv1cr-keys-")
+            if keys
+            else stack.run_id.startswith(("iamv1cr-main-", "iamv1qr-a-"))
+        )
         and stack.issuer == lab.AS + "/realms/lab",
         "fixture",
     )
