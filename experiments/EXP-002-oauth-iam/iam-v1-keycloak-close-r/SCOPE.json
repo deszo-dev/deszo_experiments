@@ -1,0 +1,324 @@
+{
+  "stage": "IAM-V1-KEYCLOAK-CLOSE-R",
+  "date": "2026-12-18",
+  "status": "PLANNED / NOT RUN",
+  "plan": "../reports/IAM-V1-KEYCLOAK-CLOSE-R-plan.md",
+  "baseline_commit": "3f904d721d870419773776d89fca140a91abe632",
+  "product_profile": {
+    "version": "0.2.0",
+    "scenarios": 20,
+    "legacy": 63,
+    "changed": false
+  },
+  "inputs": [
+    {
+      "path": "../iam-v1/profile.json",
+      "git_blob": "8294052d81ca002de8a4009c09225014fda8d54c"
+    },
+    {
+      "path": "../iam-v1/CASES.json",
+      "git_blob": "66a5495aa1c3a28bd99b4e81c91505b7311edca3"
+    },
+    {
+      "path": "../iam-00/CASES.json",
+      "git_blob": "503bfd9bb81c9cad90d1d7703862ffdee6ee60f7"
+    },
+    {
+      "path": "../iam-00/D0.json",
+      "git_blob": "97c64fda3b5cbb978626bd177582cf69cd391289"
+    },
+    {
+      "path": "../iam-v1-qualification-r/images.json",
+      "git_blob": "3cc1f2d0f4e797f14e05262c68565c1ea9698827"
+    },
+    {
+      "path": "../iam-v1-keycloak-close/PLAN.md",
+      "git_blob": "eee30c187ed7789a10e5f4334570f5e052b1b71c"
+    },
+    {
+      "path": "../iam-v1-keycloak-close/TIME.md",
+      "git_blob": "796fc11a886a82ae5d19a8a950da9ad650e15d93"
+    },
+    {
+      "path": "../iam-v1-keycloak-close/legacy-coverage.csv",
+      "git_blob": "2c04c7cb3ae25055be376402e37e81391464d193"
+    },
+    {
+      "path": "../reports/IAM-V1-KEYCLOAK-CLOSE.md",
+      "git_blob": "3097d8a517422067a7463ee3bc6cbf936c957003"
+    },
+    {
+      "path": "../reports/IAM-V1-KEYCLOAK-CLOSE-review.md",
+      "git_blob": "7da6fc1e1944e5ec5ff04e51c7aaab1d528877c6"
+    },
+    {
+      "path": "../reports/IAM-V1-KEYCLOAK-CLOSE.csv",
+      "git_blob": "cc214df348512f87332e702405dd02a64dc0e68e"
+    },
+    {
+      "path": "../reports/IAM-V1-KEYCLOAK-CLOSE.json",
+      "git_blob": "ef637ac8abcd570e71df0ae257dc10f35f37ac62"
+    },
+    {
+      "path": "../iam-v1-qualification-r/arms/A1-ON.json",
+      "git_blob": "40f2e001cdbee5c7d3d2631f6293b3077d611f28"
+    },
+    {
+      "path": "../iam-v1/PROFILE.md",
+      "git_blob": "98754e83b97b1bfe36655fd31bd7b2d5305c4149"
+    },
+    {
+      "path": "../iam-v1-keycloak-close/sources.json",
+      "git_blob": "a95c18a25f31c1d6e4590b81db59eb6db75d36e2"
+    },
+    {
+      "path": "../iam-v1-keycloak-close/timing.json",
+      "git_blob": "60f16d5938cb746fc3a54716f12e93152d5609d8"
+    },
+    {
+      "path": "../iam-v1-keycloak-close/CAPACITY.md",
+      "git_blob": "e8484f435f1d6cee4741ca6a0622dba5e2d8d6ef"
+    },
+    {
+      "path": "../iam-v1-keycloak-close/SCOPE.json",
+      "git_blob": "c1171886c17f5db2387dc586809639ede5055ebb"
+    }
+  ],
+  "baseline": {
+    "stage": "IAM-V1-KEYCLOAK-CLOSE",
+    "selected": {
+      "K1": "iamv1qr-a-ffbc587827",
+      "SHORT": "iamv1kc-short-f22ebcb27f",
+      "K5": "iamv1kc-k5-0d9951dd41"
+    },
+    "gates": {
+      "G0": "PASS",
+      "G1": "BLOCKED",
+      "G2-IAM": "BLOCKED",
+      "G2-MCP": "BLOCKED",
+      "G3": "BLOCKED",
+      "G4": "NOT RUN",
+      "IAM-03": "BLOCKED"
+    },
+    "local_pass": 13,
+    "local_blocked": [
+      "V03",
+      "V09",
+      "V10",
+      "V16",
+      "V17"
+    ],
+    "external_not_run": [
+      "V01",
+      "V20"
+    ],
+    "independent_replay": false,
+    "acceleration_equivalence_accepted": false
+  },
+  "target": {
+    "arm": "A1-ON",
+    "edition": "Community / online / resource-indicators",
+    "version": "26.8.3",
+    "source_commit": "877a59c2b810b774b743818e805d132983803b0c",
+    "images": {
+      "A1": "quay.io/keycloak/keycloak@sha256:95de2c5998d1992acdaea863aa4c71054cce7ee2e07db80936c8785564308c4e",
+      "db": "docker.io/library/postgres@sha256:d680ba94a0b8e53652a59432dd9af9a84cf5029b4c8501f509bcd1e8f4587f6c",
+      "proxy": "docker.io/library/caddy@sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424"
+    },
+    "features": [
+      "resource-indicators"
+    ],
+    "at_s": 300,
+    "agent_and_sso_idle_s": 604800,
+    "agent_and_sso_max_s": 2592000,
+    "refresh_token_max_reuse": 0,
+    "registration": "pre_registered_static",
+    "read_only": true
+  },
+  "open_cases": [
+    {
+      "id": "V03",
+      "gates": [
+        "G1"
+      ],
+      "legacy_cases": [
+        "O01",
+        "O02",
+        "O03a",
+        "O03b",
+        "O04",
+        "O05",
+        "O06a",
+        "O06b",
+        "O07a",
+        "O07b",
+        "O08",
+        "O09a",
+        "O09b",
+        "O10a",
+        "O10b",
+        "O14",
+        "O15a",
+        "O15b",
+        "O16",
+        "I04",
+        "I06"
+      ]
+    },
+    {
+      "id": "V09",
+      "gates": [
+        "G1"
+      ],
+      "legacy_cases": [
+        "O16"
+      ]
+    },
+    {
+      "id": "V10",
+      "gates": [
+        "G2-IAM",
+        "G2-MCP"
+      ],
+      "legacy_cases": [
+        "I05",
+        "O16"
+      ]
+    },
+    {
+      "id": "V16",
+      "gates": [
+        "G1",
+        "G2-IAM"
+      ],
+      "legacy_cases": [
+        "O13b",
+        "I05",
+        "I07"
+      ]
+    },
+    {
+      "id": "V17",
+      "gates": [
+        "G2-IAM",
+        "G2-MCP"
+      ],
+      "legacy_cases": [
+        "M09a",
+        "M09b",
+        "O10a",
+        "O10b",
+        "I07"
+      ]
+    }
+  ],
+  "work": [
+    {
+      "id": "R1",
+      "cases": [
+        "V03"
+      ],
+      "focus": [
+        "O05",
+        "O15a",
+        "O15b"
+      ],
+      "conditional": [
+        "M03b",
+        "M03c",
+        "M10a",
+        "M10b"
+      ]
+    },
+    {
+      "id": "R2",
+      "cases": [
+        "V16",
+        "V17"
+      ],
+      "focus": [
+        "I07"
+      ],
+      "objects": [
+        "users",
+        "clients",
+        "redirect_uris",
+        "client_scopes",
+        "roles"
+      ],
+      "operations": [
+        "create",
+        "read",
+        "update",
+        "delete"
+      ],
+      "subjects": [
+        "scoped_operator",
+        "ordinary_user",
+        "service_without_permission"
+      ]
+    },
+    {
+      "id": "R3",
+      "cases": [
+        "V09",
+        "V10"
+      ],
+      "separate_decisions": true,
+      "diagnostic_is_target_observation": false,
+      "independent_equivalence_review_required_for_transfer": true
+    },
+    {
+      "id": "R4",
+      "cases": [
+        "V06",
+        "V07",
+        "V08",
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15",
+        "V16"
+      ],
+      "independent_replay": "K1",
+      "separate_key_rotation_run": true
+    },
+    {
+      "id": "R5",
+      "coverage": "V01–V20 and all 63 legacy IDs",
+      "gates": [
+        "G0",
+        "G1",
+        "G2-IAM",
+        "G2-MCP",
+        "G3",
+        "G4",
+        "IAM-03"
+      ]
+    }
+  ],
+  "limits": {
+    "vcpu": 4,
+    "ram_mib": 4096,
+    "disk_gib": 20,
+    "scope": "whole stack including host-side test processes",
+    "one_stack_at_a_time": true,
+    "disposable_d0_only": true,
+    "loopback_only": true,
+    "max_runtime_s_per_run": 1200,
+    "pull": "never",
+    "build": false,
+    "change_system_clock": false,
+    "long_run_approved": false,
+    "external_execution_approved": false,
+    "production_approved": false,
+    "paid": false
+  },
+  "history": {
+    "immutable": true,
+    "pool_configurations": false,
+    "retain_all_attempts": true,
+    "stop_on_proven_mandatory_failure": true
+  }
+}
