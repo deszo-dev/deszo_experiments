@@ -1,0 +1,9 @@
+arm,series,layer,n,missing,unambiguous,affected,status
+original,F,visible,186,insufficient|refuted,1,186,BLOCKED
+original,I,visible,111,,8,48,BLOCKED
+original,L,visible,28,insufficient|refuted,6,19,BLOCKED
+original,K,visible,93,,0,0,REVIEW_REQUIRED
+which,I,visible,111,,0,0,REVIEW_REQUIRED
+which,I,embedded,111,,8,48,BLOCKED
+confirmed,I,visible,111,,0,0,REVIEW_REQUIRED
+confirmed,I,embedded,111,,8,48,BLOCKED
