@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:deszo:data-scrape:0.1.0:error",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "ok",
+    "error"
+  ],
+  "properties": {
+    "contract": {
+      "const": "data-scrape/0.1.0"
+    },
+    "ok": {
+      "const": false
+    },
+    "error": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+    }
+  }
+}

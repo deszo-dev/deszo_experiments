@@ -1,0 +1,410 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:deszo:data-scrape:0.1.0:observation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "profile",
+    "document_id",
+    "version_id",
+    "representation",
+    "address",
+    "position",
+    "level",
+    "decision",
+    "reason",
+    "fields"
+  ],
+  "properties": {
+    "contract": {
+      "const": "data-scrape/0.1.0"
+    },
+    "profile": {
+      "enum": [
+        "E00",
+        "E01",
+        "E02",
+        "E03"
+      ]
+    },
+    "document_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+    },
+    "version_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "representation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "address": {
+      "type": "string"
+    },
+    "position": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "level": {
+      "enum": [
+        "unverified",
+        "representation_only",
+        "source_verified"
+      ]
+    },
+    "decision": {
+      "enum": [
+        "automatic",
+        "candidate",
+        "abstain"
+      ]
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "fields": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "metric_raw",
+        "quantity",
+        "unit",
+        "year",
+        "notes"
+      ],
+      "properties": {
+        "model": {
+          "$ref": "#/$defs/field"
+        },
+        "metric_raw": {
+          "$ref": "#/$defs/field"
+        },
+        "quantity": {
+          "$ref": "#/$defs/field"
+        },
+        "unit": {
+          "$ref": "#/$defs/field"
+        },
+        "year": {
+          "$ref": "#/$defs/field"
+        },
+        "notes": {
+          "$ref": "#/$defs/field"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "raw",
+        "value",
+        "status",
+        "reason",
+        "rule",
+        "level",
+        "evidence"
+      ],
+      "properties": {
+        "raw": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 0
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 0
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "unit",
+                    "scale"
+                  ],
+                  "properties": {
+                    "unit": {
+                      "type": "string"
+                    },
+                    "scale": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "value",
+            "empty",
+            "absent",
+            "ambiguous",
+            "unreadable",
+            "incomplete",
+            "error",
+            "not_requested"
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rule": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+        },
+        "level": {
+          "enum": [
+            "unverified",
+            "representation_only",
+            "source_verified"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "evidence": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "document_id",
+            "version_id",
+            "representation",
+            "block_id",
+            "role",
+            "pos",
+            "range",
+            "quote",
+            "path"
+          ],
+          "properties": {
+            "document_id": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            },
+            "version_id": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "representation": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            },
+            "block_id": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            },
+            "role": {
+              "enum": [
+                "model",
+                "metric_raw",
+                "quantity",
+                "unit",
+                "year",
+                "notes"
+              ]
+            },
+            "pos": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "range": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "quote": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^/html\\[1\\]/"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "document_id",
+            "version_id",
+            "representation",
+            "block_id",
+            "role",
+            "pos",
+            "range",
+            "quote",
+            "page",
+            "box"
+          ],
+          "properties": {
+            "document_id": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            },
+            "version_id": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "representation": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            },
+            "block_id": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            },
+            "role": {
+              "enum": [
+                "model",
+                "metric_raw",
+                "quantity",
+                "unit",
+                "year",
+                "notes"
+              ]
+            },
+            "pos": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "range": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "quote": {
+              "type": "string"
+            },
+            "page": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "box": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 4,
+              "maxItems": 4
+            }
+          }
+        }
+      ]
+    }
+  }
+}

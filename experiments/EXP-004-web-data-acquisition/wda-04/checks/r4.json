@@ -1,0 +1,1 @@
+{"allowed":"debug_only","commit":"c3a5398294e34278580f9355d9152abf2c717500","engines":{"all":43,"crawl":24,"lxml":24,"plain":36,"rust":24,"select":46},"levels":{"original_and_oracle":197},"multiplicity":{"1":24,"2":37,"3":33},"positions":94,"recall":null,"rows":197,"sha256":"50977c8233f9065aab71128ab87dc77ae3b4d9e2664002042bffc1e4e1e01a8a","split":{"blind":62,"dev":32}}

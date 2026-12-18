@@ -1,0 +1,43 @@
+{
+  "open": {
+    "families": 4,
+    "versions": 16,
+    "manifest.json": "1078b2aa66c4e55e5f77647d8fc41d41a626a890d22f0312301c1110532d8d80",
+    "gold.json": "1becf65950b1d276f761539758264f27f541cc848fb3384a9b423db83bbc824e"
+  },
+  "holdout": {
+    "families": 12,
+    "positive_families": 8,
+    "negative_families": 4,
+    "manifest.json": "ebb0ed8240fcd81ac2c1c18878efeac00cd75e81ca8129985d2c747aa7edc5d3",
+    "gold.json": "f5950699829fcdc95afcfffde1fa107deda598b64ec556d165dddb84f24140b6",
+    "plates.py": "64f22726dc38f3fcb705c856eb10cdef38c4cff5cc8433ec89dfefb0dd9e4a8e",
+    "book04.py": "aafa7a833bc22e056b11e2763fca438b982483a5190d2ebb27ebb4e8175ad5ef",
+    "versions": {
+      "html": 12,
+      "digital": 12,
+      "scan": 8,
+      "mixed": 8
+    },
+    "positives": {
+      "html": 84,
+      "digital": 84,
+      "scan": 84,
+      "mixed": 84
+    },
+    "negatives": {
+      "html": 84,
+      "digital": 84,
+      "scan": 74,
+      "mixed": 74
+    },
+    "visual_check_by_curator": {
+      "digital_pages": 21,
+      "bitmap_checks": 26
+    },
+    "years_per_format": {
+      "2024": 52,
+      "2023": 32
+    }
+  }
+}
