@@ -1,12 +1,13 @@
 """Convert private author sheets into the same versioned handoff as inherited texts."""
 
 from common import ROOT, get, check, sealed, dump, sha
-from candidates import ordered, inherited, commit_first, identify
+from candidates import ordered, inherited, identify
 from prepare import authored
-from sources import reconstruct
 
 
 def new_docs():
+    from sources import reconstruct
+
     docs, registry = reconstruct()
     check(
         registry == get(ROOT / "registry.json")["registry"]
@@ -21,7 +22,42 @@ def new_docs():
     return docs
 
 
-def candidates(series, docs):
+def candidates(series, docs, rows):
+    """Only explicit dev rows. No inherited, archived or fresh material."""
+    from review_rules import annotation, require
+
+    require(series in ("I", "L"), "article series")
+    annotations = []
+    for row in rows:
+        d = docs[row["document"]]
+        require(d["series"] == series, "series mismatch")
+        annotations.append(annotation(d, row))
+    return annotations
+
+
+def compare_dev(series, docs, first, second):
+    """Align by document and question only, independently of labels or input order."""
+    from agreement import difference
+    from review_rules import classification_gate, require
+
+    def index(rows):
+        inputs = list(rows)
+        records = candidates(series, docs, inputs)
+        result = {(src["document"], row["requirement"]): row
+                  for src, row in zip(inputs, records, strict=True)}
+        require(len(result) == len(inputs) > 0, "duplicate or empty annotations")
+        return result
+
+    left, right = index(first), index(second)
+    require(left.keys() == right.keys(), "annotation inventory drift")
+    return dict(
+        errors={key: difference(row, right[key]) for key, row in left.items()},
+        first=classification_gate(left.values()),
+        second=classification_gate(right.values()),
+    )
+
+
+def candidates_v3(series, docs):
     keys = sealed()
     extra = {k: d for k, d in docs.items() if k.startswith(series)}
     for line in (ROOT / (series + ".psv")).read_text("utf8").splitlines():
@@ -60,11 +96,3 @@ def frozen(series, docs):
         "first changed",
     )
     return record
-
-
-if __name__ == "__main__":
-    import sys
-
-    series = sys.argv[1]
-    check(series in ("I", "L"), "series")
-    commit_first(series, candidates(series, new_docs()))

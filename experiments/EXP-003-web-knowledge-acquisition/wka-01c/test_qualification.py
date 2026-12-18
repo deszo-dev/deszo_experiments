@@ -14,7 +14,7 @@ from diagnostics import (
     shown_numbers,
     statistics,
 )
-from agreement import difference
+from agreement import difference, difference_v3
 from selector import select, baseline, FEATURES
 from metrics import check_doc
 from reader import validate
@@ -251,6 +251,130 @@ class LeakTests(unittest.TestCase):
             search=None,
         )
         b = dict(a, reason="scope", refs=[])
-        self.assertEqual(difference(a, b, False), ["reason", "evidence"])
+        self.assertEqual(difference_v3(a, b, False), ["reason", "evidence"])
+        self.assertTrue({"reason", "evidence"} <= set(difference(a, b)))
         a.update(search="all", refs=[])
         self.assertIn("evidence", difference(a, b, False))
+
+
+class ReviewTests(unittest.TestCase):
+    def setUp(self):
+        self.d = example()
+        self.item = dict(
+            document="demo", role="operator", relation="line_count", scope="workshop",
+            version=self.d["doc"]["version_id"],
+            representation=self.d["doc"]["representation"]["sha256"],
+            modality="actual", requirement="Сколько линий работало в цехе?",
+            outcome="supported", value="три", refs=[0, 1],
+        )
+
+    def row(self, **changes):
+        from articles import candidates
+
+        return candidates("I", {"demo": self.d}, [{**self.item, **changes}])[0]
+
+    def absent(self):
+        return self.row(
+            requirement="Кто поставщик?", relation="supplier", outcome="insufficient",
+            value=None, refs=[], missing="supplier", reason="absent",
+            search=dict(scope="whole", checked=[0, 1, 2], method="read_all"),
+        )
+
+    def test_false_agreement_regression(self):
+        a = dict(outcome="insufficient", reason="absent", refs=[],
+                 missing="Не указан поставщик", search="Проверены все абзацы")
+        b = dict(a, missing="Не указан объём", search="Проверен только заголовок")
+        self.assertEqual(difference_v3(a, b, False), [])
+        self.assertTrue({"missing", "search"} <= set(difference(a, b)))
+
+    def test_structured_absence(self):
+        a = self.absent()
+        self.assertFalse(difference(a, deepcopy(a)))
+        for key in ("missing", "version", "representation", "reason"):
+            self.assertIn(key, difference(a, dict(a, **{key: "other"})))
+        for change in (dict(checked=[0]), dict(method="title"), dict(scope="limited")):
+            b = dict(a, search=dict(a["search"], **change))
+            self.assertIn("search", difference(a, b))
+        for ix in ([0], [0, 1, 1], [0, 1, 3], [0, 1, True]):
+            with self.assertRaises(ValueError):
+                self.row(outcome="insufficient", value=None, missing="supplier", reason="absent",
+                         refs=[], search=dict(scope="whole", checked=ix, method="read_all"))
+
+    def test_limited_is_not_whole(self):
+        a = self.row(outcome="insufficient", value=None, missing="date", reason="period",
+                     search=dict(scope="limited", checked=[0, 1], method="read_context"))
+        self.assertFalse(difference(a, a))
+        self.assertIn("search", difference(a, dict(a, refs=[])))
+
+    def test_article_refutation(self):
+        r = self.row(requirement="Работало пять линий?", proposed="пять", outcome="refuted")
+        self.assertEqual((r["outcome"], r["proposed"], r["value"]), ("refuted", "пять", "три"))
+        for change in (dict(proposed="три"), dict(proposed="шесть"), dict(value="две")):
+            with self.assertRaises(ValueError):
+                self.row(**dict(dict(requirement="Работало три или пять линий?",
+                                     outcome="refuted", proposed="пять"), **change))
+
+    def test_fields_and_integrity(self):
+        a = self.row()
+        for field in ("role", "relation", "scope", "time", "modality", "unit"):
+            self.assertIn(field, difference(a, dict(a, **{field: "other"})))
+        with self.assertRaises(ValueError):
+            self.row(relation=self.item["requirement"])
+        self.d["split"] = "closed"
+        with self.assertRaises(ValueError):
+            self.row()
+        self.d["split"] = "dev"
+        self.d["doc"]["representation"]["text"] += "!"
+        with self.assertRaises(ValueError):
+            self.row()
+
+    def test_form_blocks_classification(self):
+        from review_rules import classification_gate
+
+        rows = [dict(requirement=q, outcome=y) for q, y in [
+            ("Какой итог?", "supported"), ("Какой объём?", "supported"),
+            ("Кто?", "refuted"), ("Когда?", "insufficient"),
+        ]]
+        self.assertEqual(classification_gate(rows)["status"], "BLOCKED")
+        rows.append(dict(requirement="Какой период?", outcome="insufficient"))
+        self.assertEqual(classification_gate(rows)["status"], "REVIEW_REQUIRED")
+        self.assertEqual(classification_gate(rows[:2])["missing"], ["insufficient", "refuted"])
+
+    def test_identity_and_events(self):
+        from review_rules import route
+
+        lines = ["Фабрика ИНН 1234567890", "В мае выпуск вырос на 3%."]
+        a = dict(identity="explicit", mention="Фабрика", value="3%")
+        self.assertEqual(route(a, lines), ["identity_evidence"])
+        self.assertEqual(a["value"], "3%")
+        a["identifier"] = dict(kind="inn", value="1234567890", block=0)
+        self.assertFalse(route(a, lines))
+        self.assertTrue(route(a, ["Фабрика", "1234567890"]))
+        a.update(relation="measured_effect", modality="plan", effect_evidence=True)
+        self.assertEqual(route(a, lines, dated_event=True), ["event_time", "effect"])
+        a.update(modality="actual", time="май", effect_evidence=dict(block=1, quote="вырос на 3%"))
+        self.assertFalse(route(a, lines, dated_event=True))
+
+    def test_join_and_gate(self):
+        from articles import compare_dev
+
+        a = [self.item, dict(self.item, requirement="Когда завершили проверку?",
+                             relation="completion_time", value="апреле", refs=[0, 2])]
+        b = [dict(a[1], role="supplier"), a[0]]
+        check = compare_dev("I", {"demo": self.d}, a, b)
+        self.assertEqual(list(check["errors"].values()), [[], ["role"]])
+        self.assertEqual(check["first"]["status"], "BLOCKED")
+        for other in (b[1:], [a[0], a[0]]):
+            with self.assertRaises(ValueError):
+                compare_dev("I", {"demo": self.d}, a, other)
+
+    def test_version_and_numeric_boundaries(self):
+        from review_rules import anchored, value_key
+
+        for field in ("version", "representation"):
+            with self.assertRaisesRegex(ValueError, "stale source"):
+                self.row(**{field: "foreign"})
+        for source in ("13", "3,5", "5.3", "-3"):
+            self.assertFalse(anchored("3", source))
+        self.assertTrue(anchored("3", "Количество 3."))
+        self.assertEqual(value_key("3,00"), value_key("3"))

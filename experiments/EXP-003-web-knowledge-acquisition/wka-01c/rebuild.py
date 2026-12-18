@@ -6,9 +6,9 @@ from collections import Counter
 from pathlib import Path
 from time import perf_counter
 from common import ROOT, HERE, V2, get, put, sealed, sha, check, now, dump, offline
-from agreement import examine, totals
+from agreement import examine_v3, totals
 from adjudicate import resolve
-from articles import new_docs, candidates, frozen
+from articles import new_docs, candidates_v3, frozen
 from candidates import inherited, ordered
 from diagnostics import prepare_metrics
 from history import audit
@@ -36,9 +36,9 @@ def load():
     audit_rows = {}
     preserved = {}
     for s in "FIL":
-        batch = ordered(inherited(s)) if s == "F" else candidates(s, articles)
+        batch = ordered(inherited(s)) if s == "F" else candidates_v3(s, articles)
         frozen(s, batch)
-        audit_rows.update(examine(s, batch))
+        audit_rows.update(examine_v3(s, batch))
         dev.extend(d for d in batch if d["split"] == "dev")
         closed = [d for d in batch if d["split"] == "closed"]
         preserved[s] = dict(

@@ -21,7 +21,7 @@ GAPS = {
 }
 
 
-def first(d, j):
+def first_v3(d, j):
     a = j["assertion"]
     table = d["series"] == "F"
     result = dict(
@@ -66,7 +66,7 @@ def first(d, j):
     return result
 
 
-def difference(a, b, table):
+def difference_v3(a, b, table):
     errors = []
     for k in a:
         if k in ("refs", "search", "missing"):
@@ -92,7 +92,41 @@ def difference(a, b, table):
     return errors
 
 
-def examine(source, docs):
+def difference(a, b, table=False):
+    """Strict default. Only examine_v3 may replay the presence-only historical rule."""
+    from review_rules import valid_scan
+
+    required = {"outcome", "refs", "reason", "missing", "search"}
+    if not required <= a.keys() or a.keys() != b.keys():
+        return ["schema"]
+    errors = []
+    for k in a:
+        if k in ("refs", "search", "missing"):
+            continue
+        x, y = a[k], b[k]
+        if table and k in ("value", "proposed") and x is not None and y is not None:
+            equal = Decimal(str(x).replace(",", ".")) == Decimal(str(y).replace(",", "."))
+        elif k == "value":
+            equal = norm(x) == norm(y)
+        else:
+            equal = x == y
+        if not equal:
+            errors.append(k)
+    if a["outcome"] == "insufficient":
+        if not a["missing"] or a["missing"] != b["missing"]:
+            errors.append("missing")
+        if not a["reason"] and "reason" not in errors:
+            errors.append("reason")
+        if a["search"] != b["search"] or not valid_scan(a) or not valid_scan(b):
+            errors.append("search")
+        if not a.get("version") or not a.get("representation"):
+            errors.append("unbound")
+    if not set(a["refs"]) <= set(b["refs"]) or not a["refs"] and (b["refs"] or not b["search"]):
+        errors.append("evidence")
+    return errors
+
+
+def examine_v3(source, docs):
     lock = get(ROOT / "review-lock.json")["proofs"][source]
     folder = ROOT / "blind" / source
     for name, key in [
@@ -119,7 +153,7 @@ def examine(source, docs):
         check_doc(d)
         doc = d["doc"]
         for qi, (j, b) in enumerate(zip(d["jobs"], answers, strict=True)):
-            a = first(d, j)
+            a = first_v3(d, j)
             b.setdefault("search", None)
             check(
                 b.keys() == a.keys()
@@ -130,7 +164,7 @@ def examine(source, docs):
                 all(type(i) is int and 0 <= i < len(doc["blocks"]) for i in b["refs"]),
                 "blind references",
             )
-            errors = difference(a, b, source == "F")
+            errors = difference_v3(a, b, source == "F")
             if b["value"] is not None:
                 val = (
                     str(b["value"]).replace(".", ",")
