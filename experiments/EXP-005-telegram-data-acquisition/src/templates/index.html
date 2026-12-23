@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Экспорт Telegram-чата</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <p class="eyebrow">EXP-005 · Telethon</p>
+        <h1>Экспорт Telegram-чата</h1>
+        <p class="lead">
+          История выбранного чата сохранится одним файлом JSON в папку <strong>tg_chats</strong>
+          внутри каталога данных (по умолчанию <code>.local</code>). Медиа не скачиваются.
+        </p>
+      </header>
+
+      <aside class="notice">
+        Используйте экспорт только для чатов, к которым у вас есть законный
+        доступ и право на обработку. Коды входа и пароль 2FA не сохраняются.
+      </aside>
+
+      <section id="app" class="application" aria-live="polite"></section>
+    </main>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

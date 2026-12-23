@@ -1,0 +1,300 @@
+:root {
+  color-scheme: dark;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  background: #11131a;
+  color: #eef1f8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at 14% 0%, #283555 0, transparent 31rem),
+    #11131a;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.shell {
+  width: min(760px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 64px 0 72px;
+}
+
+.hero {
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: #93a4ff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 14px;
+  font-size: clamp(2rem, 7vw, 3.3rem);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+
+h2 {
+  margin-bottom: 10px;
+  font-size: 1.28rem;
+  letter-spacing: -0.02em;
+}
+
+.lead,
+.muted {
+  color: #b7c0d5;
+  line-height: 1.55;
+}
+
+.notice,
+.card,
+.result {
+  border: 1px solid #2a3040;
+  border-radius: 16px;
+  background: rgba(27, 31, 43, 0.88);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.16);
+}
+
+.notice {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  color: #cdd4e7;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.card,
+.result {
+  padding: 24px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.step {
+  color: #9ca9c9;
+  font-size: 0.9rem;
+}
+
+form {
+  display: grid;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  color: #e6eaf5;
+  font-size: 0.93rem;
+  font-weight: 650;
+}
+
+input {
+  width: 100%;
+  border: 1px solid #3a4359;
+  border-radius: 10px;
+  padding: 12px 13px;
+  outline: none;
+  background: #141925;
+  color: #f6f8ff;
+}
+
+input:focus {
+  border-color: #92a5ff;
+  box-shadow: 0 0 0 3px rgba(136, 154, 255, 0.17);
+}
+
+button {
+  min-height: 42px;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 15px;
+  cursor: pointer;
+  background: #8495ff;
+  color: #111523;
+  font-weight: 750;
+}
+
+button:hover {
+  background: #a3b0ff;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.secondary,
+.quiet {
+  background: transparent;
+  color: #b8c4ff;
+}
+
+.secondary {
+  border: 1px solid #424d6c;
+}
+
+.secondary:hover,
+.quiet:hover {
+  background: #20273a;
+}
+
+.quiet {
+  min-height: auto;
+  padding: 4px 2px;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.error {
+  margin: 14px 0 0;
+  border: 1px solid #8a4954;
+  border-radius: 10px;
+  padding: 11px 12px;
+  background: #3a2028;
+  color: #ffd7de;
+  line-height: 1.4;
+}
+
+.chat-search {
+  margin: 20px 0 12px;
+}
+
+.chat-list {
+  display: grid;
+  gap: 8px;
+  max-height: 500px;
+  overflow: auto;
+  padding-right: 3px;
+}
+
+.chat-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  border: 1px solid #30394f;
+  border-radius: 12px;
+  padding: 12px;
+  background: #151a26;
+}
+
+.chat-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #f2f4fb;
+  font-weight: 700;
+}
+
+.chat-meta {
+  margin-top: 3px;
+  color: #9eabc9;
+  font-size: 0.84rem;
+}
+
+.chat-row button {
+  min-height: 36px;
+  padding: 7px 10px;
+  font-size: 0.86rem;
+}
+
+.progress {
+  display: grid;
+  gap: 12px;
+}
+
+.status-line {
+  color: #c8d1eb;
+  line-height: 1.5;
+}
+
+.progress-bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #252d40;
+}
+
+.progress-bar::after {
+  display: block;
+  width: 42%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #7488ff, #b0b9ff);
+  content: "";
+  animation: move 1.5s ease-in-out infinite;
+}
+
+.path {
+  overflow-wrap: anywhere;
+  border-radius: 9px;
+  padding: 10px;
+  background: #121722;
+  color: #cbd4f4;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.86rem;
+}
+
+.empty {
+  padding: 22px 8px;
+  color: #aeb8d0;
+  text-align: center;
+}
+
+@keyframes move {
+  0% {
+    transform: translateX(-85%);
+  }
+  100% {
+    transform: translateX(235%);
+  }
+}
+
+@media (max-width: 560px) {
+  .shell {
+    width: min(100% - 24px, 760px);
+    padding-top: 38px;
+  }
+
+  .card,
+  .result {
+    padding: 18px;
+  }
+
+  .chat-row {
+    grid-template-columns: 1fr;
+  }
+
+  .chat-row button {
+    width: 100%;
+  }
+}
