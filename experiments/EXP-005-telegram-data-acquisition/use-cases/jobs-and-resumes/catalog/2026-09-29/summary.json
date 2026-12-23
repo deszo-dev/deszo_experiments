@@ -1,0 +1,233 @@
+{
+  "checked_on": "2026-09-29",
+  "recent_window_start": "2026-07-01",
+  "candidate_addresses": 460,
+  "job_channels": 339,
+  "job_channels_with_recent_visible_posts": 283,
+  "job_channels_with_older_visible_posts": 49,
+  "job_channels_without_visible_post_date": 7,
+  "job_chats": 77,
+  "career_resource_channels": 16,
+  "general_communities": 2,
+  "closed_or_redirect_channels": 4,
+  "duplicate_addresses": 1,
+  "changed_topic_or_unusable": 3,
+  "unconfirmed_addresses": 18,
+  "category_counts": [
+    {
+      "id": "it",
+      "title": "Общие IT-вакансии и агрегаторы",
+      "channels": 20,
+      "recent_channels": 19,
+      "chats": 6
+    },
+    {
+      "id": "frontend",
+      "title": "JavaScript, TypeScript, frontend, React, Vue, Angular и Node.js",
+      "channels": 13,
+      "recent_channels": 12,
+      "chats": 6
+    },
+    {
+      "id": "backend",
+      "title": "Backend, fullstack и смешанный стек разработки",
+      "channels": 6,
+      "recent_channels": 5,
+      "chats": 1
+    },
+    {
+      "id": "python",
+      "title": "Python, Django и Flask",
+      "channels": 10,
+      "recent_channels": 9,
+      "chats": 4
+    },
+    {
+      "id": "java",
+      "title": "Java и JVM",
+      "channels": 4,
+      "recent_channels": 4,
+      "chats": 1
+    },
+    {
+      "id": "go",
+      "title": "Go и Rust",
+      "channels": 7,
+      "recent_channels": 6,
+      "chats": 3
+    },
+    {
+      "id": "dotnet",
+      "title": "C#, .NET, F# и Microsoft Stack",
+      "channels": 1,
+      "recent_channels": 1,
+      "chats": 3
+    },
+    {
+      "id": "cpp",
+      "title": "C, C++ и embedded",
+      "channels": 2,
+      "recent_channels": 2,
+      "chats": 0
+    },
+    {
+      "id": "php",
+      "title": "PHP, Yii, Symfony и Laravel",
+      "channels": 5,
+      "recent_channels": 4,
+      "chats": 2
+    },
+    {
+      "id": "otherlangs",
+      "title": "Ruby, Elixir, Scala и Haskell",
+      "channels": 2,
+      "recent_channels": 1,
+      "chats": 1
+    },
+    {
+      "id": "mobile",
+      "title": "Мобильная разработка: iOS, Android, Swift, Kotlin, Flutter и Dart",
+      "channels": 7,
+      "recent_channels": 3,
+      "chats": 4
+    },
+    {
+      "id": "qa",
+      "title": "QA, ручное тестирование и автоматизация",
+      "channels": 8,
+      "recent_channels": 6,
+      "chats": 6
+    },
+    {
+      "id": "devops",
+      "title": "DevOps, SRE, системное администрирование и DevSecOps",
+      "channels": 8,
+      "recent_channels": 5,
+      "chats": 2
+    },
+    {
+      "id": "security",
+      "title": "Информационная безопасность и pentest",
+      "channels": 2,
+      "recent_channels": 2,
+      "chats": 0
+    },
+    {
+      "id": "data",
+      "title": "Data Science, AI, ML, Data Engineering, BI и базы данных",
+      "channels": 17,
+      "recent_channels": 15,
+      "chats": 4
+    },
+    {
+      "id": "analytics",
+      "title": "Системная, бизнес- и продуктовая аналитика; визуализация данных",
+      "channels": 5,
+      "recent_channels": 4,
+      "chats": 3
+    },
+    {
+      "id": "gamedev",
+      "title": "GameDev, Unity, Unreal Engine, игровые арт и анимация",
+      "channels": 13,
+      "recent_channels": 13,
+      "chats": 1
+    },
+    {
+      "id": "enterprise",
+      "title": "1С, SAP и Bitrix",
+      "channels": 4,
+      "recent_channels": 4,
+      "chats": 1
+    },
+    {
+      "id": "management",
+      "title": "Product, Project, Agile, архитектура и руководители",
+      "channels": 14,
+      "recent_channels": 12,
+      "chats": 4
+    },
+    {
+      "id": "junior",
+      "title": "Junior, стажировки, выпускники и вакансии без опыта",
+      "channels": 30,
+      "recent_channels": 25,
+      "chats": 0
+    },
+    {
+      "id": "companies",
+      "title": "Карьерные каналы компаний",
+      "channels": 5,
+      "recent_channels": 4,
+      "chats": 0
+    },
+    {
+      "id": "remote",
+      "title": "Удалённая работа и релокация",
+      "channels": 34,
+      "recent_channels": 27,
+      "chats": 1
+    },
+    {
+      "id": "regional",
+      "title": "Международные и региональные вакансии",
+      "channels": 38,
+      "recent_channels": 32,
+      "chats": 8
+    },
+    {
+      "id": "web3",
+      "title": "Blockchain, Web3 и crypto",
+      "channels": 12,
+      "recent_channels": 7,
+      "chats": 3
+    },
+    {
+      "id": "design",
+      "title": "Дизайн, UX/UI и графика",
+      "channels": 14,
+      "recent_channels": 10,
+      "chats": 4
+    },
+    {
+      "id": "marketing",
+      "title": "Digital, маркетинг, SMM, SEO, PR и реклама",
+      "channels": 17,
+      "recent_channels": 16,
+      "chats": 2
+    },
+    {
+      "id": "writing",
+      "title": "Копирайтинг, редактура, переводы и медиа",
+      "channels": 11,
+      "recent_channels": 10,
+      "chats": 0
+    },
+    {
+      "id": "freelance",
+      "title": "Фриланс, проектная работа и заказы",
+      "channels": 8,
+      "recent_channels": 8,
+      "chats": 0
+    },
+    {
+      "id": "other",
+      "title": "Смежные и другие профессии: HR, финансы, право, образование, продажи",
+      "channels": 22,
+      "recent_channels": 17,
+      "chats": 7
+    }
+  ],
+  "status_counts": {
+    "recent_visible_posts": 283,
+    "job_chat": 77,
+    "older_visible_posts": 49,
+    "changed_topic_or_unusable": 3,
+    "unconfirmed": 18,
+    "freshness_unknown": 7,
+    "closed_or_redirect": 4,
+    "career_resource": 18,
+    "alias": 1
+  },
+  "invite_only_previews": 1
+}

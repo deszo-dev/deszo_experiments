@@ -1,0 +1,3796 @@
+[
+  {
+    "handle": "webfrl",
+    "category_hint": "Разные роли и языки",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://github.com/NewHR/telegram"
+    ]
+  },
+  {
+    "handle": "Getitrussia",
+    "category_hint": "Разные роли и языки",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://huntflow.media/it-vacancies-chats-and-channels/"
+    ]
+  },
+  {
+    "handle": "myjobit",
+    "category_hint": "Разные роли и языки",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://github.com/NewHR/telegram",
+      "https://huntflow.media/it-vacancies-chats-and-channels/"
+    ]
+  },
+  {
+    "handle": "jc_it",
+    "category_hint": "Разные роли и языки",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://huntflow.media/it-vacancies-chats-and-channels/"
+    ]
+  },
+  {
+    "handle": "jobGeeks",
+    "category_hint": "Разные роли и языки",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://huntflow.media/it-vacancies-chats-and-channels/"
+    ]
+  },
+  {
+    "handle": "fordev",
+    "category_hint": "Разные роли и языки",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://huntflow.media/it-vacancies-chats-and-channels/"
+    ]
+  },
+  {
+    "handle": "itarchitect_jobs",
+    "category_hint": "Разные роли и языки",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "fullstack_job_geeklink",
+    "category_hint": "Разные роли и языки",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "fsharp_jobs",
+    "category_hint": "Разные роли и языки",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "sapjobrus",
+    "category_hint": "SAP",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "joboneC",
+    "category_hint": "1С",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://t.me/joboneC"
+    ]
+  },
+  {
+    "handle": "bitrix_work",
+    "category_hint": "Bitrix",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://github.com/NewHR/telegram"
+    ]
+  },
+  {
+    "handle": "datajobs",
+    "category_hint": "Data Science, ML и Deep Learning",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "datasciencejobs",
+    "category_hint": "Data Science, ML и Deep Learning",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "biheadhunter",
+    "category_hint": "Data Science, ML и Deep Learning",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "bds_job",
+    "category_hint": "Data Science, ML и Deep Learning",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "dev_connectablejobs",
+    "category_hint": "Data Science, ML и Deep Learning",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "analysts_hunter",
+    "category_hint": "Аналитика",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "analyst_job",
+    "category_hint": "Аналитика",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "foranalysts",
+    "category_hint": "Аналитика",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/",
+      "https://mel.fm/ucheba/vuz/817523-25-telegram-kanalov-s-vakansiyami-i-stazhirovkami"
+    ]
+  },
+  {
+    "handle": "datajobschannel",
+    "category_hint": "Аналитика",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "tzprofi_job",
+    "category_hint": "Аналитика",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/",
+      "https://mel.fm/ucheba/vuz/817523-25-telegram-kanalov-s-vakansiyami-i-stazhirovkami"
+    ]
+  },
+  {
+    "handle": "saba_hunter",
+    "category_hint": "Аналитика",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "marketing_jobs",
+    "category_hint": "Marketing, SMM, SEO",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://unjobs.ru/novosti/telegram-kanaly-s-vakansiyami-kotorye-my-chitaem",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/",
+      "https://mel.fm/ucheba/vuz/817523-25-telegram-kanalov-s-vakansiyami-i-stazhirovkami"
+    ]
+  },
+  {
+    "handle": "seohr",
+    "category_hint": "Marketing, SMM, SEO",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://github.com/NewHR/telegram",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "normrabota",
+    "category_hint": "Marketing, SMM, SEO",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://unjobs.ru/novosti/telegram-kanaly-s-vakansiyami-kotorye-my-chitaem"
+    ]
+  },
+  {
+    "handle": "TargetContext",
+    "category_hint": "Marketing, SMM, SEO",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "mediajobs_ru",
+    "category_hint": "Marketing, SMM, SEO",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "dnative_job",
+    "category_hint": "Marketing, SMM, SEO",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://unjobs.ru/novosti/telegram-kanaly-s-vakansiyami-kotorye-my-chitaem",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/",
+      "https://mel.fm/ucheba/vuz/817523-25-telegram-kanalov-s-vakansiyami-i-stazhirovkami"
+    ]
+  },
+  {
+    "handle": "perezvonyu",
+    "category_hint": "Marketing, SMM, SEO",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://unjobs.ru/novosti/telegram-kanaly-s-vakansiyami-kotorye-my-chitaem",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "SMM_Q",
+    "category_hint": "Marketing, SMM, SEO",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "targetologkontekstolog",
+    "category_hint": "Marketing, SMM, SEO",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "people360_marketing",
+    "category_hint": "Marketing, SMM, SEO",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "qa_jobs",
+    "category_hint": "QA — тестирование",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://github.com/NewHR/telegram",
+      "https://github.com/Ebazhanov/it-vacancies",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "qajuniors",
+    "category_hint": "QA — тестирование",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "QA_relocate",
+    "category_hint": "QA — тестирование",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "RuSecJobs",
+    "category_hint": "Информационная безопасность",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "hackdevjob",
+    "category_hint": "Информационная безопасность",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "uiux_jobs",
+    "category_hint": "UX/UI дизайн",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "design_vacancy",
+    "category_hint": "UX/UI дизайн",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://unjobs.ru/novosti/telegram-kanaly-s-vakansiyami-kotorye-my-chitaem",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "designhunters",
+    "category_hint": "UX/UI дизайн",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://unjobs.ru/novosti/telegram-kanaly-s-vakansiyami-kotorye-my-chitaem",
+      "https://mel.fm/ucheba/vuz/817523-25-telegram-kanalov-s-vakansiyami-i-stazhirovkami"
+    ]
+  },
+  {
+    "handle": "fordesigner",
+    "category_hint": "UX/UI дизайн",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "forproducts",
+    "category_hint": "Product / Project Management",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "hireproproduct",
+    "category_hint": "Product / Project Management",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/",
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "products_jobs",
+    "category_hint": "Product / Project Management",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://github.com/NewHR/telegram",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "productvacancy",
+    "category_hint": "Product / Project Management",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "agile_jobs",
+    "category_hint": "Product / Project Management",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://github.com/NewHR/telegram",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "projects_jobs",
+    "category_hint": "Product / Project Management",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "pmin_jobs",
+    "category_hint": "Product / Project Management",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "sysadmin_jobs",
+    "category_hint": "DevOps и системные администраторы",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://github.com/NewHR/telegram"
+    ]
+  },
+  {
+    "handle": "sysadmin_rabota",
+    "category_hint": "DevOps и системные администраторы",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "fordevops",
+    "category_hint": "DevOps и системные администраторы",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "devops_jobs",
+    "category_hint": "DevOps и системные администраторы",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://github.com/NewHR/telegram",
+      "https://github.com/Ebazhanov/it-vacancies",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "ue_pub",
+    "category_hint": "GameDev",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "unityjobs_pub",
+    "category_hint": "GameDev",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "gamedevjob",
+    "category_hint": "GameDev",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://unjobs.ru/novosti/telegram-kanaly-s-vakansiyami-kotorye-my-chitaem",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "rabota_v_gamedeve",
+    "category_hint": "GameDev",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://unjobs.ru/novosti/telegram-kanaly-s-vakansiyami-kotorye-my-chitaem",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/",
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "gamedevjobtinder",
+    "category_hint": "GameDev",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "front_end_jobs",
+    "category_hint": "Frontend",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "javascript_jobs",
+    "category_hint": "Frontend",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://github.com/NewHR/telegram",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "nodejs_jobs",
+    "category_hint": "Frontend",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "angular_jobs",
+    "category_hint": "Frontend",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "vuejs_jobs",
+    "category_hint": "Frontend",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "react_js_jobs",
+    "category_hint": "Frontend",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "forfrontend",
+    "category_hint": "Frontend",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "react_native_jobs",
+    "category_hint": "Mobile — iOS / Android",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "mobiledevjob",
+    "category_hint": "Mobile — iOS / Android",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://unjobs.ru/novosti/telegram-kanaly-s-vakansiyami-kotorye-my-chitaem",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "mobile_jobs",
+    "category_hint": "Mobile — iOS / Android",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://github.com/NewHR/telegram",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/",
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "swiftbook_job",
+    "category_hint": "Mobile — iOS / Android",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "kotlin_jobs",
+    "category_hint": "Mobile — iOS / Android",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "android_jobs",
+    "category_hint": "Mobile — iOS / Android",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "django_jobs",
+    "category_hint": "Python",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://github.com/NewHR/telegram"
+    ]
+  },
+  {
+    "handle": "ru_pythonjobs",
+    "category_hint": "Python",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://t.me/s/ru_pythonjobs"
+    ]
+  },
+  {
+    "handle": "python_vacancy",
+    "category_hint": "Python",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "pythonrabota",
+    "category_hint": "Python",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "forpython",
+    "category_hint": "Python",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "yii_jobs",
+    "category_hint": "PHP",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "rabotaphp",
+    "category_hint": "PHP",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "php_jobs",
+    "category_hint": "PHP",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://github.com/NewHR/telegram"
+    ]
+  },
+  {
+    "handle": "php_symfony_laravel_job",
+    "category_hint": "PHP",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "jvmjobs",
+    "category_hint": "Java",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "job_java",
+    "category_hint": "Java",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "gogetajob",
+    "category_hint": "Golang",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "jobgolang",
+    "category_hint": "Golang",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "golangjob",
+    "category_hint": "Golang",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://github.com/NewHR/telegram"
+    ]
+  },
+  {
+    "handle": "rabota_golang",
+    "category_hint": "Golang",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "DotNetRuJobs",
+    "category_hint": "Golang",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "csharpdevjob",
+    "category_hint": "Golang",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "cppdevjob",
+    "category_hint": "C++ / C",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "rust_jobs_feed",
+    "category_hint": "Rust",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "rust_jobs",
+    "category_hint": "Rust",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "sql_jobs",
+    "category_hint": "SQL и базы данных",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "pgsqljobs",
+    "category_hint": "SQL и базы данных",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "scala_jobs",
+    "category_hint": "Scala",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "dartlang_job",
+    "category_hint": "Flutter / Dart",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "haskell_job",
+    "category_hint": "Haskell",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov"
+    ]
+  },
+  {
+    "handle": "rubyjob",
+    "category_hint": "Ruby",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://github.com/NewHR/telegram"
+    ]
+  },
+  {
+    "handle": "ethereum_jobs_market",
+    "category_hint": "Блокчейн",
+    "label_hint": "",
+    "sources": [
+      "https://choiceit.me/ru/tg-kanaly-dlya-poiska-razrabotchikov",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "newhr",
+    "category_hint": "",
+    "label_hint": "* [New.HR Vacancy](https://t.me/newhr) - Вакансии в IT & Digital для тех, кто не ищет работу",
+    "sources": [
+      "https://github.com/NewHR/telegram"
+    ]
+  },
+  {
+    "handle": "digitaljob_ch",
+    "category_hint": "",
+    "label_hint": "* [Digital Job](https://t.me/digitaljob_ch) — Вакансии в индустрии Digital",
+    "sources": [
+      "https://github.com/NewHR/telegram"
+    ]
+  },
+  {
+    "handle": "djinni_relocate",
+    "category_hint": "",
+    "label_hint": "* [Трактор на Джинне](https://t.me/djinni_relocate) — Предложения на релокейт для программистов в Европу и США",
+    "sources": [
+      "https://github.com/NewHR/telegram"
+    ]
+  },
+  {
+    "handle": "devaller",
+    "category_hint": "",
+    "label_hint": "* [Devaller](https://t.me/devaller) — Вакансии от сообщества Devall",
+    "sources": [
+      "https://github.com/NewHR/telegram"
+    ]
+  },
+  {
+    "handle": "jobs_abroad",
+    "category_hint": "",
+    "label_hint": "* [Работа за рубежом](https://t.me/jobs_abroad) — Вакансии с релокацией",
+    "sources": [
+      "https://github.com/NewHR/telegram"
+    ]
+  },
+  {
+    "handle": "rabotaembedded",
+    "category_hint": "",
+    "label_hint": "* [Work Embedded](https://t.me/rabotaembedded) — Вакансии по встраиваемым системам (для программистов, инженеров, и т.п.)",
+    "sources": [
+      "https://github.com/NewHR/telegram"
+    ]
+  },
+  {
+    "handle": "get_job_or_die",
+    "category_hint": "",
+    "label_hint": "* [get_job()](https://t.me/get_job_or_die) — Вакансии с зарплатой 200K+ для программистов.",
+    "sources": [
+      "https://github.com/NewHR/telegram"
+    ]
+  },
+  {
+    "handle": "qaIndia",
+    "category_hint": "",
+    "label_hint": "* [QAIndia](https://t.me/qaIndia) - Чат про вакансии и работу в сфере тестирования для India",
+    "sources": [
+      "https://github.com/NewHR/telegram"
+    ]
+  },
+  {
+    "handle": "getFreelance",
+    "category_hint": "",
+    "label_hint": "* [FreeLance](https://t.me/getFreelance) — Чат для поиска фриланс заработка",
+    "sources": [
+      "https://github.com/NewHR/telegram"
+    ]
+  },
+  {
+    "handle": "microsoftstackjobs",
+    "category_hint": "",
+    "label_hint": "* [Microsoft Stack Jobs](https://t.me/microsoftstackjobs) — Чат для поиска работы в сфере Microsoft и других Enterprise технологии.",
+    "sources": [
+      "https://github.com/NewHR/telegram"
+    ]
+  },
+  {
+    "handle": "eth_jobs",
+    "category_hint": "",
+    "label_hint": "* [ethereum_jobs](https://t.me/eth_jobs) — Вакансии по Ethereum - Эфириум",
+    "sources": [
+      "https://github.com/NewHR/telegram",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "yiijobs",
+    "category_hint": "",
+    "label_hint": "* [YiiJobs](https://t.me/yiijobs) — Вакансии, проекты, фриланс - Yii",
+    "sources": [
+      "https://github.com/NewHR/telegram"
+    ]
+  },
+  {
+    "handle": "pogromisty",
+    "category_hint": "",
+    "label_hint": "* [Погромисты-трактористы](https://t.me/pogromisty) — Опыт миграции в другие страны, вакансии",
+    "sources": [
+      "https://github.com/NewHR/telegram"
+    ]
+  },
+  {
+    "handle": "ru_freelancers",
+    "category_hint": "",
+    "label_hint": "* [Freelancers & Remote workers](https://t.me/ru_freelancers) — Чат практикующих и интересующихся удаленной работой и самозанятостью",
+    "sources": [
+      "https://github.com/NewHR/telegram"
+    ]
+  },
+  {
+    "handle": "jobvisauk",
+    "category_hint": "",
+    "label_hint": "- [@jobvisauk](https://t.me/jobvisauk) — International job opportunities with visa sponsorship",
+    "sources": [
+      "https://github.com/Ebazhanov/it-vacancies"
+    ]
+  },
+  {
+    "handle": "devitjobs",
+    "category_hint": "",
+    "label_hint": "- [@devitjobs](https://t.me/devitjobs) — Best jobs for Software Developers, System and DevOps",
+    "sources": [
+      "https://github.com/Ebazhanov/it-vacancies"
+    ]
+  },
+  {
+    "handle": "UnitedKingdom_Jobs",
+    "category_hint": "",
+    "label_hint": "- [@UnitedKingdom_Jobs](https://t.me/UnitedKingdom_Jobs) — Jobs In London & UK",
+    "sources": [
+      "https://github.com/Ebazhanov/it-vacancies"
+    ]
+  },
+  {
+    "handle": "bestlondonjob",
+    "category_hint": "",
+    "label_hint": "- [@bestlondonjob](https://t.me/bestlondonjob) — Jobs in London and around United Kingdom chat",
+    "sources": [
+      "https://github.com/Ebazhanov/it-vacancies"
+    ]
+  },
+  {
+    "handle": "qajobsoffers",
+    "category_hint": "",
+    "label_hint": "- [@qajobsoffers](https://t.me/qajobsoffers) — 🧪 Работа для тестировщиков",
+    "sources": [
+      "https://github.com/Ebazhanov/it-vacancies"
+    ]
+  },
+  {
+    "handle": "habr_career",
+    "category_hint": "",
+    "label_hint": "- [@habr_career](https://t.me/habr_career) — 💻 Вакансии с Хабр Карьеры",
+    "sources": [
+      "https://github.com/Ebazhanov/it-vacancies"
+    ]
+  },
+  {
+    "handle": "remote_it_jobs",
+    "category_hint": "",
+    "label_hint": "- [@remote_it_jobs](https://t.me/remote_it_jobs) — 💻 Удалённая работа для разработчиков",
+    "sources": [
+      "https://github.com/Ebazhanov/it-vacancies"
+    ]
+  },
+  {
+    "handle": "golang_jobs",
+    "category_hint": "",
+    "label_hint": "- [@golang_jobs](https://t.me/golang_jobs) — 💻 Golang: вакансии и аналитика",
+    "sources": [
+      "https://github.com/Ebazhanov/it-vacancies",
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "python_jobs",
+    "category_hint": "",
+    "label_hint": "- [@python_jobs](https://t.me/python_jobs) — 💻 Python: вакансии и аналитика",
+    "sources": [
+      "https://github.com/Ebazhanov/it-vacancies"
+    ]
+  },
+  {
+    "handle": "rabotadlaqa",
+    "category_hint": "",
+    "label_hint": "- [@rabotadlaqa](https://t.me/rabotadlaqa) — 🧪 Ещё один канал с вакансиями для QA",
+    "sources": [
+      "https://github.com/Ebazhanov/it-vacancies"
+    ]
+  },
+  {
+    "handle": "jobsinternshipswale",
+    "category_hint": "",
+    "label_hint": "- [@jobsinternshipswale](https://t.me/jobsinternshipswale) — 🎓 Internships and job opportunities",
+    "sources": [
+      "https://github.com/Ebazhanov/it-vacancies"
+    ]
+  },
+  {
+    "handle": "qajobs",
+    "category_hint": "",
+    "label_hint": "- [@qajobs](https://telegram.me/qajobs) — QA testing Jobs - India",
+    "sources": [
+      "https://github.com/Ebazhanov/it-vacancies"
+    ]
+  },
+  {
+    "handle": "softwaretestingjobhelp",
+    "category_hint": "",
+    "label_hint": "- [@softwaretestingjobhelp](https://t.me/softwaretestingjobhelp) — Software Testing Jobs - India",
+    "sources": [
+      "https://github.com/Ebazhanov/it-vacancies"
+    ]
+  },
+  {
+    "handle": "cryptojobslist",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://unjobs.ru/novosti/telegram-kanaly-s-vakansiyami-kotorye-my-chitaem",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "vacancysmm",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://unjobs.ru/novosti/telegram-kanaly-s-vakansiyami-kotorye-my-chitaem",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "work_copywriters",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://unjobs.ru/novosti/telegram-kanaly-s-vakansiyami-kotorye-my-chitaem"
+    ]
+  },
+  {
+    "handle": "huggabletalents",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://unjobs.ru/novosti/telegram-kanaly-s-vakansiyami-kotorye-my-chitaem"
+    ]
+  },
+  {
+    "handle": "GameDev_and_Tech_vacancy",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://unjobs.ru/novosti/telegram-kanaly-s-vakansiyami-kotorye-my-chitaem",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "devjobs",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://unjobs.ru/novosti/telegram-kanaly-s-vakansiyami-kotorye-my-chitaem",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/",
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "cryptoheadhunter",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://unjobs.ru/novosti/telegram-kanaly-s-vakansiyami-kotorye-my-chitaem",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "designwork_vacansii",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://unjobs.ru/novosti/telegram-kanaly-s-vakansiyami-kotorye-my-chitaem",
+      "https://mel.fm/ucheba/vuz/817523-25-telegram-kanalov-s-vakansiyami-i-stazhirovkami"
+    ]
+  },
+  {
+    "handle": "nanyatassistenta",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://unjobs.ru/novosti/telegram-kanaly-s-vakansiyami-kotorye-my-chitaem"
+    ]
+  },
+  {
+    "handle": "Gamedevjobs",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://unjobs.ru/novosti/telegram-kanaly-s-vakansiyami-kotorye-my-chitaem",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "workasap",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://unjobs.ru/novosti/telegram-kanaly-s-vakansiyami-kotorye-my-chitaem",
+      "https://mel.fm/ucheba/vuz/817523-25-telegram-kanalov-s-vakansiyami-i-stazhirovkami"
+    ]
+  },
+  {
+    "handle": "RabotaUdalenka",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://unjobs.ru/novosti/telegram-kanaly-s-vakansiyami-kotorye-my-chitaem"
+    ]
+  },
+  {
+    "handle": "copywriter_vacancies",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://unjobs.ru/novosti/telegram-kanaly-s-vakansiyami-kotorye-my-chitaem"
+    ]
+  },
+  {
+    "handle": "job_web3",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://unjobs.ru/novosti/telegram-kanaly-s-vakansiyami-kotorye-my-chitaem",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "designer_work",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://unjobs.ru/novosti/telegram-kanaly-s-vakansiyami-kotorye-my-chitaem"
+    ]
+  },
+  {
+    "handle": "mgimo_career",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://unjobs.ru/novosti/telegram-kanaly-s-vakansiyami-kotorye-my-chitaem"
+    ]
+  },
+  {
+    "handle": "juniors_rabota_jobs",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://unjobs.ru/novosti/telegram-kanaly-s-vakansiyami-kotorye-my-chitaem",
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "Work4writers",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://unjobs.ru/novosti/telegram-kanaly-s-vakansiyami-kotorye-my-chitaem",
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "finexecutive",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://unjobs.ru/novosti/telegram-kanaly-s-vakansiyami-kotorye-my-chitaem"
+    ]
+  },
+  {
+    "handle": "workitkz",
+    "category_hint": "",
+    "label_hint": "Work IT KZ",
+    "sources": [
+      "https://saubakirov.github.io/KZ-IT-telegram-list/ru/"
+    ]
+  },
+  {
+    "handle": "devkz_jobs",
+    "category_hint": "",
+    "label_hint": "DevKZ Jobs",
+    "sources": [
+      "https://saubakirov.github.io/KZ-IT-telegram-list/ru/"
+    ]
+  },
+  {
+    "handle": "ml_jobs_kz",
+    "category_hint": "",
+    "label_hint": "ML Jobs KZ",
+    "sources": [
+      "https://saubakirov.github.io/KZ-IT-telegram-list/ru/"
+    ]
+  },
+  {
+    "handle": "devs_kz",
+    "category_hint": "",
+    "label_hint": "Devs.kz",
+    "sources": [
+      "https://saubakirov.github.io/KZ-IT-telegram-list/ru/"
+    ]
+  },
+  {
+    "handle": "it_jobs_kz",
+    "category_hint": "",
+    "label_hint": "IT Jobs (DSML.KZ)",
+    "sources": [
+      "https://saubakirov.github.io/KZ-IT-telegram-list/ru/"
+    ]
+  },
+  {
+    "handle": "kz_bi_jobs",
+    "category_hint": "",
+    "label_hint": "KZ BI Data Jobs",
+    "sources": [
+      "https://saubakirov.github.io/KZ-IT-telegram-list/ru/"
+    ]
+  },
+  {
+    "handle": "go_kz_vacancy",
+    "category_hint": "",
+    "label_hint": "Golang vacancies in KZ",
+    "sources": [
+      "https://saubakirov.github.io/KZ-IT-telegram-list/ru/"
+    ]
+  },
+  {
+    "handle": "devsecopskz_jobs",
+    "category_hint": "",
+    "label_hint": "DevSecOps Jobs KZ",
+    "sources": [
+      "https://saubakirov.github.io/KZ-IT-telegram-list/ru/"
+    ]
+  },
+  {
+    "handle": "mobilejobskz",
+    "category_hint": "",
+    "label_hint": "Mobile Jobs KZ",
+    "sources": [
+      "https://saubakirov.github.io/KZ-IT-telegram-list/ru/"
+    ]
+  },
+  {
+    "handle": "geekjobs",
+    "category_hint": "",
+    "label_hint": "Job in IT&Digital",
+    "sources": [
+      "https://huntflow.media/it-vacancies-chats-and-channels/"
+    ]
+  },
+  {
+    "handle": "jobs_it",
+    "category_hint": "",
+    "label_hint": "Jobs_IT",
+    "sources": [
+      "https://huntflow.media/it-vacancies-chats-and-channels/",
+      "https://telegram.me/jobs_it"
+    ]
+  },
+  {
+    "handle": "tprogers",
+    "category_hint": "",
+    "label_hint": "Типичные айтишники | Чат об IT",
+    "sources": [
+      "https://huntflow.media/it-vacancies-chats-and-channels/"
+    ]
+  },
+  {
+    "handle": "Relocats",
+    "category_hint": "",
+    "label_hint": "IT Relocation (Inflow)",
+    "sources": [
+      "https://huntflow.media/it-vacancies-chats-and-channels/",
+      "https://t.me/s/Relocats"
+    ]
+  },
+  {
+    "handle": "it_vac",
+    "category_hint": "",
+    "label_hint": "IT Jobs | вакансии, фриланс",
+    "sources": [
+      "https://huntflow.media/it-vacancies-chats-and-channels/"
+    ]
+  },
+  {
+    "handle": "Remoteit",
+    "category_hint": "",
+    "label_hint": "Remote IT (Inflow)",
+    "sources": [
+      "https://huntflow.media/it-vacancies-chats-and-channels/"
+    ]
+  },
+  {
+    "handle": "jobforjunior",
+    "category_hint": "",
+    "label_hint": "Job for Junior",
+    "sources": [
+      "https://huntflow.media/it-vacancies-chats-and-channels/"
+    ]
+  },
+  {
+    "handle": "jobfortm",
+    "category_hint": "",
+    "label_hint": "Job for IT-TOP (Technical Managers)",
+    "sources": [
+      "https://huntflow.media/it-vacancies-chats-and-channels/"
+    ]
+  },
+  {
+    "handle": "jsdevjob",
+    "category_hint": "",
+    "label_hint": "Javascript jobs — вакансии по фронтенду, джаваскрипт, React, Angular, Vue",
+    "sources": [
+      "https://huntflow.media/it-vacancies-chats-and-channels/",
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "pydevjob",
+    "category_hint": "",
+    "label_hint": "Python jobs — вакансии по питону, Django, Flask",
+    "sources": [
+      "https://huntflow.media/it-vacancies-chats-and-channels/"
+    ]
+  },
+  {
+    "handle": "javascript_jobs_feed",
+    "category_hint": "",
+    "label_hint": "JavaScript Jobs",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/",
+      "https://t.me/s/javascript_jobs_feed?before=28926&q=%23mobile"
+    ]
+  },
+  {
+    "handle": "job_webdev",
+    "category_hint": "",
+    "label_hint": "Работа — вёрстка и фронтенд",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "runello_rus_frontend",
+    "category_hint": "",
+    "label_hint": "Front-end Job Offers",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "runello_rus_backend",
+    "category_hint": "",
+    "label_hint": "Backend Job Offers",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "java_c_net_golang_jobs",
+    "category_hint": "",
+    "label_hint": "Вакансии .Net, Java, C#, C++ и Golang разработчиков",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "forgoandrust",
+    "category_hint": "",
+    "label_hint": "Job for Go, Rust Developers",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "forallmobile",
+    "category_hint": "",
+    "label_hint": "Job for Mobile: iOS, Android, React Native",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "JobsforDevsandOps",
+    "category_hint": "",
+    "label_hint": "Слёрм Карьера",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "gamedev_vakansii",
+    "category_hint": "",
+    "label_hint": "GameDev Jobs | Работа геймдеве",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "young_gamedev",
+    "category_hint": "",
+    "label_hint": "Young Gamedev",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "gdjobs",
+    "category_hint": "",
+    "label_hint": "GameDev Career 👾 GDTalents",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "forgamedev",
+    "category_hint": "",
+    "label_hint": "Job for Gamedev",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "gamedev_unity_unreal_engine_jobs",
+    "category_hint": "",
+    "label_hint": "Вакансии GameDev, Unity и Unreal Engine разработчиков",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "job_gamedev",
+    "category_hint": "",
+    "label_hint": "Работа в Геймдеве Вакансии 3D художники аниматоры gamedev, unity unreal engine программисты, blender, 3dmax, maya, zbrush",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "analyst_geeklink",
+    "category_hint": "",
+    "label_hint": "Вакансии аналитиков, Data Analyst и Scientist",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "HRArchitect",
+    "category_hint": "",
+    "label_hint": "HR-архитектор",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "HRTechRU",
+    "category_hint": "",
+    "label_hint": "Рынок HRTech и автоматизации в HR через призму вакансий",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "divanjobs",
+    "category_hint": "",
+    "label_hint": "Работа для дизайнера, художника",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "designer_jobs",
+    "category_hint": "",
+    "label_hint": "Вакансии и заказы для дизайнеров",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "uiux_jb",
+    "category_hint": "",
+    "label_hint": "UI/UX Jobs | Работа | Вакансии | Удалёнка.",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "Designs_job",
+    "category_hint": "",
+    "label_hint": "Уголок дизайнера | Вакансии",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "uxui_jobs",
+    "category_hint": "",
+    "label_hint": "UX UI design - вакансии и резюме.",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "designers_ux_ui_graph_jobs",
+    "category_hint": "",
+    "label_hint": "Вакансии дизайнеров (UX/UI, web, графических)",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "uiux_jobs_resumes",
+    "category_hint": "",
+    "label_hint": "UI/UX Jobs",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "jobs_design",
+    "category_hint": "",
+    "label_hint": "Работа для дизайнера",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "design_jobs_uxui",
+    "category_hint": "",
+    "label_hint": "Вакансии для Дизайнеров",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "yourweb3jobs",
+    "category_hint": "",
+    "label_hint": "Web3 Jobs - Crypto Jobs, Solidity, NFT Jobs",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "ethereum_hh",
+    "category_hint": "",
+    "label_hint": "Ethereum Jobs",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "bloconomica",
+    "category_hint": "",
+    "label_hint": "Crypto HR | Web 3 jobs",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "Blockchain_geeklink",
+    "category_hint": "",
+    "label_hint": "Вакансии Blockchain-разработчиков. Solidity",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "soliditydevjobs",
+    "category_hint": "",
+    "label_hint": "Blockchain Dev Jobs / (Solidity)",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "projects_jobs_feed",
+    "category_hint": "",
+    "label_hint": "Projects Jobs — вакансии и резюме",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "product_jobs",
+    "category_hint": "",
+    "label_hint": "Вакансии для продактов и проджектов",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/",
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "hh_vacancy_product_project",
+    "category_hint": "",
+    "label_hint": "Работа для продактов и проджектов от hh.ru.",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "product_project_hr_geeklink",
+    "category_hint": "",
+    "label_hint": "Вакансии Product и Project менеджеров",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "productjobgo",
+    "category_hint": "",
+    "label_hint": "Вакансии для продакт-менеджеров",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/",
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "cgfreelance",
+    "category_hint": "",
+    "label_hint": "CG Freelance",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "vacanciesrus",
+    "category_hint": "",
+    "label_hint": "Digital вакансии в Telegram",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "freelance_vacancy",
+    "category_hint": "",
+    "label_hint": "Фриланс | Удаленная работа",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "prwork",
+    "category_hint": "",
+    "label_hint": "PR-работа",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "forallmarketing",
+    "category_hint": "",
+    "label_hint": "Job for Marketing",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "kopirayter_kopirayting",
+    "category_hint": "",
+    "label_hint": "Копирайтер, Редактор — Вакансии",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "Dorogoj_redaktor_Teksty",
+    "category_hint": "",
+    "label_hint": "Дорогой редактор | Тексты",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "textodromo",
+    "category_hint": "",
+    "label_hint": "@Textodromo",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "copy_go",
+    "category_hint": "",
+    "label_hint": "Копирайтинг 2.0 | Вакансии, работа",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "self_ma",
+    "category_hint": "",
+    "label_hint": "Копирайтер, редактор - удаленная работа",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "Copy_Digital",
+    "category_hint": "",
+    "label_hint": "Копирайтер, редактор - вакансии.",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "need_a_writer",
+    "category_hint": "",
+    "label_hint": "Нужен копирайтер",
+    "sources": [
+      "https://potok.io/blog/hr-howto/telegram-channels-and-chats-with-vacancies-it-digital/"
+    ]
+  },
+  {
+    "handle": "profenture",
+    "category_hint": "",
+    "label_hint": "Profenture: стажировки и волонтерство",
+    "sources": [
+      "https://mel.fm/ucheba/vuz/817523-25-telegram-kanalov-s-vakansiyami-i-stazhirovkami"
+    ]
+  },
+  {
+    "handle": "yuniorapp",
+    "category_hint": "",
+    "label_hint": "Юниор: стажировки и вакансии для молодых специалистов",
+    "sources": [
+      "https://mel.fm/ucheba/vuz/817523-25-telegram-kanalov-s-vakansiyami-i-stazhirovkami"
+    ]
+  },
+  {
+    "handle": "studyqa",
+    "category_hint": "",
+    "label_hint": "Стадика — стажировки, стипендии, обучение",
+    "sources": [
+      "https://mel.fm/ucheba/vuz/817523-25-telegram-kanalov-s-vakansiyami-i-stazhirovkami"
+    ]
+  },
+  {
+    "handle": "myitjob",
+    "category_hint": "",
+    "label_hint": "IT Стажировки",
+    "sources": [
+      "https://mel.fm/ucheba/vuz/817523-25-telegram-kanalov-s-vakansiyami-i-stazhirovkami"
+    ]
+  },
+  {
+    "handle": "young_intern",
+    "category_hint": "",
+    "label_hint": "Young Стажёр — стажировки ИТ",
+    "sources": [
+      "https://mel.fm/ucheba/vuz/817523-25-telegram-kanalov-s-vakansiyami-i-stazhirovkami"
+    ]
+  },
+  {
+    "handle": "newdirections",
+    "category_hint": "",
+    "label_hint": "New directions: вакансии и стажировки",
+    "sources": [
+      "https://mel.fm/ucheba/vuz/817523-25-telegram-kanalov-s-vakansiyami-i-stazhirovkami"
+    ]
+  },
+  {
+    "handle": "jobs_juniors_remote",
+    "category_hint": "",
+    "label_hint": "Авоська — junior IT вакансии/стажировки",
+    "sources": [
+      "https://mel.fm/ucheba/vuz/817523-25-telegram-kanalov-s-vakansiyami-i-stazhirovkami"
+    ]
+  },
+  {
+    "handle": "junior_designers",
+    "category_hint": "",
+    "label_hint": "Джун Дизайнер — вакансии",
+    "sources": [
+      "https://mel.fm/ucheba/vuz/817523-25-telegram-kanalov-s-vakansiyami-i-stazhirovkami"
+    ]
+  },
+  {
+    "handle": "dddwork",
+    "category_hint": "",
+    "label_hint": "Норм работа",
+    "sources": [
+      "https://mel.fm/ucheba/vuz/817523-25-telegram-kanalov-s-vakansiyami-i-stazhirovkami"
+    ]
+  },
+  {
+    "handle": "legaljobsradar",
+    "category_hint": "",
+    "label_hint": "Вакансии Для Юристов",
+    "sources": [
+      "https://mel.fm/ucheba/vuz/817523-25-telegram-kanalov-s-vakansiyami-i-stazhirovkami"
+    ]
+  },
+  {
+    "handle": "digital_jobster",
+    "category_hint": "",
+    "label_hint": "Джобстер Digital | Маркетинг | Вакансии и резюме",
+    "sources": [
+      "https://mel.fm/ucheba/vuz/817523-25-telegram-kanalov-s-vakansiyami-i-stazhirovkami"
+    ]
+  },
+  {
+    "handle": "MVTOPvacancy",
+    "category_hint": "",
+    "label_hint": "MV: вакансии для руководителей",
+    "sources": [
+      "https://mel.fm/ucheba/vuz/817523-25-telegram-kanalov-s-vakansiyami-i-stazhirovkami"
+    ]
+  },
+  {
+    "handle": "theyseeku",
+    "category_hint": "",
+    "label_hint": "Finder.work: работа и вакансии",
+    "sources": [
+      "https://mel.fm/ucheba/vuz/817523-25-telegram-kanalov-s-vakansiyami-i-stazhirovkami"
+    ]
+  },
+  {
+    "handle": "brain_drain_ru",
+    "category_hint": "",
+    "label_hint": "Brain Drain",
+    "sources": [
+      "https://mel.fm/ucheba/vuz/817523-25-telegram-kanalov-s-vakansiyami-i-stazhirovkami"
+    ]
+  },
+  {
+    "handle": "studentsuper",
+    "category_hint": "",
+    "label_hint": "SuperJob Старт / Работа для студентов и молодых специалистов",
+    "sources": [
+      "https://mel.fm/ucheba/vuz/817523-25-telegram-kanalov-s-vakansiyami-i-stazhirovkami"
+    ]
+  },
+  {
+    "handle": "jobbyrussia",
+    "category_hint": "",
+    "label_hint": "Jobby: вакансии без опыта/стажировки",
+    "sources": [
+      "https://mel.fm/ucheba/vuz/817523-25-telegram-kanalov-s-vakansiyami-i-stazhirovkami"
+    ]
+  },
+  {
+    "handle": "remotedevjobs",
+    "category_hint": "",
+    "label_hint": "Remote Dev Jobs – Telegram",
+    "sources": [
+      "https://t.me/s/remotedevjobs"
+    ]
+  },
+  {
+    "handle": "it_vacancy_relocation",
+    "category_hint": "",
+    "label_hint": "Telegram: View @it_vacancy_relocation",
+    "sources": [
+      "https://t.me/it_vacancy_relocation",
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "avito_career",
+    "category_hint": "",
+    "label_hint": "Avito Career – Telegram",
+    "sources": [
+      "https://t.me/s/avito_career?before=1218&q=%23DSSWAT"
+    ]
+  },
+  {
+    "handle": "devops_jobs_feed",
+    "category_hint": "",
+    "label_hint": "Devops Jobs — вакансии и резюме – Telegram",
+    "sources": [
+      "https://t.me/s/devops_jobs_feed?before=3219",
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "techcareersindia",
+    "category_hint": "",
+    "label_hint": "Tech Careers India – Telegram",
+    "sources": [
+      "https://t.me/s/techcareersindia"
+    ]
+  },
+  {
+    "handle": "job_react",
+    "category_hint": "",
+    "label_hint": "React Job | JavaScript | Вакансии – Telegram",
+    "sources": [
+      "https://t.me/s/job_react/5342"
+    ]
+  },
+  {
+    "handle": "itjobsfeed",
+    "category_hint": "",
+    "label_hint": "Jobs Feed IT & Digital Вакансии Агрегатор – Telegram",
+    "sources": [
+      "https://t.me/s/itjobsfeed?q=%23React"
+    ]
+  },
+  {
+    "handle": "tehranreact_jobs",
+    "category_hint": "",
+    "label_hint": "Tehran React Jobs – Telegram",
+    "sources": [
+      "https://t.me/s/tehranreact_jobs"
+    ]
+  },
+  {
+    "handle": "refer_me_it",
+    "category_hint": "",
+    "label_hint": "Telegram: View @refer_me_it",
+    "sources": [
+      "https://t.me/refer_me_it"
+    ]
+  },
+  {
+    "handle": "rabota_v_ii",
+    "category_hint": "",
+    "label_hint": "Telegram: View @rabota_v_ii",
+    "sources": [
+      "https://t.me/rabota_v_ii"
+    ]
+  },
+  {
+    "handle": "vakansii_it",
+    "category_hint": "",
+    "label_hint": "Telegram: View @vakansii_it",
+    "sources": [
+      "https://t.me/vakansii_it"
+    ]
+  },
+  {
+    "handle": "ya_jobs",
+    "category_hint": "",
+    "label_hint": "Telegram: View @ya_jobs",
+    "sources": [
+      "https://t.me/ya_jobs"
+    ]
+  },
+  {
+    "handle": "pravkiforyou",
+    "category_hint": "",
+    "label_hint": "Telegram: View @pravkiforyou",
+    "sources": [
+      "https://t.me/pravkiforyou"
+    ]
+  },
+  {
+    "handle": "runello_rus_webdevelopment",
+    "category_hint": "",
+    "label_hint": "Telegram: View @runello_rus_webdevelopment",
+    "sources": [
+      "https://t.me/runello_rus_webdevelopment"
+    ]
+  },
+  {
+    "handle": "youritjob",
+    "category_hint": "",
+    "label_hint": "Telegram: View @youritjob",
+    "sources": [
+      "https://t.me/youritjob"
+    ]
+  },
+  {
+    "handle": "digital_hr",
+    "category_hint": "",
+    "label_hint": "Telegram: View @digital_hr",
+    "sources": [
+      "https://t.me/digital_hr"
+    ]
+  },
+  {
+    "handle": "job_python",
+    "category_hint": "",
+    "label_hint": "Telegram: View @job_python",
+    "sources": [
+      "https://t.me/job_python",
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "choicy_work",
+    "category_hint": "",
+    "label_hint": "Telegram: View @choicy_work",
+    "sources": [
+      "https://t.me/choicy_work"
+    ]
+  },
+  {
+    "handle": "progjob",
+    "category_hint": "",
+    "label_hint": "Telegram: View @progjob",
+    "sources": [
+      "https://t.me/progjob"
+    ]
+  },
+  {
+    "handle": "hiddengurus",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "JobOfferInside",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "zarubezhom_jobs",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "YotolabQA",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "devs_it",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "job_javadevs",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "frontend_vakansii",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "python_vakansii1",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "Machinelearning_Jobs",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "jobforqa",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "backend_frontend_jobs",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "dataviz_jobs",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "python_django_work",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "FreelancerDesk",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "mobjobskz",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "DevOpsSRE_Jobs",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "jobfeeds",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "godevjob",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "datajob",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "javadevjob",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "itmoscow",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "testerrjob",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://firstmessage.ru/telegram-kanaly-s-vakansiyami/"
+    ]
+  },
+  {
+    "handle": "evacuatejobs",
+    "category_hint": "Удалёнка и релокация",
+    "label_hint": "",
+    "sources": [
+      "https://habr.com/ru/articles/919520/"
+    ]
+  },
+  {
+    "handle": "young_relocate",
+    "category_hint": "Удалёнка и релокация",
+    "label_hint": "",
+    "sources": [
+      "https://habr.com/ru/articles/919520/"
+    ]
+  },
+  {
+    "handle": "time2find",
+    "category_hint": "Удалёнка и релокация",
+    "label_hint": "",
+    "sources": [
+      "https://habr.com/ru/articles/919520/"
+    ]
+  },
+  {
+    "handle": "theyseeku_it",
+    "category_hint": "Удалёнка и релокация",
+    "label_hint": "",
+    "sources": [
+      "https://habr.com/ru/articles/919520/"
+    ]
+  },
+  {
+    "handle": "rusukrjobs",
+    "category_hint": "Удалёнка и релокация",
+    "label_hint": "",
+    "sources": [
+      "https://habr.com/ru/articles/919520/"
+    ]
+  },
+  {
+    "handle": "sea_relocation",
+    "category_hint": "Удалёнка и релокация",
+    "label_hint": "",
+    "sources": [
+      "https://habr.com/ru/articles/919520/"
+    ]
+  },
+  {
+    "handle": "careernoborders",
+    "category_hint": "Удалёнка и релокация",
+    "label_hint": "",
+    "sources": [
+      "https://habr.com/ru/articles/919520/"
+    ]
+  },
+  {
+    "handle": "serbia_jobs",
+    "category_hint": "Удалёнка и релокация",
+    "label_hint": "",
+    "sources": [
+      "https://habr.com/ru/articles/919520/"
+    ]
+  },
+  {
+    "handle": "cyithr",
+    "category_hint": "Удалёнка и релокация",
+    "label_hint": "",
+    "sources": [
+      "https://habr.com/ru/articles/919520/"
+    ]
+  },
+  {
+    "handle": "jobsincyprus",
+    "category_hint": "Удалёнка и релокация",
+    "label_hint": "",
+    "sources": [
+      "https://habr.com/ru/articles/919520/"
+    ]
+  },
+  {
+    "handle": "montenegro_it_jobs",
+    "category_hint": "Удалёнка и релокация",
+    "label_hint": "",
+    "sources": [
+      "https://habr.com/ru/articles/919520/"
+    ]
+  },
+  {
+    "handle": "r1job",
+    "category_hint": "1С",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/joboneC"
+    ]
+  },
+  {
+    "handle": "r1_Management_job",
+    "category_hint": "1С",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/joboneC"
+    ]
+  },
+  {
+    "handle": "nodejs_jobs_feed",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/devops_jobs_feed"
+    ]
+  },
+  {
+    "handle": "mobile_jobs_feed",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/devops_jobs_feed"
+    ]
+  },
+  {
+    "handle": "remotejobss",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://asynchr.com/blog/tpost/79kggiovc1-where-to-post-remote-jobs-for-developers"
+    ]
+  },
+  {
+    "handle": "itfreelance",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://asynchr.com/blog/tpost/79kggiovc1-where-to-post-remote-jobs-for-developers"
+    ]
+  },
+  {
+    "handle": "itfreelancers",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://asynchr.com/blog/tpost/79kggiovc1-where-to-post-remote-jobs-for-developers"
+    ]
+  },
+  {
+    "handle": "thehire",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://asynchr.com/blog/tpost/79kggiovc1-where-to-post-remote-jobs-for-developers"
+    ]
+  },
+  {
+    "handle": "datasciencejobseeker",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://asynchr.com/blog/tpost/79kggiovc1-where-to-post-remote-jobs-for-developers"
+    ]
+  },
+  {
+    "handle": "itrecruit_ua",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://asynchr.com/blog/tpost/79kggiovc1-where-to-post-remote-jobs-for-developers"
+    ]
+  },
+  {
+    "handle": "talentojobs",
+    "category_hint": "Python",
+    "label_hint": "",
+    "sources": [
+      "https://www.reddit.com/r/PythonJobs/comments/1kg300p"
+    ]
+  },
+  {
+    "handle": "vacancykz",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://www.reddit.com/r/Kazakhstan/comments/1m7vxm2"
+    ]
+  },
+  {
+    "handle": "nodejsjobsfeed",
+    "category_hint": "Frontend",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/nodejsjobsfeed"
+    ]
+  },
+  {
+    "handle": "javascriptjobjs",
+    "category_hint": "Frontend",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/javascriptjobjs"
+    ]
+  },
+  {
+    "handle": "young_june",
+    "category_hint": "",
+    "label_hint": "Young & Junior ",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit",
+      "https://setka.ru/posts/0196d8b6-7e45-46db-af7c-5df498c6ae84",
+      "https://youngjunior.ru/employers/telegram",
+      "https://t-j.ru/short/tg-it-jobs/"
+    ]
+  },
+  {
+    "handle": "remotejun",
+    "category_hint": "",
+    "label_hint": "Remote Junior (INFLOW)",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit",
+      "https://t-j.ru/short/tg-it-jobs/"
+    ]
+  },
+  {
+    "handle": "remote_jobs_relocate",
+    "category_hint": "",
+    "label_hint": "Вакансии за рубежом",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "rabotavserbii",
+    "category_hint": "",
+    "label_hint": "Работа в Сербии",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "rabotauvalery",
+    "category_hint": "",
+    "label_hint": "Вакансии у Валеры",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "naudalenkebro",
+    "category_hint": "",
+    "label_hint": "Удаленка 2.0 (finder.vc)",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "legaltalents",
+    "category_hint": "",
+    "label_hint": "Legal Talents",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "kudavalera",
+    "category_hint": "",
+    "label_hint": "\"Куда",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "juno_jobs",
+    "category_hint": "",
+    "label_hint": "junojobs → junior вакансии и стажировки в IT",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit",
+      "https://youngjunior.ru/employers/telegram",
+      "https://t-j.ru/short/tg-it-jobs/"
+    ]
+  },
+  {
+    "handle": "Itjobonline",
+    "category_hint": "",
+    "label_hint": "Биржа IT I Удаленка/Офис",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "ingamejob_art",
+    "category_hint": "",
+    "label_hint": "Jobs: Art and Animation | InGameJob.com ",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "edujobs",
+    "category_hint": "",
+    "label_hint": "Вакансии в образовании",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "working_in_finance",
+    "category_hint": "",
+    "label_hint": "\"Финансы вакансии и работа для бухгалтеров",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "work_for_buyers",
+    "category_hint": "",
+    "label_hint": "\"Закупки. Вакансии и работа в сфере закупок",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "vacanciesbest",
+    "category_hint": "",
+    "label_hint": "Лучшие вакансии",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "tutvacancy",
+    "category_hint": "",
+    "label_hint": "HR - Вакансии",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "samuznaj",
+    "category_hint": "",
+    "label_hint": "СамУзнай GB",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "relocaty_jobs",
+    "category_hint": "",
+    "label_hint": "Релокейти 💶 Вакансии",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit",
+      "https://t-j.ru/short/tg-it-jobs/"
+    ]
+  },
+  {
+    "handle": "relocation_vacancies",
+    "category_hint": "",
+    "label_hint": "\"Вакансии с релокацией | релокация",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "relocateme",
+    "category_hint": "",
+    "label_hint": "Relocate. me",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit",
+      "https://t.me/relocateme"
+    ]
+  },
+  {
+    "handle": "rabota_linkedin",
+    "category_hint": "",
+    "label_hint": "LinkedIn Transfer",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "marketing_rabota",
+    "category_hint": "",
+    "label_hint": "marketing jobs - вакансии для маркетологов",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "junior_vacancies",
+    "category_hint": "",
+    "label_hint": "\"Вакансии для начинающих разработчиков",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit",
+      "https://t-j.ru/short/tg-it-jobs/"
+    ]
+  },
+  {
+    "handle": "jun_hi_vacancies",
+    "category_hint": "",
+    "label_hint": "Вакансии для дизайнеров",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "jobs_for_it_juniors",
+    "category_hint": "",
+    "label_hint": "Jobs for IT Junior specialists",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit",
+      "https://t-j.ru/short/tg-it-jobs/"
+    ]
+  },
+  {
+    "handle": "itlenta",
+    "category_hint": "",
+    "label_hint": "It Lenta",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit",
+      "https://t-j.ru/short/tg-it-jobs/"
+    ]
+  },
+  {
+    "handle": "it_vakansii_jobs",
+    "category_hint": "",
+    "label_hint": "СЕТИ — IT & Digital вакансии",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit",
+      "https://t.me/s/it_vakansii_jobs"
+    ]
+  },
+  {
+    "handle": "it_vak",
+    "category_hint": "",
+    "label_hint": "IT - Вакансии I Удаленка/Офис",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "israjobs",
+    "category_hint": "",
+    "label_hint": "HighTech Israel Jobs - вакансии и резюме",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "hrhubvacancy",
+    "category_hint": "",
+    "label_hint": "HR[хаб]вакансии",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "hrdigital",
+    "category_hint": "",
+    "label_hint": "hrdigital",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "hrcampus",
+    "category_hint": "",
+    "label_hint": "HR Campus 🚀",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "hr_recrute",
+    "category_hint": "",
+    "label_hint": "❄️ HR - чат. Рекрутеры. Кадровики",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "hr_recr",
+    "category_hint": "",
+    "label_hint": "\"HR",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "horseatwork",
+    "category_hint": "",
+    "label_hint": "Конь на работе",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "hiring_relocatin_hr_it",
+    "category_hint": "",
+    "label_hint": "IT Вакансии | Алерон делится",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "georgiaitjobs",
+    "category_hint": "",
+    "label_hint": "\"IT's A JOB: ИТ-вакансии и CV в Грузии",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "designpub_job",
+    "category_hint": "",
+    "label_hint": "Работа для дизайнеров | Дизайн-кабак",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "designer_ru",
+    "category_hint": "",
+    "label_hint": "ИЩУ_ДИЗАЙНЕРА",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "dartlang_jobs",
+    "category_hint": "",
+    "label_hint": "Dart Jobs",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "cvjobge",
+    "category_hint": "",
+    "label_hint": "IT_{CVJOB}_Georgia&Global 🌎",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "communityHR",
+    "category_hint": "",
+    "label_hint": "HR сообщество | #1 в СНГ",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "bankman_20",
+    "category_hint": "",
+    "label_hint": "BANKMAN // Вакансии в банках",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "amurpoint",
+    "category_hint": "",
+    "label_hint": "amurpoint",
+    "sources": [
+      "https://docs.google.com/spreadsheets/d/1N1TUsIIdEOH6MPdIyeWJk3cF7snPLOL11aNstcLGiNU/edit"
+    ]
+  },
+  {
+    "handle": "germanitjobs",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/germanitjobs"
+    ]
+  },
+  {
+    "handle": "jobsineu",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/jobsineu"
+    ]
+  },
+  {
+    "handle": "valoreivagas",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/valoreivagas"
+    ]
+  },
+  {
+    "handle": "whats_about_work",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/whats_about_work"
+    ]
+  },
+  {
+    "handle": "arava_uzb",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/arava_uzb"
+    ]
+  },
+  {
+    "handle": "jobs_inarmenia",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/jobs_inarmenia"
+    ]
+  },
+  {
+    "handle": "alfadigital_jobs",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/alfadigital_jobs"
+    ]
+  },
+  {
+    "handle": "not_boring_ds_jobs",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/not_boring_ds_jobs"
+    ]
+  },
+  {
+    "handle": "JScript_jobs",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/JScript_jobs"
+    ]
+  },
+  {
+    "handle": "itjobs_nocode",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/itjobs_nocode"
+    ]
+  },
+  {
+    "handle": "de_rabota",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/de_rabota"
+    ]
+  },
+  {
+    "handle": "futru_it",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://setka.ru/posts/0196d8b6-7e45-46db-af7c-5df498c6ae84"
+    ]
+  },
+  {
+    "handle": "trandycareer",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://setka.ru/posts/0196d8b6-7e45-46db-af7c-5df498c6ae84"
+    ]
+  },
+  {
+    "handle": "juniors_managers_jobs",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://setka.ru/posts/0196d8b6-7e45-46db-af7c-5df498c6ae84"
+    ]
+  },
+  {
+    "handle": "offervacancy",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://setka.ru/posts/0196d8b6-7e45-46db-af7c-5df498c6ae84"
+    ]
+  },
+  {
+    "handle": "careerstation_pm",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://setka.ru/posts/0196d8b6-7e45-46db-af7c-5df498c6ae84"
+    ]
+  },
+  {
+    "handle": "opento_relocate",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/opento_relocate"
+    ]
+  },
+  {
+    "handle": "remote_w0rk",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/remote_w0rk"
+    ]
+  },
+  {
+    "handle": "opento_dev",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/opento_dev"
+    ]
+  },
+  {
+    "handle": "opento_data",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/opento_data"
+    ]
+  },
+  {
+    "handle": "corptocorpjobs",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/corptocorpjobs"
+    ]
+  },
+  {
+    "handle": "jobsearchit",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/jobsearchit"
+    ]
+  },
+  {
+    "handle": "jobs_project_managers",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/jobs_project_managers"
+    ]
+  },
+  {
+    "handle": "rabota_flutter",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/rabota_flutter"
+    ]
+  },
+  {
+    "handle": "ozon_tech",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/ozon_tech"
+    ]
+  },
+  {
+    "handle": "careersber",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/careersber"
+    ]
+  },
+  {
+    "handle": "ozon_tech_vacancies",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/ozon_tech_vacancies"
+    ]
+  },
+  {
+    "handle": "recrytingIT",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/recrytingIT"
+    ]
+  },
+  {
+    "handle": "it_interns",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://youngjunior.ru/employers/telegram"
+    ]
+  },
+  {
+    "handle": "bigtechjobs",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://youngjunior.ru/employers/telegram"
+    ]
+  },
+  {
+    "handle": "senior_frontender",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://youngjunior.ru/employers/telegram"
+    ]
+  },
+  {
+    "handle": "pythonpythonjobs",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://youngjunior.ru/employers/telegram"
+    ]
+  },
+  {
+    "handle": "jun_qa",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://youngjunior.ru/employers/telegram"
+    ]
+  },
+  {
+    "handle": "YCRJobs",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://youngjunior.ru/employers/telegram"
+    ]
+  },
+  {
+    "handle": "Relocated_job",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://youngjunior.ru/employers/telegram"
+    ]
+  },
+  {
+    "handle": "devitjobs_us",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://www.linkedin.com/posts/germantech-jobs_if-you-use-telegram-to-find-out-about-new-activity-7276190586456428545-Yfn9"
+    ]
+  },
+  {
+    "handle": "devitjobs_nl",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://www.linkedin.com/posts/germantech-jobs_if-you-use-telegram-to-find-out-about-new-activity-7276190586456428545-Yfn9"
+    ]
+  },
+  {
+    "handle": "devjobro",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://www.linkedin.com/posts/germantech-jobs_if-you-use-telegram-to-find-out-about-new-activity-7276190586456428545-Yfn9"
+    ]
+  },
+  {
+    "handle": "remotegeekjob",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t-j.ru/short/tg-it-jobs/"
+    ]
+  },
+  {
+    "handle": "over100",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/seohr"
+    ]
+  },
+  {
+    "handle": "Normfreelance",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/normrabota"
+    ]
+  },
+  {
+    "handle": "NormRemote",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/normrabota"
+    ]
+  },
+  {
+    "handle": "blockchainjob",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/golangjob"
+    ]
+  },
+  {
+    "handle": "careers_crypto",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/cryptoheadhunter"
+    ]
+  },
+  {
+    "handle": "jobster_guru",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/digital_jobster"
+    ]
+  },
+  {
+    "handle": "findwork",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/devkz_jobs"
+    ]
+  },
+  {
+    "handle": "digitaltender",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/seohr"
+    ]
+  },
+  {
+    "handle": "freeIT_job",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/frontend_vakansii",
+      "https://t.me/python_vakansii1"
+    ]
+  },
+  {
+    "handle": "dnative_job100",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/dnative_job"
+    ]
+  },
+  {
+    "handle": "ITjobsKZ",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/mobilejobskz"
+    ]
+  },
+  {
+    "handle": "WebJobsKz",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/mobilejobskz"
+    ]
+  },
+  {
+    "handle": "cryptovakansii",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/cryptoheadhunter"
+    ]
+  },
+  {
+    "handle": "opento_crypto",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/cryptoheadhunter"
+    ]
+  },
+  {
+    "handle": "workingincrypto",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/cryptoheadhunter"
+    ]
+  },
+  {
+    "handle": "code2careerai",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/jobsinternshipswale"
+    ]
+  },
+  {
+    "handle": "cgAIFreelance",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/cgfreelance"
+    ]
+  },
+  {
+    "handle": "jobs_for_it",
+    "category_hint": "",
+    "label_hint": "",
+    "sources": [
+      "https://telemetr.me/content/jobs_for_it"
+    ]
+  },
+  {
+    "handle": "java_rabota",
+    "category_hint": "Java",
+    "label_hint": "",
+    "sources": [
+      "https://neironka.com/"
+    ]
+  },
+  {
+    "handle": "js_rabota",
+    "category_hint": "Frontend",
+    "label_hint": "",
+    "sources": [
+      "https://neironka.com/"
+    ]
+  },
+  {
+    "handle": "back_rabota",
+    "category_hint": "Backend",
+    "label_hint": "",
+    "sources": [
+      "https://neironka.com/"
+    ]
+  },
+  {
+    "handle": "sales_rabota",
+    "category_hint": "Продажи и поддержка в IT",
+    "label_hint": "",
+    "sources": [
+      "https://neironka.com/"
+    ]
+  },
+  {
+    "handle": "call_rabota",
+    "category_hint": "Продажи и поддержка в IT",
+    "label_hint": "",
+    "sources": [
+      "https://neironka.com/"
+    ]
+  },
+  {
+    "handle": "PHPrabota",
+    "category_hint": "PHP",
+    "label_hint": "",
+    "sources": [
+      "https://neironka.com/"
+    ]
+  },
+  {
+    "handle": "p_rabota",
+    "category_hint": "Python",
+    "label_hint": "",
+    "sources": [
+      "https://neironka.com/"
+    ]
+  },
+  {
+    "handle": "RabotaPython",
+    "category_hint": "Python",
+    "label_hint": "",
+    "sources": [
+      "https://neironka.com/"
+    ]
+  },
+  {
+    "handle": "qa_rab",
+    "category_hint": "QA — тестирование",
+    "label_hint": "",
+    "sources": [
+      "https://neironka.com/"
+    ]
+  },
+  {
+    "handle": "devops_rabota",
+    "category_hint": "DevOps и системные администраторы",
+    "label_hint": "",
+    "sources": [
+      "https://neironka.com/"
+    ]
+  },
+  {
+    "handle": "arh_rabota",
+    "category_hint": "Архитектура и руководство",
+    "label_hint": "",
+    "sources": [
+      "https://neironka.com/"
+    ]
+  },
+  {
+    "handle": "ai_rabota",
+    "category_hint": "Data Science, ML и Deep Learning",
+    "label_hint": "",
+    "sources": [
+      "https://neironka.com/"
+    ]
+  },
+  {
+    "handle": "analitiki_rabota",
+    "category_hint": "Аналитика",
+    "label_hint": "",
+    "sources": [
+      "https://neironka.com/"
+    ]
+  },
+  {
+    "handle": "itexpert_vacancies",
+    "category_hint": "Украина — IT и digital",
+    "label_hint": "",
+    "sources": [
+      "https://dou.ua/forums/topic/38574/"
+    ]
+  },
+  {
+    "handle": "ujobit",
+    "category_hint": "Украина — IT и digital",
+    "label_hint": "",
+    "sources": [
+      "https://dou.ua/forums/topic/38574/"
+    ]
+  },
+  {
+    "handle": "wwjobs",
+    "category_hint": "Украина — IT и digital",
+    "label_hint": "",
+    "sources": [
+      "https://dou.ua/forums/topic/38574/"
+    ]
+  },
+  {
+    "handle": "lobbyxIT",
+    "category_hint": "Украина — IT и digital",
+    "label_hint": "",
+    "sources": [
+      "https://dou.ua/forums/topic/38574/"
+    ]
+  },
+  {
+    "handle": "dna325_conferenza",
+    "category_hint": "Украина — IT и digital",
+    "label_hint": "",
+    "sources": [
+      "https://dou.ua/forums/topic/38574/"
+    ]
+  },
+  {
+    "handle": "freelancerinua",
+    "category_hint": "Карьерные ресурсы",
+    "label_hint": "",
+    "sources": [
+      "https://dou.ua/forums/topic/38574/"
+    ]
+  },
+  {
+    "handle": "dna325",
+    "category_hint": "Нетехнические роли в IT",
+    "label_hint": "",
+    "sources": [
+      "https://dou.ua/forums/topic/38574/"
+    ]
+  },
+  {
+    "handle": "offer_ua",
+    "category_hint": "Блокчейн",
+    "label_hint": "",
+    "sources": [
+      "https://dou.ua/forums/topic/38574/"
+    ]
+  },
+  {
+    "handle": "junior_dou_ua",
+    "category_hint": "Junior и стажировки",
+    "label_hint": "",
+    "sources": [
+      "https://dou.ua/forums/topic/38574/"
+    ]
+  },
+  {
+    "handle": "kpi_work",
+    "category_hint": "Junior и стажировки",
+    "label_hint": "",
+    "sources": [
+      "https://dou.ua/forums/topic/38574/"
+    ]
+  },
+  {
+    "handle": "internsgo",
+    "category_hint": "Junior и стажировки",
+    "label_hint": "",
+    "sources": [
+      "https://dou.ua/forums/topic/38574/"
+    ]
+  },
+  {
+    "handle": "higherspro",
+    "category_hint": "Junior и стажировки",
+    "label_hint": "",
+    "sources": [
+      "https://dou.ua/forums/topic/38574/"
+    ]
+  },
+  {
+    "handle": "remotedatajobsenglish",
+    "category_hint": "Data Science, ML и Deep Learning",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/s/remotejobsenglish"
+    ]
+  },
+  {
+    "handle": "RemotiveJobs_QA",
+    "category_hint": "QA — тестирование",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/s/remotejobsenglish"
+    ]
+  },
+  {
+    "handle": "remotedevopsandsysadminjobs",
+    "category_hint": "DevOps и системные администраторы",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/s/remotejobsenglish"
+    ]
+  },
+  {
+    "handle": "RemotiveJobs_CustomerService",
+    "category_hint": "Продажи и поддержка в IT",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/s/remotejobsenglish"
+    ]
+  },
+  {
+    "handle": "RemotiveJobs_Sales",
+    "category_hint": "Продажи и поддержка в IT",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/s/remotejobsenglish"
+    ]
+  },
+  {
+    "handle": "RemotiveJobs_Design",
+    "category_hint": "UX/UI дизайн",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/s/remotejobsenglish"
+    ]
+  },
+  {
+    "handle": "RemotiveJobs_Marketing",
+    "category_hint": "Marketing, SMM, SEO",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/s/remotejobsenglish"
+    ]
+  },
+  {
+    "handle": "RemotiveJobs_Business",
+    "category_hint": "Product / Project Management",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/s/remotejobsenglish"
+    ]
+  },
+  {
+    "handle": "remotelegalfinancejobs",
+    "category_hint": "Смежные профессии",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/s/remotejobsenglish"
+    ]
+  },
+  {
+    "handle": "remoteHRjobs",
+    "category_hint": "Смежные профессии",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/s/remotejobsenglish"
+    ]
+  },
+  {
+    "handle": "RemotiveJobs_Writing",
+    "category_hint": "Тексты и редактура",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/s/remotejobsenglish"
+    ]
+  },
+  {
+    "handle": "RemotiveJobs_All_Others",
+    "category_hint": "Удалёнка и релокация",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/s/remotejobsenglish"
+    ]
+  },
+  {
+    "handle": "remotejobsenglish",
+    "category_hint": "Карьерные ресурсы",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/s/remotejobsenglish"
+    ]
+  },
+  {
+    "handle": "findtechjobs",
+    "category_hint": "Карьерные ресурсы",
+    "label_hint": "",
+    "sources": [
+      "https://telegram-channel.net/tech-jobs/"
+    ]
+  },
+  {
+    "handle": "aimrecruits",
+    "category_hint": "Data Science, ML и Deep Learning",
+    "label_hint": "",
+    "sources": [
+      "https://telegram-channel.net/aimrecruits/"
+    ]
+  },
+  {
+    "handle": "sgcareers",
+    "category_hint": "Международные и региональные",
+    "label_hint": "",
+    "sources": [
+      "https://tgboard.com/en/channels/channels-jobs/sgcareers"
+    ]
+  },
+  {
+    "handle": "sgtechcareers",
+    "category_hint": "Международные и региональные",
+    "label_hint": "",
+    "sources": [
+      "https://tg.me/sgtechcareers"
+    ]
+  },
+  {
+    "handle": "switzerlanddevjobs",
+    "category_hint": "Международные и региональные",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/s/switzerlanddevjobs"
+    ]
+  },
+  {
+    "handle": "talentservicejobs",
+    "category_hint": "Удалёнка и релокация",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/s/talentservicejobs"
+    ]
+  },
+  {
+    "handle": "findmyremote_recruitment",
+    "category_hint": "Смежные профессии",
+    "label_hint": "",
+    "sources": [
+      "https://telegram.me/s/findmyremote_recruitment?before=913"
+    ]
+  },
+  {
+    "handle": "ITjobsSG",
+    "category_hint": "Международные и региональные",
+    "label_hint": "",
+    "sources": [
+      "https://nicegram.app/hub/channel/ITjobsSG"
+    ]
+  },
+  {
+    "handle": "hr_itwork",
+    "category_hint": "Разные роли и языки",
+    "label_hint": "",
+    "sources": [
+      "https://t.iss.one/s/hr_itwork?q=%23500k"
+    ]
+  },
+  {
+    "handle": "job_it_junior",
+    "category_hint": "Junior и стажировки",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/s/job_it_junior"
+    ]
+  },
+  {
+    "handle": "uajobit",
+    "category_hint": "Украина — IT и digital",
+    "label_hint": "",
+    "sources": [
+      "https://tgram.io/topic/13/it/job?lang=uk"
+    ]
+  },
+  {
+    "handle": "vagastibr",
+    "category_hint": "Международные и региональные",
+    "label_hint": "",
+    "sources": [
+      "https://elhacker.info/ebooks%20Joas/Enumera%C3%A7%C3%A3o%20de%20Grupos%20de%20TI%20e%20Seguran%C3%A7a%20para%20Tech%20Recruiters.pdf"
+    ]
+  },
+  {
+    "handle": "remote_ai_jobs",
+    "category_hint": "Data Science, ML и Deep Learning",
+    "label_hint": "",
+    "sources": [
+      "https://telegram.me/s/remote_ai_jobs?before=349&q=%23ml"
+    ]
+  },
+  {
+    "handle": "remote_python_jobs",
+    "category_hint": "Python",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/s/remote_python_jobs"
+    ]
+  },
+  {
+    "handle": "remote_php_jobs",
+    "category_hint": "PHP",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/s/remote_php_jobs"
+    ]
+  },
+  {
+    "handle": "stemjobslatam",
+    "category_hint": "Международные и региональные",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/s/STEMJobsLATAM?before=74963"
+    ]
+  },
+  {
+    "handle": "RemoteCareerHub",
+    "category_hint": "Удалёнка и релокация",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/s/RemoteCareerHub?before=1854"
+    ]
+  },
+  {
+    "handle": "vagas_dev",
+    "category_hint": "Международные и региональные",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/s/vagas_dev?before=6595"
+    ]
+  },
+  {
+    "handle": "FAANGJob",
+    "category_hint": "Международные и региональные",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/s/javascript_courses?before=3357"
+    ]
+  },
+  {
+    "handle": "internshiptojobs",
+    "category_hint": "Международные и региональные",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/s/javascript_courses?before=3357"
+    ]
+  },
+  {
+    "handle": "jobs_us_uk",
+    "category_hint": "Международные и региональные",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/s/javascript_courses?before=3357"
+    ]
+  },
+  {
+    "handle": "best_itjob",
+    "category_hint": "Карьерные ресурсы",
+    "label_hint": "",
+    "sources": [
+      "https://neironka.com/"
+    ]
+  },
+  {
+    "handle": "it_rab",
+    "category_hint": "Карьерные ресурсы",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/devs_it"
+    ]
+  },
+  {
+    "handle": "samuznajchannel",
+    "category_hint": "Смежные профессии",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/samuznaj"
+    ]
+  },
+  {
+    "handle": "work_in_accounting",
+    "category_hint": "Смежные профессии",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/working_in_finance"
+    ]
+  },
+  {
+    "handle": "lobbyx",
+    "category_hint": "Международные и региональные",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/lobbyxIT"
+    ]
+  },
+  {
+    "handle": "jobitt_ukraine",
+    "category_hint": "Украина — IT и digital",
+    "label_hint": "",
+    "sources": [
+      "https://telemetr.me/content/ujobit"
+    ]
+  },
+  {
+    "handle": "referralmaiya",
+    "category_hint": "Карьерные ресурсы",
+    "label_hint": "",
+    "sources": [
+      "https://t.me/referralmaiya"
+    ]
+  }
+]

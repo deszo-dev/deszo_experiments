@@ -1,6 +1,6 @@
 # EXP-005 · Telegram Data Acquisition
 
-[Реестр](../../README.md) · [План TGA-00–07](PLAN.md) · [Протокол](PROTOCOL.md) · [Результаты TGA-00](reports/TGA-00.md) · [Прикладной пример](use-cases/jobs-and-resumes/README.md)
+[Реестр](../../README.md) · [План TGA-00–07](PLAN.md) · [Протокол](PROTOCOL.md) · [Результаты TGA-00](reports/TGA-00.md) · [Прикладной пример](use-cases/jobs-and-resumes/README.md) · [Каталог Telegram-источников](use-cases/jobs-and-resumes/catalog/2026-09-29/README.md)
 
 **TGA-00, 23.12.2026.** Из DESZO AI Studio выделены два локальных экспортёра, консольный сценарий PowerShell и очередь на Node.js. Приложения открываются самостоятельно. Прошли локальные проверки и тестовые экспорты с имитацией Telegram. Действительность сессий и полнота онлайн-выгрузки пока не проверены.
 

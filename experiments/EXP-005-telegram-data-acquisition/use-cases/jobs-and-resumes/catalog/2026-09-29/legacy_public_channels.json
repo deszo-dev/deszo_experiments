@@ -1,0 +1,97 @@
+[
+  {
+    "title": "AI вакансии | Вайб-кодинг, боты, агенты, автоматизация",
+    "url": "https://t.me/ai_bot_job",
+    "in_catalog": false
+  },
+  {
+    "title": "ИИ Вакансии",
+    "url": "https://t.me/aivacancychannel",
+    "in_catalog": false
+  },
+  {
+    "title": "Data Science Jobs",
+    "url": "https://t.me/datascienceml_jobs",
+    "in_catalog": false
+  },
+  {
+    "title": "Data engineer | SQL работа",
+    "url": "https://t.me/datascjobs",
+    "in_catalog": false
+  },
+  {
+    "title": "Golang вопросы собеседований",
+    "url": "https://t.me/golang_interview",
+    "in_catalog": false
+  },
+  {
+    "title": "Golang Jobs",
+    "url": "https://t.me/GolangJobsit",
+    "in_catalog": false
+  },
+  {
+    "title": "Ит Вакансии | Работа программиста",
+    "url": "https://t.me/hr_itwork",
+    "in_catalog": true
+  },
+  {
+    "title": "Java Jobs",
+    "url": "https://t.me/Java_workit",
+    "in_catalog": false
+  },
+  {
+    "title": "Javascript Jobs",
+    "url": "https://t.me/javascriptjobjs",
+    "in_catalog": true
+  },
+  {
+    "title": "Юлиана Керт | Карьера | Личный бренд",
+    "url": "https://t.me/kert_online",
+    "in_catalog": false
+  },
+  {
+    "title": "Machine learning Interview",
+    "url": "https://t.me/machinelearning_interview",
+    "in_catalog": false
+  },
+  {
+    "title": "Вакансии Мобильного разработчика IOS/Android",
+    "url": "https://t.me/mobdev_jobs",
+    "in_catalog": false
+  },
+  {
+    "title": "NodeJS Jobs канал вакансий и резюме",
+    "url": "https://t.me/nodejsjobsfeed",
+    "in_catalog": true
+  },
+  {
+    "title": "Python Jobs",
+    "url": "https://t.me/python_djangojobs",
+    "in_catalog": false
+  },
+  {
+    "title": "Python вопросы с собеседований",
+    "url": "https://t.me/python_job_interview",
+    "in_catalog": false
+  },
+  {
+    "title": "Рекомендации резюме | Майя Литвина проверила",
+    "url": "https://t.me/referralmaiya",
+    "in_catalog": true
+  },
+  {
+    "title": "Rust Jobs",
+    "url": "https://t.me/rustjobss",
+    "in_catalog": false
+  },
+  {
+    "title": "URelocate - зарубежный фриланс без ограничений",
+    "url": "https://t.me/upworkrelocate",
+    "in_catalog": false
+  },
+  {
+    "title": "AI ВАКАНСИИ НЕЙРОСЕТИ ИИ РАБОТА",
+    "url": "https://t.me/vakansii_ai",
+    "in_catalog": false
+  }
+]
